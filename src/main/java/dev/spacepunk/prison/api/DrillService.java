@@ -89,4 +89,7 @@ public interface DrillService {
 
     /** Opens a module rig menu: "drill", "rod", "exo" or "gun:<gun id>". */
     void openRig(org.bukkit.entity.Player player, String rigKey);
+
+    /** Rewrites the player's drill item (name, lore, model) from their data, e.g. after a drill skin changes. */
+    default void refreshDrill(org.bukkit.entity.Player player) {}
 }

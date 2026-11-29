@@ -69,4 +69,12 @@ public final class ObjectiveTypes {
     public static final String SMUGGLE = "smuggle";
     /** Guns: shots hit or kills with guns. Targets: "gun:&lt;id&gt;". */
     public static final String GUN_KILL = "gun_kill";
+
+    // ---- drones, achievements, cosmetics
+    /** Absolute: progress is the deployed drone's level (reported on level-up). Targets: "drone:&lt;id&gt;". */
+    public static final String DRONE_LEVEL = "drone_level";
+    /** Achievements unlocked. Targets: "achievement:&lt;id&gt;", "category:&lt;id&gt;". */
+    public static final String ACHIEVEMENT_UNLOCK = "achievement_unlock";
+    /** Cosmetics unlocked (bought or granted). Targets: "cosmetic:&lt;id&gt;", "kind:&lt;title|drill_skin|trail&gt;". */
+    public static final String COSMETIC_UNLOCK = "cosmetic_unlock";
 }
