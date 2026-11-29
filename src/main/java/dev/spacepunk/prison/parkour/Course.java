@@ -9,8 +9,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** A built parkour course next to one mine. Plain data, saved in parkour-data.yml. */
+/**
+ * A built parkour course next to one mine. Plain data, saved in parkour-data.yml. Each mine has a normal run (id = the
+ * mine id) and optionally an expert run floating above it (id = mine id + {@link #EXPERT_SUFFIX}).
+ */
 final class Course {
+    static final String EXPERT_SUFFIX = "-expert";
+
+    static String idFor(String mineId, boolean expert) { return expert ? mineId + EXPERT_SUFFIX : mineId; }
+
     /** Integer block position. */
     record Pos(int x, int y, int z) {
         static Pos parse(String s) {
@@ -32,7 +39,11 @@ final class Course {
         Location at(World w) { return new Location(w, x, y, z, yaw, 10f); }
     }
 
+    /** Key of this course: records, weekly boards and player stats use it. */
+    String id;
+    /** The mine it belongs to. */
     String mineId;
+    boolean expert;
     String world;
     int grade;
     int jumps;
@@ -48,6 +59,8 @@ final class Course {
     final List<Placed> placed = new ArrayList<>();
     final List<Placed> replaced = new ArrayList<>();
     final List<UUID> displays = new ArrayList<>();
+    /** Hidden data cores (the collectible blocks), each on a side platform off the main line. */
+    final List<Pos> cores = new ArrayList<>();
 
     World bukkitWorld() { return Bukkit.getWorld(world); }
 
@@ -62,6 +75,8 @@ final class Course {
     // ------------------------------------------------------------------ YAML
 
     void save(ConfigurationSection s) {
+        s.set("mine", mineId);
+        s.set("expert", expert);
         s.set("world", world);
         s.set("grade", grade);
         s.set("jumps", jumps);
@@ -75,11 +90,14 @@ final class Course {
         s.set("placed", placed.stream().map(p -> p.pos() + "|" + p.data()).toList());
         s.set("replaced", replaced.stream().map(p -> p.pos() + "|" + p.data()).toList());
         s.set("displays", displays.stream().map(UUID::toString).toList());
+        s.set("cores", cores.stream().map(Pos::toString).toList());
     }
 
     static Course load(String id, ConfigurationSection s) {
         Course c = new Course();
-        c.mineId = id;
+        c.id = id;
+        c.mineId = s.getString("mine", id);
+        c.expert = s.getBoolean("expert", false);
         c.world = s.getString("world", "mines");
         c.grade = s.getInt("grade", 1);
         c.jumps = s.getInt("jumps", 0);
@@ -101,6 +119,7 @@ final class Course {
         for (String u : s.getStringList("displays")) {
             try { c.displays.add(UUID.fromString(u)); } catch (IllegalArgumentException ignored) { }
         }
+        for (String p : s.getStringList("cores")) c.cores.add(Pos.parse(p));
         while (c.respawns.size() < c.sections()) c.respawns.add(new Spawn(c.start.x() + 0.5, c.start.y(), c.start.z() + 0.5, 180f));
         while (c.fallY.size() < c.sections()) c.fallY.add(c.minY - 2);
         return c;
