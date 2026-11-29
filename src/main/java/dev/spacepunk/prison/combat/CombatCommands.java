@@ -228,7 +228,7 @@ final class CombatCommands {
                     }
                     case "give" -> {
                         if (args.length < 3) {
-                            Text.send(s, "<gray>/combatadmin give <player> <item:id|weapon:id|plating:set:slot> [amount]");
+                            Text.send(s, "<gray>/combatadmin give <player> <item:id|melee:id|plating:set:slot> [amount]");
                             return;
                         }
                         Player t = Bukkit.getPlayerExact(args[1]);
@@ -281,7 +281,8 @@ final class CombatCommands {
                 if (args.length == 3 && sub.equals("give")) {
                     List<String> ids = new ArrayList<>();
                     module.cfg().items.keySet().forEach(i -> ids.add("item:" + i));
-                    module.cfg().weapons.keySet().forEach(i -> ids.add("weapon:" + i));
+                    dev.spacepunk.prison.api.Services.find(dev.spacepunk.prison.api.MeleeService.class)
+                            .ifPresent(m -> m.weaponIds().forEach(i -> ids.add("melee:" + i)));
                     module.cfg().plating.keySet().forEach(i -> ids.add("plating:" + i + ":chest"));
                     return filter(ids, args[2]);
                 }

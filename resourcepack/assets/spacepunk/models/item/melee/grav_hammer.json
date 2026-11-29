@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "spacepunk:item/combat/weapon/pipe_wrench"
+    "layer0": "spacepunk:item/melee/grav_hammer"
   }
 }

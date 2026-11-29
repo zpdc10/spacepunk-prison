@@ -367,6 +367,35 @@ achievements:
     objective: smuggle
     amount: 100
     rewards: { cosmetic: title_smuggler }
+  up_close:
+    name: "Up Close and Personal"
+    description: "Down a player in the Undercroft with a melee weapon."
+    category: crime
+    icon: IRON_SWORD
+    points: 15
+    objective: melee_kill
+    amount: 1
+    target: "kind:player"
+  brawler_50:
+    name: "Station Brawler"
+    description: "Down 50 players in the Undercroft with melee weapons."
+    category: crime
+    icon: DIAMOND_SWORD
+    points: 50
+    objective: melee_kill
+    amount: 50
+    target: "kind:player"
+    rewards: { tokens: 400 }
+  hull_butcher:
+    name: "Hull Butcher"
+    description: "Kill 500 hull monsters with melee weapons."
+    category: crime
+    icon: NETHERITE_AXE
+    points: 40
+    objective: melee_kill
+    amount: 500
+    target: "kind:monster"
+    rewards: { tokens: 300 }
   # ------------------------------------------------------------------ social
   crewed_up:
     name: "Crewed Up"

@@ -30,16 +30,20 @@ Any weapon works, but these do the most:
 
 - **Guns** fire in the hulls (and the Undercroft). Monsters take full gun damage; buy guns and ammo at `/gunsmith`.
   Monsters drop ammo and gun parts back.
-- **Melee weapons** from the Quartermaster add damage **against hull monsters only**. Your first one is free.
+- **[Melee weapons](melee.md)** add a **monster bonus** on every swing on top of their normal damage, plus traits
+  and a right-click ability. The Quartermaster crafts the hull line from salvage (your first Pipe Wrench is free);
+  the Chainblade, Rivet Shiv, Plasma Machete and Grav Hammer come from the `/armory`, where every weapon is upgraded
+  to Mk V.
 
-| Weapon | Bonus damage | Recipe |
+| Weapon | Monster bonus (Mk I) | Quartermaster recipe |
 | --- | --- | --- |
 | Pipe Wrench | +3 | Free (once) |
 | Shock Baton | +7 | 8K Credits, 40 Scrap Servos, 20 Vermin Hide · Combat Rating 5 |
 | Arc Cleaver | +14 | 60K, 12 Optic Lenses, 60 Volatile Gel, 1 Foreman's Control Core · Rating 15 |
 | Void Edge | +26 | 900K, 24 Null Crystals, 1 SIGMA Reactor Core, 1 Brood Egg · Rating 30 |
 
-The bonus scales with your swing charge, so time your hits.
+The bonus scales with your swing charge, so time your hits. Old Quartermaster weapons turn into the new versions
+(Mk I) the next time you log in.
 
 ## Hull sections
 

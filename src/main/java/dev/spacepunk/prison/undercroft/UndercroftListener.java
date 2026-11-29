@@ -233,7 +233,9 @@ final class UndercroftListener implements Listener {
             if (!repeat) kd.bounty += uc.scale(uc.grade(killer), uc.cfg().bountyPerKill);
             uc.save(killer);
         }
-        String weapon = Services.find(GunService.class).flatMap(g -> g.lastHitBy(victim.getUniqueId())).orElse("melee");
+        // A melee hit is only remembered until a later gun hit, so whichever is set came last.
+        String weapon = Services.find(dev.spacepunk.prison.api.MeleeService.class).flatMap(m -> m.lastHitBy(victim.getUniqueId()))
+                .or(() -> Services.find(GunService.class).flatMap(g -> g.lastHitBy(victim.getUniqueId()))).orElse("melee");
         String streak = kd != null && kd.streak >= 3 ? " <#ff5040>(" + kd.streak + " kill streak, bounty " + dev.spacepunk.prison.util.Numbers.shortFormat(kd.bounty) + ")" : "";
         uc.broadcastZone("<red>☠ <white>" + killer.getName() + "</white> <gray>dropped <white>" + victim.getName() + "</white>"
                 + (weapon.equals("melee") ? "" : " <dark_gray>[" + weapon.replace('_', ' ') + "]") + streak);

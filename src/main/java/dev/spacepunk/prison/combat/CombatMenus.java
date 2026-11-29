@@ -340,6 +340,11 @@ final class CombatMenus implements Listener {
             } else deny(p);
             quartermaster(p);
         });
+        if (dev.spacepunk.prison.api.Services.find(dev.spacepunk.prison.api.MeleeService.class).isPresent()) {
+            menu.set(51, icon(Material.SMITHING_TABLE, "<#ffb43a>Armory", List.of(
+                    "<gray>Upgrade melee weapons to <white>Mk V</white>,", "<gray>retune their hidden quirks and craft",
+                    "<gray>street weapons.", "", "<yellow>Click to open <dark_gray>(/armory)")), e -> p.performCommand("armory"));
+        }
         p.openInventory(menu.inventory);
     }
 

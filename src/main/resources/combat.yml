@@ -571,12 +571,8 @@ items:
   chip_archive:      { name: "<#b48cff>Override Chip: Black Archive",   material: PAPER, sell: 0, lore: "Insert at the Black Archive arena console." }
   med_patch:         { name: "<#ff6a6a>Med-Patch",         material: PAPER,           sell: 0,   lore: "Right-click: heal 8 hearts over 4s. Hulls only.", heal: 16, cooldown: 12 }
 
-# Melee weapons: extra damage to hull threats only (on top of the base item). Crafted at the Quartermaster.
-weapons:
-  pipe_wrench:   { name: "<#b0a080>Pipe Wrench",   material: STONE_SWORD,     damage: 3,  lore: "Standard issue for maintenance crews. Also for rats." }
-  shock_baton:   { name: "<#6fb7ff>Shock Baton",   material: IRON_SWORD,      damage: 7,  lore: "Confiscated from a riot unit. Crackles on contact." }
-  arc_cleaver:   { name: "<#ff8a3a>Arc Cleaver",   material: DIAMOND_SWORD,   damage: 14, lore: "A cutting torch welded to a cleaver. Hot end first." }
-  void_edge:     { name: "<#b48cff>Void Edge",     material: NETHERITE_SWORD, damage: 26, lore: "Forged from null crystal. It hums at things that aren't there." }
+# Melee weapons live in melee.yml (melee module): stats, traits, abilities, Mk I-V upgrades and quirks. The
+# Quartermaster crafts the hull line from salvage below ("melee:<id>" results); the Armory (/armory) upgrades them.
 
 # Hull Plating: armour pieces that cut damage from hull threats only (not players). Leather dyed per set.
 # Each piece cuts resist; a full set of 4 cuts it once more (Scrap 15%, Riot 25%, Warden 35%, Null 45%).
@@ -588,10 +584,10 @@ plating:
 
 # Quartermaster recipes: what you pay (Credits, grade-1 scaled), the salvage it takes and what you need.
 recipes:
-  pipe_wrench:   { result: "weapon:pipe_wrench", credits: 0, items: {}, free-once: true }
-  shock_baton:   { result: "weapon:shock_baton", credits: 8000,   items: { scrap_servo: 40, vermin_hide: 20 }, combat-level: 5 }
-  arc_cleaver:   { result: "weapon:arc_cleaver", credits: 60000,  items: { optic_lens: 12, volatile_gel: 60, foreman_core: 1 }, combat-level: 15 }
-  void_edge:     { result: "weapon:void_edge",   credits: 900000, items: { null_crystal: 24, sigma_reactor: 1, brood_egg: 1 }, combat-level: 30 }
+  pipe_wrench:   { result: "melee:pipe_wrench", credits: 0, items: {}, free-once: true }
+  shock_baton:   { result: "melee:shock_baton", credits: 8000,   items: { scrap_servo: 40, vermin_hide: 20 }, combat-level: 5 }
+  arc_cleaver:   { result: "melee:arc_cleaver", credits: 60000,  items: { optic_lens: 12, volatile_gel: 60, foreman_core: 1 }, combat-level: 15 }
+  void_edge:     { result: "melee:void_edge",   credits: 900000, items: { null_crystal: 24, sigma_reactor: 1, brood_egg: 1 }, combat-level: 30 }
   scrap_plating: { result: "plating:scrap",  credits: 4000,   items: { scrap_servo: 24, vermin_hide: 24 }, combat-level: 3, each-piece: true }
   riot_plating:  { result: "plating:riot",   credits: 30000,  items: { scrap_servo: 60, optic_lens: 6, matriarch_heart: 1 }, combat-level: 12, each-piece: true }
   warden_plating: { result: "plating:warden", credits: 220000, items: { optic_lens: 20, rot_gland: 12, sigma_reactor: 1 }, combat-level: 22, each-piece: true }

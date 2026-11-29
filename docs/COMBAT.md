@@ -26,7 +26,8 @@ back to their bounds.
 - Damage in: monster damage comes from config (`Monster#damage`), boss abilities pass an exact amount through
   `CombatModule#abilityHit`; resists = Combat Rating + Bounty Level + Hull Plating (prestige `combat.damage_resist` is
   applied by the prestige module).
-- Damage out: melee weapon bonus (x swing charge) and `CombatManager#damageMult` (Combat Rating, Bounty Level,
+- Damage out: the melee module adds its weapons' monster bonus (x swing charge) at LOW, before `CombatListener#onHit`
+  (NORMAL) applies `CombatManager#damageMult` (Combat Rating, Bounty Level,
   monster armour points, prestige `combat.boss_damage` on bosses). Gun hits get the multiplier on `GunHitEvent`.
   The prestige module applies `combat.pve_damage` itself. Health above 1000 is virtual: the entity has at most 1000
   real HP and incoming damage is divided by `Monster#hpScale`.
@@ -56,3 +57,9 @@ raid slots).
 ## Skills (docs/SKILLS.md)
 
 Combat Rating is the Combat skill in `/skills`; its perks are Perks stats from skills.yml. Knockout slowness reads `combat.knockout`; bounty wins read `combat.bounty_xp`; `combat.pve_damage`, `boss_damage` and `pve_loot` work as before.
+
+## Melee weapons
+
+Owned by the melee module (`docs/MELEE.md`). Quartermaster recipes with `result: "melee:<id>"` create the weapon
+through `MeleeService`; pre-melee `weapon:<id>` items are swapped for Mk I melee weapons on profile load
+(`CombatListener#convertLegacyWeapons`). The Quartermaster has an Armory button (slot 51).
