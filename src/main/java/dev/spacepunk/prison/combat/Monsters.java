@@ -159,7 +159,7 @@ final class Monsters {
         LivingEntity e;
         try {
             e = (LivingEntity) at.getWorld().spawnEntity(at, type);
-        } catch (RuntimeException | ClassCastException ex) {
+        } catch (RuntimeException ex) {
             module.plugin().getLogger().warning("[combat] could not spawn " + type + ": " + ex.getMessage());
             return null;
         }
