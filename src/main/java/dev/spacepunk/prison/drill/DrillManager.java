@@ -688,6 +688,18 @@ public final class DrillManager implements DrillService {
         return e != null && e.autoSell;
     }
 
+    private HeatManager heat;
+
+    /** Set by the drill module once the heat manager exists, for {@link #addHeat}. */
+    void heatManager(HeatManager heat) { this.heat = heat; }
+
+    @Override public void addHeat(org.bukkit.entity.Player player, double fractionOfCapacity) {
+        if (heat == null || fractionOfCapacity <= 0) return;
+        DrillMath.Effective e = effective(player.getUniqueId());
+        if (e == null) return;
+        heat.add(player, e.heatCapacity * fractionOfCapacity);
+    }
+
     @Override public double sellMultiplier(UUID player) {
         DrillMath.Effective e = effective(player);
         return (e == null ? 1.0 : e.sellMultiplier) * gearTotals(player, RIG_EXO).m("sell");

@@ -125,6 +125,28 @@ public final class MineManager implements MineService {
         return total;
     }
 
+    @Override
+    public int setBlocks(Map<Block, Material> changes) {
+        Map<Mine, Long> restored = new HashMap<>();
+        int n = 0;
+        for (Map.Entry<Block, Material> e : changes.entrySet()) {
+            Block b = e.getKey();
+            Material to = e.getValue();
+            Mine m = mineFor(b);
+            if (m == null || m.refilling() || to == null || !to.isBlock()) continue;
+            boolean wasAir = b.getType().isAir();
+            if (b.getType() == to) continue;
+            b.setType(to, false);
+            n++;
+            if (wasAir != to.isAir()) restored.merge(m, wasAir ? 1L : -1L, Long::sum);
+        }
+        restored.forEach((m, d) -> {
+            if (d > 0) m.restored(d);
+            else if (d < 0) m.removed(-d);
+        });
+        return n;
+    }
+
     // ------------------------------------------------------------------ access
 
     /** Grade gate. Without a progression module everyone can use every mine. */

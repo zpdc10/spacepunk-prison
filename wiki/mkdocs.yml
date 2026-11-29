@@ -52,6 +52,7 @@ nav:
   - Currencies: currencies.md
   - Core loop:
       - Mines and grades: systems/mines.md
+      - Mining level, collections and events: systems/mining-skill.md
       - Cargo and selling: systems/selling.md
       - Prestige: systems/prestige.md
       - The drill: systems/drill.md

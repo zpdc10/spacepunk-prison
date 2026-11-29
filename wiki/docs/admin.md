@@ -8,6 +8,7 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 | Map protection | | `/buildmode` (`/build`): toggle editing protected blocks |
 | Economy | | `/eco` |
 | Mines | `mines.yml` | `/mineadmin` (`/madmin`) `generate [all/ID] / list / info / define / create / setspawn / remove / reset / reload` |
+| Mining level and mine events | `mining.yml` | `/miningadmin event [ore_surge/gas_leak/cave_in/patrol_drone/random] [mine] / stop [mine] / setlevel PLAYER N / addxp PLAYER N / reload` |
 | Progression | `progression.yml` | `/progression reload` and admin tools |
 | Drill | `drill.yml` | `/drill admin give/module/frame/level/heat/reset <player> ...`, `/drill admin reload` |
 | Rare drops | `raredrops.yml` | `/salvage give/roll/reset/reload` |
