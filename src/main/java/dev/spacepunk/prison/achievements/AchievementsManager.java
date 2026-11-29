@@ -140,13 +140,14 @@ final class AchievementsManager implements AchievementService {
     long stat(Player p, String stat) {
         UUID id = p.getUniqueId();
         return switch (stat) {
-            case "grade" -> Services.find(ProgressionService.class).map(s -> s.prestige(id) > 0 ? ProgressionService.MAX_GRADE : s.grade(id)).orElse(0);
-            case "prestige" -> Services.find(ProgressionService.class).map(s -> s.prestige(id)).orElse(0);
-            case "fishing_level" -> Services.find(FishingService.class).map(s -> s.fishingLevel(id)).orElse(0);
+            case "grade" -> Services.find(ProgressionService.class)
+                    .map(s -> (long) (s.prestige(id) > 0 ? ProgressionService.MAX_GRADE : s.grade(id))).orElse(0L);
+            case "prestige" -> Services.find(ProgressionService.class).map(s -> (long) s.prestige(id)).orElse(0L);
+            case "fishing_level" -> Services.find(FishingService.class).map(s -> (long) s.fishingLevel(id)).orElse(0L);
             case "fish_total" -> Services.find(FishingService.class).map(s -> s.totalCatches(id)).orElse(0L);
-            case "drone_level" -> Services.find(DroneService.class).map(s -> s.highestLevel(id)).orElse(0);
-            case "points" -> points(id);
-            case "unlocked" -> unlockedCount(id);
+            case "drone_level" -> Services.find(DroneService.class).map(s -> (long) s.highestLevel(id)).orElse(0L);
+            case "points" -> (long) points(id);
+            case "unlocked" -> (long) unlockedCount(id);
             default -> 0L;
         };
     }
