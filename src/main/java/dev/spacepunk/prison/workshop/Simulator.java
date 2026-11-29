@@ -192,7 +192,8 @@ final class Simulator {
             switch (def.role()) {
                 case PROCESSOR -> {
                     Recipe r = chosen.get(m);
-                    m.progress += dt * eff * t.speed() * def.speed() / Math.max(0.05, r.time());
+                    m.progress += dt * eff * t.speed() * def.speed() * dev.spacepunk.prison.api.Boosts.multiplier(dev.spacepunk.prison.api.Boosts.WORKSHOP_SPEED)
+                            / Math.max(0.05, r.time());
                     int crafts = 0;
                     while (m.progress >= 1 && r != null && m.outputTotal() < c.outputBuffer) {
                         craft(bay, c, m, def, t, r);
