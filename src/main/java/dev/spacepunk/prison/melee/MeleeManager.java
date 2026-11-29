@@ -557,9 +557,9 @@ final class MeleeManager implements MeleeService {
         dir.normalize();
         World w = p.getWorld();
         RayTraceResult hit = w.rayTraceBlocks(p.getLocation().add(0, 0.5, 0), dir, range, FluidCollisionMode.NEVER, true);
-        double max = hit == null ? range : Math.max(0, hit.getHitPosition().distance(p.getLocation().add(0, 0.5, 0)) - 0.7);
+        double max = hit == null ? range : Math.max(0, hit.getHitPosition().distance(p.getLocation().add(0, 0.5, 0).toVector()) - 0.7);
         RayTraceResult head = w.rayTraceBlocks(eye, dir, range, FluidCollisionMode.NEVER, true);
-        if (head != null) max = Math.min(max, Math.max(0, head.getHitPosition().distance(eye) - 0.7));
+        if (head != null) max = Math.min(max, Math.max(0, head.getHitPosition().distance(eye.toVector()) - 0.7));
         for (double d = max; d >= 1.5; d -= 0.5) {
             Location to = p.getLocation().add(dir.clone().multiply(d));
             Block feet = to.getBlock(), top = feet.getRelative(0, 1, 0), below = feet.getRelative(0, -1, 0);
