@@ -783,6 +783,20 @@ public final class DrillManager implements DrillService {
     }
 
     private RigMenu rigMenu;
+    private SpecialDrills specials;
+
+    void specials(SpecialDrills specials) { this.specials = specials; }
+
+    @Override public String specialDrill(UUID player) {
+        DrillMath.Effective e = effective(player);
+        return e == null || e.design == null ? null : e.design.id();
+    }
+
+    @Override public boolean rollDrillPart(Player player, String source) {
+        return specials != null && player != null && specials.rollPart(player, source, 0, 1.0) != null;
+    }
+
+    @Override public boolean isDrillPart(ItemStack item) { return specials != null && specials.partId(item) != null; }
 
     void rigMenu(RigMenu menu) { this.rigMenu = menu; }
 

@@ -11,7 +11,7 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 | Mining level and mine events | `mining.yml` | `/miningadmin event [ore_surge/gas_leak/cave_in/patrol_drone/random] [mine] / stop [mine] / setlevel PLAYER N / addxp PLAYER N / reload` |
 | Progression | `progression.yml` | `/progression reload` and admin tools |
 | Perk tree and milestones | `prestige.yml` | `/perkadmin reload / costs / info <player> / set <player> <perk> <level> / reset <player> / claim <player>` |
-| Drill | `drill.yml` | `/drill admin give/module/frame/level/heat/reset <player> ...`, `/drill admin reload` |
+| Drill | `drill.yml`, `special-drills.yml` | `/drill admin give/module/frame/level/heat/reset <player> ...`, `/drill admin part <player> <part> [amount]`, `/drill admin special <player> <design>` (gives what it needs and builds it), `/drill admin reload` (both files) |
 | Rare drops | `raredrops.yml` | `/salvage give/roll/reset/reload` |
 | Black Market | `auction.yml` | in `/ah` |
 | Station events | `events.yml` (state in `events.json`) | `/events admin start ID [minutes] / stop / next MINUTES / fund +-N / elect CANDIDATE / endterm / reload` |
