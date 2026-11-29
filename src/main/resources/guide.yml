@@ -23,8 +23,8 @@
 
 settings:
   # The player wiki (wiki/ in the repo), linked by /wiki, /guide wiki, the guide menu and every chapter book.
-  # Public address: the spacepunk-wiki container's host port 8085 (forwarded on the router like 25565).
-  wiki-url: "http://game.zandank.com:8085"
+  # Public address: Cloudflare tunnel (cloudflared-wiki container) in front of the spacepunk-wiki container.
+  wiki-url: "https://spacepunk.zandank.com"
   join-delay-seconds: 8
   popup-gap-seconds: 4
   popups: true

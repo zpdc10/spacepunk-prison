@@ -18,7 +18,7 @@ docker run -d --name spacepunk-wiki --restart unless-stopped -p 8085:8080 \
   git clone --depth 1 https://github.com/zpdc10/spacepunk-prison /src && exec sh /src/wiki/serve.sh"
 ```
 
-Players reach it at `http://game.zandank.com:8085` (the router forwards TCP 8085 to the Unraid server, like 25565
-for Minecraft). In game, `/wiki` links it; the address is `settings.wiki-url` in `guide.yml`.
+Players reach it at `https://spacepunk.zandank.com` through a Cloudflare tunnel (container `cloudflared-wiki` on the
+Unraid server, host networking, routing the hostname to `http://localhost:8085`; no router port forward needed). In game, `/wiki` links it; the address is `settings.wiki-url` in `guide.yml`.
 
 Deploy a wiki change: merge to `main`, then `docker restart spacepunk-wiki`.

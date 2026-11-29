@@ -6,7 +6,7 @@ Onboarding for every system, vanilla client only.
   reads the chapter as a written book (clickable commands, a link to its wiki page), right-click starts its checklist.
   `/guide <chapter>` opens one directly. `/guide bar|tips|skip|restart <chapter>|wiki [chapter]`.
 - **`/wiki [chapter]`**: a clickable chat link to the player wiki (`settings.wiki-url`, default
-  `http://game.zandank.com:8085`, the `spacepunk-wiki` container's host port), or to that chapter's page. Tab-completes
+  `https://spacepunk.zandank.com`, the Cloudflare tunnel in front of the `spacepunk-wiki` container), or to that chapter's page. Tab-completes
   chapter ids and works from the console. The guide menu's map icon and every chapter book use the same address.
 - **First-visit briefings**: each chapter has `triggers`. The first time one fires for a player they get the
   chapter's title (if any) and a chat briefing with [Read the guide] / [Wiki] / [All guides] buttons. Popups are
