@@ -48,7 +48,7 @@ import java.util.function.Supplier;
 
 /**
  * Owns everything on the player's screen that isn't a menu: the action bar (module segments such as the
- * drill's heat gauge, then mining gains, then flashes), a per-player sidebar, the tab list header/footer and
+ * drill's vent prompt and timers, then mining gains, then flashes), a per-player sidebar, the tab list header/footer and
  * cargo-full alarms. Main thread only.
  */
 final class HudManager implements HudService, Listener {

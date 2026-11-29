@@ -31,11 +31,13 @@ and it is kept through prestige. All numbers live in `drill.yml` (`/drill admin 
 5. **Heat**: hand mining and heavy enchants heat the drill (gently on the first decks, harder deeper down).
    At the limit it stalls for a few seconds. Vent with Q any time above 30% for a speed burst; venting between
    75% and 95% is a perfect vent with double the burst. Coolant upgrades raise the limit and cool faster.
-   Gauge: the HUD segment `heat` on the action bar, plus the vanilla XP bar while the own drill is in hand
+   Gauge: the vanilla XP bar while the own drill is in hand
    (`HeatManager#xpBar`, `heat.xp-bar` in drill.yml): fill = heat share, level = heat % (stall seconds left while
    stalled). Display-only `sendExperienceChange` packets, deduplicated; switching away, quitting or disabling sends
    the real XP (0, core) back. Fishing's reel game uses the same bar but only with a rod in hand, so they never overlap.
-   Anything new that wants the XP bar must not show while the drill is held.
+   Anything new that wants the XP bar must not show while the drill is held. The HUD segment `heat` then carries only
+   the VENT [Q] prompt (perfect window, vent ready) and the Overclock/burst timers, and nothing during a stall (title +
+   XP countdown). With `heat.xp-bar.enabled: false` the segment falls back to the old 20-pip text meter.
 
 ## Special drills (special-drills.yml)
 
