@@ -8,7 +8,7 @@ and it is kept through prestige. All numbers live in `drill.yml` (`/drill admin 
 - **Shift + right-click** the drill (or `/drill`): open the drill bay.
 - **Q** with the drill in hand: vent heat.
 
-## Four ways it grows
+## Five ways it grows
 
 1. **Frames** (Rusted → Salvaged @ grade 10 → Industrial @ P1 → Military @ P5 → Prototype @ P15). Each frame
    raises every enchant's level cap, base speed and heat limit, and sets the Module Rig grid size. Salvaged
@@ -27,9 +27,37 @@ and it is kept through prestige. All numbers live in `drill.yml` (`/drill admin 
    `padded_vest`: 1-cell, small effects) are starting schematics with 300-Credit Assembly Bench recipes, every fresh
    drill gets the `starter-modules` list as items, and the Rusted frame has a 2x1 rig. Scrap finds get a first-run
    boost below `raredrops.yml scrap.early.below-grade` (more finds, fewer fried).
-4. **Heat**: hand mining and heavy enchants heat the drill (gently on the first decks, harder deeper down).
+4. **Special drills** (`/forge`): whole new drills built from rare drill parts, see below.
+5. **Heat**: hand mining and heavy enchants heat the drill (gently on the first decks, harder deeper down).
    At the limit it stalls for a few seconds. Vent with Q any time above 30% for a speed burst; venting between
    75% and 95% is a perfect vent with double the burst. Coolant upgrades raise the limit and cool faster.
+
+## Special drills (special-drills.yml)
+
+Classes `SpecialConfig` (yml), `SpecialDrills` (parts, build/retune/dismantle/install, effects), `ForgeMenu` (`/forge`,
+drill bay slot 42), `SpecialListener` (part finds outside mining), `ForgeCommand`. Player guide:
+`wiki/docs/systems/special-drills.md`.
+
+- **Drill parts**: 12 items (PDC `drill_part`, model `spacepunk:drill_part/<id>`), tradeable, one source each
+  (`sources:` chances). Mining parts roll per hand block on their deck × the drill's rare odds (in `MiningListener`
+  via `SpecialDrills.onBlock`); parkour, mine events and contracts roll on `ObjectiveProgressEvent`
+  (`parkour_complete`, `mine_event`, `contract_complete`); fishing, sea creatures, Undercroft kills and smuggling on
+  their events. `DrillService.rollDrillPart(player, source)` is the hook for other modules (bosses use `boss`; a
+  source no part lists drops any part).
+- **Designs**: 6, each needs drill parts + scrap parts (`ScrapService`, working or better) + Tokens and a minimum
+  frame/grade/prestige. Built drills live in `DrillData.hangar` (max `hangar-size`), `DrillData.installed` is the
+  active one (null = stock). Kept through prestige, not tradeable.
+- **Installed drill**: `DrillMath.Effective` multiplies the design's `stats`, signature stats and every rolled quirk's
+  stats into the module multipliers (hidden ones too), and exposes `special`/`design`. `DrillItems.apply` swaps the
+  name, model (`drill/special/<id>`, a cosmetics drill skin still wins) and adds trait/quirk lore.
+- **Effects** (signature, quirks, flaws) share one shape: `when` (on block/overheat/vent/perfect-vent + conditions)
+  and `do` (sphere/tunnel/column/layer break through `MineService.breakBlocks(..., MODULE)`, yield, tokens, cool,
+  heat, overclock, scrap, part) and/or passive `stats`. `HeatManager` calls `onOverheat`/`onVent`. A `running` guard
+  stops effects triggering effects. Each build rolls `quirks-per-build` from design + shared pools and a flaw at
+  `flaw-chance`. Triggered quirks reveal on first fire; passive ones after `reveal-after` hand blocks.
+  `DrillData.quirksSeen` is the codex (`design:quirk` for design quirks, bare id for shared/flaws).
+- Re-tune: `retune-token-share` of the Token price + 1 of the first listed part, rerolls quirks and resets the
+  drill's block count. Dismantle returns `dismantle-share` of the drill parts.
 
 ## Economy
 
@@ -41,5 +69,7 @@ Prototype ~72M Tokens.
 
 ## Admin
 
-`/drill admin give|module|frame|level|heat|reset <player> ...`, `/drill admin reload`. Permission `spacepunk.admin`.
+`/drill admin give|module|frame|level|heat|reset <player> ...`, `/drill admin part <player> <part> [amount]`,
+`/drill admin special <player> <design>` (gives the cost and builds it), `/drill admin reload` (drill.yml and
+special-drills.yml). Permission `spacepunk.admin`.
 Set `item.use-item-models: false` in drill.yml while the resource pack lacks the `spacepunk:*` models. Modules without pack art (token_condenser, seismic_dampener) use `module/unknown`.

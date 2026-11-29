@@ -38,6 +38,7 @@ public final class DrillMenu implements Listener {
     private static final int SLOT_FRAME = 49;
     private static final int SLOT_CLOSE = 53;
     private static final int SLOT_RIG = 40;
+    private static final int SLOT_FORGE = 42;
     private static final Enchant[] ENCHANT_ORDER = {
             Enchant.BORE_SPEED, Enchant.YIELD, Enchant.TOKEN_SIPHON, Enchant.SHAPED_CHARGE,
             Enchant.JACKHAMMER, Enchant.CUTTING_LASER, Enchant.OVERCLOCK, Enchant.SALVAGE_SENSE, Enchant.COOLANT};
@@ -53,6 +54,10 @@ public final class DrillMenu implements Listener {
     }
 
     public void rigMenu(RigMenu rig) { this.rig = rig; }
+
+    private ForgeMenu forge;
+
+    void forgeMenu(ForgeMenu forge) { this.forge = forge; }
 
     /** Inventory holder that marks our menu and remembers whose it is. */
     public static final class Holder implements InventoryHolder {
@@ -130,6 +135,7 @@ public final class DrillMenu implements Listener {
 
         // Module rig
         inv.setItem(SLOT_RIG, rigIcon(d, eff));
+        if (forge != null) inv.setItem(SLOT_FORGE, forgeIcon(d, eff));
 
         // Balance
         List<String> bal = new ArrayList<>();
@@ -222,6 +228,20 @@ public final class DrillMenu implements Listener {
         return items.icon(Material.HOPPER, "ui/info", "<#c8743a>Module Rig", lore);
     }
 
+    private ItemStack forgeIcon(DrillData d, DrillMath.Effective eff) {
+        List<String> lore = new ArrayList<>();
+        lore.add("<gray>Build whole new drills from rare drill parts.");
+        lore.add("<gray>Each has its own traits, a signature effect");
+        lore.add("<gray>and hidden quirks you discover by using it.");
+        lore.add("");
+        lore.add("<gray>Installed: " + (eff.design == null ? "<white>stock drill" : eff.design.coloredName()));
+        lore.add("<gray>Hangar <white>" + d.hangar.size() + "/" + drills.cfg().specials.hangarSize
+                + "</white> · parts found <white>" + d.partsSeen.size() + "/" + drills.cfg().specials.parts.size());
+        lore.add("");
+        lore.add("<#c8743a>Click</#c8743a> <gray>to open the Drill Forge <dark_gray>(/forge)");
+        return drills.items().icon(Material.SMITHING_TABLE, "ui/upgrade", "<#c8743a>Drill Forge", lore);
+    }
+
     private ItemStack frameIcon(Player p, DrillConfig cfg, FrameDef frame) {
         FrameDef next = cfg.nextFrame(frame);
         DrillItems items = drills.items();
@@ -291,6 +311,10 @@ public final class DrillMenu implements Listener {
         }
         if (slot == SLOT_RIG) {
             if (rig != null) rig.open(p, -1);
+            return;
+        }
+        if (slot == SLOT_FORGE) {
+            if (forge != null) forge.open(p);
             return;
         }
         for (int i = 0; i < ENCHANT_SLOTS.length; i++) {

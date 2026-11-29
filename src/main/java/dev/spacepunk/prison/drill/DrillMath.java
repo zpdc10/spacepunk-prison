@@ -222,6 +222,9 @@ public final class DrillMath {
         public final double stallMultiplier;
         public final double sellMultiplier;
         public final boolean autoSell;
+        /** The installed special drill and its design, or null for the stock drill. */
+        public final DrillData.Special special;
+        public final SpecialConfig.Design design;
         private final Map<String, Double> mul;
 
         public Effective(DrillConfig c, DrillData d) {
@@ -230,6 +233,19 @@ public final class DrillMath {
             ModuleRig.Totals t = rig.totals(c);
             mul = new HashMap<>(t.mul());
             Set<String> flags = t.flags();
+            // Special drill: design traits, signature and quirk stats multiply in like modules (hidden ones too).
+            DrillData.Special sp = d.installedSpecial();
+            SpecialConfig.Design des = sp == null || c.specials == null ? null : c.specials.design(sp.design);
+            special = des == null ? null : sp;
+            design = des;
+            if (des != null) {
+                des.stats().forEach((k, v) -> mul.merge(k, v, (a, b) -> a * b));
+                if (des.signature() != null) des.signature().stats().forEach((k, v) -> mul.merge(k, v, (a, b) -> a * b));
+                for (String q : sp.quirks) {
+                    SpecialConfig.Effect ef = c.specials.effect(des, q);
+                    if (ef != null) ef.stats().forEach((k, v) -> mul.merge(k, v, (a, b) -> a * b));
+                }
+            }
 
             breakSpeed = DrillMath.breakSpeed(c, frame, d.level(Enchant.BORE_SPEED)) * m("break-speed");
             yield = yieldMultiplier(c, d.level(Enchant.YIELD)) * m("yield");

@@ -22,6 +22,8 @@ public final class DrillModule implements FeatureModule {
     private HeatManager heat;
     private DrillMenu menu;
     private RigMenu rig;
+    private SpecialDrills specials;
+    private ForgeMenu forge;
     private BukkitTask ticker;
     private BukkitTask flusher;
 
@@ -40,6 +42,16 @@ public final class DrillModule implements FeatureModule {
         menu.rigMenu(rig);
         drills.rigMenu(rig);
         MiningListener mining = new MiningListener(drills, heat);
+        specials = new SpecialDrills(plugin, drills);
+        specials.heat(heat);
+        specials.lastTarget(mining::lastTarget);
+        heat.specials(specials);
+        mining.specials(specials);
+        items.specials(specials);
+        drills.specials(specials);
+        forge = new ForgeMenu(drills, specials);
+        forge.bay(menu);
+        menu.forgeMenu(forge);
 
         Services.register(DrillService.class, drills);
         var pm = plugin.getServer().getPluginManager();
@@ -48,10 +60,14 @@ public final class DrillModule implements FeatureModule {
         pm.registerEvents(rig, plugin);
         pm.registerEvents(new SellListener(drills, heat), plugin);
         pm.registerEvents(new GearFindListener(drills), plugin);
+        pm.registerEvents(forge, plugin);
+        pm.registerEvents(new SpecialListener(specials, forge), plugin);
         pm.registerEvents(new GadgetListener(drills), plugin);
         pm.registerEvents(new DrillListener(plugin, drills, heat, mining, menu), plugin);
 
         plugin.addCommand("drill", "Open your drill bay", List.of("pickaxe", "pick"), new DrillCommand(this));
+        plugin.addCommand("forge", "Build special drills from rare drill parts", List.of("drillforge", "hangar"),
+                new ForgeCommand(this));
         plugin.addCommand("rig", "Fit modules on your drill, rod and guns", List.of("modules"), new RigCommand(drills));
 
         ticker = Bukkit.getScheduler().runTaskTimer(plugin, () -> heat.tick(TICK_PERIOD / 20.0), TICK_PERIOD, TICK_PERIOD);
@@ -75,7 +91,7 @@ public final class DrillModule implements FeatureModule {
         if (drills == null) return;
         for (Player p : Bukkit.getOnlinePlayers()) {
             var holder = p.getOpenInventory().getTopInventory().getHolder();
-            if (holder instanceof DrillMenu.Holder || holder instanceof RigMenu.Holder) p.closeInventory();
+            if (holder instanceof DrillMenu.Holder || holder instanceof RigMenu.Holder || holder instanceof ForgeMenu.Holder) p.closeInventory();
             HeatManager.clearModifiers(p);
             DrillManager.clearExo(p);
         }
@@ -92,6 +108,7 @@ public final class DrillModule implements FeatureModule {
                 drills.applyExo(p);
                 menu.refreshIfOpen(p);
                 rig.refreshIfOpen(p);
+                forge.refreshIfOpen(p);
             }
         } catch (Exception e) {
             plugin.getLogger().severe("drill.yml reload failed, keeping the old config: " + e.getMessage());
@@ -102,7 +119,11 @@ public final class DrillModule implements FeatureModule {
         File file = new File(plugin.getDataFolder(), "drill.yml");
         if (!file.exists()) plugin.saveResource("drill.yml", false);
         // No jar defaults merged in: removing a frame or module from drill.yml should really remove it.
-        return DrillConfig.load(YamlConfiguration.loadConfiguration(file), plugin.getLogger());
+        DrillConfig cfg = DrillConfig.load(YamlConfiguration.loadConfiguration(file), plugin.getLogger());
+        File special = new File(plugin.getDataFolder(), "special-drills.yml");
+        if (!special.exists()) plugin.saveResource("special-drills.yml", false);
+        cfg.specials = SpecialConfig.load(YamlConfiguration.loadConfiguration(special), plugin.getLogger());
+        return cfg;
     }
 
     public DrillManager drills() { return drills; }
@@ -110,4 +131,8 @@ public final class DrillModule implements FeatureModule {
     public HeatManager heat() { return heat; }
 
     public DrillMenu menu() { return menu; }
+
+    public ForgeMenu forge() { return forge; }
+
+    public SpecialDrills specials() { return specials; }
 }

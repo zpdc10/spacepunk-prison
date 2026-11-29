@@ -97,4 +97,17 @@ public interface DrillService {
     default void addHeat(org.bukkit.entity.Player player, double fractionOfCapacity) {}
     /** Rewrites the player's drill item (name, lore, model) from their data, e.g. after a drill skin changes. */
     default void refreshDrill(org.bukkit.entity.Player player) {}
+
+    /** Design id of the special drill the player has installed (Drill Forge, special-drills.yml), or null for none. */
+    default String specialDrill(UUID player) { return null; }
+
+    /**
+     * Rolls a rare drill part find for an activity: source is a special-drills.yml sources: key ("boss" is reserved
+     * for bosses and monsters; a source no part lists can drop any part). Gives and announces the part on a hit.
+     * Returns true if a part was found. Main thread.
+     */
+    default boolean rollDrillPart(org.bukkit.entity.Player player, String source) { return false; }
+
+    /** True if the item is a drill part (used to build special drills). */
+    default boolean isDrillPart(ItemStack item) { return false; }
 }

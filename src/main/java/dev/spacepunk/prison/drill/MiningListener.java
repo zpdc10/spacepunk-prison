@@ -44,10 +44,17 @@ public final class MiningListener implements Listener {
     /** Last block each player started breaking; fallback origin when the event carries none. */
     private final Map<UUID, Block> lastTarget = new HashMap<>();
 
+    private SpecialDrills specials;
+
     public MiningListener(DrillManager drills, HeatManager heat) {
         this.drills = drills;
         this.heat = heat;
     }
+
+    void specials(SpecialDrills specials) { this.specials = specials; }
+
+    /** Last block the player started breaking (for effects fired by venting or overheating). */
+    public Block lastTarget(UUID id) { return lastTarget.get(id); }
 
     public void forget(UUID id) { lastTarget.remove(id); }
 
@@ -127,6 +134,10 @@ public final class MiningListener implements Listener {
         if (hand && !heat.stalled(p)) {
             tokens += salvage(p, d, eff, rng, scale);
             procs(p, e, eff, deckMul, rng);
+            // Drill part finds, then the installed special drill's signature and quirks.
+            if (specials != null && !heat.stalled(p)) {
+                specials.onBlock(p, e, eff, e.origin() != null ? e.origin() : lastTarget.get(id));
+            }
         }
 
         if (tokens > 0) {
