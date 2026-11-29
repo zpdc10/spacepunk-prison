@@ -22,8 +22,9 @@
 # <note> grey note, <bad> warning. [[/cmd]] is a clickable command; [[~/cmd ]] puts it in the chat box instead.
 
 settings:
-  # The player wiki (wiki/ in the repo). LAN address for the test server; set the public one when there is one.
-  wiki-url: "http://10.0.0.101:8085"
+  # The player wiki (wiki/ in the repo), linked by /wiki, /guide wiki, the guide menu and every chapter book.
+  # Public address: the spacepunk-wiki container's host port 8085 (forwarded on the router like 25565).
+  wiki-url: "http://game.zandank.com:8085"
   join-delay-seconds: 8
   popup-gap-seconds: 4
   popups: true
@@ -158,6 +159,7 @@ chapters:
         [[/hud]] sidebar on/off
         [[/rp]] resend textures
         [[/guide]] this guide
+        [[/wiki]] the station wiki
 
   mining:
     name: "Mines and Decks"

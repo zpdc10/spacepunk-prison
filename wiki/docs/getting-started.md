@@ -13,7 +13,8 @@
 You never need to leave the game to learn a system:
 
 - **`/guide`** (also `/help`, `/tutorial`) opens the **Station Guide**: one chapter per system, as a book with
-  clickable commands. Every chapter links back to its page on this wiki.
+  clickable commands. Every chapter links back to its page on this wiki,
+  and **`/wiki`** (or `/wiki <chapter>`, like `/wiki drill`) puts a clickable link to it in chat.
 - **First-visit briefings.** The first time you reach a new place or system (the mines, your workshop bay, the
   fishing waters, the Crew Deck, the Undercroft checkpoint, your first Token or salvage find...) you get a short title
   and a chat briefing with a **[Read the guide]** button.

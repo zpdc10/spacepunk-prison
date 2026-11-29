@@ -9,6 +9,7 @@ import dev.spacepunk.prison.util.Text;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
@@ -60,6 +61,7 @@ public final class GuideModule implements FeatureModule {
         plugin.addCommand("guide", "The station guide: how every system works", List.of("tutorial", "tutorials", "info"), guide);
         // Override the vanilla /help so new players land on the guide.
         plugin.addCommand("help", "The station guide", List.of(), guide);
+        plugin.addCommand("wiki", "A clickable link to the station wiki", List.of(), wikiCommand());
         plugin.addCommand("guideadmin", "Guide boards and player guide state", List.of(), adminCommand());
 
         ProfileService profiles = Services.get(ProfileService.class);
@@ -130,8 +132,7 @@ public final class GuideModule implements FeatureModule {
                 String sub = args[0].toLowerCase(Locale.ROOT);
                 switch (sub) {
                     case "wiki" -> {
-                        if (config.wikiUrl.isEmpty()) Text.send(p, "<gray>No wiki address is set yet.");
-                        else p.sendMessage(Text.mm("<#8fd3ff>Station wiki: <click:open_url:'" + config.wikiUrl + "'><u>" + config.wikiUrl + "</u></click>"));
+                        sendWikiLink(p, args.length > 1 ? chapter(args[1]) : null);
                         return;
                     }
                     case "bar" -> {
@@ -186,6 +187,40 @@ public final class GuideModule implements FeatureModule {
                             .filter(s -> s.startsWith(args[1].toLowerCase(Locale.ROOT))).toList();
                 }
                 return List.of();
+            }
+        };
+    }
+
+    /** Sends a clickable wiki link: the chapter's page, or the wiki's front page when chapter is null. */
+    static void sendWikiLink(CommandSender to, GuideConfig cfg, Chapter chapter) {
+        if (cfg.wikiUrl.isEmpty()) { Text.send(to, "<gray>No wiki address is set yet."); return; }
+        String url = chapter == null ? cfg.wikiUrl + "/" : cfg.wiki(chapter);
+        String label = chapter == null ? "Station wiki" : "Wiki: " + Text.MM.escapeTags(chapter.name());
+        String safe = url.replace("'", "%27");
+        to.sendMessage(Text.mm("<#8fd3ff>" + label + ": <click:open_url:'" + safe + "'><hover:show_text:'<gray>Open in your browser'><u>"
+                + Text.MM.escapeTags(url) + "</u></hover></click>"));
+    }
+
+    private void sendWikiLink(CommandSender to, Chapter chapter) { sendWikiLink(to, config, chapter); }
+
+    /** /wiki [chapter]: a clickable link to the player wiki, or to one system's page. Works from the console too. */
+    private BasicCommand wikiCommand() {
+        return new BasicCommand() {
+            @Override public void execute(@NotNull CommandSourceStack src, String @NotNull [] args) {
+                CommandSender s = src.getSender();
+                if (args.length == 0) { sendWikiLink(s, null); return; }
+                Chapter c = chapter(args[0]);
+                if (c == null) {
+                    Text.send(s, "<red>No wiki page called " + Text.MM.escapeTags(args[0]) + ". <gray>Try <white>/wiki</white>.");
+                    return;
+                }
+                sendWikiLink(s, c);
+            }
+
+            @Override public @NotNull Collection<String> suggest(@NotNull CommandSourceStack src, String @NotNull [] args) {
+                if (args.length > 1) return List.of();
+                String pre = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
+                return chapterIds().filter(id -> id.startsWith(pre)).toList();
             }
         };
     }

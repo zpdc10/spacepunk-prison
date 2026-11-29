@@ -14,6 +14,7 @@ Every player command on the server. Aliases are in brackets.
 | `/guide [chapter]` (`/help`, `/tutorial`) | The Station Guide: every system explained in game |
 | `/guide bar`, `/guide tips` | Hide or show the checklist bar, turn first-visit briefings off or on |
 | `/guide skip`, `/guide restart <chapter>` | Drop the current checklist, or run a chapter's checklist again |
+| `/wiki [chapter]` | A clickable link to this wiki, or to one system's page (`/wiki fishing`) |
 | `/resourcepack` (`/rp`) | Re-send the station texture pack |
 | `/hud` (`/sidebar`) | Hide or show your sidebar |
 | `/balance` (`/bal`) | Show your Credits, Tokens and Shards |
