@@ -71,6 +71,14 @@ public final class ObjectiveTypes {
     public static final String GUN_KILL = "gun_kill";
     /** Mining: took part in a mine event (surge, gas leak, cave-in, drone). Targets: "event:&lt;id&gt;", "mine:&lt;id&gt;". */
     public static final String MINE_EVENT = "mine_event";
-    /** Mining: Mining level reached (amount = the new level, report once per level). Targets: "level:&lt;n&gt;". */
+    /** Mining: Mining level reached (amount 1 per level gained). Targets: "level:&lt;n&gt;". */
     public static final String MINING_LEVEL = "mining_level";
+
+    // ---- drones, achievements, cosmetics
+    /** Absolute: progress is the deployed drone's level (reported on level-up). Targets: "drone:&lt;id&gt;". */
+    public static final String DRONE_LEVEL = "drone_level";
+    /** Achievements unlocked. Targets: "achievement:&lt;id&gt;", "category:&lt;id&gt;". */
+    public static final String ACHIEVEMENT_UNLOCK = "achievement_unlock";
+    /** Cosmetics unlocked (bought or granted). Targets: "cosmetic:&lt;id&gt;", "kind:&lt;title|drill_skin|trail&gt;". */
+    public static final String COSMETIC_UNLOCK = "cosmetic_unlock";
 }

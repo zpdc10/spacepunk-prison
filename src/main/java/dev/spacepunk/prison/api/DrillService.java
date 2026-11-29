@@ -95,4 +95,6 @@ public interface DrillService {
      * leak or a patrol drone's jamming pulse. Does nothing while the drill is stalled. Can overheat the drill.
      */
     default void addHeat(org.bukkit.entity.Player player, double fractionOfCapacity) {}
+    /** Rewrites the player's drill item (name, lore, model) from their data, e.g. after a drill skin changes. */
+    default void refreshDrill(org.bukkit.entity.Player player) {}
 }

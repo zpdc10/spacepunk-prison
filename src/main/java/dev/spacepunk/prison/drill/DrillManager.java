@@ -180,6 +180,8 @@ public final class DrillManager implements DrillService {
         return true;
     }
 
+    @Override public void refreshDrill(Player p) { refreshItem(p); }
+
     public void refreshItem(Player p) {
         DrillData d = data.get(p.getUniqueId());
         if (d == null) return;

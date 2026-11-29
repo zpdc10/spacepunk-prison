@@ -28,6 +28,8 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.resourcepack.ResourcePackModule",
             // Quests first so every later module can register its quest objective types from enable().
             "dev.spacepunk.prison.quests.QuestsModule",
+            // Cosmetics early so later modules can define/grant cosmetics (prestige milestones, achievements).
+            "dev.spacepunk.prison.cosmetics.CosmeticsModule",
             "dev.spacepunk.prison.mines.MinesModule",
             "dev.spacepunk.prison.station.StationModule",
             "dev.spacepunk.prison.progression.ProgressionModule",
@@ -43,6 +45,8 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.guns.GunsModule",
             "dev.spacepunk.prison.workshop.WorkshopModule",
             "dev.spacepunk.prison.parkour.ParkourModule",
+            "dev.spacepunk.prison.drones.DronesModule",
+            "dev.spacepunk.prison.achievements.AchievementsModule",
             // Last: the in-game guide only reads other modules' services and events.
             "dev.spacepunk.prison.guide.GuideModule"
     );

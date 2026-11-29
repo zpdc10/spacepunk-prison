@@ -7,7 +7,8 @@ it. Everything is tunable in `undercroft.yml` and `guns.yml`.
 
 - Go down with the hub's **Undercroft Gate** terminal (warp `undercroft`) or `/undercroft`. You arrive at the
   **Guard Checkpoint**, which is safe.
-- Walk east through the gate into **Ring 1, the Outer Bilge** (PvP on). Deeper rings need prestige:
+- Walk east through the scanner arch into the sewers of **Ring 1, the Outer Bilge** (PvP on). The rings are a maze
+  of tunnels, ducts and chambers; the wide main sewer with the sludge channel always leads to the next blast door. Deeper rings need prestige:
   **Smuggler's Run** (Prestige 1), **The Sump** (Prestige 3).
 - Leaving the checkpoint gives you a few seconds of **grace** (longer for new players): you can't hurt or be hurt.
 - Hitting or being hit **combat tags** you for 15s: commands are locked, the checkpoint won't let you in, and
@@ -79,4 +80,26 @@ drops. Guns only fire in PvP zones and drop on death like any other gear.
 `/undercroft admin generate | regrow | reload | tp | drop [ring] | give <player> <item> [n] | lab <lab> <id|none> [name]`,
 `/gun admin give|ammo|parts <player> ... | reload`. Permissions: `spacepunk.undercroft.build` (edit the zone),
 `spacepunk.undercroft.bypass` (skip rings, tags and the checkpoint).
-The layout is built automatically the first time the module starts.
+The layout is built automatically the first time the module starts, and rebuilt automatically when a plugin
+update bumps `SewerLayout.VERSION` (the store records the version it was built with). Players found inside rock on
+join are moved to the checkpoint.
+
+## Layout (SewerLayout)
+
+`SewerLayout` is pure Java (no Bukkit) and plans the whole zone as block-data strings; `UndercroftWorld#generate`
+writes them into the world. Each ring is an X band (ring lookup stays "by X") cut into 10x10 cells:
+
+- A randomised depth-first maze over the cells, then about a third of the dead ends pruned back to rock, then ~16%
+  extra links for loops. The tree path from the entry door to the exit door is the **main sewer** (7 wide, 6 high,
+  vaulted, 3-wide sludge channel, grate bridges every 11 blocks). Other links are **side tunnels** (5 wide, some with a
+  1-wide channel) or **ducts** (3 wide, 3-4 high, copper plating).
+- Chambers: one lab chamber (2x2 cells) around each `labs.sites` entry, cistern halls on the main sewer (catwalk,
+  ladders, central pool), the Sump's **Core** at the deepest cell of the last ring, and pump rooms, stashes, collapsed
+  rooms, sludge basins and junction rooms on dead ends and crossings. Every room keeps a 3-wide cross clear through
+  each cell centre so tunnels stay connected.
+- Rings only meet at a 5-wide, 4-high blast door (the checkpoint door is 3 wide). Signs at each door name the ring
+  ahead; hanging signs at junctions point to the checkpoint and deeper.
+- Hot ore veins are clusters set into walls next to open space (weighted toward chambers and ducts).
+- Biome per ring (`rings[].biome`) tints the sludge and adds ambience. `world.layout-seed` changes the maze.
+- Old `undercroft.yml` files (no `layout-version: 2`) get their ring bands, lab positions and biomes moved to the
+  new defaults on load; everything else is kept.

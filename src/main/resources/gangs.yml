@@ -33,6 +33,12 @@ ranks:
   withdraw: officer
   upgrade: officer
   motd: officer
+  # Start crew boosters at the Booster Rig.
+  boost: officer
+  # Declare, accept or surrender gang wars.
+  war: officer
+  # Open the hideout Stash Locker.
+  stash: member
 
 chat:
   # Gang chat: /gc <message>, or /gang chat to send all chat to the gang.
@@ -77,8 +83,15 @@ upkeep:
   per-upgrade-level: 5000
 
 # Gang upgrades, bought with bank Credits. cost = base-cost * growth^(level-1).
-# Effects are fixed by id: bunks = +value members, vault = x(1+value) bank capacity,
-# fence = +value sell price for every member, dispatch = +value weekly contracts.
+# Effects are fixed by id:
+#   bunks = +value members, vault = x(1+value) bank capacity, fence = +value sell price for every member,
+#   dispatch = +value weekly contracts, hideout = builds/grows the crew hideout (see hideout:),
+#   stash = +value rows (9 slots) in the hideout Stash Locker, sniffers = +value Token finds (mining, fishing,
+#   workshop) for every member, plating = -value damage members take from players in the Undercroft,
+#   broker = +value contract rewards (points and Credits), rig = Booster Rig level (unlocks boosters:),
+#   war_room = lets the crew declare wars; each level raises the stake cap and wars per window (see wars:).
+# requires: other upgrades (id: level) that must be owned first.
+# Passive perks (fence, sniffers, plating, broker) and boosters switch off while upkeep is unpaid.
 upgrades:
   bunks:
     name: "Bunks"
@@ -116,11 +129,155 @@ upgrades:
     growth: 3.0
     value: 1
     min-gang-level: [3, 6]
+  hideout:
+    name: "Crew Hideout"
+    icon: IRON_DOOR
+    description: "A private den in the station's dead decks. Each level makes it bigger and adds rooms."
+    max-level: 3
+    base-cost: 500000
+    growth: 4.0
+    value: 1
+    min-gang-level: [2, 4, 7]
+  stash:
+    name: "Stash Locker"
+    icon: BARREL
+    description: "Shared item locker in the hideout: +1 row (9 slots) per level."
+    max-level: 6
+    base-cost: 300000
+    growth: 1.9
+    value: 1
+    min-gang-level: [2, 3, 4, 5, 7, 9]
+    requires: {hideout: 1}
+  sniffers:
+    name: "Scrap Sniffers"
+    icon: SPYGLASS
+    description: "Crew scanners: every member finds +4% more Tokens (mining, fishing, workshop) per level."
+    max-level: 5
+    base-cost: 900000
+    growth: 2.3
+    value: 0.04
+    min-gang-level: [3, 4, 6, 8, 10]
+  plating:
+    name: "Hull Plating"
+    icon: NETHERITE_CHESTPLATE
+    description: "Scrap armour for the crew: members take -4% damage from players in the Undercroft per level."
+    max-level: 3
+    base-cost: 1200000
+    growth: 2.6
+    value: 0.04
+    min-gang-level: [3, 5, 8]
+  broker:
+    name: "Contract Broker"
+    icon: NAME_TAG
+    description: "A fixer who haggles: weekly gang contracts pay +15% points and Credits per level."
+    max-level: 3
+    base-cost: 800000
+    growth: 2.5
+    value: 0.15
+    min-gang-level: [3, 5, 7]
+  rig:
+    name: "Booster Rig"
+    icon: BREWING_STAND
+    description: "A jury-rigged still in the hideout. Each level unlocks a crew booster (see the rig)."
+    max-level: 3
+    base-cost: 700000
+    growth: 2.5
+    value: 1
+    min-gang-level: [2, 4, 6]
+    requires: {hideout: 1}
+  war_room:
+    name: "War Room"
+    icon: CARTOGRAPHY_TABLE
+    description: "Maps of the sewers and a list of enemies. Lets the crew declare gang wars."
+    max-level: 3
+    base-cost: 1000000
+    growth: 3.0
+    value: 1
+    min-gang-level: [3, 5, 8]
+    requires: {hideout: 1}
+
+# Crew hideout (Crew Hideout upgrade). Every gang gets its own room in the void world below, on a grid.
+# Rooms are rebuilt when the hideout grows; stations appear as their upgrades are bought:
+# Crew Terminal (lectern, always), Stash Locker (barrel, stash), Booster Rig (brewing stand, rig),
+# War Table (cartography table, war_room), Trophy Wall (wars won), Shuttle Pad (lodestone, back to the hub).
+hideout:
+  world: "gang_hideouts"
+  floor-y: 64
+  spacing: 96
+  grid-width: 32
+  # Interior half-width and height per hideout level (1, 2, 3).
+  half: [7, 10, 13]
+  height: [6, 7, 8]
+
+# Crew boosters, started at the Booster Rig (or /gang boost <id>) and paid from the bank.
+# effect: sell (+value ore sell price), tokens (+value Token finds), points (+value gang points from activity).
+# One of each runs at a time; cooldown counts from the start.
+boosters:
+  overclock:
+    name: "Overclock Shift"
+    icon: BLAZE_POWDER
+    effect: sell
+    value: 0.10
+    minutes: 60
+    cooldown-hours: 8
+    cost: 1500000
+    rig-level: 1
+  sweep:
+    name: "Scrap Sweep"
+    icon: AMETHYST_SHARD
+    effect: tokens
+    value: 0.25
+    minutes: 60
+    cooldown-hours: 8
+    cost: 2000000
+    rig-level: 2
+  rally:
+    name: "Crew Rally"
+    icon: GOAT_HORN
+    effect: points
+    value: 0.50
+    minutes: 60
+    cooldown-hours: 12
+    cost: 2500000
+    rig-level: 3
+
+# Gang wars. Fought in the Undercroft (the only PvP zone) during fixed war windows.
+# A crew with a War Room declares war on another crew and puts up a stake from its bank. The defenders can accept
+# (match the stake) before the window opens. During the window both crews score:
+#   kill-score x ring for each enemy killed in the Undercroft, capture-score for taking a lab,
+#   hold-score per lab held, every minute.
+# Highest score wins. Accepted war: the winner takes both stakes minus tax. Unanswered war: if the attackers win
+# they get their stake back plus win-points; if the defenders win they take the attackers' stake minus tax.
+# A draw refunds the stakes. Surrender before or during the window = lose.
+wars:
+  enabled: true
+  # Day and time (weekly.zone) each window opens. Days: MONDAY..SUNDAY.
+  windows: ["WEDNESDAY 20:00", "SATURDAY 20:00"]
+  duration-minutes: 45
+  # A war is booked into the first window that opens at least this long after it is declared.
+  min-notice-minutes: 60
+  # Stake limits; max-stake and wars-per-window are per War Room level (1, 2, 3).
+  min-stake: 250000
+  max-stake: [2000000, 6000000, 15000000]
+  wars-per-window: [1, 2, 3]
+  # How many wars one crew can be targeted in per window.
+  max-incoming: 2
+  # Share of a winning pot burned as a fee.
+  tax: 0.10
+  kill-score: 10
+  capture-score: 40
+  hold-score: 2
+  # Gang points for the winner and the loser (loser points only if they scored).
+  win-points: 4000
+  lose-points: 800
+  # Announce to both crews this many minutes before a window opens.
+  warn-minutes: 10
 
 contracts:
   # Weekly gang contracts, rolled from the pool at the weekly reset. target = base + per-member * members.
   # Objectives from modules that aren't installed yet are skipped when rolling.
   # Built in: blocks_mined, ore_sold, credits_earned, rankups, prestiges.
+  # Built in: rival_kills (Undercroft kills of other crews' members).
   # Other modules feed: fish_caught, goods_processed, pvp_kills, contraband_smuggled, parkour_runs, quests_done.
   slots: 3
   pool:
@@ -173,6 +330,13 @@ contracts:
       per-member: 5
       points: 3000
       credits: 500000
+    war_footing:
+      name: "Bad Blood"
+      objective: rival_kills
+      base: 10
+      per-member: 3
+      points: 3000
+      credits: 450000
     smuggle:
       name: "Through the Checkpoint"
       objective: contraband_smuggled
