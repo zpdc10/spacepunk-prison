@@ -2,7 +2,7 @@
 title: Cargo and selling
 art: items/ui/cargo.png
 kicker: Mining
-lede: Ore goes into your cargo hold, not your inventory. Selling the hold is where most of your Credits come from.
+lede: Ore goes into your cargo hold, not your inventory. Selling the hold earns most of your Credits.
 ---
 
 ## Commands
@@ -14,17 +14,17 @@ lede: Ore goes into your cargo hold, not your inventory. Selling the hold is whe
 | `/autosell` | Installs or toggles the Auto-Seller |
 | `/bal` | Your Credits, Tokens and Shards |
 
-The Exchange in the east wing has Sell and Cargo terminals if you'd rather click.
+The Exchange in the east wing has a Sell terminal and a Cargo terminal that do the same things.
 
 ## The hold
 
-It starts at **500 blocks** and each upgrade makes it 1.5× bigger, up to level 12 (about 64,900). An upgrade from level
-L costs **1,500 × 2.4^L** Credits.
+The hold starts at **500 blocks**. Each upgrade makes it 1.5 times bigger. The last upgrade is level 12, which holds
+about 64,900 blocks. An upgrade from level L costs **1,500 × 2.4^L** Credits.
 
-When it's full, mining stops filling it and you get a "cargo hold full" warning every 4 seconds. The sidebar bar
-goes yellow at 60% and red at 90%.
+When the hold is full, ore you mine doesn't go in, and a "cargo hold full" warning plays every 4 seconds. The bar on
+the sidebar turns yellow at 60% and red at 90%.
 
-Upgrades survive prestige. Whatever's inside the hold doesn't.
+Prestige keeps your upgrades and removes the ore in the hold.
 
 | Level | Holds | Next upgrade |
 | --- | --- | --- |
@@ -44,20 +44,20 @@ Upgrades survive prestige. Whatever's inside the hold doesn't.
 
 ## Auto-Seller
 
-Sells ore the moment you mine it, so the hold never fills. It needs **grade 8**, costs **50,000 Credits** once, and pays
-**90%** of the normal price. Toggle it with `/autosell` or in `/cargo`.
+The Auto-Seller sells ore as you mine it, so the hold never fills. It needs **grade 8** and costs **50,000 Credits**
+once. It pays **90%** of the normal price. Turn it on or off with `/autosell` or in `/cargo`.
 
-Worth it? At grade 8 you're stopping to sell every few minutes, so for most people yes. If you're saving ore for the
-[workshop](workshop.md), turn it off.
+At grade 8 a full hold takes a few minutes to fill, so the Auto-Seller saves you a stop every few minutes. Turn it off
+when you want to keep ore for the [workshop](workshop.md).
 
-The **Magnet Coil** drill module also sells everything as you mine, at full price plus 3%, but it cuts your mining
+The **Magnet Coil** drill module also sells ore as you mine. It pays the full price plus 3%, and it cuts your mining
 Tokens by 70%.
 
 ## What ore sells for
 
 One block pays **base price × your sell multiplier**.
 
-Multiplier = **1 + 0.02 × (grade − 1) + 0.10 × prestige**, plus:
+Your multiplier is **1 + 0.02 × (grade − 1) + 0.10 × prestige**. These bonuses change it:
 
 | Bonus | Effect |
 | --- | --- |
@@ -68,13 +68,13 @@ Multiplier = **1 + 0.02 × (grade − 1) + 0.10 × prestige**, plus:
 
 Grade 25 at Prestige 0 gives 1.48. The same grade at Prestige 5 gives 1.98.
 
-**Example:** at grade 10 your multiplier is 1.18. The Meltdown Chamber averages 11.1 a block, so a 5,700-block hold
-(level 6) sells for about 74,600 Credits.
+At grade 10 your multiplier is 1.18. Ore in the Meltdown Chamber sells for 11.1 a block on average. A level 6 hold
+holds 5,700 blocks, so a full hold from that mine sells for about 74,600 Credits.
 
 ## Base prices
 
-Credits per block before the multiplier, grouped by the deck where the ore first shows up. Anything not listed sells
-for 1.
+These tables show Credits per block before the multiplier. Each ore is listed under the deck where it first appears.
+Ore that isn't listed sells for 1.
 
 | Scrapyard | ¢ | Reactor Ducts | ¢ | Cryo Vaults | ¢ |
 | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,8 @@ for 1.
 
 ## Other things to do with ore
 
-- Send it to your [workshop](workshop.md) instead. A Cargo Intake pulls straight from the hold, and processed goods
-  sell for more than raw ore.
-- Some [contracts](quests.md) want ore handed in from the hold.
-- Selling counts as income for gang points and "earn Credits" quests.
+- Send it to your [workshop](workshop.md). A Cargo Intake pulls ore from your hold, and the goods the workshop makes
+  sell for more than the ore.
+- Hand it in for [contracts](quests.md) that ask for ore from your hold.
+
+Credits from selling ore count as income for gang points and "earn Credits" quests.

@@ -2,12 +2,12 @@
 title: The drill
 art: items/drill/salvaged.png
 kicker: Mining
-lede: Your pickaxe, and the thing you'll sink most of your Tokens into. Frame, enchants, modules and heat.
+lede: The drill is your pickaxe, and most of your Tokens go into it. You upgrade its frame, enchants and modules, and you manage its heat.
 ---
 
-Everyone gets one **soulbound** drill on first join. You can't drop it, stash it, frame it or lose it, and it comes
-with you through prestige. There are four things to build on it: the frame, enchants, modules, and how well you handle
-heat.
+Every player gets one **soulbound** drill on their first join. You can't drop it, store it, put it in an item frame or
+lose it. Prestige doesn't remove it. You improve the drill in four ways: the frame, enchants, modules and heat
+management.
 
 ## Controls
 
@@ -18,12 +18,12 @@ heat.
 | Buy enchant levels | In the bay: left-click +1, right-click +10, shift-click as many as you can afford |
 | Open the Module Rig | The **Module Rig** button in the bay, or `/rig` |
 
-There's also a Drill terminal in the Exchange (east wing).
+The Exchange in the east wing also has a Drill terminal.
 
 ## Frames
 
-The frame sets the **level cap of every enchant**, your base speed, extra heat capacity and how big your Module Rig is.
-You keep every frame you buy.
+The frame sets the **level cap of every enchant**, your base speed, your extra heat capacity and the size of your
+Module Rig. You keep every frame you buy.
 
 | Frame | | Unlocks at | Cost | Rig | Speed | Extra heat cap |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -33,16 +33,16 @@ You keep every frame you buy.
 | Military | <img class="px" src="../../img/items/drill/military.png" alt=""> | Prestige 5 | <span class="cur shards">30</span> | 4×3, 1 core cell | 1.1× | +110 |
 | Prototype | <img class="px" src="../../img/items/drill/prototype.png" alt=""> | Prestige 15 | <span class="cur shards">120</span> | 5×4, 2 core cells | 1.5× | +180 |
 
-Speed is a break-speed multiplier where 1.0 is a plain netherite pickaxe. Bore Speed stacks on top.
+Speed is a break-speed multiplier. 1.0 is the speed of a netherite pickaxe with no enchants. Bore Speed adds to it.
 
 !!! tip "Salvaged frame at grade 10"
-    175K Credits hurts at grade 10, but it doubles most of your enchant caps and opens Cutting Laser and Salvage
-    Sense. Buy it before you push into the Cryo Vaults.
+    The Salvaged frame costs 175K Credits, which is a lot at grade 10. It doubles most enchant caps and unlocks
+    Cutting Laser and Salvage Sense. Buy it before you rank up to the Cryo Vaults at grade 11.
 
 ## Enchants
 
-Level N costs **base × growth^(N−1)** <span class="cur tokens">Tokens</span>. Caps are listed per frame:
-Rusted / Salvaged / Industrial / Military / Prototype.
+Level N costs **base × growth^(N−1)** <span class="cur tokens">Tokens</span>. The caps column lists the cap for each
+frame in this order: Rusted, Salvaged, Industrial, Military and Prototype.
 
 | Enchant | Does | Caps | Lv 1 | Growth |
 | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Rusted / Salvaged / Industrial / Military / Prototype.
 | Salvage Sense | +4% [rare drop](rare-drops.md) and module odds per level, plus a small chance of Token caches | none / 10 / 25 / 40 / 60 | 1,500 | ×1.12 |
 | Coolant System | +4 heat capacity and +0.15 cooling per second per level | 5 / 15 / 30 / 50 / 75 | 30 | ×1.11 |
 
-Tokens to max each enchant from level 0:
+This table shows the Tokens to take each enchant from level 0 to its cap:
 
 | Enchant | Rusted | Salvaged | Industrial | Military | Prototype |
 | --- | --- | --- | --- | --- | --- |
@@ -70,29 +70,32 @@ Tokens to max each enchant from level 0:
 | Salvage Sense | | 26.3K | 200K | 1.15M | 11.2M |
 | Coolant System | 187 | 1K | 6K | 50K | 684K |
 
-To put that in hours: mining pays about 100 Tokens an hour at grade 1 and about 975 at grade 25. A first run brings in
-around 40,000, which maxes everything on Rusted early and most of Salvaged. More on [Tokens](../currencies.md#tokens).
+Mining pays about 100 Tokens an hour at grade 1 and about 975 at grade 25. A first run earns about 40,000. That
+maxes every enchant on the Rusted frame early in the run, and most of the Salvaged frame. See
+[Tokens](../currencies.md#tokens).
 
-**What to buy first:** Bore Speed and Yield on Rusted, since they're cheap and you feel them right away. Then Coolant
-System once heat starts stalling you, and Token Siphon when you plan to stay a while.
+**What to buy first.** On the Rusted frame, buy Bore Speed and Yield. They are cheap, and they make mining faster
+at once. Buy Coolant System when heat starts to stall your drill. Buy Token Siphon early in a run, because it pays
+back over every hour you mine.
 
 ## Modules and the Module Rig
 
-Modules are shaped pieces you slot into a grid, the **Module Rig**. Every module has an upside and a downside, so two
-players at the same level can end up with very different drills.
+Modules are shaped pieces that you place in a grid called the **Module Rig**. Every module has an upside and a
+downside. Two players at the same level can have different drills.
 
 You start with a 2×1 rig and a free **Bent Servo**. The five scrap-grade starter modules cost a few hundred Credits at
-the [Assembly Bench](workshop.md#the-assembly-bench), so you can try fitting and fusing in your first hour.
+the [Assembly Bench](workshop.md#the-assembly-bench). You can place and fuse modules in your first hour.
 
 ### Fitting
 
-- Shapes: a single dot, bars of 2 or 3, an L, a T, a zig-zag and a 2×2 square. You can rotate them.
-- The rig size comes from your frame. Two Shard **rig expansions** add a column each: 15 Shards (Industrial or
-  better) and 75 Shards (Military or better). You keep them.
-- **Core cells** (Military and Prototype) only take Legendary modules, and every Legendary has to sit on one.
-- One of each module per rig.
-- Some modules have a **placement rule**: they need the rig's edge, need to touch a family, or must not touch one.
-  Break the rule and the module stays in but goes **offline** until you move things around.
+- A module is a single dot, a bar of 2 or 3, an L, a T, a zig-zag or a 2×2 square. You can rotate it.
+- Your frame sets the rig size. Two **rig expansions** each add a column. The first costs 15 Shards and needs the
+  Industrial frame or better. The second costs 75 Shards and needs the Military frame or better. You keep them.
+- The Military and Prototype frames have **core cells**. A core cell only takes a Legendary module, and every
+  Legendary module must sit on a core cell.
+- A rig holds at most one of each module.
+- Some modules have a **placement rule**. The rule says the module must touch the rig's edge, must touch a family, or
+  must not touch a family. If you break the rule, the module stays in the rig and goes **offline** until you fix it.
 
 ### Families
 
@@ -106,12 +109,12 @@ Two or more *online* modules from the same family give a set bonus.
 | Arc | Vent bursts ×1.25, Overclock chance +15% | | 2 per rig |
 | Void | | | 1 per rig, drains its neighbours |
 
-There are also four **hidden combos**: specific pairs that do something extra when they sit side by side and both
-work. Nobody's going to tell you which. The rig keeps a list of the ones you've found.
+The Module Rig also has four **hidden combos**. A combo is a pair of modules that gives an extra effect when both are
+online and next to each other. The game doesn't list the pairs. The rig lists the combos you've found.
 
 ### The modules
 
-Mk I values.
+This table shows Mk I values.
 
 | Module | Rarity | Family | Shape | Upside | Downside | Rule |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -133,8 +136,8 @@ Mk I values.
 
 ### Marks
 
-Fuse two copies of the same module at the same mark to get the next mark, up to **Mk V**. Higher marks push the upside
-up and the downside down.
+Fuse two copies of the same module at the same mark to get the next mark, up to **Mk V**. Each mark raises the upside
+and lowers the downside.
 
 | Mark | Upside | Downside | Also costs |
 | --- | --- | --- | --- |
@@ -144,52 +147,54 @@ up and the downside down.
 | Mk IV | ×1.6 | ×0.55 | 1 pristine core part |
 | Mk V | ×1.8 | ×0.4 | 3 pristine core parts |
 
-The multiplier applies to the change, not the base. A Mk V Servo Actuator gives about +15% break speed for about +8%
-heat.
+The multiplier applies to the module's effect, not to your base stat. A Mk V Servo Actuator gives about +15% break
+speed and about +8% heat.
 
 ### Where modules come from
 
-- **Schematics.** Decode [blueprint fragments](rare-drops.md#module-schematics) in `/salvage` to learn a schematic
-  for good, then build the module at the [Assembly Bench](workshop.md#the-assembly-bench) from bay goods,
-  [scrap parts](rare-drops.md#scrap-parts) and Credits. Everyone starts knowing Servo Actuator and Ore Sifter.
-- **Lucky finds while mining:** each block you break by hand has a 0.002% chance (more with rare-drop bonuses) to
-  turn up a random module. The whole server hears about it.
-- Parkour rare rolls, fishing's Sealed Module Cases, Undercroft Smuggled Tech Crates, and the Contract Track
-  (Coolant Loop at 600 points, Magnet Coil at 1,200).
+- **Schematics.** Decode [blueprint fragments](rare-drops.md#module-schematics) in `/salvage` to learn a schematic.
+  You keep it forever. Build the module at the [Assembly Bench](workshop.md#the-assembly-bench) from bay goods,
+  [scrap parts](rare-drops.md#scrap-parts) and Credits. Every player starts with the Servo Actuator and Ore Sifter
+  schematics.
+- **Mining finds.** Each block you break by hand has a 0.002% chance to give a random module. Rare drop bonuses raise
+  the chance. Chat announces each find to the server.
+- **Other drops.** Parkour rare rolls, fishing's Sealed Module Cases and Undercroft Smuggled Tech Crates give modules.
+  The Contract Track gives a Coolant Loop at 600 points and a Magnet Coil at 1,200.
 
-Your rod, each gun and your body have their own rigs that work the same way: the [Rod Rig](fishing.md#the-rod-rig),
-[Weapon Rigs](guns.md#weapon-rigs) and the [Exo-Rig](exo-rig.md).
+Your rod, each gun and your body have their own rigs, which work the same way. They are the
+[Rod Rig](fishing.md#the-rod-rig), the [Weapon Rigs](guns.md#weapon-rigs) and the [Exo-Rig](exo-rig.md).
 
-Modules, schematics and scrap parts survive prestige and can be traded with `/trade` or on the
-[Black Market](black-market.md).
+Prestige doesn't remove modules, schematics or scrap parts. You can trade modules and scrap parts with `/trade` or on
+the [Black Market](black-market.md).
 
 ## Heat
 
-Heat is what stops you from holding left-click forever.
+Heat limits how long you can mine without a break.
 
-- Each block you break by hand adds 0.35 heat. Shaped Charge, Jackhammer, Cutting Laser and Overclock add heat
-  when they fire.
-- Deeper decks run hotter: ×0.35 on the Scrapyard, ×0.6 Reactor Ducts, ×0.85 Cryo Vaults, ×1.0 Hull Breach,
-  ×1.2 Core Foundry.
-- Capacity is **100**, plus your frame bonus, +4 per Coolant System level, and module bonuses.
-- At full heat the drill **stalls for 3 seconds** and then drops to 40%.
-- It cools 12 per second once you've stopped for 1.5 seconds, and 0.6 per second while you keep mining.
+- Each block you break by hand adds 0.35 heat. Shaped Charge, Jackhammer, Cutting Laser and Overclock add heat each
+  time they fire.
+- Deeper decks multiply heat. The multiplier is ×0.35 on the Scrapyard, ×0.6 on the Reactor Ducts, ×0.85 on the Cryo
+  Vaults, ×1.0 on the Hull Breach and ×1.2 on the Core Foundry.
+- Heat capacity is **100**, plus your frame bonus, +4 per Coolant System level and any module bonuses.
+- At full heat, the drill **stalls for 3 seconds**. Then heat drops to 40%.
+- After you stop mining for 1.5 seconds, the drill cools 12 per second. While you mine, it cools 0.6 per second.
 
-**Reading it:** while you hold the drill, your **XP bar is the heat gauge** and the level number is heat in percent.
-During a stall the bar is full and the number counts down. Your real XP isn't touched.
+**The heat gauge.** While you hold the drill, the **XP bar shows heat**, and the level number is the heat in percent.
+During a stall the bar is full, and the number counts down the seconds. Your real XP doesn't change.
 
-**Venting:** press <kbd>Q</kbd> above 30% heat to dump all of it at once and get a speed burst, up to **+40% break
-speed** depending on how hot you were, lasting 2 to 6 seconds. Vent between **75% and 95%** and it's a **perfect
-vent**: the bonus doubles, to about +76%. The action bar shows **VENT [Q]** when you're in that window. Vents have a
-6-second cooldown and don't work while stalled.
+**Venting.** Press <kbd>Q</kbd> above 30% heat to clear all heat and get a speed burst. The burst gives up to **+40%
+break speed**, by how hot the drill was, for 2 to 6 seconds. A vent between **75% and 95%** heat is a **perfect
+vent**, which doubles the bonus to about +76%. The action bar shows **VENT [Q]** while you're in that range. Venting
+has a 6-second cooldown and doesn't work during a stall.
 
-!!! tip "The rhythm"
-    Mine until the action bar says VENT, tap <kbd>Q</kbd>, mine through the burst, repeat. Done right you never
-    stall, and every vent gives you a few seconds of the doubled burst.
+!!! tip "Vent at 75% every time"
+    Mine until the action bar shows VENT, press <kbd>Q</kbd>, and keep mining during the burst. If you vent each
+    time the prompt shows, the drill never stalls, and each vent is a perfect vent.
 
 ## Special drills
 
-Rare **drill parts** drop from almost every activity. The **Drill Forge** (`/forge`) turns them into whole new drills
-with their own traits and hidden quirks, while keeping your frame, enchants and rig. See [Drill Forge](special-drills.md).
+Rare **drill parts** drop from most activities. The **Drill Forge** (`/forge`) builds special drills from them. A
+special drill has its own traits and hidden quirks, and it keeps your frame, enchants and rig. See
+[Drill Forge](special-drills.md).
 
-[Stims](undercroft.md) like Overdrive add mining speed on top of all this.
+[Stims](undercroft.md) such as Overdrive add more mining speed.

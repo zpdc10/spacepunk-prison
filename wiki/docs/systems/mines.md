@@ -2,7 +2,7 @@
 title: Mines and grades
 art: blocks/copper_ore.png
 kicker: Mining
-lede: 25 grades, 25 mines, five decks. Each grade costs Credits and opens a mine worth more per block.
+lede: The station has 25 grades and 25 mines on five decks. Each grade costs Credits and opens a mine whose ore sells for more.
 ---
 
 ## Getting around
@@ -10,12 +10,12 @@ lede: 25 grades, 25 mines, five decks. Each grade costs Credits and opens a mine
 | Command | Does |
 | --- | --- |
 | `/mine` | Takes you to the best mine you've unlocked |
-| `/mine <id or grade>` | A specific mine, like `/mine reactor-6` or `/mine 4` |
+| `/mine <id or grade>` | A specific mine, for example `/mine reactor-6` or `/mine 4` |
 | `/mines` | Lists every mine. Click one you've unlocked to go there |
 | `/rankup` or `/ru` | Buys your next grade |
 | `/grades` or `/ranks` | Lists every grade and what it costs |
 
-Or walk: the **Mine Lifts** in the north wing have one lift per deck plus a "best mine" lift.
+You can also walk. The **Mine Lifts** in the north wing have one lift per deck and a lift to your best mine.
 
 ## The decks
 
@@ -29,29 +29,29 @@ Or walk: the **Mine Lifts** in the north wing have one lift per deck plus a "bes
 
 ## Inside a mine
 
-Every mine is a closed room with a pit in the middle, a walkway around the rim and a landing pad where you arrive.
-You can only break blocks in the pit.
+Every mine is a closed room. It has a pit in the middle, a walkway around the edge and a landing pad where you
+arrive. You can only break blocks in the pit.
 
-- Mines are **shared** with everyone at that grade. PvP is off and there's no fall damage.
-- When 80% of the pit is gone, everyone inside gets a **one-minute countdown**, then gets moved clear while it
-  refills.
-- Each pit wall has three ladders, so you can always climb out.
-- A boss bar shows the mine's name and how much is left while you're nearby.
-- The doorway in the north wall leads to that mine's daily [maintenance run](parkour.md).
+- Every player at that grade **shares** the mine. PvP is off, and you take no fall damage.
+- When 80% of the pit is mined, a **one-minute countdown** starts for everyone inside. When it ends, the game moves
+  players out of the pit and refills it.
+- Each pit wall has three ladders.
+- Near the mine, a boss bar shows its name and how much ore is left.
+- The door in the north wall leads to the mine's daily [maintenance run](parkour.md).
 
 ## What a rank-up costs
 
-From grade g to g+1: **4,000 × 1.45^(g−1)** Credits, times **1 + 0.5 × prestige**.
+Grade g to g+1 costs **4,000 × 1.45^(g−1)** Credits, times **1 + 0.5 × prestige**.
 
-So your second run costs 1.5× as much per grade, your third 2×, and Prestige 5 is 3.5×. All 24 rank-ups on a first run
-add up to about **66 million Credits**.
+Your second run costs 1.5 times as much per grade, and your third costs 2 times as much. At Prestige 5 it's 3.5 times.
+The 24 rank-ups on a first run cost about **66 million Credits** in total.
 
-Each mine pays about 21% more per block than the one before, but each rank-up costs 45% more. That gap is why every
-grade takes a little longer than the last.
+Each mine's ore sells for about 21% more per block than the mine before it. Each rank-up costs 45% more than the one
+before it. Because cost grows faster than income, each grade takes a little longer than the last.
 
 ## Every mine
 
-Costs are for Prestige 0. **Avg** is what one block sells for on average, before your sell bonus.
+Costs are for Prestige 0. **Avg** is the average sell price of one block, before your sell bonus.
 
 | Grade | Mine | Deck | Next grade | What's in it | Avg |
 |---|---|---|---|---|---|
@@ -81,15 +81,15 @@ Costs are for Prestige 0. **Avg** is what one block sells for on average, before
 | 24 | Forge Heart | Core Foundry | 20.58M | Foundry Slag 54%, Neutronium 23%, Cryo Core 12%, Verdant Core 11% | 160.2 |
 | 25 | Core Foundry | Core Foundry | Prestige | Foundry Slag 55%, Neutronium 26%, Cryo Core 13%, Dense Neutronium 7% | 194.2 |
 
-## What your grade also decides
+## What else your grade controls
 
 - your [sell bonus](selling.md): +2% per grade
 - which [fishing pool](fishing.md) you can use
 - which [workshop machines](workshop.md) you can buy
 - where you are in the [story](quests.md)
-- at grade 21 and up, you can't deposit into a [gang bank](gangs.md)
-- grade 25 unlocks [prestige](prestige.md), and prestige opens the six [Black Sites](perks.md#black-sites), richer
-  and nastier prestige-only mines
+- whether you can deposit into a [gang bank](gangs.md). From grade 21 you can't.
+- whether you can [prestige](prestige.md), at grade 25. Prestige opens the six [Black Sites](perks.md#black-sites),
+  which are harder mines with more valuable ore.
 
-Every block you mine also earns Mining XP, fills an ore collection, and can set off mine events like Ore Surges and
-Gas Leaks. That's all on [Mining level and events](mining-skill.md).
+Every block you mine also earns Mining XP and counts toward an ore collection. Mining can also start mine events such
+as Ore Surge and Gas Leak. [Mining level and events](mining-skill.md) covers these.

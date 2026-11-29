@@ -2,7 +2,7 @@
 title: Commands
 art: items/ui/info.png
 kicker: Start here
-lede: Every player command, grouped by system. Aliases in brackets. Use the search box if you know roughly what you want.
+lede: This page lists every player command by system. Aliases are in parentheses after the command.
 ---
 
 ## Station and travel
@@ -116,7 +116,7 @@ lede: Every player command, grouped by system. Aliases in brackets. Use the sear
 | `/gc <message>` (`/crewchat`) | Crew chat |
 | `/gang chat` | Toggle crew chat mode |
 
-## Derelict Hulls (PvE)
+## Derelict Hulls
 
 | Command | Does |
 | --- | --- |

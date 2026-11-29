@@ -2,19 +2,19 @@
 title: Skills and Station Rank
 art: items/ui/upgrade.png
 kicker: Mining
-lede: Ten skills, one per activity. Levels 1 to 50, a perk every 5 levels, and none of it resets on prestige.
+lede: Each activity has a skill that levels from 1 to 50. Every 5 levels gives a perk, and prestige doesn't reset skills.
 ---
 
-Whatever you're doing, some skill is levelling. Each one gives a small bonus per level and a perk every 5 levels, and
-your **Station Rank** is the average of all ten. `/skills` opens the lot; click a skill for its XP, current bonuses
-and perk list.
+Every activity trains one of the ten skills. Each skill gives a small bonus per level and a perk every 5 levels. Your
+**Station Rank** is the average of all ten. `/skills` shows every skill. Click a skill to see its XP, its current
+bonuses and its perks.
 
 ## Commands
 
 | Command | Does |
 | --- | --- |
 | `/skills` | Every skill and your Station Rank |
-| `/skills <skill>` | One skill's page (e.g. `/skills chemistry`) |
+| `/skills <skill>` | One skill's page, for example `/skills chemistry` |
 | `/skills rank` | Station Rank rewards |
 
 ## The ten skills
@@ -32,12 +32,13 @@ and perk list.
 | **Salvage** | Rare drops, scrap parts and salvage caches from any activity | +0.5% scrap part odds |
 | **Commerce** | Paying fees and tax on the Black Market and the Commodity Exchange | Listing fees and exchange tax 0.3% lower |
 
-Mining, Fishing and Combat level the way their own pages describe; Mining's nine perks live in `/mining`. Since
-workshop goods start as ore, **half your Mining sell bonus also applies to them**.
+Mining, Fishing and Combat level as their own pages describe. Mining's nine perks are in `/mining`. Workshop goods are
+made from ore, so **half your Mining sell bonus also applies to them**.
 
 ### How fast skills level
 
-Level L to L+1 costs `base × 1.13^(L−1)` XP. The base is set per skill so slow activities don't fall behind.
+Level L to L+1 costs `base × 1.13^(L−1)` XP. Each skill has its own base, so skills for slow activities level at about
+the same pace as the others.
 
 | Skill | Base | Level 10 | Level 20 | Level 30 | Level 50 (total XP) |
 | --- | --- | --- | --- | --- | --- |
@@ -49,14 +50,14 @@ Level L to L+1 costs `base × 1.13^(L−1)` XP. The base is set per skill so slo
 | Salvage | 50 | 770 | 3,540 | 12,930 | 153,000 |
 | Commerce | 40 | 620 | 2,830 | 10,340 | 122,000 |
 
-Every 10th level in any skill gets announced to the station.
+Chat announces every 10th level in any skill to the server.
 
 ## Where the XP comes from
 
 ### Engineering
 
-Each item your bay finishes pays by how far along the chain it is. Refined results pay ×1.5, Pristine ×3. Goods made
-while you were offline pay half.
+Each item your bay finishes pays XP by its step in the production chain. Refined items pay 1.5 times as much, and
+Pristine items pay 3 times as much. Goods made while you're offline pay half.
 
 | Step | XP per item |
 | --- | --- |
@@ -81,18 +82,18 @@ while you were offline pay half.
 
 ### Chemistry
 
-**4 XP per dose** you collect from **your own** still, +50% for each ring past the outer bilge. Stolen doses
-don't count.
+You get **4 XP per dose** you collect from **your own** cook. Each ring past the Outer Bilge adds 50%. Stolen doses
+don't pay XP.
 
 ### Smuggling
 
-**5 XP per contraband item** you get out through the checkpoint, +50% if you walked the scanner instead of
-bribing. Items the guards take still give 1 XP each.
+You get **5 XP per contraband item** you carry out through the checkpoint. If you went through the scanner instead
+of bribing the guard, you get 50% more. Items the guards take still give 1 XP each.
 
 ### Gunnery
 
-**2 XP per hit** on a monster or sea creature, **3** on a player in the rings, **+2 for a headshot**. A shotgun blast
-on one target counts as one hit.
+You get **2 XP per hit** on a monster or sea creature and **3 XP** per hit on a player in the rings. A headshot adds
+**2 XP**. All the pellets from one shotgun blast on a target count as one hit.
 
 ### Salvage
 
@@ -105,18 +106,18 @@ on one target counts as one hit.
 | Legendary | 2,000 | 800 |
 | Mythic | 8,000 | 3,000 |
 
-Plus **15 XP per salvage cache** you crack.
+Each salvage cache you open also pays **15 XP**.
 
 ### Commerce
 
-Commerce XP comes from the **fees and tax you pay**, so flipping items back and forth with a friend doesn't farm it.
-A fee equal to your next rank-up cost would be worth 500 XP; smaller fees pay proportionally less, capped at 300 XP a
-payment. You also get 4 XP per Black Market listing and per exchange sale. The tax discount and XP only apply to sales
-that happen while you're online.
+Commerce XP comes from the **fees and tax you pay**. Selling items back and forth with a friend costs fees each time,
+so it doesn't give free XP. A fee equal to your next rank-up cost pays 500 XP. Smaller fees pay less in proportion,
+up to 300 XP per payment. Each Black Market listing and each exchange sale also pays 4 XP. The tax discount and the
+XP only apply to sales that happen while you're online.
 
 ## Perks
 
-Perks unlock at their level and stay. Perks with the same effect stack with each other.
+A perk unlocks at its level, and you keep it. Perks with the same effect stack.
 
 ### Fishing
 
@@ -137,18 +138,18 @@ Perks unlock at their level and stay. Perks with the same effect stack with each
 
 | Level | Perk | What it does |
 | --- | --- | --- |
-| 5 | Field Medic | Knockouts slow you 30% shorter; melee hits have a 25% chance to count twice toward revealing a weapon's hidden quirk |
+| 5 | Field Medic | Knockout Slowness lasts 30% less. Melee hits have a 25% chance to count twice toward revealing a weapon's hidden quirk |
 | 10 | Scavenger | +5% monster loot |
 | 15 | Bounty Hunter | +15% Bounty XP |
 | 20 | Heavy Hitter | +4% damage to monsters and sea creatures |
 | 25 | Giant Killer | +6% damage to bosses |
-| 30 | Quick Recovery | Knockouts slow you another 30% shorter; melee abilities recharge 10% faster |
+| 30 | Quick Recovery | Knockout Slowness lasts another 30% less. Melee abilities recharge 10% faster |
 | 35 | Picker | +8% monster loot |
-| 40 | Bounty Veteran | +25% Bounty XP; melee abilities recharge another 10% faster |
+| 40 | Bounty Veteran | +25% Bounty XP. Melee abilities recharge another 10% faster |
 | 45 | Exterminator | +6% damage to monsters and sea creatures |
 | 50 | Hull Legend | +10% boss damage and +5% monster loot |
 
-Combat perks only apply to monsters (and sea creatures, for the damage ones). None of them touch PvP.
+Combat perks only apply to monsters. The damage perks also apply to sea creatures. No Combat perk affects PvP.
 
 ### Engineering
 
@@ -180,7 +181,7 @@ Combat perks only apply to monsters (and sea creatures, for the damage ones). No
 | 45 | Second Wind II | 2 more seconds of Speed after a fall |
 | 50 | Freerunner | Another 10% to roll twice, and 10% more hub speed |
 
-Hub speed works anywhere in the station hub world.
+The hub speed perk works anywhere in the station hub world.
 
 ### Chemistry
 
@@ -197,7 +198,7 @@ Hub speed works anywhere in the station hub world.
 | 45 | Tripwire | Thieves need another 30% longer |
 | 50 | Master Cook | +15% doses and 10% faster cooks |
 
-A cook's speed and its protection against thieves are fixed when you start it.
+The game sets a cook's speed and its protection against thieves when the cook starts.
 
 ### Smuggling
 
@@ -229,7 +230,8 @@ A cook's speed and its protection against thieves are fixed when you start it.
 | 45 | Rock Steady | Another 15% less recoil |
 | 50 | Gunslinger | 10% less spread, +10% ammo saving, +15% magazine |
 
-Gunnery perks are handling only. No skill adds gun damage, so a high Gunnery level won't make you hit harder in PvP.
+Gunnery perks only improve handling. No skill adds gun damage, so a high Gunnery level doesn't raise your damage in
+PvP.
 
 ### Salvage
 
@@ -263,9 +265,9 @@ Gunnery perks are handling only. No skill adds gun damage, so a high Gunnery lev
 
 ## Station Rank
 
-Your **Station Rank** is the average of all ten skill levels, rounded down, shown at the top of `/skills`. Because
-it's an average, getting a few levels in a skill you've ignored moves it faster than grinding one you've already
-pushed. Each reward pays once:
+Your **Station Rank** is the average of all ten skill levels, rounded down. It shows at the top of `/skills`. Low
+levels cost less XP than high levels, so training your lowest skill raises Station Rank fastest. Each reward pays
+once:
 
 | Rank | Reward |
 | --- | --- |
@@ -280,10 +282,10 @@ pushed. Each reward pays once:
 | 45 | 3,500 Tokens* |
 | 50 | 5,000 Tokens*, title **[Station Legend]**, drill skin **Station Legend** |
 
-\* Scaled by grade and prestige like every Token find. Titles and the skin go to your wardrobe (`/cosmetics`).
+\* Scaled by grade and prestige like every Token find. Titles and the skin go to your wardrobe in `/cosmetics`.
 
-## Good to know
+## Skills across runs
 
-- Skills are the long game next to prestige: every run keeps feeding them.
+- Prestige doesn't reset skills, so they keep growing over every run.
 - Skill perks stack with the Shard [perk tree](perks.md), rig modules, the Overseer and Station Broadcasts.
-- Quests, contracts and achievements sometimes ask for a skill level or Station Rank.
+- Some quests, contracts and achievements ask for a skill level or a Station Rank.

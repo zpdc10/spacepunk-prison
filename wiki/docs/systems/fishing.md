@@ -2,11 +2,11 @@
 title: Fishing
 art: items/fish/nebula_koi.png
 kicker: Side work
-lede: Five pools, 40 fish, sea creatures and a rod you level up. A real second income, and the only way to get Scales.
+lede: Fishing has five pools, 40 fish, sea creatures and a rod you upgrade. It pays Credits, and it's the only source of Scales.
 ---
 
-Fish sell for <span class="cur credits">Credits</span> or gut for <span class="cur scales">Scales</span>, which pay
-for better rods. It never touches your cargo hold, it trains its own skill, and it's the only place Scales come from.
+You can sell a fish for <span class="cur credits">Credits</span> or gut it for <span class="cur scales">Scales</span>.
+Scales buy rod upgrades. Fish don't go into your cargo hold, and fishing trains its own skill.
 
 ## Commands
 
@@ -16,14 +16,15 @@ for better rods. It never touches your cargo hold, it trains its own skill, and 
 | `/fish` (`/fishing`) | Fish Market, bait shop, collections and leaderboards |
 | `/rod` | Get your rod back, or open the rod bay |
 
-The **Fishing** airlock in the Shuttle Bay goes there too, and every pool is a warp (`fishing`, `fishing-<pool>`).
+The **Fishing** airlock in the Shuttle Bay also goes to the waters. The hub's warp is `fishing`, and each pool's warp
+is `fishing-<pool>`.
 
 ## Where to fish
 
-Fishing has its own world, the **station waters**. You land at the **Bilge Hub**: Fish Market, the weekly
-biggest-catch board and the top anglers board. The five pools are separate sealed modules, so you can't walk between
-them. Use the **Dock Terminal** (at the hub and on every pool's pad), `/waters <pool>` or the Shuttle Board. Each pool
-has its own little Fish Market kiosk.
+Fishing has its own world, the **station waters**. You arrive at the **Bilge Hub**, which has the Fish Market, the
+weekly biggest-catch board and the top anglers board. The five pools are separate rooms, and you can't walk between
+them. Travel with the **Dock Terminal**, `/waters <pool>` or the Shuttle Board. The hub and every pool's landing pad
+have a Dock Terminal. Each pool has a small Fish Market kiosk.
 
 | Pool | Deck | Opens at | Fish value |
 | --- | --- | --- | --- |
@@ -33,15 +34,15 @@ has its own little Fish Market kiosk.
 | Breach Flood | Hull Breach | Grade 16 | ×1.3 |
 | Quench Tanks | Core Foundry | Grade 21 | ×1.4 |
 
-The waters are safe. No PvP, no hunger, no mobs except the ones you hook.
+Nobody can die in the waters. PvP is off, hunger is off, and the only mobs are the sea creatures you hook.
 
 ## Catching a fish
 
-Cast, and a bite comes in 5 to 15 seconds (Lure Speed, bait and lures cut that by up to 75%). When the **action bar
-flashes**, right-click to hook it.
+After you cast, a fish bites in 5 to 15 seconds. Lure Speed, bait and lures cut that time by up to 75%. When the
+**action bar flashes**, right-click to hook the bite.
 
-There's a 3.5% chance it's a **sea creature**. Otherwise it's a **fish** (85%), **junk** (12%) or **treasure** (3%).
-Fish roll a rarity, then a species of that rarity from the pool you're in.
+A bite has a 3.5% chance to be a **sea creature**. Otherwise it's a **fish** 85% of the time, **junk** 12% and
+**treasure** 3%. A fish rolls a rarity first. Then it rolls a species of that rarity from the pool you're in.
 
 | Rarity | Chance (of fish) | Fishing XP | Scales when gutted |
 | --- | --- | --- | --- |
@@ -51,62 +52,68 @@ Fish roll a rarity, then a species of that rarity from the pool you're in.
 | Epic | 2.6% | 60 | 25 |
 | Legendary | 0.4% | 250 | 100 |
 
-Commons and junk come straight in. Anything better **fights** (see below).
+Common fish and junk come in at once. Rarer fish **fight**, as the next section explains.
 
-Every catch also has a **3% chance of a Token find**, 4 to 7 scaled by grade and prestige. That's about 25 an hour at
-grade 1.
+Every catch also has a **3% chance of a Token find** of 4 to 7 Tokens, scaled by grade and prestige. That is about 25
+Tokens an hour at grade 1.
 
 ## Reeling in
 
-During a fight your **XP bar is the line tension** and the **level number is how close you are** to landing it.
+During a fight, the **XP bar shows line tension**. The **level number shows your progress** toward landing the fish.
 
-**Hold sneak** to pull the tension up and let go to ease off, while the fish yanks it around. Keep it in the **middle
-band, 30% to 70%**, and the catch climbs toward 100. Outside the band it slips back toward 0, and at 0 the fish is
-gone. The boss bar says REELING, TOO TIGHT or TOO SLACK so you don't have to stare at the numbers.
+**Hold sneak** to raise the tension, and release it to lower the tension. The fish also moves the tension. Keep the
+tension in the **middle band, 30% to 70%**, and your progress rises toward 100. Outside the band, progress drops
+toward 0. At 0 the fish escapes. The boss bar shows REELING, TOO TIGHT or TOO SLACK.
 
-Rarer fish pull harder and less predictably, and the band shrinks: 30% wide for uncommon down to 18% for legendary.
-**Steady Hands** widens it. **Line Strength** slows the slide when you lose it.
+Rarer fish pull harder and change direction more often, and their band is narrower. The band is 30% wide for uncommon fish and
+18% wide for legendary fish. **Steady Hands** makes the band wider. **Line Strength** slows the progress drop when
+the tension leaves the band.
 
-Your real XP comes back when the fight ends.
+Your real XP returns when the fight ends.
 
 ## What you catch
 
-Fish go to your inventory, and anything that doesn't fit goes to your **cooler**. Every fish rolls a **weight**, and
-heavy ones are rare. **Legendaries** come as one-off trophies with their weight on them, and the server hears about
-it.
+Fish go to your inventory. If your inventory is full, they go to your **cooler**. Every fish rolls a **weight**, and
+heavy fish are rare. A **legendary** fish is a single trophy item that shows its weight. Chat announces legendary
+catches to the server.
 
-**Treasure:** a Scale Cache (8 to 30 Scales), Waterlogged Scrip (60 to 200 Credits), a Token Pouch (20 to 50 Tokens at
-grade 1, scaled), bait crates, lost lures, or once in a long while a **Sealed Module Case** with a Magnet Coil or
-Scavenger Rig inside.
+**Treasure** is one of these:
 
-**Junk** (bolts, cable, rations, visors, dead cells) sells for 1 to 3 Credits and guts for nothing.
+- a Scale Cache with 8 to 30 Scales
+- Waterlogged Scrip worth 60 to 200 Credits
+- a Token Pouch with 20 to 50 Tokens at grade 1, scaled
+- a bait crate or a lost lure
+- at a very low chance, a **Sealed Module Case** with a Magnet Coil or Scavenger Rig inside
 
-Each catch also has a 5% chance of a [scrap part](rare-drops.md#scrap-parts), and each sea creature kill 30%. Sonar
-Arrays only come from fishing.
+**Junk** is bolts, cable, rations, visors and dead cells. It sells for 1 to 3 Credits and gives no Scales.
+
+Each catch also has a 5% chance to give a [scrap part](rare-drops.md#scrap-parts), and each sea creature kill has a
+30% chance. Sonar Arrays only drop from fishing.
 
 ## Selling or gutting
 
-At the Fish Market, every fish is either **sold** for Credits or **gutted** for Scales. You need Scales for rods and
-rod enchants, so early on gut your commons and sell the rest.
+At the Fish Market, you either **sell** a fish for Credits or **gut** it for Scales. Rods and rod enchants cost
+Scales. Early on, gut your common fish and sell the rest.
 
-Sale price = base value × 1.2584^(grade − 1) × the pool's multiplier × your fishing bonuses (level, Fillet, lures,
-collections) × your normal sell multiplier. The grade part stops at the pool's top grade, so fishing the Scrapyard
-Runoff at grade 20 pays like grade 5. Fish money counts as income, same as ore.
+The sale price is the base value × 1.2584^(grade − 1) × the pool's multiplier × your fishing bonuses × your normal
+sell multiplier. Fishing bonuses come from your level, Fillet, lures and collections. The grade part stops at the
+pool's highest grade. At grade 20, fish from the Scrapyard Runoff pay the same as at grade 5. Credits from fish count
+as income, the same as ore.
 
 ## Sea creatures
 
-Each pool has three: a common, an uncommon and a rare **boss**. A creature only goes after the angler who hooked it,
-and only that angler can hurt it. Kills pay Scales, Credits, fishing XP and sometimes a lure or bait. If you don't kill
-it within 90 seconds, or you leave, it sinks back down.
+Each pool has three sea creatures: a common one, an uncommon one and a rare **boss**. A creature only attacks the
+player who hooked it, and only that player can damage it. A kill pays Scales, Credits and fishing XP, and sometimes a
+lure or bait. If you don't kill it within 90 seconds, or you leave, it goes back under the water.
 
-**Harpoon** adds rod damage against them. **Chum Sense** and the Siren Lure make them show up more, up to 30% of bites.
-Boss kills get announced.
+**Harpoon** adds rod damage against sea creatures. **Chum Sense** and the Siren Lure raise the sea creature chance,
+up to 30% of bites. Chat announces boss kills.
 
 ## Fish and creatures by pool
 
 ### Scrapyard Runoff (grade 1+, value ×1.0)
 
-*Oily runoff from the scrap presses. Things live in it anyway.*
+*Oily runoff from the scrap presses.*
 
 | Fish | Rarity | Base value | Weight |
 | --- | --- | --- | --- |
@@ -127,7 +134,7 @@ Boss kills get announced.
 
 ### Sludge Tanks (grade 6+, value ×1.1)
 
-*Reactor coolant gone thick and green. Don't drink it.*
+*Old reactor coolant, thick and green.*
 
 | Fish | Rarity | Base value | Weight |
 | --- | --- | --- | --- |
@@ -148,7 +155,7 @@ Boss kills get announced.
 
 ### Frozen Pools (grade 11+, value ×1.2)
 
-*Thawed stasis fluid. Some of the fish were frozen on purpose.*
+*Thawed stasis fluid from the cryo pods.*
 
 | Fish | Rarity | Base value | Weight |
 | --- | --- | --- | --- |
@@ -169,7 +176,7 @@ Boss kills get announced.
 
 ### Breach Flood (grade 16+, value ×1.3)
 
-*Seawater from somewhere that isn't here, leaking through the hull.*
+*Seawater that leaks in through a hole in the hull.*
 
 | Fish | Rarity | Base value | Weight |
 | --- | --- | --- | --- |
@@ -190,7 +197,7 @@ Boss kills get announced.
 
 ### Quench Tanks (grade 21+, value ×1.4)
 
-*Where the foundry cools its castings. The water never stops boiling.*
+*The foundry's cooling tanks for fresh castings. The water boils.*
 
 | Fish | Rarity | Base value | Weight |
 | --- | --- | --- | --- |
@@ -211,8 +218,8 @@ Boss kills get announced.
 
 ## Your rod
 
-You get a **soulbound rod** on your first visit. <kbd>Shift</kbd> + left-click it, or type `/rod`, to open the
-**rod bay**. `/rod` also gives it back if you've lost track of it.
+You get a **soulbound rod** on your first visit. <kbd>Shift</kbd> + left-click the rod, or type `/rod`, to open the
+**rod bay**. If your rod isn't in your inventory, `/rod` gives it back.
 
 ### Rod tiers
 
@@ -242,9 +249,9 @@ Level N costs base × 1.09^(N−1) Scales.
 
 ### The Rod Rig
 
-The rod has its own module grid that works like the drill's [Module Rig](drill.md#modules-and-the-module-rig):
-shapes, families, placement rules, hidden combos, Mk I to Mk V. Open it with `/rig rod` or the **Rod Rig** button in
-the rod bay. It grows with the rod:
+The rod has its own module grid that works like the drill's [Module Rig](drill.md#modules-and-the-module-rig), with
+the same shapes, families, placement rules, hidden combos and marks. Open it with `/rig rod` or the **Rod Rig** button
+in the rod bay. Each rod tier has a bigger grid:
 
 | Rod tier | Rod Rig |
 | --- | --- |
@@ -272,15 +279,15 @@ Rod modules add to your fishing stats the same way lures do.
 | Sonar | Rarer fish +5% | Sea creatures +20%, treasure +20% |
 | Tackle | Line strength +10% | Bites 6% faster, double catch +2% |
 
-There are two hidden combos on the Rod Rig.
+The Rod Rig has two hidden combos.
 
-Rod modules turn up on **0.15% of fish**, **1% of treasure** and **2% of sea creature kills**, or you can build them at
-the [Assembly Bench](workshop.md#the-assembly-bench) once you know the schematic. Everyone starts with Reel Servo.
-They fuse, trade and survive prestige like drill modules.
+Rod modules drop from **0.15% of fish**, **1% of treasure** and **2% of sea creature kills**. You can also build one
+at the [Assembly Bench](workshop.md#the-assembly-bench) after you learn its schematic. Every player starts with the
+Reel Servo schematic. Rod modules fuse and trade like drill modules, and prestige doesn't remove them.
 
 ### Lures
 
-Lures come from treasure and sea creatures. Slot them into the rod; unslotted, you can trade them.
+Lures drop from treasure and sea creatures. Put a lure in the rod to use it. You can trade lures that aren't in a rod.
 
 | Lure | Rarity | Effect |
 | --- | --- | --- |
@@ -295,7 +302,7 @@ Lures come from treasure and sea creatures. Slot them into the rod; unslotted, y
 
 ### Bait
 
-Bought at the bait shop for Credits, priced by your grade. A pack is 16 and each catch uses one.
+Buy bait at the bait shop for Credits. The price depends on your grade. A pack holds 16, and each catch uses one.
 
 | Bait | Price at grade 1 | Effect |
 | --- | --- | --- |
@@ -307,16 +314,17 @@ Bought at the bait shop for Credits, priced by your grade. A pack is 16 and each
 
 ## Fishing level and collections
 
-**Fishing level** runs 1 to 50. Level N costs 60 × 1.13^(N−1) XP, about 208,000 in total to reach 50. Each level adds
-**+1% fish value** and unlocks rod tiers. It's one of the ten [skills](skills.md), with its own perks every 5 levels.
+**Fishing level** goes from 1 to 50. Level N costs 60 × 1.13^(N−1) XP. Level 50 takes about 208,000 XP in total.
+Each level adds **+1% fish value** and unlocks rod tiers. Fishing is one of the ten [skills](skills.md), and it gives
+a perk every 5 levels.
 
-**Collections:** each species has tiers at 1, 25, 100, 500 and 2,000 catches (legendaries: 1, 3, 10, 25 and 60). Each
-tier adds +5% value for that species and pays 5, 25, 100, 400 and 1,500 Scales.
+**Collections.** Each species has tiers at 1, 25, 100, 500 and 2,000 catches. Legendary species have tiers at 1, 3,
+10, 25 and 60. Each tier adds +5% value for that species. The tiers pay 5, 25, 100, 400 and 1,500 Scales.
 
-The game keeps your personal best and a station record for every species. The **weekly biggest catch** board pays
-the top 3 by weight 600, 300 and 150 Scales every Monday at 00:00 UTC.
+The game saves your personal best and a station record for every species. Every Monday at 00:00 UTC, the **weekly
+biggest catch** board pays the three heaviest catches 600, 300 and 150 Scales.
 
-## Also counts for
+## Contracts
 
-Daily and weekly [contracts](quests.md) and [gang contracts](gangs.md) (fish caught, sea creatures killed), and
-Token finds, Token Pouches and Sealed Module Cases all feed the rest of your progression.
+Fish caught and sea creatures killed count for daily and weekly [contracts](quests.md) and for
+[gang contracts](gangs.md).
