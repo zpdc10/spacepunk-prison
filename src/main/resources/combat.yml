@@ -155,7 +155,7 @@ zones:
     mobs: { overloaded_drone: 25, riot_enforcer: 30, sentry_unit: 25, rust_mite: 20 }
     boss: core_warden_sigma
     chip: chip_reactor
-    palette: { floor: POLISHED_BLACKSTONE, accent: ORANGE_TERRACOTTA, wall: BLACKSTONE, light: SHROOMLIGHT, clutter: [BLAST_FURNACE, IRON_BLOCK, CHAIN, ANVIL] }
+    palette: { floor: POLISHED_BLACKSTONE, accent: ORANGE_TERRACOTTA, wall: BLACKSTONE, light: SHROOMLIGHT, clutter: [BLAST_FURNACE, IRON_BLOCK, IRON_CHAIN, ANVIL] }
   hive_decks:
     name: "<#a8d05a>Hive Decks"
     description: "Something is breeding in the hydroponics. The crew quarters are webbed shut."

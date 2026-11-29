@@ -405,6 +405,12 @@ final class CombatConfig {
     private Material material(String name, Material fallback) {
         if (name == null || name.isBlank()) return fallback;
         Material m = Material.matchMaterial(name.trim());
+        // Blocks renamed between versions (26.x: CHAIN -> IRON_CHAIN); accept either spelling.
+        if (m == null) m = Material.matchMaterial(switch (name.trim().toUpperCase(java.util.Locale.ROOT)) {
+            case "CHAIN" -> "IRON_CHAIN";
+            case "IRON_CHAIN" -> "CHAIN";
+            default -> name.trim();
+        });
         if (m == null) {
             log.warning("[combat] unknown material '" + name + "', using " + fallback);
             return fallback;
