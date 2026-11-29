@@ -67,9 +67,12 @@ nav:
       - Maintenance runs (parkour): systems/parkour.md
       - Fishing: systems/fishing.md
       - Workshop (hull bays): systems/workshop.md
+  - Station events:
+      - Broadcasts and the Overseer: systems/station-events.md
   - Players and trade:
       - The Black Market: systems/black-market.md
       - Direct trading: systems/trading.md
+      - Commodity Exchange: systems/exchange.md
       - Gangs (crews): systems/gangs.md
   - Combat:
       - The Derelict Hulls (monsters, bosses, raids): systems/combat.md

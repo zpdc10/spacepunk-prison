@@ -44,6 +44,8 @@ Design doc (source of truth for gameplay): https://claude.ai/artifact/AJtY7m7ZK2
 | `prestige/` + `prestige.yml` | prestige | Shard perk tree (`api/Perks` stat lookups every module reads), milestones every 5 prestiges (titles/skins via `CosmeticsService`, bonus Shards, permanent stats), Head Start, Black Site hazards, `/perks` `/milestones` `/blacksites` `/perkadmin`. See `docs/PRESTIGE.md` |
 | `station/` + `station.yml` | station | Hub world + layout, `WarpService` (warps, hub spawn), terminals, leaderboard holograms + `/top`, the traveling merchant + `/merchant`, ambient effects, `/hub` `/warp` `/warps` `/stationadmin`. See `docs/STATION.md` |
 | `combat/` + `combat.yml` | combat | `CombatService` (`pveZone`, `isMonster`, `combatLevel`, `bountyLevel`), fires `MonsterKilledEvent` / `RaidCompletedEvent`; the Derelict Hulls world (`derelict_hulls`): Salvage Dock, infested hull sections with airlocks, boss arenas with Override Consoles, raid instance slots; monsters (virtual HP above 1000), knockouts instead of deaths, zone bosses with abilities/phases and contribution loot, Bounties with per-family Bounty Levels, the Derelict Run raid (parties, waves, lives, ranks, vault), Combat Rating, Quartermaster (melee weapons, Hull Plating, chips, Med-Patches), `/combat` `/bounty` `/raid` `/combatadmin`, warps `derelict` + `derelict-<zone>`. Guns fire in the hulls via `pveZone`. See `docs/COMBAT.md` |
+| `events/` + `events.yml` | events | Station Broadcasts (timed server-wide boosts, boss bar + sidebar section `events`), the Station Fund (Tokens sink that buys a broadcast), the Station Overseer election (term perks), `events.json`, `/events` `/overseer`. Publishes boosts through `api/Boosts` (sources `event`, `overseer`) and applies the ore-yield and sell boosts itself |
+| `exchange/` + `exchange.yml` | exchange | The Commodity Exchange: a pooled order book (buy orders + sell offers, price-time matching, fills at the resting price) for ore (cargo hold), fish and scrap parts (inventory) and workshop goods (Bay Locker); escrow, 2% seller tax, `exchange.json`, `/exchange`. Blocks prestige while a player has open orders or uncollected goods |
 | `guide/` + `guide.yml` (read from the jar; an optional server `guide.yml` overrides keys) | guide | In-game onboarding: `/guide` (`/help`) chapters as books, first-visit briefings, boss bar checklists, info boards (station wings, mine pads, fishing hub, Undercroft checkpoint, each workshop bay), `/guideadmin`. Follows players through `ObjectiveProgressEvent`, warps, worlds, menus and commands; never calls into other packages. See `docs/GUIDE.md` |
 
 Changing anything in `api/` (new method, new event) affects everyone: keep it additive, and mention it
@@ -52,7 +54,7 @@ in your PR description. If you need something from another module, add an interf
 
 Modules are discovered by class name in `SpacepunkPrison.MODULE_CLASSES`
 (`dev.spacepunk.prison.<id>.<Name>Module`, implementing `core.FeatureModule` with a no-arg constructor).
-Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, undercroft, guns, workshop, parkour, combat, prestige, guide. Missing classes are skipped, so each module can
+Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, trade, undercroft, guns, workshop, parkour, combat, prestige, drones, achievements, events, exchange, guide. Missing classes are skipped, so each module can
 land independently.
 
 ## Event flow when a player mines
@@ -88,7 +90,8 @@ current mine's fill; the hud uses none (cargo lives on the sidebar).
 ## Money that never counts toward prestige
 
 Prestige wipes Credits (and pays Shards, never Tokens). Server income (EconomyService reasons starting
-`sell:` or `income:`) is tracked per run as "earned this run". Player-to-player money must use any other reason: the auction house uses `auction:buy`,
+`sell:` or `income:`) is tracked per run as "earned this run". Player-to-player money must use any other reason (the Commodity Exchange uses `exchange:escrow`, `exchange:refund`,
+`exchange:sale`): the auction house uses `auction:buy`,
 `auction:bid`, `auction:sale`, `auction:refund` and `auction:fee`. Anything that holds a player's Credits outside
 their balance (escrow, banks) must stop that money surviving a prestige: listen to `PrestigeAttemptEvent` and
 `deny(...)` it while the player has money held (the auction house does this for leading bids).
@@ -101,6 +104,17 @@ other), `registerContractObjective` + `addContractProgress` to feed weekly gang 
 `addPoints` for the weekly leaderboard, `setTerritoryOwner` + `depositFromServer` for Undercroft labs. Gang bank
 moves use reasons `gang:deposit` / `gang:withdraw`, so they never count as server income for prestige.
 `GangMembershipEvent` fires on join/leave/rank/disband/recolor so tags can refresh.
+
+## Server-wide boosts
+
+`api/Boosts` holds server-wide bonuses by source (the events module sets `event` for a Station Broadcast and
+`overseer` for the elected Overseer's perks); sources stack. Multiplier stats (1.0 = none): `ore-yield` and `sell`
+(applied by the events module through `MineBlocksBrokenEvent` / `OreSellEvent`), `tokens` (inside
+`TokenDrops.scale`, so every activity Token find), `rare-drops` (raredrops), `scrap` (`ScrapService#roll`),
+`workshop-speed` (workshop processors), `exchange-tax`, `event-frequency`, `event-duration`. Additive fishing stats
+`fishing.<effect>` (e.g. `fishing.bite-speed`) are added to the angler's effects. A new system that should feel
+"double X" events reads `Boosts.multiplier("<its stat>")` where it computes the reward, and the new stat can then be
+used in `events.yml`.
 
 ## Map protection (default deny)
 
