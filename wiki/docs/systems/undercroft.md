@@ -16,14 +16,45 @@ The station's **Guard Checkpoint** (off the Shuttle Bay) has the Undercroft gate
 
 ## The rings
 
-You arrive at the **Guard Checkpoint**, which is safe. Walk east through the gate into the rings. Each ring is richer,
-deadlier and gated behind prestige.
+You arrive at the **Guard Checkpoint**, which is safe. Walk east through the scanner arch into the sewers. Each ring is
+richer, deadlier and gated behind prestige.
 
 | Ring | Needs | Hot ore | Drug lab |
 | --- | --- | --- | --- |
 | 1. Outer Bilge | Grade 1 | Hot Scrap (30 at grade 1) | Bilge Still: Rust, Overdrive |
 | 2. Smuggler's Run | Prestige 1 | Hot Crystal (70) | Rustworks: Rust, Overdrive, Coldsleep |
 | 3. The Sump | Prestige 3 | Hot Core Slag (160) | Sump Kitchen: Overdrive, Coldsleep, Static |
+
+## Finding your way through the sewers
+
+The Undercroft is a maze of old sewer tunnels, not open rooms. Expect blind corners, long sightlines down the main
+drains and plenty of places to get ambushed.
+
+- **The main sewer** is the wide, vaulted tunnel with a sludge channel down the middle and a copper curb on each side.
+  It always runs from one ring's blast door to the next, so following it never leads you into a dead end.
+- **Side tunnels** branch off it. Some loop back around for a flank; others end in a chamber.
+- **Maintenance ducts** are cramped, low copper crawlways: a fast way around a fight, and a bad place to meet a shotgun.
+- **Hanging signs** at junctions point back to the **checkpoint**, and along the main sewer they also point **deeper**.
+- **Blast doors** (yellow and black frames) are the only way between rings. The sign at each door names the ring
+  ahead and the prestige it needs.
+- The sludge is shallow: you can wade through it, but it slows you down. In **the Sump** the sludge sits on hot
+  magma and **burns**.
+
+### Chambers
+
+| Chamber | What's there |
+| --- | --- |
+| **Drug labs** | One per ring, a big chamber around the brewing stand, with tanks and benches for cover |
+| **Cistern halls** | Tall halls where the drains meet in a pool. Ladders lead up to a catwalk around the walls |
+| **Pump rooms** | Old pump engines and pipes |
+| **Smuggler stashes** | Dead-end rooms full of barrels and crates |
+| **Collapsed rooms** | Rubble mounds and dripping stalactites |
+| **Sludge basins** | Flooded rooms crossed by grate walkways |
+| **Junction rooms** | Small chambers where several tunnels meet |
+| **The Core** | The deepest chamber in the Sump: a reactor on an island in a burning pool |
+
+Hot ore veins are set into the tunnel walls, mostly in chambers, ducts and dead ends. Supply drops land on any tunnel
+floor in their ring, so the coordinates in the announcement are only half the battle.
 
 ## The rules of the zone
 

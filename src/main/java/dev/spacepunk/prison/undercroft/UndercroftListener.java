@@ -35,6 +35,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
@@ -104,6 +105,17 @@ final class UndercroftListener implements Listener {
     public void onLoaded(ProfileLoadedEvent e) {
         uc.load(e.player(), e.profile());
         uc.stims.resume(e.player());
+    }
+
+    /** Someone who logged out where the sewer has since been rebuilt would wake up inside rock. */
+    @EventHandler
+    public void onJoin(PlayerJoinEvent e) {
+        Player p = e.getPlayer();
+        uc.plugin().getServer().getScheduler().runTaskLater(uc.plugin(), () -> {
+            if (!p.isOnline() || !uc.world.buried(p.getLocation())) return;
+            p.teleport(uc.world.checkpointSpawn(p.getWorld()));
+            Text.send(p, "<gray>The tunnels shifted while you were gone. The guards hauled you back to the " + uc.cfg().checkpointName + ".");
+        }, 2L);
     }
 
     @EventHandler(priority = EventPriority.LOW)
