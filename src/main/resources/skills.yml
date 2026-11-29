@@ -60,14 +60,14 @@ skills:
     level-text: "+2% damage to monsters and -0.5% damage from them per level (see /combat stats)"
     per-level: {}
     perks:
-      field_medic:     { level: 5,  name: Field Medic,     description: "Knockouts slow you 30% shorter",   stats: { combat.knockout: -0.30 } }
+      field_medic:     { level: 5,  name: Field Medic,     description: "Knockouts slow you 30% shorter; melee quirks reveal ~25% sooner", stats: { combat.knockout: -0.30, melee.quirk_sense: 0.25 } }
       scavenger:       { level: 10, name: Scavenger,       description: "+5% monster loot",                 stats: { combat.pve_loot: 0.05 } }
       bounty_hunter:   { level: 15, name: Bounty Hunter,   description: "+15% Bounty XP",                   stats: { combat.bounty_xp: 0.15 } }
       heavy_hitter:    { level: 20, name: Heavy Hitter,    description: "+4% damage to monsters and sea creatures", stats: { combat.pve_damage: 0.04 } }
       giant_killer:    { level: 25, name: Giant Killer,    description: "+6% damage to bosses",             stats: { combat.boss_damage: 0.06 } }
-      quick_recovery:  { level: 30, name: Quick Recovery,  description: "Knockouts slow you another 30% shorter", stats: { combat.knockout: -0.30 } }
+      quick_recovery:  { level: 30, name: Quick Recovery,  description: "Knockouts slow you another 30% shorter, melee abilities recharge 10% faster", stats: { combat.knockout: -0.30, melee.ability_cooldown: -0.10 } }
       picker:          { level: 35, name: Picker,          description: "+8% monster loot",                 stats: { combat.pve_loot: 0.08 } }
-      bounty_veteran:  { level: 40, name: Bounty Veteran,  description: "+25% Bounty XP",                   stats: { combat.bounty_xp: 0.25 } }
+      bounty_veteran:  { level: 40, name: Bounty Veteran,  description: "+25% Bounty XP, melee abilities recharge another 10% faster", stats: { combat.bounty_xp: 0.25, melee.ability_cooldown: -0.10 } }
       exterminator:    { level: 45, name: Exterminator,    description: "+6% damage to monsters and sea creatures", stats: { combat.pve_damage: 0.06 } }
       hull_legend:     { level: 50, name: Hull Legend,     description: "+10% boss damage and +5% monster loot", stats: { combat.boss_damage: 0.10, combat.pve_loot: 0.05 } }
 
