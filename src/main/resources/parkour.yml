@@ -1,7 +1,9 @@
 # Daily parkour ("maintenance runs"): one course per mine, built in the void just north of the mine's spawn rim
 # by /parkouradmin generate (run it after /mineadmin generate). Each run can be finished any number of times for a
-# best time, but pays one reward roll per day. /parkouradmin reload applies rewards at once; layout and difficulty
-# changes need /parkouradmin generate again.
+# best time, but pays one reward roll per day. Each mine also gets an expert run floating above the normal one
+# (unlocked by finishing the normal run once), every run has a weekly time-trial board with prizes, and hidden data
+# cores sit on side ledges off the main line. /parkouradmin reload applies rewards and prizes at once; layout,
+# difficulty and core counts need /parkouradmin generate again.
 
 settings:
   # Daily rolls reset at midnight in this zone ("" = the server's zone).
@@ -161,3 +163,136 @@ rewards:
     - {weight: 3, tokens: [500, 800], rare: true, text: "<aqua>a Token cache"}
     - {weight: 2, shards: 5, rare: true, text: "<light_purple>5 Prestige Shards"}
     - {weight: 1, commands: ["drill admin module {player} token_condenser"], rare: true, text: "<aqua>a Token Condenser module"}
+
+# ---------------------------------------------------------------------------------------------------------------
+# Expert runs: a second, harder course per mine whose start pad floats `lift` blocks above the normal one (same
+# footprint, so they never overlap: the normal run climbs at most max-rise). Reached with /parkour expert MINE or a
+# right-click in the /parkour menu once the player has finished that mine's normal run. Own daily roll, own record,
+# own weekly board. Tiers and rewards use the same format as above.
+expert:
+  enabled: true
+  lift: 50
+  jumps:
+    base: 18         # 18 in the first mine, 42 in the last
+    per-grade: 1.0
+  tiers:
+    1:
+      name: "Scrapyard Overhead"
+      checkpoint-every: 8
+      gap: [2, 3]
+      up-gap: 2
+      up-chance: 0.35
+      down-chance: 0.12
+      lateral-chance: 0.15
+      shapes: {single: 40, line2: 35, slab: 15, trapdoor: 10}
+    2:
+      name: "Reactor Stacks"
+      checkpoint-every: 8
+      gap: [2, 3]
+      up-gap: 2
+      up-chance: 0.38
+      down-chance: 0.12
+      lateral-chance: 0.20
+      shapes: {single: 45, line2: 20, slab: 20, trapdoor: 15}
+    3:
+      name: "Cryo Spires"
+      checkpoint-every: 9
+      gap: [2, 3]
+      up-gap: 2
+      up-chance: 0.40
+      down-chance: 0.12
+      lateral-chance: 0.30
+      shapes: {single: 50, line2: 10, slab: 20, trapdoor: 20}
+    4:
+      name: "Hull Exterior"
+      checkpoint-every: 9
+      gap: [2, 3]
+      up-gap: 2
+      up-chance: 0.42
+      down-chance: 0.14
+      lateral-chance: 0.35
+      shapes: {single: 50, slab: 20, trapdoor: 30}
+    5:
+      name: "Foundry Crown"
+      checkpoint-every: 10
+      gap: [3, 3]
+      up-gap: 2
+      up-chance: 0.45
+      down-chance: 0.15
+      lateral-chance: 0.40
+      shapes: {single: 45, slab: 20, trapdoor: 35}
+  # About twice the normal roll, with better rare odds.
+  rewards:
+    1:
+      - {weight: 52, credits-grade-cost: 0.08, tokens: [10, 18]}
+      - {weight: 30, tokens: [28, 50]}
+      - {weight: 13, credits-grade-cost: 0.20, tokens: [16, 24]}
+      - {weight: 4, tokens: [250, 400], rare: true, text: "<aqua>an expert Token cache"}
+      - {weight: 1, commands: ["drill admin module {player} coolant_loop"], rare: true, text: "<aqua>a Coolant Loop module"}
+    2:
+      - {weight: 52, credits-grade-cost: 0.08, tokens: [14, 26]}
+      - {weight: 30, tokens: [40, 70]}
+      - {weight: 13, credits-grade-cost: 0.20, tokens: [22, 34]}
+      - {weight: 4, tokens: [360, 600], rare: true, text: "<aqua>an expert Token cache"}
+      - {weight: 1, commands: ["drill admin module {player} magnet_coil"], rare: true, text: "<aqua>a Magnet Coil module"}
+    3:
+      - {weight: 51, credits-grade-cost: 0.08, tokens: [18, 34]}
+      - {weight: 30, tokens: [55, 95]}
+      - {weight: 13, credits-grade-cost: 0.20, tokens: [30, 46]}
+      - {weight: 4, tokens: [500, 800], rare: true, text: "<aqua>an expert Token cache"}
+      - {weight: 1, shards: 2, rare: true, text: "<light_purple>2 Prestige Shards"}
+      - {weight: 1, commands: ["drill admin module {player} scavenger_rig"], rare: true, text: "<aqua>a Scavenger Rig module"}
+    4:
+      - {weight: 50, credits-grade-cost: 0.08, tokens: [22, 42]}
+      - {weight: 30, tokens: [70, 115]}
+      - {weight: 13, credits-grade-cost: 0.20, tokens: [38, 58]}
+      - {weight: 4, tokens: [700, 1100], rare: true, text: "<aqua>an expert Token cache"}
+      - {weight: 2, shards: 5, rare: true, text: "<light_purple>5 Prestige Shards"}
+      - {weight: 1, commands: ["drill admin module {player} plasma_cutter"], rare: true, text: "<aqua>a Plasma Cutter module"}
+    5:
+      - {weight: 49, credits-grade-cost: 0.08, tokens: [26, 50]}
+      - {weight: 30, tokens: [85, 145]}
+      - {weight: 13, credits-grade-cost: 0.20, tokens: [46, 70]}
+      - {weight: 4, tokens: [1000, 1600], rare: true, text: "<aqua>an expert Token cache"}
+      - {weight: 3, shards: 8, rare: true, text: "<light_purple>8 Prestige Shards"}
+      - {weight: 1, commands: ["drill admin module {player} token_condenser"], rare: true, text: "<aqua>a Token Condenser module"}
+
+# ---------------------------------------------------------------------------------------------------------------
+# Weekly time trials: every run (normal and expert) keeps a board of each player's best time this week. Weeks run
+# Monday 00:00 to Sunday in settings.timezone. When the week turns, the top places on each board are paid (players
+# who are offline get it on their next join) and the boards start fresh. Any finish counts, not just rewarded ones.
+weekly:
+  enabled: true
+  min-entrants: 3      # a board pays nothing unless this many different players set a time on it
+  board-size: 10       # places shown, and places that get the `others` prize
+  prizes:              # 1st, 2nd, 3rd
+    - {tokens: 250, shards: 2}
+    - {tokens: 150, shards: 1}
+    - {tokens: 100}
+  others: {tokens: 40} # 4th to board-size
+  # Tokens are multiplied by the run's deck (Scrapyard ... Core Foundry), and again for expert runs. Shards are not.
+  deck-multiplier: [1.0, 1.6, 2.4, 3.4, 4.5]
+  expert-multiplier: 2.0
+
+# ---------------------------------------------------------------------------------------------------------------
+# Hidden data cores: collectibles on short side ledges one jump off the main line (2-3 block gap, up to one block up
+# or down). Walk into one or click it to recover it, once per player for good. They give off faint sparks to players
+# within 14 blocks who haven't found them. Counts are applied by /parkouradmin generate.
+collectibles:
+  enabled: true
+  block: HEAVY_CORE
+  hints: true
+  per-course: 3
+  per-expert-course: 2
+  tokens: [20, 35]     # per core, x the deck multiplier below, x1.5 on expert runs
+  deck-multiplier: [1.0, 1.6, 2.4, 3.4, 4.5]
+  course-bonus: {tokens: 75}   # for recovering every core on one run
+  # Totals across every run. With 25 mines that is 75 normal + 50 expert = 125 cores.
+  milestones:
+    - {count: 5, tokens: 150}
+    - {count: 15, tokens: 400, shards: 1}
+    - {count: 30, tokens: 800, shards: 2}
+    - {count: 50, tokens: 1500, shards: 3}
+    - {count: 75, tokens: 2500, shards: 4}
+    - {count: 100, tokens: 4000, shards: 5}
+    - {count: 125, tokens: 6000, shards: 8, text: "<gold>every data core on the station! <aqua>+6K ✦ <light_purple>+8 ◆"}

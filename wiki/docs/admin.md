@@ -16,7 +16,7 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 | Station hub | `station.yml` | `/stationadmin` (`/sadmin`) `build / setspawn / setwarp ID [category] [name] / delwarp / warps / reload` |
 | HUD | `hud.yml` | `/hud reload` |
 | Quests | `quests.yml` | `/questadmin` (`/qadmin`) `npc / reset / complete / points / reroll / info / types / reload` |
-| Parkour | `parkour.yml` | `/parkouradmin` (`/pkadmin`) `generate [all/MINE] / clear all/MINE / reload` |
+| Parkour | `parkour.yml` | `/parkouradmin` (`/pkadmin`) `generate [all/short/MINE] / clear all/MINE / week [info/settle/clear] / list / reload` |
 | Fishing | `fishing.yml` | `/fishadmin build / reload / resetweek / give <player> fish/lure/bait/scales/xp/rod ...` |
 | Workshop | `workshop.yml` | `/wsadmin reload / give / conveyors / goods / tp` |
 | Gangs | `gangs.yml` | `/gang admin reload / disband / setbank / addpoints / weeklyreset / territory` |
@@ -29,7 +29,8 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 
 1. Start the server once. The station hub, fishing waters, Undercroft and workshop world build themselves.
 2. `/mineadmin generate all` builds all 25 mines.
-3. `/parkouradmin generate all` builds a maintenance run for each mine.
+3. `/parkouradmin generate all` builds a maintenance run, an expert run and their data cores for each mine. Run it
+   again after an update that adds parkour features (it keeps records, but wipes that week's time-trial boards).
 4. The quest characters place themselves on the Crew Deck.
 
 ## This wiki

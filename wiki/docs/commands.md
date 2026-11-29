@@ -40,6 +40,8 @@ Every player command on the server. Aliases are in brackets.
 | `/contracts` (`/contract`) | Daily and weekly contracts |
 | `/parkour` (`/pk`, `/runs`) | Maintenance runs menu |
 | `/parkour go <mine>` | Go to a mine's run |
+| `/parkour expert <mine>` | Go to a mine's expert run |
+| `/parkour top <mine> [expert]` | This week's time-trial board |
 | `/parkour cp` | Back to your last checkpoint |
 | `/parkour leave` | Quit a run |
 

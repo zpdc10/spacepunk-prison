@@ -37,8 +37,10 @@ public final class ObjectiveTypes {
     public static final String DELIVER_CARGO = "deliver_cargo";
     /** Minutes played. */
     public static final String PLAY_MINUTES = "play_minutes";
-    /** Daily parkour courses finished (reported by the parkour module). Targets: "mine:&lt;id&gt;", "deck:&lt;1-5&gt;". */
+    /** Daily parkour courses finished with a reward roll (reported by the parkour module). Targets: "mine:&lt;id&gt;", "deck:&lt;1-5&gt;", and "expert" on expert runs. */
     public static final String PARKOUR_COMPLETE = "parkour_complete";
+    /** Hidden data cores recovered on parkour courses (reported by the parkour module). Targets: "mine:&lt;id&gt;", "deck:&lt;1-5&gt;". */
+    public static final String PARKOUR_CORE = "parkour_core";
     /** Contracts completed (reported by the quests module). Targets: "daily", "weekly". */
     public static final String CONTRACT_COMPLETE = "contract_complete";
 
