@@ -317,8 +317,8 @@ final class ParkourManager {
                 } catch (IllegalArgumentException ignored) { }
             }
             if (!c.expert) closeDoorway(w, c);
-            for (UUID id : c.displays) {
-                Entity e = Bukkit.getEntity(id);
+            for (UUID uid : c.displays) {
+                Entity e = Bukkit.getEntity(uid);
                 if (e != null) e.remove();
             }
             // Signs in unloaded chunks: sweep the area once it is loaded now.
