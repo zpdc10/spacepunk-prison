@@ -89,6 +89,7 @@ public final class DrillModule implements FeatureModule {
         if (ticker != null) ticker.cancel();
         if (flusher != null) flusher.cancel();
         if (drills == null) return;
+        if (heat != null) heat.resetXpBars();
         for (Player p : Bukkit.getOnlinePlayers()) {
             var holder = p.getOpenInventory().getTopInventory().getHolder();
             if (holder instanceof DrillMenu.Holder || holder instanceof RigMenu.Holder || holder instanceof ForgeMenu.Holder) p.closeInventory();

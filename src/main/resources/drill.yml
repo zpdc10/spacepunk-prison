@@ -250,6 +250,12 @@ heat:
     perfect-min: 0.75
     perfect-max: 0.95
     perfect-multiplier: 2.0
+  # The vanilla XP bar doubles as a heat gauge while you hold your drill: bar fill = heat, level number = heat %
+  # (seconds left while stalled). Display-only packets: real XP stays 0. The fishing reel game borrows the bar too,
+  # but only with a rod in hand, so the two never overlap.
+  xp-bar:
+    enabled: true
+    show-level: true
 
 # ---------------------------------------------------------------------------------------------------------------
 # Modules: physical parts fitted on the frame's module rig (shift + right-click the drill, Module Rig).

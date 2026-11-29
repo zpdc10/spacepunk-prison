@@ -98,6 +98,7 @@ chapters:
 
         <em>Sidebar</em> grade, money, tracked quest. [[/hud]] hides it.
         <em>Action bar</em> what you just mined, drill heat.
+        <em>XP bar</em> drill heat while the drill is in hand.
         <em>Boss bars</em> mine fill, cargo hold, this guide's checklist.
       - |
         <h>WHAT'S NEXT</h>
@@ -169,7 +170,7 @@ chapters:
     title: ["<#c8743a><bold>THE MINES", "<gray>Break the pit. Ore goes to your cargo hold."]
     brief:
       - "<gray>Mines are shared and safe: no PvP, no fall damage. Only the pit can be broken."
-      - "<gray>Your drill <white>heats up</white> as you mine. Press <white>Q</white> with it in hand to <white>vent</white>: best between 75% and 95% for a speed burst."
+      - "<gray>Your drill <white>heats up</white> as you mine. Press <white>Q</white> with it in hand to <white>vent</white>: best between 75% and 95% for a speed burst. Your XP bar shows the heat."
       - "<gray>The boss bar shows the ore left. At 65% mined the mine refills and moves you clear."
       - "<gray>The doorway in the north wall leads to this mine's daily <white>maintenance run</white> (parkour)."
     board:
@@ -209,6 +210,7 @@ chapters:
         <h>DRILL HEAT</h>
 
         Each block heats your drill. At 100% it <bad>stalls</bad> for 3 s.
+        Your <em>XP bar</em> is the heat gauge: the number is heat %.
 
         Press <em>Q</em> to vent: dumps the heat for a speed burst. Vent at <em>75-95%</em> for a perfect vent (double burst).
 
