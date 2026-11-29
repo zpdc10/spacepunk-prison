@@ -15,5 +15,5 @@ Package `cosmetics/`, config `cosmetics.yml`, service `api/CosmeticsService`. Pl
 - Chat: `AsyncChatEvent` renderer at NORMAL (gang crew chat cancels at LOW first). Format in `chat.format` with
   `<title>`, `<gang>`, `<name>`, `<message>`. Other modules wanting the title (tab list, nametags) read `titleTag`.
 - Trails: one task every `trail-settings.interval-ticks`; particles are sent per viewer so players can hide others'.
-- Station terminals: `cosmetics` → `/boutique`, `wardrobe` → `/cosmetics` (Crew Deck).
+- Station terminals: `cosmetics` → `/boutique`, `wardrobe` → `/cosmetics` (Exchange / Crew Deck).
 - Art: `tools/resourcepack/cosmetics_art.py` draws skins by reusing `generate.drill()` with a palette.

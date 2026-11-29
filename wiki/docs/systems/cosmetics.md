@@ -11,7 +11,7 @@ don't own yet show how to get them. The wardrobe also has a switch to hide other
 
 ## The Cosmetics Boutique
 
-The Boutique terminal on the Crew Deck (or `/boutique`) sells cosmetics for Tokens or Shards. Some need a grade
+The Boutique corner in the Exchange (or `/boutique`) sells cosmetics for Tokens or Shards. Some need a grade
 (ignored after you prestige) or a prestige level to buy. Buying equips it straight away.
 
 | Titles | Price | Drill skins | Price | Trails | Price |

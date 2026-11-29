@@ -1,6 +1,6 @@
 # Cosmetics module: chat titles, drill skins and particle trails. Purely cosmetic (no stats).
 # Players equip what they own in /cosmetics (the wardrobe) and buy from the Cosmetics Boutique terminal in the
-# Crew Deck (/boutique). Anything without a price is unlocked elsewhere: achievements, prestige milestones
+# Exchange (/boutique). Anything without a price is unlocked elsewhere: achievements, prestige milestones
 # (defined in code by the prestige module), events or admins (/cosmetics give <player> <id>).
 #
 # Every entry: name (MiniMessage), rarity (common/rare/epic/legendary/mythic), source (shown when locked),

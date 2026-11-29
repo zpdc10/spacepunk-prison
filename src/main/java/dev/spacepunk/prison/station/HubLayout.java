@@ -338,11 +338,10 @@ final class HubLayout {
         for (int x = -46; x <= -42; x += 4) canvas.set(x, F + 8, 0, LANTERN);
         labels.add(new Label(-42.5, F + 5.2, -13.4, "<#ff5a3c><bold>CREW OFFICE", 1.6f));
         labels.add(new Label(-53.4, F + 5.2, -1.5, "<#8fd3ff><bold>JOB BOARD", 1.6f));
-        // Records Office (achievements), Drone Bay and Cosmetics Boutique.
+        // Records Office (achievements), Drone Bay and Wardrobe (the Boutique is in the Exchange).
         terminal("achievements", -53, 7, "<#e0b354><bold>Records Office", "achievements · points");
         terminal("drones", -35, -6, "<#3cd2dc><bold>Drone Bay", "companion drones");
-        terminal("cosmetics", -35, 6, "<#e0b354><bold>Cosmetics Boutique", "titles · drill skins · trails");
-        terminal("wardrobe", -35, 9, "<#e0b354><bold>Wardrobe", "equip what you own");
+        terminal("wardrobe", -35, 6, "<#e0b354><bold>Wardrobe", "equip what you own");
     }
 
     private void shuttleBay() {

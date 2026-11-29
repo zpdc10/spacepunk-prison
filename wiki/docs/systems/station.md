@@ -15,7 +15,7 @@ A domed **concourse** rings the reactor core in the middle. Four short corridors
 | --- | --- | --- |
 | **Mine Lifts** | North | A lift per deck (Scrapyard, Reactor Ducts, Cryo Vaults, Hull Breach, Core Foundry), a "best mine" lift, the mine directory and the parkour board |
 | **Exchange** | East | Sell, Cargo, Drill, Rank Up, Grades, Black Market, Auction Claims and Salvage terminals |
-| **Crew Deck** | West | Quests, Contracts and Gang terminals, the Records Office (achievements), Drone Bay, Cosmetics Boutique and Wardrobe, a bar and lounge, and the story characters |
+| **Crew Deck** | West | Quests, Contracts and Gang terminals, the Records Office (achievements), Drone Bay and Wardrobe, a bar and lounge, and the story characters |
 | **Shuttle Bay** | South | The Shuttle Board, the Fishing airlock and the Workshop airlock |
 | **Guard Checkpoint** | Off the Shuttle Bay | The Undercroft gate |
 
