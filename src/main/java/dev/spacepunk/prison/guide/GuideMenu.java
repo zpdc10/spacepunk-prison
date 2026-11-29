@@ -112,7 +112,7 @@ final class GuideMenu implements Listener {
                     "<gray>Every system with full tables",
                     "<gray>and numbers, on the web.", "", "<white>Click</white> <gray>for the link")), t -> {
                 p.closeInventory();
-                p.sendMessage(Text.mm("<#8fd3ff>Station wiki: <click:open_url:'" + url + "'><u>" + url + "</u></click>"));
+                GuideModule.sendWikiLink(p, guide.cfg(), null);
             });
         }
         boolean popups = guide.popups(d);

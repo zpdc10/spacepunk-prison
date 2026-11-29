@@ -4,7 +4,10 @@ Onboarding for every system, vanilla client only.
 
 - **`/guide`** (`/help`, `/tutorial`, `/tutorials`, `/info`): a chest menu with one chapter per system. Left-click
   reads the chapter as a written book (clickable commands, a link to its wiki page), right-click starts its checklist.
-  `/guide <chapter>` opens one directly. `/guide bar|tips|skip|restart <chapter>|wiki`.
+  `/guide <chapter>` opens one directly. `/guide bar|tips|skip|restart <chapter>|wiki [chapter]`.
+- **`/wiki [chapter]`**: a clickable chat link to the player wiki (`settings.wiki-url`, default
+  `http://game.zandank.com:8085`, the `spacepunk-wiki` container's host port), or to that chapter's page. Tab-completes
+  chapter ids and works from the console. The guide menu's map icon and every chapter book use the same address.
 - **First-visit briefings**: each chapter has `triggers`. The first time one fires for a player they get the
   chapter's title (if any) and a chat briefing with [Read the guide] / [Wiki] / [All guides] buttons. Popups are
   spaced `popup-gap-seconds` apart so several at once don't pile up.
@@ -24,7 +27,7 @@ Onboarding for every system, vanilla client only.
 
 `guide.yml` is read from the jar, so text updates ship with the plugin (servers kept stale copies of other configs).
 To override something on one server, create `plugins/SpacepunkPrison/guide.yml` with only those keys (for example
-`settings.wiki-url` once the wiki has a public address) and run `/guideadmin reload`.
+`settings.wiki-url` to point the wiki links somewhere else) and run `/guideadmin reload`.
 
 When you add or change a system, update its chapter here as well as its wiki page.
 
