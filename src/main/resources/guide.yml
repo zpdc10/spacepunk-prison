@@ -271,7 +271,12 @@ chapters:
       - on: objective:enchant_upgrade
         text: "Buy an enchant level"
         hint: ["<white>Shift + right-click</white> your drill and click an enchant you can afford. Bore Speed starts at 15 Tokens."]
-    done: "Your frame caps each enchant. Try the free <white>Bent Servo</white> in your inventory: <white>/rig</white> to fit it. The <white>Salvaged</white> frame (Grade 10) raises the caps and grows the rig."
+      - on: menu:RigMenu
+        text: "Open your module rig"
+        hint:
+          - "<white>/rig</white> opens it. Fit the free <white>Bent Servo</white> from your inventory into a slot."
+          - "More starter modules: 300 Credits each at the workshop <white>Assembly Bench</white>."
+    done: "Your frame caps each enchant. The <white>Salvaged</white> frame (Grade 10) raises the caps and grows the rig."
     pages:
       - |
         <h>YOUR DRILL</h>
