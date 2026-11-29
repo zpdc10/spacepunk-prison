@@ -82,6 +82,13 @@ landed **40 hits** on players or monsters. Retune at the `/armory` (15K x cost s
 Flaws: **Loose Grip** (-4% swing speed), **Pitted** (-4% damage), **Sticky Relay** (+12% cooldown), **Dull Core**
 (-10% trait strength).
 
+## Combat skill perks
+
+Melee kills on hull monsters give Combat XP like any other kill. Three [Combat skill](skills.md) perks help melee
+handling (never damage, so PvP stays fair): **Field Medic** (level 5) gives every hit a 25% chance to count twice
+toward the quirk reveal, and **Quick Recovery** (30) and **Bounty Veteran** (40) each make abilities recharge 10%
+faster.
+
 ## Melee vs guns
 
 Guns win at range and burst; melee costs no ammo, has a gap closer on most weapons and debuffs that guns don't.

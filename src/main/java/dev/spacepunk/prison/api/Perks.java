@@ -141,6 +141,10 @@ public final class Perks {
     public static final String KNOCKOUT = "combat.knockout";
     /** +% Bounty experience (Bounty Levels). Read by combat. */
     public static final String BOUNTY_XP = "combat.bounty_xp";
+    /** Negative: melee ability cooldown change (-0.1 = 10% shorter). Handling only. Read by melee. */
+    public static final String MELEE_COOLDOWN = "melee.ability_cooldown";
+    /** Chance (0.25 = 25%) that a melee hit counts twice toward revealing the weapon's hidden quirk. Read by melee. */
+    public static final String MELEE_QUIRK_SENSE = "melee.quirk_sense";
 
     private static volatile Provider provider;
     private static final java.util.Map<String, Provider> SOURCES = new java.util.concurrent.ConcurrentHashMap<>();

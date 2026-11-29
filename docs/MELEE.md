@@ -45,6 +45,8 @@ changes Undercroft ring (ring gates are prestige-locked).
 - Combat: Quartermaster recipes `melee:<id>`; legacy `weapon:<id>` items convert on profile load.
 - Money: purchases use `armory:*` reasons (a Tokens failure refunds Credits with `armory:refund`). Nothing holds
   Credits, so prestige isn't blocked. Scrap parts via `ScrapService` (state = at least).
+- Skills: reads `Perks.MELEE_COOLDOWN` (ability cooldown, floored at x0.5) and `Perks.MELEE_QUIRK_SENSE` (chance a
+  hit counts twice toward the reveal). Combat XP comes from the combat module's normal kill reward.
 - Weapons are normal items: tradeable, drop on Undercroft death, crafting/smithing with them is blocked.
 
 ## Admin

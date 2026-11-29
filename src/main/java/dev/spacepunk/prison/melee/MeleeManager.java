@@ -7,6 +7,7 @@ import dev.spacepunk.prison.api.HudService;
 import dev.spacepunk.prison.api.MeleeService;
 import dev.spacepunk.prison.api.ObjectiveTypes;
 import dev.spacepunk.prison.api.Objectives;
+import dev.spacepunk.prison.api.Perks;
 import dev.spacepunk.prison.api.ScrapDrops;
 import dev.spacepunk.prison.api.Services;
 import dev.spacepunk.prison.api.UndercroftService;
@@ -305,7 +306,9 @@ final class MeleeManager implements MeleeService {
     /** Counts a landed hit toward revealing the quirk. Writes the item every 10 hits and on the reveal. */
     private void countHit(Player p, State s) {
         if (s.revealed()) return;
-        int n = pendingHits.merge(s.uid(), 1, Integer::sum);
+        // Skill perk (melee.quirk_sense): a chance for a hit to count twice toward the reveal.
+        int step = java.util.concurrent.ThreadLocalRandom.current().nextDouble() < Perks.value(p.getUniqueId(), Perks.MELEE_QUIRK_SENSE) ? 2 : 1;
+        int n = pendingHits.merge(s.uid(), step, Integer::sum);
         int total = s.hits() + n;
         boolean reveal = total >= cfg.revealHits;
         if (!reveal && n < 10) return;
@@ -456,7 +459,9 @@ final class MeleeManager implements MeleeService {
             default -> false;
         };
         if (fired) {
-            cds.put(st.def().id(), now + (long) (ab.d("cooldown", 10) * st.cooldown() * 1000));
+            // Skill perk (melee.ability_cooldown, negative = shorter): handling only, no damage.
+            double perk = Math.max(0.5, Perks.multiplier(p.getUniqueId(), Perks.MELEE_COOLDOWN));
+            cds.put(st.def().id(), now + (long) (ab.d("cooldown", 10) * st.cooldown() * perk * 1000));
             hud(p, "<#ffb43a>" + MeleeItems.abilityName(ab) + "!");
         }
         return fired;

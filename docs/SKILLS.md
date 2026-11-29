@@ -37,7 +37,9 @@ Fishing/Combat skill perks unlocked by those modules' level-ups and pays Station
   `smuggling.fence`, `smuggling.crack` (undercroft); `guns.spread`, `guns.recoil`, `guns.magazine`, `guns.ammo_save`
   (guns, through `GunDef#tuned`); `salvage.scrap`, `salvage.cache`, `salvage.relic_double` (raredrops);
   `commerce.auction_fee`, `commerce.auction_listings` (auction), `commerce.exchange_tax`, `commerce.exchange_orders`
-  (exchange); `combat.knockout`, `combat.bounty_xp` (combat).
+  (exchange); `combat.knockout`, `combat.bounty_xp` (combat); `melee.ability_cooldown`, `melee.quirk_sense` (melee, handling only:
+  Combat perks at 5, 30 and 40). Melee kills on hull monsters already give Combat XP through the combat module's
+  normal kill reward, so `MeleeHitEvent` isn't priced separately.
 - `ObjectiveTypes.SKILL_LEVEL` (`skill:<id>`, `level:<n>`) and `STATION_RANK` (`rank:<n>`), registered by skills.
 
 ## skills.yml
@@ -62,6 +64,4 @@ model `drill_skin/station_legend`, art in `tools/resourcepack/cosmetics_art.py`)
 
 ## Follow-ups
 
-- Melee weapons (separate thread) fire `MeleeHitEvent`: feed monster hits into Combat and add handling-only perks once
-  that lands on main.
 - The exchange's "You get" preview shows tax before the Commerce discount.

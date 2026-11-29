@@ -137,14 +137,14 @@ Perks unlock at their level and stay unlocked. Perks with the same effect stack.
 
 | Level | Perk | What it does |
 | --- | --- | --- |
-| 5 | Field Medic | Knockouts slow you 30% shorter |
+| 5 | Field Medic | Knockouts slow you 30% shorter; melee hits have a 25% chance to count twice toward revealing a weapon's hidden quirk |
 | 10 | Scavenger | +5% monster loot |
 | 15 | Bounty Hunter | +15% Bounty XP |
 | 20 | Heavy Hitter | +4% damage to monsters and sea creatures |
 | 25 | Giant Killer | +6% damage to bosses |
-| 30 | Quick Recovery | Knockouts slow you another 30% shorter |
+| 30 | Quick Recovery | Knockouts slow you another 30% shorter; melee abilities recharge 10% faster |
 | 35 | Picker | +8% monster loot |
-| 40 | Bounty Veteran | +25% Bounty XP |
+| 40 | Bounty Veteran | +25% Bounty XP; melee abilities recharge another 10% faster |
 | 45 | Exterminator | +6% damage to monsters and sea creatures |
 | 50 | Hull Legend | +10% boss damage and +5% monster loot |
 
