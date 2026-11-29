@@ -165,7 +165,7 @@ perks:
     name: "Motherlode"
     icon: RAW_GOLD_BLOCK
     slot: 40
-    description: "chance per hand-mined block to strike a Motherlode (x10 ore)"
+    description: "per hand-mined block to strike a Motherlode (x10 ore)"
     stat: mining.motherlode
     per-level: 0.004
     format: chance
@@ -400,7 +400,7 @@ perks:
     name: "Long Shift"
     icon: DAYLIGHT_DETECTOR
     slot: 28
-    description: "hours of offline catch-up"
+    description: "of offline catch-up"
     stat: workshop.offline_hours
     per-level: 1
     format: hours
@@ -414,7 +414,7 @@ perks:
     name: "Perfect Batch"
     icon: CRAFTER
     slot: 40
-    description: "chance a finished craft makes a second batch"
+    description: "that a finished craft makes a second batch"
     stat: workshop.double_craft
     per-level: 0.02
     format: chance

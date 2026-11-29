@@ -9,7 +9,7 @@ One Paper plugin (this repo) plus a required server resource pack. Vanilla clien
    order, the mining event flow, HUD rules, money rules, map protection, asset keys. Required before any change.
 2. The developer note for the system you're touching, `docs/<SYSTEM>.md`: `MINES`, `PROGRESSION`, `DRILL`
    (also modules, Module Rig, rod/weapon/exo rigs), `RAREDROPS` (salvage + scrap parts), `AUCTION`, `TRADE`,
-   `GANGS`, `FISHING`, `WORKSHOP`, `QUESTS`, `PARKOUR`, `STATION`, `UNDERCROFT`, `GUNS`, `HUD`, `GUIDE`.
+   `GANGS`, `FISHING`, `WORKSHOP`, `QUESTS`, `PARKOUR`, `STATION`, `UNDERCROFT`, `GUNS`, `HUD`, `GUIDE`, `PRESTIGE`.
 3. `docs/progression-balance.md`: the pacing model (grade costs, Token rates, ~71 hours to first prestige).
 4. The player wiki `wiki/docs/` (one page per system, real numbers). It's the clearest description of how each
    system plays today.

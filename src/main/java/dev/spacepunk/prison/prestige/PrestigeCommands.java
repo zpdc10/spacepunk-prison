@@ -23,13 +23,13 @@ final class PrestigeCommands {
 
     PrestigeCommands(PrestigeModule module) { this.module = module; }
 
-    private PerkManager perks() { return module.perks(); }
+    private PerkManager mgr() { return module.perks(); }
 
     BasicCommand perks() {
         return new BasicCommand() {
             @Override public void execute(@NotNull CommandSourceStack src, String @NotNull [] args) {
                 if (!(src.getSender() instanceof Player p)) { Text.send(src.getSender(), "<red>Players only."); return; }
-                if (args.length > 0 && perks().cfg().branches.containsKey(args[0].toLowerCase(Locale.ROOT))) {
+                if (args.length > 0 && mgr().cfg().branches.containsKey(args[0].toLowerCase(Locale.ROOT))) {
                     module.menu().openBranch(p, args[0].toLowerCase(Locale.ROOT));
                 } else {
                     module.menu().openMain(p);
@@ -38,7 +38,7 @@ final class PrestigeCommands {
 
             @Override public @NotNull Collection<String> suggest(@NotNull CommandSourceStack src, String @NotNull [] args) {
                 String prefix = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
-                return args.length > 1 ? List.of() : perks().cfg().branches.keySet().stream().filter(s -> s.startsWith(prefix)).toList();
+                return args.length > 1 ? List.of() : mgr().cfg().branches.keySet().stream().filter(s -> s.startsWith(prefix)).toList();
             }
         };
     }
@@ -65,14 +65,14 @@ final class PrestigeCommands {
                 switch (sub) {
                     case "reload" -> {
                         module.reload();
-                        Text.send(s, "<green>prestige.yml reloaded: " + perks().cfg().perks.size() + " perks, "
-                                + perks().cfg().milestones.size() + " milestones.");
+                        Text.send(s, "<green>prestige.yml reloaded: " + mgr().cfg().perks.size() + " perks, "
+                                + mgr().cfg().milestones.size() + " milestones.");
                     }
                     case "costs" -> {
                         StringBuilder sb = new StringBuilder("<gray>Shards to max every perk:");
                         long all = 0;
-                        for (String b : perks().cfg().branches.keySet()) {
-                            long t = perks().cfg().perksOf(b).stream().mapToLong(PerkDef::totalCost).sum();
+                        for (String b : mgr().cfg().branches.keySet()) {
+                            long t = mgr().cfg().perksOf(b).stream().mapToLong(PerkDef::totalCost).sum();
                             all += t;
                             sb.append("\n  <white>").append(b).append("<gray>: ").append(Numbers.shortFormat(t));
                         }
@@ -82,7 +82,7 @@ final class PrestigeCommands {
                     case "info" -> {
                         Player t = target(s, args);
                         if (t == null) return;
-                        PerkData d = perks().data(t.getUniqueId());
+                        PerkData d = mgr().data(t.getUniqueId());
                         if (d == null) { Text.send(s, "<red>Not loaded."); return; }
                         StringBuilder sb = new StringBuilder("<white>" + t.getName() + "<gray>: spent " + d.spent + " Shards, milestones "
                                 + d.milestones + ", perks:");
@@ -94,8 +94,8 @@ final class PrestigeCommands {
                         if (args.length < 4) { Text.send(s, "<red>/perkadmin set <player> <perk> <level>"); return; }
                         Player t = target(s, args);
                         if (t == null) return;
-                        PerkDef def = perks().cfg().perks.get(args[2].toLowerCase(Locale.ROOT));
-                        PerkData d = perks().data(t.getUniqueId());
+                        PerkDef def = mgr().cfg().perks.get(args[2].toLowerCase(Locale.ROOT));
+                        PerkData d = mgr().data(t.getUniqueId());
                         if (def == null || d == null) { Text.send(s, "<red>Unknown perk or player not loaded."); return; }
                         int lvl;
                         try {
@@ -106,20 +106,20 @@ final class PrestigeCommands {
                         }
                         if (lvl == 0) d.perks.remove(def.id());
                         else d.perks.put(def.id(), lvl);
-                        perks().recompute(t.getUniqueId());
-                        perks().save(t.getUniqueId());
+                        mgr().recompute(t.getUniqueId());
+                        mgr().save(t.getUniqueId());
                         Text.send(s, "<green>" + t.getName() + ": " + def.name() + " set to " + lvl + ".");
                     }
                     case "reset" -> {
                         // Clears perks and the respec cooldown, refunding everything spent.
                         Player t = target(s, args);
                         if (t == null) return;
-                        PerkData d = perks().data(t.getUniqueId());
+                        PerkData d = mgr().data(t.getUniqueId());
                         if (d == null) { Text.send(s, "<red>Not loaded."); return; }
                         d.lastRespec = 0;
-                        double refund = perks().cfg().respecRefund;
+                        double refund = mgr().cfg().respecRefund;
                         long spent = d.spent;
-                        long back = perks().respec(t);
+                        long back = mgr().respec(t);
                         if (back >= 0 && refund < 1.0) {
                             long rest = spent - back;
                             if (rest > 0) dev.spacepunk.prison.api.Services.get(dev.spacepunk.prison.api.EconomyService.class)
@@ -131,7 +131,7 @@ final class PrestigeCommands {
                     case "claim" -> {
                         Player t = target(s, args);
                         if (t == null) return;
-                        perks().claimMilestones(t);
+                        mgr().claimMilestones(t);
                         Text.send(s, "<green>Checked milestones for " + t.getName() + ".");
                     }
                     default -> Text.send(s, "<gray>/perkadmin reload | costs | info <player> | set <player> <perk> <level>"
@@ -145,7 +145,7 @@ final class PrestigeCommands {
                     return Stream.of("reload", "costs", "info", "set", "reset", "claim").filter(x -> x.startsWith(prefix)).toList();
                 }
                 if (args.length == 2) return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
-                if (args.length == 3 && args[0].equalsIgnoreCase("set")) return List.copyOf(perks().cfg().perks.keySet());
+                if (args.length == 3 && args[0].equalsIgnoreCase("set")) return List.copyOf(mgr().cfg().perks.keySet());
                 return List.of();
             }
 
