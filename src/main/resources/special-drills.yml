@@ -53,7 +53,7 @@ parts:
   chewed_gearbox:
     name: Chewed Gearbox
     tier: rare
-    material: CHAIN
+    material: IRON_CHAIN
     source: mining
     decks: [1]
     lore: "Teeth marks on the casing. Not from a machine."
