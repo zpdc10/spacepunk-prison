@@ -83,4 +83,12 @@ public final class ObjectiveTypes {
     public static final String ACHIEVEMENT_UNLOCK = "achievement_unlock";
     /** Cosmetics unlocked (bought or granted). Targets: "cosmetic:&lt;id&gt;", "kind:&lt;title|drill_skin|trail&gt;". */
     public static final String COSMETIC_UNLOCK = "cosmetic_unlock";
+    // ---- combat module (Derelict Hulls). Targets: monster id, "family:<family>", "zone:<zone>", "kind:<kind>"
+    public static final String KILL_MONSTER = "kill_monster";
+    /** Boss kills (zone bosses). Targets: boss id, "zone:<zone>". */
+    public static final String KILL_BOSS = "kill_boss";
+    /** Bounty targets slain. Targets: "family:<family>", "tier:<n>". */
+    public static final String BOUNTY_COMPLETE = "bounty_complete";
+    /** Derelict Run clears. Targets: tier id, "rank:<S|A|B|C>". */
+    public static final String RAID_CLEAR = "raid_clear";
 }

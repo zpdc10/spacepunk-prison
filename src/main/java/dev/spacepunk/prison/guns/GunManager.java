@@ -81,6 +81,8 @@ public final class GunManager implements GunService {
     /** True if guns may fire here at all. */
     boolean canFire(Location loc) {
         if (cfg.extraWorlds.contains(loc.getWorld().getName())) return true;
+        // PvE: the Derelict Hulls' monsters (players there still can't be hit, see canHitPlayers).
+        if (Services.find(dev.spacepunk.prison.api.CombatService.class).map(c -> c.pveZone(loc)).orElse(false)) return true;
         Optional<UndercroftService> uc = Services.find(UndercroftService.class);
         if (uc.isPresent()) return uc.get().pvpAllowed(loc) || (cfg.hitMobsAnywhere && !uc.get().inUndercroft(loc));
         return cfg.hitMobsAnywhere;
@@ -110,7 +112,7 @@ public final class GunManager implements GunService {
         if (now < s.nextShotTick) return;
         if (!canFire(p.getLocation())) {
             s.nextShotTick = now + 20;
-            flash(p, "<red>Safety's on. Guns only fire in PvP zones.");
+            flash(p, "<red>Safety's on. Guns only fire in the Undercroft and the Derelict Hulls.");
             p.playSound(Sound.sound(Key.key("block.lever.click"), Sound.Source.PLAYER, 0.6f, 0.6f));
             return;
         }
