@@ -92,13 +92,19 @@ batch size is remembered.
 | Sump Kitchen (The Sump) | 8 |
 
 The first batch takes the recipe's full cook time; **each extra batch adds only half of it**. Eight batches of Rust
-take 90 s instead of 160 s. You still need the ingredients for every batch, and a longer cook means longer
-standing still in a PvP zone.
+take 90 s instead of 160 s. You still need the ingredients for every batch, and a longer cook gives thieves longer to find it.
 
-**Stay within 6 blocks** until it's done (the boss bar shows the batch and seconds left). If you walk away, only the
-batch in the pot is ruined: batches already finished are bottled and handed to you, and the ingredients for
-batches that hadn't started come back. If you die, those finished stims and spare ingredients drop with the rest of
-your gear. Everyone in the zone is told someone is cooking. Labs in deeper rings make one extra dose per batch per ring.
+**The still cooks on its own**, so you don't have to stand next to it. Start a cook, go do something else, and come
+back to collect. A sign floating above every lab shows everyone what's cooking, the batch, the time left, how many
+doses are ready for pickup, and whose cook it is. You can collect finished batches any time, even while the rest is
+still cooking. You can only have one cook going at once, and a lab can't start a new cook until its still is
+emptied. Everyone in the zone is told when someone starts cooking. Labs in deeper rings make one extra dose per batch per ring.
+
+**Anything left in a still can be stolen.** Any other player (except your gangmates) can crack your still: they
+have to stay within 4 blocks of it for 8 seconds without taking any damage. You get a warning the moment they start,
+and the whole zone hears about it, so get back there, hit them, or collect first to stop them. If they finish, they
+take every dose that was waiting. A finished cook nobody collects for 10 minutes can be taken by anyone instantly.
+Cooks keep going through server restarts.
 
 | Stim | Recipe | Doses | Cook time | High | Comedown |
 | --- | --- | --- | --- | --- | --- |
@@ -109,7 +115,7 @@ your gear. Everyone in the zone is told someone is cooking. Labs in deeper rings
 
 One stim at a time. Taking another during a comedown stacks the comedowns.
 
-If a [gang](gangs.md) controls the lab, 25% of every cook (all its batches together) you make there goes to that gang (unless it's yours).
+If a [gang](gangs.md) controls the lab, 25% of the doses taken out of a still there (collected or stolen) goes to that gang (unless it's yours).
 
 ## Smuggling it out
 

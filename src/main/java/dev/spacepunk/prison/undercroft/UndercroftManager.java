@@ -41,7 +41,6 @@ final class UndercroftManager implements UndercroftService {
     /** Grace expiry (epoch ms). */
     private final Map<UUID, Long> grace = new HashMap<>();
     /** Labs with a cook in progress, lab id -> cook. */
-    final Map<String, UUID> cooking = new HashMap<>();
 
     UndercroftManager(Plugin plugin, UndercroftConfig cfg, UndercroftStore store) {
         this.plugin = plugin;
@@ -208,7 +207,7 @@ final class UndercroftManager implements UndercroftService {
         Location loc = w == null ? null : world.labLocation(w, s);
         int ring = loc == null ? world.ringOfX(s.x()) : world.ringAt(loc);
         UndercroftStore.Controller c = store.controllers.get(s.id());
-        boolean busy = cooking.containsKey(s.id());
+        boolean busy = store.stills.containsKey(s.id());
         return new LabInfo() {
             @Override public String id() { return s.id(); }
             @Override public String displayName() { return s.name(); }

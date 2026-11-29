@@ -157,6 +157,7 @@ public final class UndercroftModule implements FeatureModule {
     }
 
     void reload() {
+        if (labs != null) labs.cancelAll(); // saves stills first so the reload doesn't roll cooks back
         manager.config(loadConfig());
         manager.store.load();
         listener.reindexVeins();

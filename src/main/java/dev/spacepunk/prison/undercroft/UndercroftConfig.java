@@ -63,7 +63,9 @@ public final class UndercroftConfig {
     public final Map<String, Stim> stims = new LinkedHashMap<>();
     // labs
     public final Material labBlock;
-    public final double cookRadius, controllerCut;
+    public final double stealRadius, controllerCut;
+    /** Seconds a thief must stay at the still to steal; minutes before an unclaimed finished cook can be taken at once. */
+    public final int stealSeconds, openAfterMinutes;
     public final boolean announceCooking;
     public final Map<String, LabSite> labs = new LinkedHashMap<>();
     public final Map<String, Recipe> recipes = new LinkedHashMap<>();
@@ -155,7 +157,9 @@ public final class UndercroftConfig {
         }
 
         labBlock = material(y.getString("labs.lab-block"), Material.BREWING_STAND, log);
-        cookRadius = y.getDouble("labs.cook-radius", 6);
+        stealRadius = y.getDouble("labs.steal-radius", 4);
+        stealSeconds = Math.max(1, y.getInt("labs.steal-seconds", 8));
+        openAfterMinutes = Math.max(0, y.getInt("labs.open-after-minutes", 10));
         controllerCut = Math.max(0, Math.min(1, y.getDouble("labs.controller-cut", 0.25)));
         announceCooking = y.getBoolean("labs.announce-cooking", true);
         ConfigurationSection ls = y.getConfigurationSection("labs.sites");
