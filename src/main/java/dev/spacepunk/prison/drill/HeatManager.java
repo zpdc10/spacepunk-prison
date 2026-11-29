@@ -237,14 +237,15 @@ public final class HeatManager {
             boolean active = s.heat > 0.01 || s.stallUntil > now || s.overclockUntil > now || s.burstUntil > now
                     || s.flashUntil > now;
             HudService hud = Services.find(HudService.class).orElse(null);
-            boolean show = active && drills.holdingOwnDrill(p);
+            String line = active && drills.holdingOwnDrill(p) ? actionBar(s, eff, now) : null;
+            boolean show = line != null;
             if (hud != null) {
-                // The HUD owns the action bar; the gauge is one segment of it.
-                if (show) hud.segment(p, "heat", actionBar(s, eff, now));
+                // The HUD owns the action bar; the drill's status is one segment of it.
+                if (show) hud.segment(p, "heat", line);
                 else if (s.shownLastTick) hud.segment(p, "heat", null);
                 s.shownLastTick = show;
             } else if (show) {
-                p.sendActionBar(Text.mm(actionBar(s, eff, now)));
+                p.sendActionBar(Text.mm(line));
                 s.shownLastTick = true;
             } else if (s.shownLastTick) {
                 p.sendActionBar(Text.mm(""));
@@ -301,8 +302,23 @@ public final class HeatManager {
         }
     }
 
+    /**
+     * The action bar segment, or null for nothing. With the XP bar gauge on (default) the heat meter lives there, so
+     * this shows only what the XP bar can't: the vent prompt and the Overclock and burst timers. With it off it falls
+     * back to the full text meter.
+     */
     private String actionBar(State s, DrillMath.Effective eff, long now) {
         DrillConfig.Heat h = drills.cfg().heat;
+        if (drills.cfg().xpBar) {
+            if (s.stallUntil > now) return null; // overheat title + XP bar countdown
+            double frac = Math.min(1, s.heat / eff.heatCapacity);
+            StringBuilder sb = new StringBuilder();
+            if (frac >= h.perfectMin() && frac <= h.perfectMax() && s.ventReadyAt <= now) sb.append(" <gold><bold>VENT [Q]</bold></gold>");
+            if (s.overclockUntil > now) sb.append(" <#a0f0ff>OVERCLOCK ").append(DrillMath.fmt((s.overclockUntil - now) / 1000.0)).append("s</#a0f0ff>");
+            if (s.burstUntil > now) sb.append(" <aqua>BURST ").append(DrillMath.fmt((s.burstUntil - now) / 1000.0)).append("s</aqua>");
+            if (s.flashUntil > now && s.flash != null) sb.append("  <dark_gray>·</dark_gray> ").append(s.flash);
+            return sb.isEmpty() ? null : sb.substring(1);
+        }
         StringBuilder sb = new StringBuilder();
         if (s.stallUntil > now) {
             sb.append("<red><bold>OVERHEATED</bold> <gray>restart in <white>")
