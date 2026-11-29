@@ -29,6 +29,7 @@ public final class GangsModule implements FeatureModule {
     private GangStore store;
     private GangManager gangs;
     private final List<BukkitTask> tasks = new ArrayList<>();
+    private HideoutManager hideouts;
 
     static GangsConfig config() { return CONFIG; }
 
@@ -43,7 +44,15 @@ public final class GangsModule implements FeatureModule {
         Services.register(GangService.class, gangs);
 
         GangMenu menu = new GangMenu(gangs);
+        hideouts = new HideoutManager(plugin, gangs);
+        hideouts.menu(menu);
+        gangs.hideouts(hideouts);
+        WarManager wars = new WarManager(gangs, gangs.warData());
+        gangs.wars(wars);
         Bukkit.getPluginManager().registerEvents(new GangListener(plugin, gangs), plugin);
+        Bukkit.getPluginManager().registerEvents(new PerkListener(gangs), plugin);
+        Bukkit.getPluginManager().registerEvents(hideouts, plugin);
+        Bukkit.getPluginManager().registerEvents(wars, plugin);
         Bukkit.getPluginManager().registerEvents(menu, plugin);
         TurfManager turf = new TurfManager(gangs);
         Bukkit.getPluginManager().registerEvents(turf, plugin);
@@ -55,6 +64,14 @@ public final class GangsModule implements FeatureModule {
         tasks.add(Bukkit.getScheduler().runTaskTimer(plugin, gangs::tick, 20L * 5, 20L * 60));
         tasks.add(Bukkit.getScheduler().runTaskTimer(plugin, gangs::save, 20L * 30, 20L * 30));
         tasks.add(Bukkit.getScheduler().runTaskTimer(plugin, turf::tick, 40L, 20L));
+        tasks.add(Bukkit.getScheduler().runTaskTimer(plugin, wars::tick, 60L, 20L));
+        tasks.add(Bukkit.getScheduler().runTaskTimer(plugin, hideouts::tick, 80L, 40L));
+        // World + warp after every module has enabled (station registers WarpService before us, but be safe).
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            hideouts.world();
+            hideouts.registerWarp();
+            hideouts.buildMissing();
+        });
 
         // /reload safety: refresh grades of players already online.
         ProfileService profiles = Services.get(ProfileService.class);
@@ -67,6 +84,7 @@ public final class GangsModule implements FeatureModule {
     public void disable() {
         tasks.forEach(BukkitTask::cancel);
         tasks.clear();
+        if (hideouts != null) hideouts.unregisterWarp();
         if (gangs != null) gangs.shutdown();
     }
 

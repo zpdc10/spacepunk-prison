@@ -139,6 +139,15 @@ chapters:
         <em>West</em> Crew Deck: quests, contracts, gangs
         <em>South</em> Shuttle Bay: shuttles, fishing, workshop, Undercroft
       - |
+        <h>AROUND THE HUB</h>
+
+        <em>Projectors</em> on the concourse show the leaderboards. Right-click one for the full list.
+
+        <em>The Rustbucket</em> docks in the Shuttle Bay every few hours with new stock.
+
+        [[/top]] leaderboards
+        [[/merchant]] is it docked?
+      - |
         <h>HANDY</h>
 
         [[/hub]] concourse
@@ -262,7 +271,7 @@ chapters:
       - on: objective:enchant_upgrade
         text: "Buy an enchant level"
         hint: ["<white>Shift + right-click</white> your drill and click an enchant you can afford. Bore Speed starts at 15 Tokens."]
-    done: "Your frame caps each enchant. The <white>Salvaged</white> frame (Grade 10) raises the caps and unlocks the <white>Module Rig</white>."
+    done: "Your frame caps each enchant. Try the free <white>Bent Servo</white> in your inventory: <white>/rig</white> to fit it. The <white>Salvaged</white> frame (Grade 10) raises the caps and grows the rig."
     pages:
       - |
         <h>YOUR DRILL</h>
@@ -293,7 +302,7 @@ chapters:
 
         The frame caps every enchant and sets your Module Rig size. Kept forever.
 
-        <em>Rusted</em> start, no rig
+        <em>Rusted</em> start, 2x1
         <em>Salvaged</em> G10, 175K, 2x2
         <em>Industrial</em> P1, 5 Shards, 3x3
         <em>Military</em> P5, 30 Shards, 4x3
@@ -306,6 +315,14 @@ chapters:
         Click a module in your inventory to hold it, <em>rotate</em>, then click a cell.
 
         Every module has an upside and a downside.
+      - |
+        <h>STARTER MODULES</h>
+
+        New drills come with a <em>Bent Servo</em>. Fit it: [[/rig]]
+
+        Five <em>scrap-grade</em> modules (drill, rod, gun, exo) cost 300 Credits, 32 Slag Dust and one part at the workshop <em>Assembly Bench</em>.
+
+        Build two, fuse them into a Mk II.
       - |
         <h>RIG RULES</h>
 
@@ -870,6 +887,21 @@ chapters:
         Members deposit, officers withdraw.
 
         <bad>Credits in the bank don't survive your prestige.</bad> The bank rules stop parking money through a reset.
+      - |
+        <h>HIDEOUT</h>
+
+        Buy the <em>Crew Hideout</em> upgrade for a private den: a shared stash, a booster rig and a war table.
+
+        [[/gang hideout]] go there
+        [[/gang boost]] crew boosters
+      - |
+        <h>GANG WARS</h>
+
+        With a <em>War Room</em>, declare war on a crew and stake bank Credits. Wars run Wed and Sat 20:00 in the Undercroft.
+
+        Kills, lab captures and labs held score. Winner takes the stakes.
+
+        [[/gang war list]] your wars
 
   undercroft:
     name: "The Undercroft"

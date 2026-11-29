@@ -51,6 +51,34 @@ final class Palette {
     static final BlockData COBWEB = data("minecraft:cobweb");
     static final BlockData BREWER = data("minecraft:brewing_stand");
 
+    // Detail props (v3): projectors, vending machines, the merchant stall, floor grime.
+    static final BlockData END_ROD = data("minecraft:end_rod[facing=up]");
+    static final BlockData BULB = data("minecraft:waxed_copper_bulb[lit=true]", "minecraft:redstone_lamp[lit=true]");
+    static final BlockData BULB_OX = data("minecraft:waxed_oxidized_copper_bulb[lit=true]", "minecraft:redstone_lamp[lit=true]");
+    static final BlockData DEAD_LAMP = data("minecraft:redstone_lamp[lit=false]");
+    static final BlockData CHAIN = data("minecraft:iron_chain[axis=y]", "minecraft:chain[axis=y]");
+    static final BlockData LANTERN_STAND = data("minecraft:lantern[hanging=false]");
+    static final BlockData SOUL_LANTERN = data("minecraft:soul_lantern[hanging=true]");
+    static final BlockData TARP_A = data("minecraft:orange_terracotta");
+    static final BlockData TARP_B = data("minecraft:brown_terracotta");
+    static final BlockData FRINGE = data("minecraft:waxed_weathered_cut_copper_slab[type=top]", "minecraft:smooth_stone_slab[type=top]");
+    static final BlockData RUG_A = data("minecraft:brown_carpet");
+    static final BlockData RUG_B = data("minecraft:orange_carpet");
+    static final BlockData RUG_C = data("minecraft:black_carpet");
+    static final BlockData POT = data("minecraft:decorated_pot[facing=east]", "minecraft:flower_pot");
+    static final BlockData CANDLES = data("minecraft:candle[candles=3,lit=true]", "minecraft:candle");
+    static final BlockData ANVIL = data("minecraft:chipped_anvil[facing=north]", "minecraft:anvil[facing=north]");
+    static final BlockData GRINDSTONE = data("minecraft:grindstone[face=floor,facing=east]");
+    static final BlockData RUST = data("minecraft:waxed_exposed_cut_copper", "minecraft:waxed_weathered_cut_copper");
+    static final BlockData GRIME_A = data("minecraft:cracked_deepslate_tiles", "minecraft:polished_deepslate");
+    static final BlockData GRIME_B = data("minecraft:polished_blackstone");
+    static final BlockData CRATE_SIDE = data("minecraft:barrel[facing=east]");
+    static final BlockData COUNTER_TOP = data("minecraft:waxed_weathered_copper_trapdoor[half=top,open=false,facing=east]",
+            "minecraft:iron_trapdoor[half=top,open=false,facing=east]");
+    static final BlockData HOLO_GLASS = data("minecraft:cyan_stained_glass");
+    static final BlockData COOLANT = data("minecraft:light_blue_stained_glass");
+    static final BlockData PINK_LIGHT = data("minecraft:pink_stained_glass");
+
     static BlockData stairs(String facing) {
         return data("minecraft:polished_blackstone_brick_stairs[facing=" + facing + "]");
     }

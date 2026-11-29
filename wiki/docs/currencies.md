@@ -75,7 +75,8 @@ at P20.
 - **Salvage Sense** Token caches while mining, scaled the same way.
 - Fishing Token Pouch treasure (20 to 50, scaled).
 - Quests, contracts and Contract Track tiers.
-- Daily parkour rolls, with rare Token caches.
+- Daily parkour rolls (normal and expert runs), with rare Token caches.
+- Weekly parkour time-trial prizes and hidden data cores on the courses ([parkour](systems/parkour.md)).
 - Bigger salvage caches and completed relic sets (1,500 to 100,000).
 - Undercroft Smuggled Tech Crates (2,000 to 8,000).
 - Achievements (50 to 15,000), and a **Siphon drone** adds up to +40% to mining, fishing and workshop finds.
@@ -97,7 +98,9 @@ Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.
 - **Prestige:** 10 + 2 × your new prestige level. That is 12 Shards at Prestige 1, 20 at P5, 30 at P10 and 40 at P15.
 - **Story quests:** 1 and 2 Shards from late chapter steps, and 10 for finishing "The Warden's Ledger".
 - **Contract Track milestones:** 2 Shards at 400 points, 3 at 800 and 5 at 1,200 every month.
-- **Rare parkour rolls:** 3 Shards on Hull Breach runs, 5 on Core Foundry runs.
+- **Rare parkour rolls:** 3 Shards on Hull Breach runs, 5 on Core Foundry runs; expert runs 2 (Cryo Vaults), 5 (Hull
+  Breach) and 8 (Core Foundry).
+- **Parkour weekly time trials** (1st place 2 Shards, 2nd 1) and **data core milestones** (1 to 8 Shards).
 - **Achievements:** prestige, mining and playtime achievements pay 2 to 10 Shards.
 
 **What you spend them on**

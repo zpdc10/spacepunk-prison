@@ -29,18 +29,19 @@ Design doc (source of truth for gameplay): https://claude.ai/artifact/AJtY7m7ZK2
 | `mines/` + `mines.yml` | mines | `MineService`, fires `MineBlocksBrokenEvent`, mine refills, `/mine` |
 | `progression/` + `progression.yml` | progression | `ProgressionService`, grades 1-25, prestige, cargo hold, selling, `/rankup` `/prestige` `/sell` |
 | `drill/` + `drill.yml` | drill | The drill item, frames, enchants, modules, heat, drill menu |
+| `mining/` + `mining.yml` | mining | `MiningService`: Mining level 1-50 + perks (kept through prestige), ore collections (tier sell bonus via `OreSellEvent`), random mine events (Ore Surge, Gas Leak, Cave-In, Patrol Drone) in occupied mines, sidebar section `mining`, `/mining` `/miningadmin`. See `docs/MINING.md` |
 | `hud/` + `hud.yml` | hud | `HudService` (shared action bar), sidebar, tab list, per-break feedback, `/hud` |
-| `gangs/` + `gangs.yml` | gangs | `GangService`, crews and ranks, gang bank (prestige lock), crew chat, upgrades, weekly contracts and leaderboard, turf ownership, `/gang` `/gc` |
+| `gangs/` + `gangs.yml` | gangs | `GangService`, crews and ranks, gang bank (prestige lock), crew chat, upgrades, crew boosters, weekly contracts and leaderboard, turf ownership, crew hideouts (world `gang_hideouts`, warp `hideout`, shared stash), scheduled gang wars in the Undercroft, `/gang` `/gc`. See `docs/GANGS.md` |
 | `resourcepack/` (Java) + `/resourcepack/` (pack sources) | resource pack | Pack build + hosting + required-pack prompt on join; all textures/models |
 | `raredrops/` + `raredrops.yml` | rare drops | Tiered finds while mining, relic collections (sell bonus via `OreSellEvent`), salvage caches, blueprint fragments → drill modules, `/salvage` |
 | `auction/` + `auction.yml` | auction house | The Black Market: buy-it-now + escrowed auctions, fees/tax sink, `auctions.json`, `/ah`; blocks prestige while the player leads a bid (`PrestigeAttemptEvent`) |
 | `quests/` + `quests.yml` | quests | `QuestService` + `ObjectiveTypes` (generic objective API), story questline, tutorials, daily/weekly contracts, monthly Contract Track, quest NPCs, sidebar tracker, `/quests` `/contracts` `/questadmin`. See `docs/QUESTS.md` |
-| `parkour/` + `parkour.yml` | parkour | Daily maintenance run per mine (generated next to it), reward rolls, best times/records, `parkour-<mine>` warps, `/parkour` `/parkouradmin` |
+| `parkour/` + `parkour.yml` | parkour | Daily maintenance run + expert run per mine (generated next to it), reward rolls, best times/records, weekly time-trial boards with prizes (`parkour-weekly.json`), hidden data cores, `parkour-<mine>` warps, `/parkour` `/parkouradmin` |
 | `fishing/` + `fishing.yml` | fishing | `FishingService`, fires `FishCaughtEvent` / `SeaCreatureKilledEvent`; the `station_waters` world (hub + one pool per deck), catches, reel-in minigame, soulbound rod (tiers, enchants, lures, bait), sea creatures, collections, weekly leaderboard, `/fish` `/rod` `/waters` `/fishadmin`. See `docs/FISHING.md` |
 | `undercroft/` + `undercroft.yml` | undercroft | `UndercroftService` (PvP zones, drug labs for gangs), the Undercroft world: prestige-gated rings, grace + combat tag, death drops, bounty tags, hot ore, labs + stims, supply drops, checkpoint scan/bribe, `/fence`, `/undercroft`. Warp `undercroft`. See `docs/UNDERCROFT.md` |
 | `guns/` + `guns.yml` | guns | `GunService`, fires `GunHitEvent`; guns, ammo, gun parts, reload/recoil/spread/scopes, `/gunsmith`, `/gun` |
 | `workshop/` + `workshop.yml` | workshop | `WorkshopService`, private hull bays (own void world, plot grid), machines, power/heat/coolant, conveyors, Bay Locker, daily goods market, Assembly Bench, `/ws` `/wsadmin`, warp `workshop`. See `docs/WORKSHOP.md` |
-| `station/` + `station.yml` | station | Hub world + layout, `WarpService` (warps, hub spawn), terminals, `/hub` `/warp` `/warps` `/stationadmin`. See `docs/STATION.md` |
+| `station/` + `station.yml` | station | Hub world + layout, `WarpService` (warps, hub spawn), terminals, leaderboard holograms + `/top`, the traveling merchant + `/merchant`, ambient effects, `/hub` `/warp` `/warps` `/stationadmin`. See `docs/STATION.md` |
 | `cosmetics/` + `cosmetics.yml` | cosmetics | `CosmeticsService`: titles, drill skins, particle trails; owning/equipping (`/cosmetics` wardrobe), the Cosmetics Boutique (`/boutique`), the server chat format (`[title] [gang] name » msg`, AsyncChatEvent renderer at NORMAL). Other modules unlock cosmetics with `grant`, and can `define` their own (prestige milestones). The drill reads `drillSkinModel` for its item model. See `docs/COSMETICS.md` |
 | `drones/` + `drones.yml` | drones | `DroneService`: companion drones (item display following the player), XP from `ObjectiveProgressEvent`, marks (Shard sink), bonuses: sell (`OreSellEvent`), Token top-ups (`drone:siphon`), extra scrap rolls, Scales, Borer zaps (`breakBlocks` cause MODULE), `/drone`. See `docs/DRONES.md` |
 | `achievements/` + `achievements.yml` | achievements | `AchievementService`, fires `AchievementUnlockEvent`; config-driven goals counted from `ObjectiveProgressEvent` or stats, points, point milestones (cosmetics), `/achievements`. See `docs/ACHIEVEMENTS.md` |
@@ -52,7 +53,7 @@ in your PR description. If you need something from another module, add an interf
 
 Modules are discovered by class name in `SpacepunkPrison.MODULE_CLASSES`
 (`dev.spacepunk.prison.<id>.<Name>Module`, implementing `core.FeatureModule` with a no-arg constructor).
-Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, gangs, hud, fishing, raredrops, auction, undercroft, guns, workshop, parkour, drones, achievements, guide. Missing classes are skipped, so each module can
+Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, undercroft, guns, workshop, parkour, drones, achievements, guide. Missing classes are skipped, so each module can
 land independently.
 
 ## Event flow when a player mines
@@ -144,7 +145,7 @@ here in the same PR that needs them, and the pack falls back to a vanilla look u
 | `spacepunk:drill/industrial` | Drill, Industrial frame |
 | `spacepunk:drill/military` | Drill, Military frame |
 | `spacepunk:drill/prototype` | Drill, Prototype frame |
-| `spacepunk:module/<module_id>` | Drill modules: `magnet_coil`, `plasma_cutter`, `scavenger_rig`, `coolant_loop`, `overcharger`, `unknown` (fallback for modules without art yet) |
+| `spacepunk:module/<module_id>` | Every drill, rod, weapon and exo module has art at its id (drill.yml `modules:`, e.g. `magnet_coil`, `bent_servo`, `phase_cloak`), plus `unknown` (fallback for modules without art yet) |
 | `spacepunk:ui/<name>` | Menu icons and filler panes, see the list below |
 | `spacepunk:ui/heat_gauge` | Heat gauge, 9 stages: set `custom_model_data` floats `[heat 0.0-1.0]` |
 | `spacepunk:ui/enchant/<enchant_id>` | Drill bay enchant icons (`bore_speed`, `yield`, `token_siphon`, `shaped_charge`, `jackhammer`, `cutting_laser`, `overclock`, `salvage_sense`, `coolant`, plus `locked`) |

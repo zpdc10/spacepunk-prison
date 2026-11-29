@@ -546,7 +546,49 @@ def exo_modules(g):
         g.generated_model(f"module/{name}")
 
 
+def starter_modules(g):
+    """Scrap-grade starter modules: dented, taped versions on the chip housing (rust pin)."""
+    out = g.SP / "textures" / "item" / "module"
+    P = g.RUST_L
+
+    c = g.module_base(260, P)  # bent servo: crooked shaft on a drum
+    c.rect(5, 7, 8, 10, g.GUN_L); c.set(6, 8, g.RUST)
+    for x, y in ((9, 8), (10, 7), (11, 7)):
+        c.set(x, y, g.STEEL)
+    c.save(out / "bent_servo.png")
+
+    c = g.module_base(261, P)  # scrap sieve: holey dish
+    c.rect(5, 7, 10, 10, g.RUST)
+    for x, y in ((6, 8), (8, 8), (7, 9), (9, 9)):
+        c.set(x, y, g.GUN_D)
+    c.set(7, 7, g.COPPER_L)
+    c.save(out / "scrap_sieve.png")
+
+    c = g.module_base(262, P)  # tin bobber: can on a string
+    c.line(8, 4, 8, 6, g.WHITE, wrap=False)
+    c.rect(6, 7, 9, 10, g.STEEL_L); c.line(6, 8, 9, 8, g.RED, wrap=False)
+    c.save(out / "tin_bobber.png")
+
+    c = g.module_base(263, P)  # taped grip: grip wrapped in grey tape
+    c.rect(6, 5, 8, 11, g.GUN_D)
+    for y in (6, 8, 10):
+        c.line(6, y, 8, y, g.STEEL_L, wrap=False)
+    c.save(out / "taped_grip.png")
+
+    c = g.module_base(264, P)  # padded vest: quilted orange jumpsuit fabric
+    c.rect(5, 5, 10, 10, g.MAGMA_D)
+    for x in range(5, 11):
+        for y in range(5, 11):
+            if (x + y) % 3 == 0:
+                c.set(x, y, g.MAGMA)
+    c.save(out / "padded_vest.png")
+
+    for name in ("bent_servo", "scrap_sieve", "tin_bobber", "taped_grip", "padded_vest"):
+        g.generated_model(f"module/{name}")
+
+
 def scrap(g):
+    starter_modules(g)
     modules(g)
     gear_modules(g)
     exo_modules(g)

@@ -34,6 +34,7 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.station.StationModule",
             "dev.spacepunk.prison.progression.ProgressionModule",
             "dev.spacepunk.prison.drill.DrillModule",
+            "dev.spacepunk.prison.mining.MiningModule",
             "dev.spacepunk.prison.gangs.GangsModule",
             "dev.spacepunk.prison.hud.HudModule",
             "dev.spacepunk.prison.fishing.FishingModule",
@@ -127,6 +128,14 @@ public final class SpacepunkPrison extends JavaPlugin {
     /** Modules call this from enable() to add a command. Registered with Brigadier after all modules load. */
     public void addCommand(String label, String description, Collection<String> aliases, BasicCommand command) {
         commands.add(new PendingCommand(label, description, List.copyOf(aliases), command));
+    }
+
+    /** True if a module registered this command label or alias through {@link #addCommand}. */
+    public boolean hasCommand(String label) {
+        for (PendingCommand c : commands) {
+            if (c.label.equalsIgnoreCase(label) || c.aliases.stream().anyMatch(a -> a.equalsIgnoreCase(label))) return true;
+        }
+        return false;
     }
 
     public List<FeatureModule> modules() { return List.copyOf(modules); }

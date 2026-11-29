@@ -13,7 +13,7 @@ Buy frames in order with the button on the right of the rig. A frame is kept for
 
 | Frame | Unlocks at | Cost | Grid |
 | --- | --- | --- | --- |
-| Scrap Harness | Grade 5 | 60K Credits | 2×2 |
+| Scrap Harness | Grade 2 | 8K Credits | 2×2 |
 | Field Exo | Grade 14 | 6M Credits | 3×2 |
 | Combat Exo | Prestige 1 | 10 Shards | 3×3, 1 core cell |
 | Prototype Exo | Prestige 5 | 50 Shards | 4×3, 1 core cell |
