@@ -1,0 +1,604 @@
+# Combat (PvE): the Derelict Hulls. Infested hull sections full of rogue security bots and vermin, group bosses
+# summoned with Override Chips, Bounty hunts (Slayer-style, per threat family) and the instanced Derelict Run raid.
+# Every number here is tuning; /combatadmin reload re-reads this file (the world layout needs /combatadmin rebuild).
+#
+# Safety: nobody dies here. A hit that would kill you "knocks you out" instead: you wake up at the zone's airlock
+# (or your raid room's entrance, costing a shared raid life). PvP is off everywhere in the hulls.
+#
+# Money model: credits in mob/boss rewards are "grade-1 Credits", paid as
+#   credits x value-growth^(effective grade - 1)
+# where effective grade = your grade clamped to the zone's [grade, max-grade] (prestige zones use fixed-grade).
+# Combat money is server income (reason income:combat), so it counts toward the prestige "earned this run".
+
+world:
+  name: derelict_hulls
+  auto-build: true
+  base-y: 64
+  zone-spacing: 160       # zones sit along +X, this far apart (and boss arenas 120 blocks north of each zone)
+  raid-z: 1200            # raid instance slots start here along +Z
+  raid-slot-spacing: 96
+  raid-slots: 6           # how many Derelict Runs can be going at once
+  dock-name: "<#e05a3a>Salvage Dock"
+
+value-growth: 1.21
+
+# Combat Rating: levels from any kill. XP from level L to L+1 = xp-base x xp-growth^(L-1).
+levels:
+  max: 50
+  xp-base: 60
+  xp-growth: 1.15
+  damage-per-level: 0.02        # +2% damage to hull threats per level above 1
+  resist-per-level: 0.005       # -0.5% damage taken from hull threats per level above 1
+  max-resist: 0.25
+  # Credits (grade-1) paid on reaching each level (x value-growth^(grade-1)).
+  level-reward: 400
+
+# Tokens: any kill may turn up Tokens (scaled by grade/prestige like mining drops).
+tokens:
+  kill-chance: 0.04
+  min: 4
+  max: 7
+
+# Knockouts: what happens instead of dying.
+knockout:
+  slowness-seconds: 6
+  message: "<#ff5a3c>You were knocked out! <gray>A salvage drone dragged you back to the airlock."
+
+# Monster spawning in the open zones.
+spawning:
+  base-mobs: 6            # alive per zone with one player in it
+  per-player: 4
+  max-mobs: 28
+  per-cycle: 3            # spawned per cycle (every 2 seconds)
+  min-player-distance: 10 # never spawn closer than this to a player
+  elite-chance: 0.04      # a spawn becomes an Elite (x3 health, x1.5 damage, x4 rewards, glowing)
+  chip-chance: 0.008      # each kill can drop the zone's Override Chip (elites x10)
+  leash-padding: 2
+
+# Rare drill parts (drill module, special-drills.yml source "boss"). Chance per player, x monster-loot perks.
+drill-parts:
+  zone-boss: 0.35         # per contributor (x their loot share up to x1; top damage x1.5)
+  raid-clear: 0.5         # per player per clear (x1.5 Standard, x1.67 Hardened, x1.83 Nightmare from vault rolls)
+  bounty-target: 0.12     # x tier/3 (Tier I 4%, Tier V 20%)
+
+# Threat families for Bounties. Each family levels separately (Bounty Level 1-9).
+families:
+  security: { name: "Rogue Security", color: "<#6fb7ff>", icon: OBSERVER }
+  vermin:   { name: "Vermin",         color: "<#a8d05a>", icon: SPIDER_EYE }
+  reactor:  { name: "Reactor Spawn",  color: "<#ff8a3a>", icon: MAGMA_CREAM }
+
+# ---------------------------------------------------------------------------------------------------------
+# Monsters. entity: vanilla type. head: block/item worn as the head (robot faces). armor: leather dye colour
+# for chest/legs/boots ("" = none). credits: [min, max] grade-1 Credits. xp: Combat XP. bounty-xp: progress
+# toward an active bounty of its family. drops: { item | ammo | parts | tokens | scrap, chance, amount }.
+# ---------------------------------------------------------------------------------------------------------
+mobs:
+  hull_rat:
+    { name: Hull Rat, family: vermin, entity: SILVERFISH, level: 1, health: 12, damage: 2, speed: 0.32, scale: 1.4,
+      xp: 3, bounty-xp: 1, credits: [8, 16], drops: [ { item: vermin_hide, chance: 0.25 } ] }
+  duct_crawler:
+    { name: Duct Crawler, family: vermin, entity: CAVE_SPIDER, level: 2, health: 18, damage: 2.5, speed: 0.3, scale: 1.2,
+      xp: 4, bounty-xp: 1, credits: [10, 20], drops: [ { item: vermin_hide, chance: 0.3 }, { item: rot_gland, chance: 0.02 } ] }
+  security_drone:
+    { name: Security Drone, family: security, entity: ZOMBIE, level: 3, health: 26, damage: 3, speed: 0.24, scale: 0.9,
+      head: OBSERVER, armor: "#3a3f45", hand: IRON_SHOVEL,
+      xp: 6, bounty-xp: 2, credits: [14, 26], drops: [ { item: scrap_servo, chance: 0.3 }, { ammo: pistol, chance: 0.08, amount: 6 } ] }
+  coolant_ooze:
+    { name: Coolant Ooze, family: reactor, entity: SLIME, size: 2, level: 6, health: 40, damage: 3.5, speed: 0.4, scale: 1.0,
+      xp: 9, bounty-xp: 2, credits: [18, 34], drops: [ { item: volatile_gel, chance: 0.3 } ] }
+  sentry_unit:
+    { name: Sentry Unit, family: security, entity: SKELETON, level: 8, health: 44, damage: 3, speed: 0.22, scale: 1.0,
+      head: DISPENSER, armor: "#4a4f55", hand: BOW,
+      xp: 11, bounty-xp: 3, credits: [22, 40], drops: [ { item: scrap_servo, chance: 0.35 }, { item: optic_lens, chance: 0.05 }, { ammo: rifle, chance: 0.06, amount: 3 } ] }
+  riot_enforcer:
+    { name: Riot Enforcer, family: security, entity: ZOMBIE, level: 11, health: 80, damage: 5, speed: 0.23, scale: 1.25,
+      head: CRAFTER, armor: "#2b2e33", hand: IRON_AXE, offhand: SHIELD, armor-points: 6,
+      xp: 16, bounty-xp: 4, credits: [30, 55], drops: [ { item: scrap_servo, chance: 0.45 }, { item: optic_lens, chance: 0.08 }, { ammo: shell, chance: 0.08, amount: 4 } ] }
+  overloaded_drone:
+    { name: Overloaded Drone, family: reactor, entity: CREEPER, level: 13, health: 50, damage: 9, speed: 0.27, scale: 0.9,
+      xp: 15, bounty-xp: 4, credits: [28, 50], explode: { radius: 4.0, damage: 9 },
+      drops: [ { item: volatile_gel, chance: 0.4 }, { parts: 1, chance: 0.05 } ] }
+  rust_mite:
+    { name: Rust Mite, family: vermin, entity: ENDERMITE, level: 14, health: 30, damage: 4, speed: 0.33, scale: 1.6,
+      xp: 10, bounty-xp: 3, credits: [20, 36], drops: [ { item: vermin_hide, chance: 0.35 }, { item: rot_gland, chance: 0.05 } ] }
+  brood_crawler:
+    { name: Brood Crawler, family: vermin, entity: SPIDER, level: 19, health: 120, damage: 6.5, speed: 0.32, scale: 1.3,
+      xp: 24, bounty-xp: 6, credits: [40, 75], drops: [ { item: rot_gland, chance: 0.2 }, { item: vermin_hide, chance: 0.5 } ] }
+  scrap_golem:
+    { name: Scrap Golem, family: security, entity: IRON_GOLEM, level: 22, health: 260, damage: 10, speed: 0.25, scale: 1.0,
+      xp: 45, bounty-xp: 10, credits: [80, 140], drops: [ { item: scrap_servo, chance: 0.8, amount: 2 }, { item: optic_lens, chance: 0.25 }, { parts: 2, chance: 0.15 } ] }
+  spark_wisp:
+    { name: Spark Wisp, family: reactor, entity: VEX, level: 24, health: 60, damage: 6, speed: 0.6, scale: 1.2,
+      xp: 26, bounty-xp: 6, credits: [45, 80], drops: [ { item: volatile_gel, chance: 0.4 }, { item: null_crystal, chance: 0.04 } ] }
+  archive_warden:
+    { name: Archive Warden, family: security, entity: WITHER_SKELETON, level: 30, health: 340, damage: 12, speed: 0.26, scale: 1.1,
+      head: SCULK_SHRIEKER, armor: "#16181c", hand: NETHERITE_SWORD, armor-points: 10,
+      xp: 70, bounty-xp: 14, credits: [120, 200], drops: [ { item: null_crystal, chance: 0.15 }, { item: optic_lens, chance: 0.35 }, { parts: 3, chance: 0.2 } ] }
+  null_ooze:
+    { name: Null Ooze, family: reactor, entity: MAGMA_CUBE, size: 3, level: 28, health: 220, damage: 9, speed: 0.4, scale: 1.0,
+      xp: 55, bounty-xp: 12, credits: [100, 170], drops: [ { item: null_crystal, chance: 0.12 }, { item: volatile_gel, chance: 0.6, amount: 2 } ] }
+
+# ---------------------------------------------------------------------------------------------------------
+# Infested hull sections. Each has an airlock (safe), the infested hall, and a boss arena reached from the airlock.
+# palette: floor, accent, wall, light, clutter (list).
+# ---------------------------------------------------------------------------------------------------------
+zones:
+  cargo_spine:
+    name: "<#c8a46a>Cargo Spine"
+    description: "Loading bays where the rats got fat and the security drones never stopped patrolling."
+    grade: 1
+    max-grade: 7
+    size: 49
+    height: 9
+    mobs: { hull_rat: 40, duct_crawler: 30, security_drone: 30 }
+    boss: foreman_kr7
+    chip: chip_spine
+    palette: { floor: STRIPPED_SPRUCE_WOOD, accent: YELLOW_TERRACOTTA, wall: OXIDIZED_CUT_COPPER, light: REDSTONE_LAMP, clutter: [BARREL, CHEST, SPRUCE_PLANKS, COMPOSTER] }
+  coolant_works:
+    name: "<#5fd0d8>Coolant Works"
+    description: "Burst pipes, ankle-deep coolant and things that crawled out of it."
+    grade: 6
+    max-grade: 12
+    size: 51
+    height: 10
+    mobs: { coolant_ooze: 35, sentry_unit: 30, security_drone: 20, duct_crawler: 15 }
+    boss: sludge_matriarch
+    chip: chip_coolant
+    palette: { floor: WARPED_PLANKS, accent: PRISMARINE_BRICKS, wall: DARK_PRISMARINE, light: SEA_LANTERN, clutter: [CAULDRON, BARREL, PRISMARINE, LIGHTNING_ROD] }
+  reactor_gallery:
+    name: "<#ff8a3a>Reactor Gallery"
+    description: "The overloaded drones still guard a reactor that melted down years ago."
+    grade: 12
+    max-grade: 18
+    size: 53
+    height: 11
+    mobs: { overloaded_drone: 25, riot_enforcer: 30, sentry_unit: 25, rust_mite: 20 }
+    boss: core_warden_sigma
+    chip: chip_reactor
+    palette: { floor: POLISHED_BLACKSTONE, accent: ORANGE_TERRACOTTA, wall: BLACKSTONE, light: SHROOMLIGHT, clutter: [BLAST_FURNACE, IRON_BLOCK, CHAIN, ANVIL] }
+  hive_decks:
+    name: "<#a8d05a>Hive Decks"
+    description: "Something is breeding in the hydroponics. The crew quarters are webbed shut."
+    grade: 18
+    max-grade: 25
+    size: 55
+    height: 11
+    mobs: { brood_crawler: 35, rust_mite: 30, scrap_golem: 15, riot_enforcer: 20 }
+    boss: brood_mother
+    chip: chip_hive
+    palette: { floor: MOSS_BLOCK, accent: MUD_BRICKS, wall: DEEPSLATE_TILES, light: OCHRE_FROGLIGHT, clutter: [COBWEB, MOSS_CARPET, MUDDY_MANGROVE_ROOTS, HAY_BLOCK] }
+  black_archive:
+    name: "<#b48cff>Black Archive"
+    description: "Sealed records vault. The wardens down here were built to stop prestige-cleared inmates."
+    prestige: 1
+    grade: 1
+    fixed-grade: 25
+    size: 57
+    height: 12
+    mobs: { archive_warden: 30, spark_wisp: 25, null_ooze: 25, scrap_golem: 20 }
+    boss: juggernaut_hauler
+    chip: chip_archive
+    palette: { floor: OBSIDIAN, accent: PURPUR_BLOCK, wall: DEEPSLATE_BRICKS, light: VERDANT_FROGLIGHT, clutter: [LODESTONE, CRYING_OBSIDIAN, BOOKSHELF, CHISELED_BOOKSHELF] }
+
+# ---------------------------------------------------------------------------------------------------------
+# Bosses. Zone bosses are summoned at their arena's Override Console with one Override Chip (or Credits) and
+# anyone in the arena can fight. Health grows per extra fighter. Rewards go to everyone who did at least
+# min-contribution of the damage; loot chances scale with your share (x1 at an even share, up to x2), and the
+# top damage dealer gets one extra loot roll.
+# abilities: slam (shockwave), charge (leap at a fighter), summon (adds), emp (zone pulse: damage + slowness),
+#   laser (telegraphed beam, sidestep it), barrage (projectile volley), shield (immune until its adds die),
+#   web (roots fighters in cobweb-like slowness), heal (regenerates a slice).
+# phases: at health share <= at, the boss gains abilities and/or enrages (speed/damage up).
+# ---------------------------------------------------------------------------------------------------------
+bosses:
+  foreman_kr7:
+    name: "<#c8a46a>Foreman Unit KR-7"
+    entity: ZOMBIE
+    health: 900
+    damage: 6
+    speed: 0.25
+    scale: 2.0
+    head: OBSERVER
+    armor: "#c8a046"
+    hand: IRON_PICKAXE
+    hp-per-player: 0.6
+    time-limit: 300
+    summon-credits: 6000
+    adds: [security_drone, hull_rat]
+    abilities: { slam: 9, summon: 20, charge: 14 }
+    phases:
+      - { at: 0.5, add: { emp: 16 }, message: "KR-7: <red>OVERTIME PROTOCOL ENGAGED." }
+      - { at: 0.2, enrage: 1.3 }
+    xp: 250
+    credits: [900, 1400]
+    tokens: [20, 40]
+    min-contribution: 0.04
+    loot:
+      - { item: foreman_core, chance: 0.4 }
+      - { item: chip_coolant, chance: 0.08 }
+      - { scrap: 2, chance: 0.6 }
+      - { parts: 2, chance: 0.4 }
+      - { schematic: COMMON, chance: 0.12 }
+      - { module: COMMON, chance: 0.06 }
+  sludge_matriarch:
+    name: "<#5fd0d8>The Sludge Matriarch"
+    entity: SLIME
+    size: 6
+    health: 2200
+    damage: 7
+    speed: 0.35
+    scale: 1.0
+    hp-per-player: 0.6
+    time-limit: 330
+    summon-credits: 30000
+    adds: [coolant_ooze]
+    abilities: { summon: 15, slam: 10, barrage: 12 }
+    phases:
+      - { at: 0.6, add: { shield: 30 }, message: "The Matriarch <aqua>splits off a protective brood!" }
+      - { at: 0.25, enrage: 1.35, add: { heal: 40 } }
+    xp: 480
+    credits: [2200, 3400]
+    tokens: [40, 80]
+    min-contribution: 0.04
+    loot:
+      - { item: matriarch_heart, chance: 0.4 }
+      - { item: chip_reactor, chance: 0.06 }
+      - { scrap: 3, chance: 0.6 }
+      - { parts: 3, chance: 0.5 }
+      - { schematic: RARE, chance: 0.08 }
+      - { module: RARE, chance: 0.04 }
+  core_warden_sigma:
+    name: "<#ff8a3a>Core Warden SIGMA"
+    entity: WITHER_SKELETON
+    health: 4800
+    damage: 10
+    speed: 0.27
+    scale: 2.2
+    head: SCULK_SENSOR
+    armor: "#ff6a1a"
+    hand: NETHERITE_AXE
+    hp-per-player: 0.65
+    time-limit: 360
+    summon-credits: 120000
+    adds: [overloaded_drone, riot_enforcer]
+    abilities: { laser: 8, slam: 11, emp: 18 }
+    phases:
+      - { at: 0.66, add: { summon: 18 }, message: "SIGMA: <red>Reactor core venting. Containment drones deployed." }
+      - { at: 0.33, add: { barrage: 9 }, enrage: 1.25 }
+    xp: 900
+    credits: [5000, 8000]
+    tokens: [70, 130]
+    min-contribution: 0.04
+    loot:
+      - { item: sigma_reactor, chance: 0.4 }
+      - { item: chip_hive, chance: 0.06 }
+      - { scrap: 4, chance: 0.6 }
+      - { parts: 5, chance: 0.5 }
+      - { schematic: RARE, chance: 0.15 }
+      - { module: EPIC, chance: 0.03 }
+      - { gun: bolt_rifle, chance: 0.03 }
+  brood_mother:
+    name: "<#a8d05a>The Brood Mother"
+    entity: SPIDER
+    health: 9000
+    damage: 13
+    speed: 0.33
+    scale: 3.0
+    hp-per-player: 0.65
+    time-limit: 390
+    summon-credits: 400000
+    adds: [brood_crawler, rust_mite]
+    abilities: { web: 12, summon: 14, charge: 10 }
+    phases:
+      - { at: 0.5, add: { shield: 26, slam: 9 }, message: "The Brood Mother <green>shrieks and the eggs start hatching!" }
+      - { at: 0.2, enrage: 1.4 }
+    xp: 1600
+    credits: [11000, 17000]
+    tokens: [120, 220]
+    min-contribution: 0.04
+    loot:
+      - { item: brood_egg, chance: 0.4 }
+      - { item: chip_archive, chance: 0.05 }
+      - { scrap: 5, chance: 0.6 }
+      - { parts: 6, chance: 0.5 }
+      - { schematic: EPIC, chance: 0.08 }
+      - { module: EPIC, chance: 0.05 }
+      - { gun: plasma_lance, chance: 0.015 }
+  juggernaut_hauler:
+    name: "<#b48cff>Juggernaut Hauler"
+    entity: RAVAGER
+    health: 18000
+    damage: 16
+    speed: 0.3
+    scale: 1.6
+    hp-per-player: 0.7
+    time-limit: 420
+    summon-credits: 1500000
+    adds: [archive_warden, spark_wisp]
+    abilities: { charge: 8, slam: 10, laser: 12 }
+    phases:
+      - { at: 0.6, add: { summon: 16, emp: 20 }, message: "The Hauler <light_purple>rips open its cargo pods!" }
+      - { at: 0.3, add: { shield: 30 }, enrage: 1.3 }
+    xp: 2800
+    credits: [20000, 32000]
+    tokens: [200, 360]
+    min-contribution: 0.04
+    loot:
+      - { item: hauler_engine, chance: 0.4 }
+      - { scrap: 6, chance: 0.7 }
+      - { parts: 8, chance: 0.6 }
+      - { schematic: EPIC, chance: 0.15 }
+      - { schematic: LEGENDARY, chance: 0.02 }
+      - { module: LEGENDARY, chance: 0.015 }
+
+  # ---- Bounty targets (personal: only the hunter can hurt them) ----
+  bounty_security_1: { name: "<#6fb7ff>Patrol Leader", entity: ZOMBIE, health: 120, damage: 4, speed: 0.26, scale: 1.2, head: OBSERVER, armor: "#6fb7ff", hand: IRON_SWORD, time-limit: 180, adds: [security_drone], abilities: { summon: 18 }, xp: 40 }
+  bounty_security_2: { name: "<#6fb7ff>Lockdown Enforcer", entity: ZOMBIE, health: 420, damage: 6, speed: 0.27, scale: 1.4, head: CRAFTER, armor: "#3d7fd0", hand: IRON_AXE, time-limit: 180, adds: [sentry_unit], abilities: { summon: 16, slam: 10 }, xp: 120 }
+  bounty_security_3: { name: "<#6fb7ff>Warden Mk III", entity: WITHER_SKELETON, health: 1400, damage: 9, speed: 0.27, scale: 1.6, head: SCULK_SENSOR, armor: "#1f4f9a", hand: NETHERITE_SWORD, time-limit: 210, adds: [riot_enforcer], abilities: { laser: 9, summon: 15 }, xp: 380 }
+  bounty_security_4: { name: "<#6fb7ff>Siege Frame OMEGA", entity: IRON_GOLEM, health: 5200, damage: 14, speed: 0.28, scale: 1.5, time-limit: 240, adds: [scrap_golem], abilities: { slam: 8, laser: 10, charge: 12 }, xp: 1200 }
+  bounty_security_5: { name: "<#6fb7ff>Director Override", entity: WITHER_SKELETON, health: 16000, damage: 18, speed: 0.3, scale: 2.0, head: SCULK_SHRIEKER, armor: "#0a1a3a", hand: NETHERITE_SWORD, time-limit: 270, adds: [archive_warden], abilities: { laser: 7, emp: 14, summon: 14 }, phases: [ { at: 0.3, enrage: 1.4 } ], xp: 3500 }
+  bounty_vermin_1: { name: "<#a8d05a>Rat King", entity: SILVERFISH, health: 100, damage: 3.5, speed: 0.34, scale: 3.0, time-limit: 180, adds: [hull_rat], abilities: { summon: 12 }, xp: 40 }
+  bounty_vermin_2: { name: "<#a8d05a>Duct Queen", entity: CAVE_SPIDER, health: 380, damage: 5, speed: 0.33, scale: 2.4, time-limit: 180, adds: [duct_crawler], abilities: { summon: 14, web: 12 }, xp: 120 }
+  bounty_vermin_3: { name: "<#a8d05a>Mite Swarmlord", entity: ENDERMITE, health: 1300, damage: 8, speed: 0.34, scale: 3.5, time-limit: 210, adds: [rust_mite], abilities: { summon: 10, charge: 11 }, xp: 380 }
+  bounty_vermin_4: { name: "<#a8d05a>Webspinner Alpha", entity: SPIDER, health: 4800, damage: 13, speed: 0.34, scale: 2.4, time-limit: 240, adds: [brood_crawler], abilities: { web: 9, summon: 13, charge: 10 }, xp: 1200 }
+  bounty_vermin_5: { name: "<#a8d05a>The Gnawing", entity: SPIDER, health: 15000, damage: 17, speed: 0.35, scale: 3.4, time-limit: 270, adds: [brood_crawler, rust_mite], abilities: { web: 8, summon: 10, slam: 9 }, phases: [ { at: 0.3, enrage: 1.4 } ], xp: 3500 }
+  bounty_reactor_1: { name: "<#ff8a3a>Leaking Ooze", entity: SLIME, size: 3, health: 140, damage: 4, speed: 0.4, scale: 1.0, time-limit: 180, adds: [coolant_ooze], abilities: { summon: 18 }, xp: 40 }
+  bounty_reactor_2: { name: "<#ff8a3a>Meltdown Drone", entity: CREEPER, health: 400, damage: 6, speed: 0.28, scale: 1.6, time-limit: 180, adds: [overloaded_drone], abilities: { emp: 12, summon: 16 }, xp: 120 }
+  bounty_reactor_3: { name: "<#ff8a3a>Plasma Wraith", entity: VEX, health: 1200, damage: 8, speed: 0.6, scale: 2.4, time-limit: 210, adds: [spark_wisp], abilities: { laser: 9, barrage: 11 }, xp: 380 }
+  bounty_reactor_4: { name: "<#ff8a3a>Slag Colossus", entity: MAGMA_CUBE, size: 6, health: 5000, damage: 14, speed: 0.4, scale: 1.0, time-limit: 240, adds: [null_ooze], abilities: { slam: 8, barrage: 10, summon: 15 }, xp: 1200 }
+  bounty_reactor_5: { name: "<#ff8a3a>Reactor Heart", entity: MAGMA_CUBE, size: 8, health: 16000, damage: 18, speed: 0.4, scale: 1.0, time-limit: 270, adds: [null_ooze, spark_wisp], abilities: { laser: 8, emp: 12, heal: 30 }, phases: [ { at: 0.3, enrage: 1.4 } ], xp: 3500 }
+
+  # ---- Raid bosses ----
+  raid_overseer:
+    name: "<#e05a3a>Derelict Overseer"
+    entity: WITHER_SKELETON
+    health: 3000
+    damage: 9
+    speed: 0.27
+    scale: 2.4
+    head: SCULK_SHRIEKER
+    armor: "#7a1a10"
+    hand: NETHERITE_SWORD
+    hp-per-player: 0.7
+    time-limit: 360
+    adds: [riot_enforcer, sentry_unit]
+    abilities: { laser: 9, slam: 11, summon: 18 }
+    phases:
+      - { at: 0.6, add: { emp: 15 }, message: "The Overseer: <red>INTRUDERS. VENTING ATMOSPHERE." }
+      - { at: 0.3, add: { shield: 25 }, enrage: 1.3 }
+    xp: 700
+  raid_overseer_hardened:
+    name: "<#e05a3a>Overseer, Hardened"
+    entity: WITHER_SKELETON
+    health: 10000
+    damage: 14
+    speed: 0.28
+    scale: 2.6
+    head: SCULK_SHRIEKER
+    armor: "#4a0a05"
+    hand: NETHERITE_SWORD
+    hp-per-player: 0.7
+    time-limit: 420
+    adds: [scrap_golem, brood_crawler]
+    abilities: { laser: 8, slam: 10, summon: 15, emp: 16 }
+    phases:
+      - { at: 0.5, add: { shield: 24, barrage: 10 } }
+      - { at: 0.25, enrage: 1.35 }
+    xp: 2000
+  raid_overseer_nightmare:
+    name: "<#ff2a2a>Overseer, Nightmare Protocol"
+    entity: WITHER_SKELETON
+    health: 30000
+    damage: 20
+    speed: 0.3
+    scale: 2.8
+    head: SCULK_SHRIEKER
+    armor: "#1a0000"
+    hand: NETHERITE_SWORD
+    hp-per-player: 0.75
+    time-limit: 480
+    adds: [archive_warden, null_ooze, spark_wisp]
+    abilities: { laser: 6, slam: 9, summon: 13, emp: 13, charge: 11 }
+    phases:
+      - { at: 0.66, add: { barrage: 9 } }
+      - { at: 0.4, add: { shield: 22 } }
+      - { at: 0.2, enrage: 1.5, add: { heal: 35 } }
+    xp: 5000
+
+# ---------------------------------------------------------------------------------------------------------
+# Bounties (Slayer-style). Pay the fee at the Bounty Board, earn bounty-xp by killing that family anywhere in the
+# hulls, then the target spawns next to you; kill it in time. Tier N needs Bounty Level >= level and your grade.
+# Bounty Level thresholds are total bounty experience earned in that family.
+# ---------------------------------------------------------------------------------------------------------
+bounties:
+  level-xp: [0, 20, 60, 150, 400, 1000, 2500, 6000, 15000, 40000]
+  # Per Bounty Level in a family: +damage and -damage taken against that family.
+  damage-per-level: 0.04
+  resist-per-level: 0.02
+  tiers:
+    - { tier: 1, level: 0, grade: 1,  prestige: 0, fee: 1500,   progress: 40,  bounty-xp: 5,    credits: [1200, 1800],    tokens: [10, 20] }
+    - { tier: 2, level: 2, grade: 6,  prestige: 0, fee: 9000,   progress: 120, bounty-xp: 25,   credits: [6000, 9000],    tokens: [30, 50] }
+    - { tier: 3, level: 4, grade: 12, prestige: 0, fee: 45000,  progress: 300, bounty-xp: 100,  credits: [30000, 42000],  tokens: [70, 110] }
+    - { tier: 4, level: 6, grade: 18, prestige: 0, fee: 200000, progress: 700, bounty-xp: 500,  credits: [140000, 190000], tokens: [150, 240] }
+    - { tier: 5, level: 8, grade: 1,  prestige: 1, fee: 900000, progress: 1500, bounty-xp: 1500, credits: [650000, 850000], tokens: [320, 500] }
+  # Extra loot from each family's targets (rolled on a kill; tier >= min-tier).
+  loot:
+    security:
+      - { item: optic_lens, chance: 0.6, amount: 2 }
+      - { item: bounty_badge_security, chance: 0.15, min-tier: 3 }
+      - { parts: 3, chance: 0.4, min-tier: 2 }
+      - { schematic: RARE, chance: 0.05, min-tier: 3 }
+    vermin:
+      - { item: rot_gland, chance: 0.6, amount: 2 }
+      - { item: bounty_badge_vermin, chance: 0.15, min-tier: 3 }
+      - { scrap: 2, chance: 0.5, min-tier: 2 }
+      - { schematic: RARE, chance: 0.05, min-tier: 3 }
+    reactor:
+      - { item: volatile_gel, chance: 0.6, amount: 3 }
+      - { item: bounty_badge_reactor, chance: 0.15, min-tier: 3 }
+      - { item: null_crystal, chance: 0.2, min-tier: 4 }
+      - { schematic: RARE, chance: 0.05, min-tier: 3 }
+
+# ---------------------------------------------------------------------------------------------------------
+# The Derelict Run: an instanced raid for 1-4 players. Three infested rooms (waves), a boss and a loot vault.
+# Everyone pays their own entry. A shared pool of lives: each knockout costs one; at zero the run fails.
+# Rank (S/A/B/C) from time and knockouts adds bonus vault rolls.
+# ---------------------------------------------------------------------------------------------------------
+raid:
+  max-party: 4
+  lives-base: 2
+  lives-per-player: 1
+  countdown: 8
+  room-size: 27           # rooms are square, this wide
+  boss-size: 37
+  hp-per-player: 0.5      # room monster health per extra player
+  count-per-player: 0.5   # room monster count per extra player
+  rank-times: { S: 420, A: 600, B: 840 }   # seconds; slower than B is C
+  rank-rolls: { S: 3, A: 2, B: 1, C: 0 }
+  tiers:
+    standard:
+      name: "<#e0b04a>Standard"
+      grade: 8
+      prestige: 0
+      fee: 15000
+      time-limit: 1200
+      waves: 3
+      wave-size: 6
+      mobs: { security_drone: 30, sentry_unit: 30, coolant_ooze: 20, duct_crawler: 20 }
+      boss: raid_overseer
+      room-credits: [800, 1200]
+      credits: [6000, 9000]
+      tokens: [40, 70]
+      xp: 400
+      vault-rolls: 3
+      vault:
+        - { item: derelict_keycard, chance: 0.15 }
+        - { item: scrap_servo, chance: 1.0, amount: 4 }
+        - { item: optic_lens, chance: 0.4 }
+        - { item: med_patch, chance: 0.6, amount: 3 }
+        - { ammo: random, chance: 0.6, amount: 16 }
+        - { parts: 3, chance: 0.5 }
+        - { scrap: 2, chance: 0.4 }
+        - { schematic: RARE, chance: 0.06 }
+        - { module: RARE, chance: 0.04 }
+        - { gun: scrap_smg, chance: 0.04 }
+    hardened:
+      name: "<#ff7a3a>Hardened"
+      grade: 18
+      prestige: 0
+      fee: 180000
+      time-limit: 1320
+      waves: 3
+      wave-size: 7
+      mobs: { riot_enforcer: 30, overloaded_drone: 20, rust_mite: 20, brood_crawler: 20, scrap_golem: 10 }
+      boss: raid_overseer_hardened
+      room-credits: [6000, 9000]
+      credits: [50000, 75000]
+      tokens: [120, 200]
+      xp: 1200
+      vault-rolls: 4
+      vault:
+        - { item: derelict_keycard, chance: 0.3 }
+        - { item: optic_lens, chance: 0.8, amount: 2 }
+        - { item: rot_gland, chance: 0.6, amount: 2 }
+        - { item: med_patch, chance: 0.6, amount: 4 }
+        - { ammo: random, chance: 0.6, amount: 24 }
+        - { parts: 6, chance: 0.5 }
+        - { scrap: 3, chance: 0.5 }
+        - { schematic: EPIC, chance: 0.05 }
+        - { module: EPIC, chance: 0.03 }
+        - { gun: bolt_rifle, chance: 0.04 }
+    nightmare:
+      name: "<#ff2a2a>Nightmare"
+      grade: 1
+      prestige: 1
+      fee: 1200000
+      time-limit: 1500
+      waves: 4
+      wave-size: 7
+      mobs: { archive_warden: 30, null_ooze: 25, spark_wisp: 25, scrap_golem: 20 }
+      boss: raid_overseer_nightmare
+      room-credits: [40000, 60000]
+      credits: [400000, 600000]
+      tokens: [300, 480]
+      xp: 4000
+      vault-rolls: 5
+      vault:
+        - { item: derelict_keycard, chance: 0.5 }
+        - { item: null_crystal, chance: 0.6, amount: 2 }
+        - { item: archive_shard, chance: 0.12 }
+        - { item: med_patch, chance: 0.6, amount: 6 }
+        - { parts: 10, chance: 0.6 }
+        - { scrap: 4, chance: 0.6 }
+        - { schematic: EPIC, chance: 0.12 }
+        - { schematic: LEGENDARY, chance: 0.02 }
+        - { module: LEGENDARY, chance: 0.02 }
+        - { gun: plasma_lance, chance: 0.05 }
+  # Random modifier rolled for each run (one).
+  modifiers:
+    none:        { name: "<gray>No modifier", weight: 30 }
+    swarm:       { name: "<#ffb43a>Swarm <gray>(+50% monsters, +1 vault roll)", weight: 20, count: 1.5, rolls: 1 }
+    armored:     { name: "<#9aa4b0>Armored <gray>(+50% monster health, +1 vault roll)", weight: 20, health: 1.5, rolls: 1 }
+    overclocked: { name: "<#ff5a3c>Overclocked <gray>(faster, harder-hitting monsters, +1 vault roll)", weight: 15, speed: 1.25, damage: 1.25, rolls: 1 }
+    blackout:    { name: "<#5a5f6a>Blackout <gray>(the lights are out, +2 vault rolls)", weight: 15, blackout: true, rolls: 2 }
+
+# ---------------------------------------------------------------------------------------------------------
+# Items: combat salvage (sell at the Quartermaster or craft with it), Override Chips, consumables.
+# sell = grade-1 Credits each (x value-growth^(grade-1)); 0 = can't be sold.
+# ---------------------------------------------------------------------------------------------------------
+items:
+  use-item-models: true
+  scrap_servo:       { name: "<#b0b8c0>Scrap Servo",       material: IRON_NUGGET,     sell: 12,  lore: "Ripped out of a security drone's knee." }
+  optic_lens:        { name: "<#6fb7ff>Optic Lens",        material: ENDER_EYE,       sell: 90,  lore: "Still tracking. Still judging." }
+  vermin_hide:       { name: "<#a8d05a>Vermin Hide",       material: RABBIT_HIDE,     sell: 10,  lore: "Greasy, tough and smells of the bilge." }
+  rot_gland:         { name: "<#7fbf3a>Rot Gland",         material: FERMENTED_SPIDER_EYE, sell: 80, lore: "Pulsing. Keep it sealed." }
+  volatile_gel:      { name: "<#ff8a3a>Volatile Gel",      material: MAGMA_CREAM,     sell: 14,  lore: "Warm to the touch. Getting warmer." }
+  null_crystal:      { name: "<#b48cff>Null Crystal",      material: AMETHYST_SHARD,  sell: 600, lore: "Light bends wrong around it." }
+  foreman_core:      { name: "<#c8a46a>Foreman's Control Core", material: HEART_OF_THE_SEA, sell: 1200, lore: "KR-7's brain. It still mutters shift quotas." }
+  matriarch_heart:   { name: "<#5fd0d8>Matriarch's Heart", material: SLIME_BALL,      sell: 3000, lore: "Beats once a minute. Freezes your fingers." }
+  sigma_reactor:     { name: "<#ff8a3a>SIGMA Reactor Core", material: NETHER_STAR,    sell: 7000, lore: "A pocket meltdown in a lead jacket." }
+  brood_egg:         { name: "<#a8d05a>Brood Egg",         material: TURTLE_EGG,      sell: 15000, lore: "Something knocks from the inside." }
+  hauler_engine:     { name: "<#b48cff>Hauler Drive Engine", material: CONDUIT,       sell: 35000, lore: "It hauled a whole deck once." }
+  derelict_keycard:  { name: "<#e05a3a>Derelict Keycard",  material: TRIAL_KEY,       sell: 2500, lore: "Opens the hulls' sealed doors. Quartermasters pay well." }
+  archive_shard:     { name: "<#b48cff>Archive Shard",     material: ECHO_SHARD,      sell: 60000, lore: "A sliver of the station's true records." }
+  bounty_badge_security: { name: "<#6fb7ff>Security Bounty Badge", material: GOLD_NUGGET, sell: 4000, lore: "Proof of a rogue unit put down." }
+  bounty_badge_vermin:   { name: "<#a8d05a>Vermin Bounty Badge",   material: GOLD_NUGGET, sell: 4000, lore: "Proof of a nest burned out." }
+  bounty_badge_reactor:  { name: "<#ff8a3a>Reactor Bounty Badge",  material: GOLD_NUGGET, sell: 4000, lore: "Proof of a meltdown contained." }
+  chip_spine:        { name: "<#c8a46a>Override Chip: Cargo Spine",     material: PAPER, sell: 0, lore: "Insert at the Cargo Spine arena console to wake KR-7." }
+  chip_coolant:      { name: "<#5fd0d8>Override Chip: Coolant Works",   material: PAPER, sell: 0, lore: "Insert at the Coolant Works arena console." }
+  chip_reactor:      { name: "<#ff8a3a>Override Chip: Reactor Gallery", material: PAPER, sell: 0, lore: "Insert at the Reactor Gallery arena console." }
+  chip_hive:         { name: "<#a8d05a>Override Chip: Hive Decks",      material: PAPER, sell: 0, lore: "Insert at the Hive Decks arena console." }
+  chip_archive:      { name: "<#b48cff>Override Chip: Black Archive",   material: PAPER, sell: 0, lore: "Insert at the Black Archive arena console." }
+  med_patch:         { name: "<#ff6a6a>Med-Patch",         material: PAPER,           sell: 0,   lore: "Right-click: heal 8 hearts over 4s. Hulls only.", heal: 16, cooldown: 12 }
+
+# Melee weapons: extra damage to hull threats only (on top of the base item). Crafted at the Quartermaster.
+weapons:
+  pipe_wrench:   { name: "<#b0a080>Pipe Wrench",   material: STONE_SWORD,     damage: 3,  lore: "Standard issue for maintenance crews. Also for rats." }
+  shock_baton:   { name: "<#6fb7ff>Shock Baton",   material: IRON_SWORD,      damage: 7,  lore: "Confiscated from a riot unit. Crackles on contact." }
+  arc_cleaver:   { name: "<#ff8a3a>Arc Cleaver",   material: DIAMOND_SWORD,   damage: 14, lore: "A cutting torch welded to a cleaver. Hot end first." }
+  void_edge:     { name: "<#b48cff>Void Edge",     material: NETHERITE_SWORD, damage: 26, lore: "Forged from null crystal. It hums at things that aren't there." }
+
+# Hull Plating: armour pieces that cut damage from hull threats only (not players). Leather dyed per set.
+# Each piece cuts resist; a full set of 4 cuts it once more (Scrap 15%, Riot 25%, Warden 35%, Null 45%).
+plating:
+  scrap:   { name: "<#9aa4b0>Scrap Plating",   color: "#6a6f75", resist: 0.03 }
+  riot:    { name: "<#6fb7ff>Riot Plating",    color: "#24486e", resist: 0.05 }
+  warden:  { name: "<#ff8a3a>Warden Plating",  color: "#7a3a10", resist: 0.07 }
+  voidset: { name: "<#b48cff>Null Plating",    color: "#2a1a40", resist: 0.09 }
+
+# Quartermaster recipes: what you pay (Credits, grade-1 scaled), the salvage it takes and what you need.
+recipes:
+  pipe_wrench:   { result: "weapon:pipe_wrench", credits: 0, items: {}, free-once: true }
+  shock_baton:   { result: "weapon:shock_baton", credits: 8000,   items: { scrap_servo: 40, vermin_hide: 20 }, combat-level: 5 }
+  arc_cleaver:   { result: "weapon:arc_cleaver", credits: 60000,  items: { optic_lens: 12, volatile_gel: 60, foreman_core: 1 }, combat-level: 15 }
+  void_edge:     { result: "weapon:void_edge",   credits: 900000, items: { null_crystal: 24, sigma_reactor: 1, brood_egg: 1 }, combat-level: 30 }
+  scrap_plating: { result: "plating:scrap",  credits: 4000,   items: { scrap_servo: 24, vermin_hide: 24 }, combat-level: 3, each-piece: true }
+  riot_plating:  { result: "plating:riot",   credits: 30000,  items: { scrap_servo: 60, optic_lens: 6, matriarch_heart: 1 }, combat-level: 12, each-piece: true }
+  warden_plating: { result: "plating:warden", credits: 220000, items: { optic_lens: 20, rot_gland: 12, sigma_reactor: 1 }, combat-level: 22, each-piece: true }
+  null_plating:  { result: "plating:voidset",   credits: 1500000, items: { null_crystal: 30, hauler_engine: 1, derelict_keycard: 4 }, combat-level: 35, each-piece: true }
+  med_patch:     { result: "item:med_patch", credits: 600,    items: { vermin_hide: 4, volatile_gel: 2 }, amount: 3 }
+  chip_spine:    { result: "item:chip_spine",    credits: 2000,   items: { scrap_servo: 16 } }
+  chip_coolant:  { result: "item:chip_coolant",  credits: 10000,  items: { volatile_gel: 30, foreman_core: 1 } }
+  chip_reactor:  { result: "item:chip_reactor",  credits: 40000,  items: { optic_lens: 8, matriarch_heart: 1 } }
+  chip_hive:     { result: "item:chip_hive",     credits: 150000, items: { rot_gland: 12, sigma_reactor: 1 } }
+  chip_archive:  { result: "item:chip_archive",  credits: 500000, items: { null_crystal: 10, brood_egg: 1 }, prestige: 1 }

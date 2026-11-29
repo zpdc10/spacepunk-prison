@@ -62,7 +62,21 @@ public final class RareDropsModule implements FeatureModule {
     private RareConfig loadConfig() throws Exception {
         File file = new File(plugin.getDataFolder(), "raredrops.yml");
         if (!file.exists()) plugin.saveResource("raredrops.yml", false);
-        return RareConfig.load(YamlConfiguration.loadConfiguration(file), plugin.getLogger());
+        YamlConfiguration y = YamlConfiguration.loadConfiguration(file);
+        // Scrap sources added by later updates (e.g. combat, boss, raid) show up without wiping the server's edits.
+        var in = plugin.getResource("raredrops.yml");
+        if (in != null) {
+            YamlConfiguration defaults = YamlConfiguration.loadConfiguration(
+                    new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+            var src = defaults.getConfigurationSection("scrap.sources");
+            if (src != null && y.isConfigurationSection("scrap")) {
+                for (String key : src.getKeys(false)) {
+                    var cs = src.getConfigurationSection(key);
+                    if (cs != null && !y.contains("scrap.sources." + key)) y.createSection("scrap.sources." + key, cs.getValues(false));
+                }
+            }
+        }
+        return RareConfig.load(y, plugin.getLogger());
     }
 
     RareDropsManager manager() { return manager; }

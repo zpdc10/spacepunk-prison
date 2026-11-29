@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "spacepunk:item/combat/derelict_keycard"
+  }
+}

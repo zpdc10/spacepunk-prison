@@ -75,6 +75,8 @@ nav:
       - Direct trading: systems/trading.md
       - Commodity Exchange: systems/exchange.md
       - Gangs (crews): systems/gangs.md
+  - Combat:
+      - The Derelict Hulls (monsters, bosses, raids): systems/combat.md
   - High risk:
       - The Undercroft: systems/undercroft.md
       - Guns: systems/guns.md

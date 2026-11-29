@@ -45,6 +45,8 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.guns.GunsModule",
             "dev.spacepunk.prison.workshop.WorkshopModule",
             "dev.spacepunk.prison.parkour.ParkourModule",
+            // After guns, drill and raredrops: hull monsters drop ammo, gun parts, modules and scrap.
+            "dev.spacepunk.prison.combat.CombatModule",
             // After every system its perks touch; reads cosmetics (registered earlier) for milestone titles and skins.
             "dev.spacepunk.prison.prestige.PrestigeModule",
             "dev.spacepunk.prison.drones.DronesModule",
