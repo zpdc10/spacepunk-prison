@@ -1,0 +1,94 @@
+# The Commodity Exchange (/exchange): a player order book for bulk goods. Players post buy orders ("I'll pay 12 each
+# for 500 Copper Ore") and sell offers ("I'll sell 500 at 14"); the exchange matches them best price first, then
+# oldest first, and a trade happens at the waiting order's price. Unlike the Black Market (single item listings) and
+# /trade (a direct swap), everyone's orders for one commodity are pooled.
+#
+# Where goods live: ore in the cargo hold, workshop goods in the Bay Locker, fish and scrap parts in the inventory.
+# Buy orders hold their Credits and sell offers hold their goods until they fill or are cancelled. Bought goods are
+# delivered straight to storage when there's room; the rest waits in /exchange collect.
+# Credits use the reasons exchange:escrow / exchange:refund / exchange:sale, so they never count as server income.
+
+enabled: true
+
+# Sellers pay this share of each sale (a Credits sink). The Station Overseer can change it (Broker Vale halves it).
+tax-percent: 2.0
+
+price-limits:
+  # Highest unit price, as a multiple of the commodity's base value (ore sell price, fish value, workshop good value).
+  # Stops "selling" one slag for a fortune to move Credits between accounts. 0 turns it off.
+  max-multiple-of-value: 25
+  # Absolute cap for anything without a base value (scrap parts).
+  max-price: 1000000000000
+
+# Largest amount in a single order.
+max-quantity: 10000000
+
+orders:
+  # Open orders per player: base + per-prestige, up to max.
+  base: 6
+  per-prestige: 1
+  max: 21
+  # Orders are cancelled (Credits or goods returned) after this many days. 0 = never.
+  expire-days: 7
+
+prestige-lock:
+  # From this grade on players can't buy (same as the Black Market): prestige wipes Credits. 0 turns it off.
+  # Selling stays open. Prestige itself is blocked while a player has open orders or uncollected goods.
+  spend-lock-grade: 21
+
+# Seconds to type "amount price" in chat after clicking a place-order button.
+chat-input-seconds: 30
+# Instant buy / sell buttons (the third sell button is always "sell all").
+quick-amounts: [1, 64, 1000]
+# Fills kept for last price and 24h volume.
+keep-trades: 3000
+
+commodities:
+  # Cargo hold item ids that can be traded (mined ore). Plain slag/stone is left out on purpose.
+  ores:
+    - coal_ore
+    - copper_ore
+    - iron_ore
+    - deepslate_copper_ore
+    - deepslate_iron_ore
+    - raw_copper_block
+    - redstone_ore
+    - deepslate_redstone_ore
+    - raw_iron_block
+    - deepslate_gold_ore
+    - raw_gold_block
+    - packed_ice
+    - blue_ice
+    - lapis_ore
+    - deepslate_lapis_ore
+    - lapis_block
+    - amethyst_block
+    - diamond_ore
+    - deepslate_diamond_ore
+    - nether_quartz_ore
+    - gilded_blackstone
+    - obsidian
+    - quartz_block
+    - emerald_ore
+    - deepslate_emerald_ore
+    - crying_obsidian
+    - emerald_block
+    - nether_gold_ore
+    - ancient_debris
+    - diamond_block
+    - netherite_block
+  fish:
+    # Every fish species in fishing.yml (ordinary catches; trophies stay on the Black Market).
+    enabled: true
+    exclude-rarities: [legendary]
+  goods:
+    # Every workshop good and component. Qualities: 0 = standard, 1 = Refined, 2 = Pristine.
+    enabled: true
+    qualities: [0]
+  parts:
+    # Every scrap part, in these states.
+    enabled: true
+    states: [FRIED, WORKING, PRISTINE]
+
+# Menu icons use the resource pack's spacepunk:ui/* models.
+use-item-models: true
