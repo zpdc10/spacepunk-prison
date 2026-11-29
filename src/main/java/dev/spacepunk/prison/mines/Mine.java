@@ -28,6 +28,9 @@ public final class Mine implements MineService.MineInfo {
     @Override public String id() { return def.id(); }
     @Override public String displayName() { return def.name(); }
     @Override public int requiredGrade() { return def.grade(); }
+    @Override public int requiredPrestige() { return def.prestige(); }
+    @Override public int hazardLevel() { return def.hazard(); }
+    @Override public double heatMultiplier() { return def.heat(); }
 
     @Override public double fillRatio() {
         if (region == null) return 0;

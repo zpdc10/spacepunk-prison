@@ -22,7 +22,7 @@ capacity and the size of your **Module Rig** (the grid modules fit into). Once b
 
 | Frame | Unlocks at | Cost | Module Rig | Base speed | Extra heat capacity |
 | --- | --- | --- | --- | --- | --- |
-| Rusted | Start | Free | none | 0.5× | +0 |
+| Rusted | Start | Free | 2×1 | 0.5× | +0 |
 | Salvaged | Grade 10 | <span class="cur credits">175,000 Credits</span> | 2×2 | 0.65× | +25 |
 | Industrial | Prestige 1 | <span class="cur shards">5 Shards</span> | 3×3 | 0.85× | +60 |
 | Military | Prestige 5 | <span class="cur shards">30 Shards</span> | 4×3, 1 core cell | 1.1× | +110 |
@@ -70,6 +70,10 @@ See [Currencies](../currencies.md#tokens).
 Modules are shaped pieces you fit into your **Module Rig**, a grid that opens from the **Module Rig** button in the
 drill bay or with `/rig`. Each module changes how the drill plays, with an **upside and a downside**, so two players at the same
 level build very different drills.
+
+New players start with a 2×1 rig on the Rusted frame and a free **Bent Servo** module. The five scrap-grade starter
+modules cost a few hundred Credits at the [Assembly Bench](workshop.md#the-assembly-bench), so you can learn fitting,
+families and fusing in your first hour.
 
 **Fitting modules**
 

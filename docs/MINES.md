@@ -32,3 +32,11 @@ mining loop, refills, `/mine`, `/mines`, `/mineadmin` (`/madmin`). Player guide:
 - Ore mixes, deck shell blocks and all numbers live in `mines.yml` (`decks:` and `mines:`). Mine blocks are
   vanilla blocks the resource pack retextures; see the block list at the end of `docs/ARCHITECTURE.md`.
 - Each room's north wall has the doorway to its parkour course (built by the parkour module, not here).
+
+## Black Sites (prestige-only mines)
+
+Mines with `prestige:` > 0 in `mines.yml` (deck `blacksite`, its own layout row). `hasGrade` also checks prestige,
+`bestFor` skips them, `MineInfo` exposes `requiredPrestige()`, `hazardLevel()` (`hazard:` 0-5) and `heatMultiplier()`
+(`heat:`). Hazards are applied by the prestige module (`docs/PRESTIGE.md`). Config v3 migration copies the blacksite
+deck and mines from the jar into an existing `mines.yml`; `layout.auto-place-new` builds unplaced mines on start once
+any auto-layout mine exists.

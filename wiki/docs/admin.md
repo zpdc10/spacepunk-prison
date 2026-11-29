@@ -10,6 +10,7 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 | Mines | `mines.yml` | `/mineadmin` (`/madmin`) `generate [all/ID] / list / info / define / create / setspawn / remove / reset / reload` |
 | Mining level and mine events | `mining.yml` | `/miningadmin event [ore_surge/gas_leak/cave_in/patrol_drone/random] [mine] / stop [mine] / setlevel PLAYER N / addxp PLAYER N / reload` |
 | Progression | `progression.yml` | `/progression reload` and admin tools |
+| Perk tree and milestones | `prestige.yml` | `/perkadmin reload / costs / info <player> / set <player> <perk> <level> / reset <player> / claim <player>` |
 | Drill | `drill.yml` | `/drill admin give/module/frame/level/heat/reset <player> ...`, `/drill admin reload` |
 | Rare drops | `raredrops.yml` | `/salvage give/roll/reset/reload` |
 | Black Market | `auction.yml` | in `/ah` |
@@ -31,7 +32,7 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 ## Fresh server setup
 
 1. Start the server once. The station hub, fishing waters, Undercroft and workshop world build themselves.
-2. `/mineadmin generate all` builds all 25 mines.
+2. `/mineadmin generate all` builds all 25 mines and the 6 Black Sites. On a running server, mines added to `mines.yml` later (like the Black Sites) are built automatically on the next start (`layout.auto-place-new`).
 3. `/parkouradmin generate all` builds a maintenance run, an expert run and their data cores for each mine. Run it
    again after an update that adds parkour features (it keeps records, but wipes that week's time-trial boards).
 4. The quest characters place themselves on the Crew Deck.

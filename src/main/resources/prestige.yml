@@ -1,0 +1,676 @@
+# Prestige module: the Shard perk tree (/perks), prestige milestones every 5 prestiges (/milestones) and the hazards
+# in prestige-only Black Site mines (the mines themselves are in mines.yml). Every number is a tuning knob.
+# Reload with /perkadmin reload. Player guide: wiki/docs/systems/perks.md. Developer note: docs/PRESTIGE.md.
+#
+# Shard income for reference: each prestige pays 10 + 2 x P Shards (progression.yml), about 11,100 over 100 prestiges,
+# plus the milestone bonuses below (3,150) and small amounts from parkour and quests. Buying every perk to max costs
+# about 17,000 (see /perkadmin costs), so players choose a path for most of their prestige career.
+
+# Branches in menu order. icon: vanilla item shown in the menu. slot: where the branch button sits on /perks.
+branches:
+  excavation:
+    name: "<#c8743a>Excavation"
+    icon: IRON_PICKAXE
+    slot: 20
+    blurb: "Mining, selling, Tokens and the Black Sites."
+  deep_waters:
+    name: "<#7fb8d6>Deep Waters"
+    icon: FISHING_ROD
+    slot: 22
+    blurb: "Fishing: bites, rare fish, sea creatures, Scales."
+  fabrication:
+    name: "<#d6a640>Fabrication"
+    icon: PISTON
+    slot: 24
+    blurb: "Your workshop bay: speed, offline work, sales."
+  enforcer:
+    name: "<#e0562e>Enforcer"
+    icon: CROSSBOW
+    slot: 30
+    blurb: "Guns, armor plating and monster hunting."
+
+# One entry per perk. Costs: level L costs round(cost x growth^(L-1)) Shards.
+#   stat       the bonus it raises (api/Perks.java lists every stat and who reads it)
+#   per-level  added to the stat per level (fractions: 0.02 = +2%)
+#   format     how the menu shows the bonus: percent, minus-percent, chance, flat, hearts, hours, rankups
+#   prestige   prestige level needed to buy the first level
+#   requires   other perks (and levels) needed first
+#   slot       position on the branch page (54-slot chest; row 0 is the header, so slots 9-53)
+perks:
+  # ---------------------------------------------------------------- Excavation
+  ore_broker:
+    branch: excavation
+    name: "Ore Broker"
+    icon: GOLD_NUGGET
+    slot: 10
+    description: "Credits from selling ore and goods"
+    stat: mining.sell
+    per-level: 0.02
+    format: percent
+    max-level: 10
+    cost: 6
+    growth: 1.3
+    prestige: 1
+  heat_sinks:
+    branch: excavation
+    name: "Heat Sinks"
+    icon: BLUE_ICE
+    slot: 12
+    description: "drill heat from every source"
+    stat: mining.heat
+    per-level: -0.04
+    format: minus-percent
+    max-level: 5
+    cost: 8
+    growth: 1.5
+    prestige: 1
+  expanded_hold:
+    branch: excavation
+    name: "Expanded Hold"
+    icon: CHEST
+    slot: 14
+    description: "cargo hold capacity"
+    stat: mining.cargo
+    per-level: 0.10
+    format: percent
+    max-level: 5
+    cost: 8
+    growth: 1.5
+    prestige: 1
+  token_sniffer:
+    branch: excavation
+    name: "Token Sniffer"
+    icon: AMETHYST_SHARD
+    slot: 16
+    description: "every Token find (mining, fishing, workshop)"
+    stat: tokens.find
+    per-level: 0.04
+    format: percent
+    max-level: 8
+    cost: 12
+    growth: 1.35
+    prestige: 3
+  deep_seams:
+    branch: excavation
+    name: "Deep Seams"
+    icon: RAW_IRON
+    slot: 19
+    description: "ore from every block you break"
+    stat: mining.yield
+    per-level: 0.015
+    format: percent
+    max-level: 10
+    cost: 15
+    growth: 1.3
+    prestige: 2
+    requires: { ore_broker: 3 }
+  rebreather:
+    branch: excavation
+    name: "Rebreather"
+    icon: TURTLE_HELMET
+    slot: 21
+    description: "Black Site hazard levels ignored"
+    stat: mining.hazard_resist
+    per-level: 1
+    format: flat
+    max-level: 5
+    cost: 20
+    growth: 1.6
+    prestige: 3
+    requires: { heat_sinks: 2 }
+  salvagers_eye:
+    branch: excavation
+    name: "Salvager's Eye"
+    icon: SPYGLASS
+    slot: 23
+    description: "rare drop odds while mining"
+    stat: mining.rare_find
+    per-level: 0.05
+    format: percent
+    max-level: 5
+    cost: 25
+    growth: 1.4
+    prestige: 5
+    requires: { deep_seams: 3 }
+  black_site_clearance:
+    branch: excavation
+    name: "Black Site Clearance"
+    icon: CRYING_OBSIDIAN
+    slot: 29
+    description: "extra ore inside Black Sites"
+    stat: mining.blacksite_yield
+    per-level: 0.06
+    format: percent
+    max-level: 5
+    cost: 40
+    growth: 1.45
+    prestige: 10
+    requires: { rebreather: 1 }
+  head_start:
+    branch: excavation
+    name: "Head Start"
+    icon: CLOCK
+    slot: 31
+    description: "Credits at the start of every run"
+    stat: progression.head_start
+    per-level: 2
+    format: rankups
+    max-level: 5
+    cost: 60
+    growth: 1.5
+    prestige: 15
+    requires: { ore_broker: 6 }
+  motherlode:
+    branch: excavation
+    name: "Motherlode"
+    icon: RAW_GOLD_BLOCK
+    slot: 40
+    description: "per hand-mined block to strike a Motherlode (x10 ore)"
+    stat: mining.motherlode
+    per-level: 0.004
+    format: chance
+    max-level: 5
+    cost: 150
+    growth: 1.5
+    prestige: 25
+    requires: { deep_seams: 8, salvagers_eye: 3 }
+
+  # ---------------------------------------------------------------- Deep Waters
+  lure_tuning:
+    branch: deep_waters
+    name: "Lure Tuning"
+    icon: STRING
+    slot: 10
+    description: "bite speed"
+    stat: fishing.bite-speed
+    per-level: 0.03
+    format: percent
+    max-level: 10
+    cost: 6
+    growth: 1.3
+    prestige: 1
+  fish_broker:
+    branch: deep_waters
+    name: "Fish Broker"
+    icon: COD
+    slot: 12
+    description: "fish value"
+    stat: fishing.value
+    per-level: 0.03
+    format: percent
+    max-level: 10
+    cost: 6
+    growth: 1.3
+    prestige: 1
+  braided_line:
+    branch: deep_waters
+    name: "Braided Line"
+    icon: LEAD
+    slot: 14
+    description: "line strength in the reel-in"
+    stat: fishing.strength
+    per-level: 0.04
+    format: percent
+    max-level: 5
+    cost: 8
+    growth: 1.45
+    prestige: 2
+  steady_hands:
+    branch: deep_waters
+    name: "Steady Hands"
+    icon: COMPASS
+    slot: 16
+    description: "reel-in catch zone"
+    stat: fishing.zone
+    per-level: 0.03
+    format: percent
+    max-level: 5
+    cost: 8
+    growth: 1.45
+    prestige: 2
+  deep_sonar:
+    branch: deep_waters
+    name: "Deep Sonar"
+    icon: NAUTILUS_SHELL
+    slot: 19
+    description: "rare fish odds"
+    stat: fishing.rare-luck
+    per-level: 0.04
+    format: percent
+    max-level: 8
+    cost: 15
+    growth: 1.35
+    prestige: 3
+    requires: { lure_tuning: 3 }
+  salvage_nets:
+    branch: deep_waters
+    name: "Salvage Nets"
+    icon: CHEST_MINECART
+    slot: 21
+    description: "treasure odds"
+    stat: fishing.treasure
+    per-level: 0.05
+    format: percent
+    max-level: 5
+    cost: 18
+    growth: 1.45
+    prestige: 5
+    requires: { fish_broker: 3 }
+  twin_hooks:
+    branch: deep_waters
+    name: "Twin Hooks"
+    icon: TRIPWIRE_HOOK
+    slot: 23
+    description: "double catch chance"
+    stat: fishing.double-catch
+    per-level: 0.02
+    format: percent
+    max-level: 5
+    cost: 25
+    growth: 1.45
+    prestige: 5
+    requires: { lure_tuning: 5 }
+  chum_lines:
+    branch: deep_waters
+    name: "Chum Lines"
+    icon: ROTTEN_FLESH
+    slot: 25
+    description: "sea creature odds"
+    stat: fishing.creature
+    per-level: 0.05
+    format: percent
+    max-level: 5
+    cost: 25
+    growth: 1.45
+    prestige: 8
+    requires: { deep_sonar: 2 }
+  harpoon_rig:
+    branch: deep_waters
+    name: "Harpoon Rig"
+    icon: TRIDENT
+    slot: 33
+    description: "damage to sea creatures"
+    stat: fishing.harpoon
+    per-level: 1
+    format: flat
+    max-level: 5
+    cost: 30
+    growth: 1.5
+    prestige: 10
+    requires: { chum_lines: 2 }
+  scale_collector:
+    branch: deep_waters
+    name: "Scale Collector"
+    icon: PRISMARINE_CRYSTALS
+    slot: 31
+    description: "Scales from gutting fish"
+    stat: fishing.scales
+    per-level: 0.08
+    format: percent
+    max-level: 5
+    cost: 45
+    growth: 1.5
+    prestige: 15
+    requires: { salvage_nets: 3 }
+  abyssal_angler:
+    branch: deep_waters
+    name: "Abyssal Angler"
+    icon: HEART_OF_THE_SEA
+    slot: 40
+    description: "rare fish odds (stacks with Deep Sonar)"
+    stat: fishing.rare-luck
+    per-level: 0.06
+    format: percent
+    max-level: 5
+    cost: 150
+    growth: 1.5
+    prestige: 25
+    requires: { deep_sonar: 8, twin_hooks: 3 }
+
+  # ---------------------------------------------------------------- Fabrication
+  overdrive:
+    branch: fabrication
+    name: "Overdrive"
+    icon: REDSTONE
+    slot: 10
+    description: "bay speed (machines, power and fuel all run faster)"
+    stat: workshop.speed
+    per-level: 0.03
+    format: percent
+    max-level: 10
+    cost: 6
+    growth: 1.3
+    prestige: 1
+  trade_contacts:
+    branch: fabrication
+    name: "Trade Contacts"
+    icon: EMERALD
+    slot: 12
+    description: "Credits for goods sold (market and Trade Chutes)"
+    stat: workshop.value
+    per-level: 0.03
+    format: percent
+    max-level: 10
+    cost: 6
+    growth: 1.3
+    prestige: 1
+  bulk_orders:
+    branch: fabrication
+    name: "Bulk Orders"
+    icon: BARREL
+    slot: 14
+    description: "machine prices"
+    stat: workshop.discount
+    per-level: -0.04
+    format: minus-percent
+    max-level: 5
+    cost: 8
+    growth: 1.45
+    prestige: 2
+  night_shift:
+    branch: fabrication
+    name: "Night Shift"
+    icon: LANTERN
+    slot: 19
+    description: "offline catch-up efficiency (points)"
+    stat: workshop.offline
+    per-level: 0.05
+    format: percent
+    max-level: 5
+    cost: 12
+    growth: 1.45
+    prestige: 3
+    requires: { overdrive: 2 }
+  shop_floor_luck:
+    branch: fabrication
+    name: "Shop Floor Luck"
+    icon: AMETHYST_CLUSTER
+    slot: 21
+    description: "workshop Token finds"
+    stat: workshop.tokens
+    per-level: 0.06
+    format: percent
+    max-level: 5
+    cost: 15
+    growth: 1.45
+    prestige: 5
+    requires: { overdrive: 4 }
+  long_shift:
+    branch: fabrication
+    name: "Long Shift"
+    icon: DAYLIGHT_DETECTOR
+    slot: 28
+    description: "of offline catch-up"
+    stat: workshop.offline_hours
+    per-level: 1
+    format: hours
+    max-level: 4
+    cost: 25
+    growth: 1.6
+    prestige: 8
+    requires: { night_shift: 2 }
+  perfect_batch:
+    branch: fabrication
+    name: "Perfect Batch"
+    icon: CRAFTER
+    slot: 40
+    description: "that a finished craft makes a second batch"
+    stat: workshop.double_craft
+    per-level: 0.02
+    format: chance
+    max-level: 5
+    cost: 150
+    growth: 1.5
+    prestige: 25
+    requires: { overdrive: 10, trade_contacts: 6 }
+
+  # ---------------------------------------------------------------- Enforcer
+  hollow_points:
+    branch: enforcer
+    name: "Hollow Points"
+    icon: ARROW
+    slot: 10
+    description: "gun damage"
+    stat: combat.gun_damage
+    per-level: 0.03
+    format: percent
+    max-level: 10
+    cost: 6
+    growth: 1.3
+    prestige: 1
+  plating:
+    branch: enforcer
+    name: "Ablative Plating"
+    icon: IRON_CHESTPLATE
+    slot: 12
+    description: "damage taken"
+    stat: combat.damage_resist
+    per-level: 0.025
+    format: minus-percent
+    max-level: 8
+    cost: 8
+    growth: 1.35
+    prestige: 1
+  exterminator:
+    branch: enforcer
+    name: "Exterminator"
+    icon: IRON_SWORD
+    slot: 14
+    description: "damage to monsters and sea creatures"
+    stat: combat.pve_damage
+    per-level: 0.04
+    format: percent
+    max-level: 10
+    cost: 6
+    growth: 1.3
+    prestige: 1
+  quick_hands:
+    branch: enforcer
+    name: "Quick Hands"
+    icon: FEATHER
+    slot: 16
+    description: "gun reload time"
+    stat: combat.reload
+    per-level: -0.04
+    format: minus-percent
+    max-level: 5
+    cost: 10
+    growth: 1.45
+    prestige: 2
+  marksman:
+    branch: enforcer
+    name: "Marksman"
+    icon: TARGET
+    slot: 19
+    description: "headshot damage"
+    stat: combat.headshot
+    per-level: 0.05
+    format: percent
+    max-level: 5
+    cost: 15
+    growth: 1.45
+    prestige: 3
+    requires: { hollow_points: 3 }
+  reinforced_frame:
+    branch: enforcer
+    name: "Reinforced Frame"
+    icon: GOLDEN_APPLE
+    slot: 21
+    description: "max health"
+    stat: combat.max_health
+    per-level: 2
+    format: hearts
+    max-level: 4
+    cost: 25
+    growth: 1.6
+    prestige: 5
+    requires: { plating: 3 }
+  scavengers_cut:
+    branch: enforcer
+    name: "Scavenger's Cut"
+    icon: BUNDLE
+    slot: 23
+    description: "monster loot"
+    stat: combat.pve_loot
+    per-level: 0.05
+    format: percent
+    max-level: 5
+    cost: 20
+    growth: 1.45
+    prestige: 5
+    requires: { exterminator: 3 }
+  giant_slayer:
+    branch: enforcer
+    name: "Giant Slayer"
+    icon: WITHER_SKELETON_SKULL
+    slot: 25
+    description: "damage to bosses"
+    stat: combat.boss_damage
+    per-level: 0.05
+    format: percent
+    max-level: 5
+    cost: 30
+    growth: 1.5
+    prestige: 10
+    requires: { exterminator: 5 }
+  adrenal_siphon:
+    branch: enforcer
+    name: "Adrenal Siphon"
+    icon: GHAST_TEAR
+    slot: 40
+    description: "of damage dealt healed back"
+    stat: combat.lifesteal
+    per-level: 0.02
+    format: percent
+    max-level: 5
+    cost: 150
+    growth: 1.5
+    prestige: 25
+    requires: { reinforced_frame: 2, marksman: 3 }
+
+# Caps so stacked bonuses stay sane.
+caps:
+  combat.damage_resist: 0.40
+  combat.lifesteal: 0.15
+  mining.motherlode: 0.05
+  workshop.double_craft: 0.25
+
+# Motherlode: ore multiplier when it hits.
+motherlode-multiplier: 10
+
+# Refund all spent Shards (minus a fee) and clear the tree.
+respec:
+  refund: 0.80          # share of spent Shards returned
+  cooldown-hours: 24
+
+# Milestones: every 5 prestiges. Claimed automatically when you reach the prestige (and on join for anyone past it).
+#   title   a chat/tab title tag unlocked in the cosmetics wardrobe
+#   skin    a drill skin (resource pack key drill_skin/prestige_p<N>) unlocked in the wardrobe
+#   shards  bonus Shards paid once
+#   stats   permanent bonuses (same stat names as the perks)
+milestones:
+  5:
+    title: "<#9c8a6e>[Repeat Offender]"
+    shards: 15
+    stats: { mining.sell: 0.03 }
+  10:
+    title: "<#c8743a>[Hardened]"
+    skin: { name: "<#a0aab8>Hardened Steel", rarity: rare }
+    shards: 30
+    stats: { tokens.find: 0.05 }
+  15:
+    title: "<#b0a080>[Lifer]"
+    shards: 45
+    stats: { mining.cargo: 0.10 }
+  20:
+    title: "<#7fd65a>[Shaft Rat]"
+    skin: { name: "<#7fd65a>Duct Rat", rarity: rare }
+    shards: 60
+    stats: { workshop.speed: 0.05 }
+  25:
+    title: "<#c8743a><bold>[Rust Baron]</bold>"
+    shards: 75
+    stats: { fishing.value: 0.05 }
+  30:
+    title: "<#8fd3ff>[Cryo Ghost]"
+    skin: { name: "<#8fd3ff>Cryo Frost", rarity: epic }
+    shards: 90
+    stats: { mining.yield: 0.03 }
+  35:
+    title: "<#a0a8b0>[Iron Lung]"
+    shards: 105
+    stats: { mining.hazard_resist: 1 }
+  40:
+    title: "<#b07cff>[Breach Runner]"
+    skin: { name: "<#b07cff>Breach Violet", rarity: epic }
+    shards: 120
+    stats: { combat.gun_damage: 0.05, combat.pve_damage: 0.05 }
+  45:
+    title: "<#6a7aff>[Void Diver]"
+    shards: 135
+    stats: { fishing.rare-luck: 0.05 }
+  50:
+    title: "<#ff5a3c><bold>[Warden's Bane]</bold>"
+    skin: { name: "<#ffd75a>Warden's Gold", rarity: legendary }
+    shards: 150
+    stats: { mining.sell: 0.05, workshop.value: 0.05, fishing.value: 0.05 }
+  55:
+    title: "<#e0c070>[Cellblock Legend]"
+    shards: 165
+    stats: { tokens.find: 0.05 }
+  60:
+    title: "<#9cf27a>[Neutron Saint]"
+    skin: { name: "<#9cf27a>Neutron Glow", rarity: legendary }
+    shards: 180
+    stats: { mining.blacksite_yield: 0.10 }
+  65:
+    title: "<#ffd700>[Starbreaker]"
+    shards: 195
+    stats: { combat.damage_resist: 0.05 }
+  70:
+    title: "<#708090>[Dead Orbit]"
+    skin: { name: "<#8a8a96>Dead Orbit", rarity: legendary }
+    shards: 210
+    stats: { workshop.offline: 0.10 }
+  75:
+    title: "<#d4304a><bold>[Singularity]</bold>"
+    shards: 225
+    stats: { mining.yield: 0.05 }
+  80:
+    title: "<#e0e0ff>[Hull Prophet]"
+    skin: { name: "<#fff0c0>Hull Prophet", rarity: mythic }
+    shards: 240
+    stats: { fishing.double-catch: 0.03 }
+  85:
+    title: "<#a040ff>[Eclipse]"
+    shards: 255
+    stats: { combat.max_health: 2 }
+  90:
+    title: "<#ff8040>[The Unparoled]"
+    skin: { name: "<#ff7828>Furnace", rarity: mythic }
+    shards: 270
+    stats: { tokens.find: 0.10 }
+  95:
+    title: "<#fff0a0>[Last Light]"
+    shards: 285
+    stats: { mining.motherlode: 0.005 }
+  100:
+    title: "<gradient:#ff5a3c:#b07cff><bold>[Escapee]</bold></gradient>"
+    skin: { name: "<gradient:#ff5a3c:#b07cff>Escape Velocity", rarity: mythic }
+    shards: 300
+    stats: { mining.sell: 0.10, workshop.value: 0.10, fishing.value: 0.10, tokens.find: 0.10 }
+
+# Black Site hazards by hazard level (mines.yml hazard: 1-5). The Rebreather perk and the P35 milestone lower the
+# level a player feels. Effects are refreshed every few seconds while the player is inside a Black Site room.
+black-sites:
+  check-seconds: 2
+  levels:
+    1: { darkness-every: 60, fatigue: 0, slowness: 0 }
+    2: { darkness-every: 45, fatigue: 1, slowness: 0 }
+    3: { darkness-every: 40, fatigue: 1, slowness: 0 }
+    4: { darkness-every: 30, fatigue: 2, slowness: 0 }
+    5: { darkness-every: 25, fatigue: 2, slowness: 1 }
+  # Seconds each darkness pulse lasts.
+  darkness-seconds: 4
+  # Shown when a player enters a Black Site.
+  enter-message: "<#d4304a>⚠ BLACK SITE</#d4304a> <gray>Hazard level <white>{hazard}</white>{resist}. Ore runs rich here; so does the heat."

@@ -41,7 +41,8 @@ frames:
     cost-currency: TOKENS
     cost: 0
     sockets: 0
-    # Module rig: a grid of cells that modules fit into by shape. No rig on this frame.
+    # Module rig: a grid of cells that modules fit into by shape. A tiny 2x1 rig to learn on.
+    rig: { width: 2, height: 1 }
     # Block break speed multiplier before Bore Speed (1.0 = a plain netherite pickaxe).
     base-speed: 0.5
     # Extra heat capacity on top of heat.base-capacity.
@@ -284,7 +285,9 @@ rig-expansion:
   - { shards: 75, columns: 1, frame: military }
 
 # Schematics every player knows from the start (the Assembly Bench in the workshop builds known schematics).
-starting-schematics: [servo_actuator, ore_sifter, reel_servo, extended_mag, servo_greaves]
+starting-schematics: [bent_servo, scrap_sieve, tin_bobber, taped_grip, padded_vest, servo_actuator, ore_sifter, reel_servo, extended_mag, servo_greaves]
+# Modules every brand-new drill comes with, as items (Mk I).
+starter-modules: [bent_servo]
 
 # Rod Rig and Weapon Rigs: the same module system for fishing rods and guns (/rig rod, /rig gun).
 # rod = one grid per rod tier, in fishing.yml rod.tiers order. gun = one grid per gun id (each gun model has its
@@ -326,7 +329,7 @@ module-drops:
 # Gadget modules (family gadget, one per rig) add an ability: sneak + swap hands (F) fires it.
 exo-rig:
   tiers:
-    - { name: Scrap Harness,  grade: 5,  currency: CREDITS, cost: 60000,   width: 2, height: 2 }
+    - { name: Scrap Harness,  grade: 2,  currency: CREDITS, cost: 8000,    width: 2, height: 2 }
     - { name: Field Exo,      grade: 14, currency: CREDITS, cost: 6000000, width: 3, height: 2 }
     - { name: Combat Exo,     prestige: 1, currency: SHARDS, cost: 10,     width: 3, height: 3, core: [[2, 1]] }
     - { name: Prototype Exo,  prestige: 5, currency: SHARDS, cost: 50,     width: 4, height: 3, core: [[3, 1]] }
@@ -425,6 +428,65 @@ families:
       3: { headshot: 1.1, recoil: 0.85 }
 
 modules:
+  # ---- Scrap grade: weak, 1-cell starter modules. Cheap to build at grade 1, made to learn the rigs with. ----
+  bent_servo:
+    name: Bent Servo
+    rarity: COMMON
+    family: kinetic
+    shape: DOT
+    weight: 60
+    material: PRISMARINE_SHARD
+    lore: "A loader servo that's been dropped down a shaft. Still turns."
+    pros: { break-speed: 1.04 }
+    cons: { hand-heat: 1.1 }
+    core-part: copper_wiring
+  scrap_sieve:
+    name: Scrap Sieve
+    rarity: COMMON
+    family: salvage
+    shape: DOT
+    weight: 60
+    material: PRISMARINE_SHARD
+    lore: "A colander with ambition."
+    pros: { yield: 1.03 }
+    cons: { tokens: 0.95 }
+    core-part: circuit_board
+  tin_bobber:
+    kind: rod
+    name: Tin Bobber
+    rarity: COMMON
+    family: tackle
+    shape: DOT
+    weight: 60
+    material: PRISMARINE_SHARD
+    lore: "A ration can on a string. Fish are curious."
+    pros: { bite-speed: 1.04 }
+    cons: { value: 0.99 }
+    core-part: copper_wiring
+  taped_grip:
+    kind: gun
+    name: Taped Grip
+    rarity: COMMON
+    family: optics
+    shape: DOT
+    weight: 60
+    material: PRISMARINE_SHARD
+    lore: "Duct tape: the station's favourite gun part."
+    pros: { recoil: 0.9 }
+    cons: { fire-rate: 0.98 }
+    core-part: copper_wiring
+  padded_vest:
+    kind: exo
+    name: Padded Vest
+    rarity: COMMON
+    family: plating
+    shape: DOT
+    weight: 60
+    material: PRISMARINE_SHARD
+    lore: "Two jumpsuits and a mattress. Surprisingly good."
+    pros: { armor: 1.08 }
+    cons: { speed: 0.98 }
+    core-part: circuit_board
   # ---- Common ----
   servo_actuator:
     name: Servo Actuator

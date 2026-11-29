@@ -133,15 +133,29 @@ Workshop payouts are server income, like selling ore. A running full chain adds 
 
 Build [drill](drill.md#3-modules-and-the-module-rig), [rod](fishing.md#the-rod-rig), [weapon](guns.md#weapon-rigs) and
 [exo](exo-rig.md) modules from **schematics you know** (decode blueprint fragments in `/salvage`; everyone starts with
-Servo Actuator, Ore Sifter, Reel Servo, Extended Mag and Servo Greaves). Each build takes goods from your **Bay Locker**,
+the five scrap-grade starters below, plus Servo Actuator, Ore Sifter, Reel Servo, Extended Mag and Servo Greaves). Each build takes goods from your **Bay Locker**,
 working or pristine [scrap parts](rare-drops.md#scrap-parts) from your inventory, and Credits.
+
+**Scrap-grade starters.** Five weak, one-cell modules made for your first hour: every player knows their schematics,
+and each costs **300 Credits, 32 Slag Dust** (your first Jaw Crusher makes it) and **one common part**. Build them,
+fit them, fuse two into a Mk II, and you've learned the whole system for a few hundred Credits.
+
+| Module | Rig | Effect | Downside | Scrap part |
+| --- | --- | --- | --- | --- |
+| Bent Servo | Drill | +4% break speed | +10% hand heat | 1 Copper Wiring |
+| Scrap Sieve | Drill | +3% ore per block | -5% Token finds | 1 Circuit Board |
+| Tin Bobber | Rod | +4% bite speed | -1% fish value | 1 Copper Wiring |
+| Taped Grip | Weapon | -10% recoil | -2% fire rate | 1 Copper Wiring |
+| Padded Vest | Exo | +8% armor | -2% speed | 1 Circuit Board |
+
+Every new drill comes with a free Bent Servo.
 
 **Drill modules**
 
 | Module | Grade | Credits | Bay goods | Scrap parts |
 | --- | --- | --- | --- | --- |
-| Servo Actuator | 1 | 8K | 64 Crushed Steel | 2 Servo Motor, 2 Copper Wiring |
-| Ore Sifter | 1 | 8K | 64 Crushed Copper | 2 Circuit Board, 1 Copper Wiring |
+| Servo Actuator | 1 | 2K | 24 Crushed Steel | 1 Servo Motor, 1 Copper Wiring |
+| Ore Sifter | 1 | 2K | 24 Crushed Copper | 1 Circuit Board, 1 Copper Wiring |
 | Cryo Coolant Loop | 4 | 40K | 48 Copper Concentrate | 2 Capacitor, 2 Copper Wiring |
 | Heat Sink Fins | 4 | 40K | 48 Steel Concentrate | 3 Copper Wiring |
 | Magnet Coil | 8 | 250K | 32 Copper Ingot, 16 Steel Ingot | 4 Copper Wiring, 2 Capacitor, 1 Power Cell |
@@ -160,7 +174,7 @@ working or pristine [scrap parts](rare-drops.md#scrap-parts) from your inventory
 
 | Module | Grade | Credits | Bay goods | Scrap parts |
 | --- | --- | --- | --- | --- |
-| Reel Servo | 1 | 8K | 48 Crushed Steel | 2 Servo Motor |
+| Reel Servo | 1 | 2K | 24 Crushed Steel | 1 Servo Motor |
 | Sonar Pinger | 3 | 25K | 64 Crushed Copper | 1 Sonar Array, 2 Copper Wiring |
 | Kevlar Spool | 7 | 200K | 24 Steel Ingot | 4 Copper Wiring, 1 Servo Motor |
 | Salvage Magnet | 8 | 250K | 32 Copper Ingot | 3 Capacitor, 2 Copper Wiring |
@@ -173,7 +187,7 @@ working or pristine [scrap parts](rare-drops.md#scrap-parts) from your inventory
 
 | Module | Grade | Credits | Bay goods | Scrap parts |
 | --- | --- | --- | --- | --- |
-| Extended Mag | 1 | 8K | 48 Crushed Steel | 2 Copper Wiring |
+| Extended Mag | 1 | 2K | 24 Crushed Steel | 2 Copper Wiring |
 | Recoil Damper | 3 | 25K | 32 Steel Concentrate | 2 Servo Motor |
 | Laser Sight | 7 | 200K | 24 Copper Ingot | 3 Circuit Board, 1 Capacitor |
 | Hair Trigger | 8 | 250K | 24 Steel Ingot | 3 Capacitor, 1 Military Relay |
@@ -186,8 +200,8 @@ working or pristine [scrap parts](rare-drops.md#scrap-parts) from your inventory
 
 | Module | Grade | Credits | Bay goods | Scrap parts |
 | --- | --- | --- | --- | --- |
-| Servo Greaves | 5 | 40K | 64 Crushed Steel | 2 Servo Motor |
-| Ceramic Plate | 5 | 40K | 48 Steel Concentrate | 2 Copper Wiring |
+| Servo Greaves | 2 | 4K | 32 Crushed Steel | 1 Servo Motor |
+| Ceramic Plate | 3 | 8K | 48 Crushed Steel | 2 Copper Wiring |
 | Shock Absorbers | 8 | 250K | 24 Steel Ingot | 1 Gyro Stabilizer, 2 Servo Motor |
 | Bio-Monitor | 9 | 400K | 24 Copper Ingot, 8 Graphite Rod | 1 Encrypted Data Core, 2 Circuit Board |
 | Grapple Launcher | 9 | 400K | 32 Steel Ingot | 3 Servo Motor, 1 Power Cell |
@@ -207,8 +221,8 @@ repair has a chance to come out **Pristine** instead. Upgrade the Refurbisher in
 
 | Part tier | Repair cost |
 | --- | --- |
-| Common | 1,000 Credits + 16 Slag Dust |
-| Uncommon | 5,000 Credits + 16 Crushed Copper |
+| Common | 150 Credits + 8 Slag Dust |
+| Uncommon | 1,500 Credits + 12 Crushed Copper |
 | Rare | 30,000 Credits + 12 Copper Concentrate |
 | Epic | 200,000 Credits + 12 Steel Ingot |
 | Legendary | 2,000,000 Credits + 8 Conductive Alloy |

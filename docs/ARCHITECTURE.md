@@ -41,6 +41,7 @@ Design doc (source of truth for gameplay): https://claude.ai/artifact/AJtY7m7ZK2
 | `undercroft/` + `undercroft.yml` | undercroft | `UndercroftService` (PvP zones, drug labs for gangs), the Undercroft world: prestige-gated rings, grace + combat tag, death drops, bounty tags, hot ore, labs + stims, supply drops, checkpoint scan/bribe, `/fence`, `/undercroft`. Warp `undercroft`. See `docs/UNDERCROFT.md` |
 | `guns/` + `guns.yml` | guns | `GunService`, fires `GunHitEvent`; guns, ammo, gun parts, reload/recoil/spread/scopes, `/gunsmith`, `/gun` |
 | `workshop/` + `workshop.yml` | workshop | `WorkshopService`, private hull bays (own void world, plot grid), machines, power/heat/coolant, conveyors, Bay Locker, daily goods market, Assembly Bench, `/ws` `/wsadmin`, warp `workshop`. See `docs/WORKSHOP.md` |
+| `prestige/` + `prestige.yml` | prestige | Shard perk tree (`api/Perks` stat lookups every module reads), milestones every 5 prestiges (titles/skins via `CosmeticsService`, bonus Shards, permanent stats), Head Start, Black Site hazards, `/perks` `/milestones` `/blacksites` `/perkadmin`. See `docs/PRESTIGE.md` |
 | `station/` + `station.yml` | station | Hub world + layout, `WarpService` (warps, hub spawn), terminals, leaderboard holograms + `/top`, the traveling merchant + `/merchant`, ambient effects, `/hub` `/warp` `/warps` `/stationadmin`. See `docs/STATION.md` |
 | `events/` + `events.yml` | events | Station Broadcasts (timed server-wide boosts, boss bar + sidebar section `events`), the Station Fund (Tokens sink that buys a broadcast), the Station Overseer election (term perks), `events.json`, `/events` `/overseer`. Publishes boosts through `api/Boosts` (sources `event`, `overseer`) and applies the ore-yield and sell boosts itself |
 | `exchange/` + `exchange.yml` | exchange | The Commodity Exchange: a pooled order book (buy orders + sell offers, price-time matching, fills at the resting price) for ore (cargo hold), fish and scrap parts (inventory) and workshop goods (Bay Locker); escrow, 2% seller tax, `exchange.json`, `/exchange`. Blocks prestige while a player has open orders or uncollected goods |
@@ -52,7 +53,7 @@ in your PR description. If you need something from another module, add an interf
 
 Modules are discovered by class name in `SpacepunkPrison.MODULE_CLASSES`
 (`dev.spacepunk.prison.<id>.<Name>Module`, implementing `core.FeatureModule` with a no-arg constructor).
-Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, trade, undercroft, guns, workshop, parkour, drones, achievements, events, exchange, guide. Missing classes are skipped, so each module can
+Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, trade, undercroft, guns, workshop, parkour, prestige, drones, achievements, events, exchange, guide. Missing classes are skipped, so each module can
 land independently.
 
 ## Event flow when a player mines
@@ -156,11 +157,12 @@ here in the same PR that needs them, and the pack falls back to a vanilla look u
 | `spacepunk:drill/industrial` | Drill, Industrial frame |
 | `spacepunk:drill/military` | Drill, Military frame |
 | `spacepunk:drill/prototype` | Drill, Prototype frame |
-| `spacepunk:module/<module_id>` | Drill modules: `magnet_coil`, `plasma_cutter`, `scavenger_rig`, `coolant_loop`, `overcharger`, `unknown` (fallback for modules without art yet) |
+| `spacepunk:module/<module_id>` | Every drill, rod, weapon and exo module has art at its id (drill.yml `modules:`, e.g. `magnet_coil`, `bent_servo`, `phase_cloak`), plus `unknown` (fallback for modules without art yet) |
 | `spacepunk:ui/<name>` | Menu icons and filler panes, see the list below |
 | `spacepunk:ui/heat_gauge` | Heat gauge, 9 stages: set `custom_model_data` floats `[heat 0.0-1.0]` |
 | `spacepunk:ui/enchant/<enchant_id>` | Drill bay enchant icons (`bore_speed`, `yield`, `token_siphon`, `shaped_charge`, `jackhammer`, `cutting_laser`, `overclock`, `salvage_sense`, `coolant`, plus `locked`) |
 | `spacepunk:ui/socket_empty`, `ui/socket_locked`, `ui/modules`, `ui/frame_upgrade`, `ui/close` | Drill bay sockets and buttons |
+| `spacepunk:drill_skin/prestige_p10` ... `drill_skin/prestige_p100` | Prestige milestone drill skins (every 10 prestiges; art in `tools/resourcepack/prestige_art.py`) |
 | `spacepunk:currency/token` | Token item/icon |
 | `spacepunk:currency/shard` | Prestige Shard icon |
 | `spacepunk:currency/credit` | Credits (scrip) icon |

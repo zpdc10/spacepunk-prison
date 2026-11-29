@@ -47,6 +47,8 @@ public final class DrillConfig {
     public final Map<Integer, PartCost> fuseParts;
     public final List<ExpansionDef> expansions;
     public final List<String> startingSchematics;
+    /** Module ids every brand-new drill comes with (as items, Mk I). */
+    public final List<String> starterModules;
     /** Rod Rig size per rod tier (fishing.yml rod.tiers order; tiers past the list keep the last one). */
     public final List<RigSize> rodRigs;
     /** Weapon Rig size per gun id ("default" for guns not listed). */
@@ -228,6 +230,7 @@ public final class DrillConfig {
         }
         expansions = List.copyOf(ex);
         startingSchematics = List.copyOf(y.getStringList("starting-schematics"));
+        starterModules = List.copyOf(y.getStringList("starter-modules"));
 
         List<RigSize> rr = new ArrayList<>();
         for (Map<?, ?> m : y.getMapList("gear-rigs.rod")) rr.add(rigSize(m));

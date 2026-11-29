@@ -162,7 +162,11 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         if (bay == null || bay.data.lastTick <= 0 || bay.data.machines.isEmpty()) return;
         WorkshopConfig c = cfg();
         double away = (System.currentTimeMillis() - bay.data.lastTick) / 1000.0;
-        double seconds = Math.min(away, c.offlineHours * 3600) * c.offlineEfficiency;
+        UUID uid = player.getUniqueId();
+        // Night Shift / Long Shift perks raise the catch-up rate and cap; Overdrive speeds the bay as when online.
+        double hours = c.offlineHours + dev.spacepunk.prison.api.Perks.value(uid, dev.spacepunk.prison.api.Perks.WORKSHOP_OFFLINE_HOURS);
+        double efficiency = Math.min(1.0, c.offlineEfficiency + dev.spacepunk.prison.api.Perks.value(uid, dev.spacepunk.prison.api.Perks.WORKSHOP_OFFLINE));
+        double seconds = Math.min(away, hours * 3600) * efficiency * speed(uid);
         if (seconds < 30) return;
         bay.reportCrafted = 0;
         bay.reportSold = 0;
@@ -192,7 +196,7 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         long now = System.currentTimeMillis();
         for (Bay bay : bays.values()) {
             try {
-                sim.tick(bay, 1.0);
+                sim.tick(bay, speed(bay.owner));
             } catch (Exception e) {
                 plugin.getLogger().log(Level.WARNING, "Workshop tick failed for bay " + bay.plot.index, e);
             }
@@ -253,7 +257,8 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         // Scrap parts shaken loose from the machines: rolled on the same once-a-minute clock.
         dev.spacepunk.prison.api.ScrapDrops.roll(owner, dev.spacepunk.prison.api.ScrapService.WORKSHOP, 1);
         if (java.util.concurrent.ThreadLocalRandom.current().nextDouble() >= c.tokenChance) return;
-        long amount = TokenDrops.roll(owner.getUniqueId(), c.tokenMin, c.tokenMax);
+        long amount = Math.max(1, Math.round(TokenDrops.roll(owner.getUniqueId(), c.tokenMin, c.tokenMax)
+                * dev.spacepunk.prison.api.Perks.multiplier(owner.getUniqueId(), dev.spacepunk.prison.api.Perks.WORKSHOP_TOKENS)));
         economy().give(owner.getUniqueId(), Currency.TOKENS, amount, "workshop:token-find");
         owner.playSound(owner.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.9f, 1.4f);
         Text.send(owner, "<aqua>✦ Token find</aqua> <gray>scraped out of your bay's machines: <aqua>+"
@@ -272,7 +277,20 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         bay.reportSold += pay;
     }
 
-    double sellMultiplier(UUID owner) { return progression().map(s -> s.sellMultiplier(owner)).orElse(1.0); }
+    /** Grade/prestige sell bonus times the Trade Contacts perk (Shard perk tree). */
+    double sellMultiplier(UUID owner) {
+        return progression().map(s -> s.sellMultiplier(owner)).orElse(1.0)
+                * dev.spacepunk.prison.api.Perks.multiplier(owner, dev.spacepunk.prison.api.Perks.WORKSHOP_VALUE);
+    }
+
+    /** Overdrive perk: the bay's simulation runs this much faster. */
+    static double speed(UUID owner) {
+        return Math.max(0.1, dev.spacepunk.prison.api.Perks.multiplier(owner, dev.spacepunk.prison.api.Perks.WORKSHOP_SPEED));
+    }
+
+    @Override public double doubleCraftChance(Bay bay) {
+        return Math.min(0.5, dev.spacepunk.prison.api.Perks.value(bay.owner, dev.spacepunk.prison.api.Perks.WORKSHOP_DOUBLE));
+    }
 
     // ---- entering ----
 
@@ -381,7 +399,8 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
     long machinePrice(UUID owner, MachineDef def) {
         BayData d = loaded.get(owner);
         int n = d == null ? 0 : d.bought.getOrDefault(def.id(), 0);
-        return Math.round(def.cost() * Math.pow(cfg().costGrowth, n));
+        return Math.round(def.cost() * Math.pow(cfg().costGrowth, n)
+                * dev.spacepunk.prison.api.Perks.multiplier(owner, dev.spacepunk.prison.api.Perks.WORKSHOP_DISCOUNT));
     }
 
     void buyMachine(Player p, MachineDef def) {

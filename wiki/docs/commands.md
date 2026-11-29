@@ -28,6 +28,9 @@ Every player command on the server. Aliases are in brackets.
 | `/rankup` (`/ru`) | Buy your next grade |
 | `/grades` (`/ranks`) | List grades and costs |
 | `/prestige`, `/prestige confirm` | Prestige at grade 25 |
+| `/perks [branch]` (`/shards`, `/perktree`) | Spend Shards on the perk tree |
+| `/milestones` (`/prestigerewards`) | Prestige milestones every 5 levels |
+| `/blacksites` | Prestige-only Black Site mines |
 | `/sell` (`/sellall`) | Sell your cargo hold |
 | `/cargo` (`/hold`, `/backpack`, `/bp`) | Open your cargo hold |
 | `/autosell` | Install or toggle the Auto-Seller |

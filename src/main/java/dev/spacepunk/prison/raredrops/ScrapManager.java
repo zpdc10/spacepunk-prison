@@ -45,14 +45,15 @@ final class ScrapManager implements ScrapService {
             boolean fishing = FISHING.equals(source) || SEA_CREATURE.equals(source);
             drill = fishing ? ds.gearMultipliers(p.getUniqueId(), "rod").getOrDefault("scrap", 1.0) : ds.scrapMultiplier(p.getUniqueId());
         }
-        double chance = Math.min(1.0, src.chance() * chanceMultiplier * drill
+        boolean early = early(p);
+        double chance = Math.min(1.0, src.chance() * chanceMultiplier * drill * (early ? cfg().scrapEarlyChance : 1.0)
                 * dev.spacepunk.prison.api.Boosts.multiplier(dev.spacepunk.prison.api.Boosts.SCRAP));
         int hits = RareDropsManager.successes(trials, chance, src.maxPerEvent());
         int found = 0;
         for (int i = 0; i < hits; i++) {
             PartDef part = pickPart(source);
             if (part == null) break;
-            String state = pickState();
+            String state = pickState(early);
             Drop drop = cfg().partDrop(part.id(), state);
             if (drop == null) continue;
             boolean fit = rare.give(p, d, drop, 1);
@@ -85,12 +86,21 @@ final class ScrapManager implements ScrapService {
         return pool.getLast();
     }
 
-    private String pickState() {
+    /** New player boost: below scrap.early.below-grade on their first run (prestige 0). */
+    private boolean early(Player p) {
+        int below = cfg().scrapEarlyBelowGrade;
+        if (below <= 0) return false;
+        return Services.find(dev.spacepunk.prison.api.ProgressionService.class)
+                .map(s -> s.prestige(p.getUniqueId()) == 0 && s.grade(p.getUniqueId()) < below).orElse(false);
+    }
+
+    private String pickState(boolean early) {
         RareConfig c = cfg();
-        double total = c.friedWeight + c.workingWeight + c.pristineWeight;
+        double fried = early ? c.scrapEarlyFriedWeight : c.friedWeight;
+        double total = fried + c.workingWeight + c.pristineWeight;
         if (total <= 0) return "WORKING";
         double r = ThreadLocalRandom.current().nextDouble() * total;
-        if ((r -= c.friedWeight) < 0) return "FRIED";
+        if ((r -= fried) < 0) return "FRIED";
         if (r - c.workingWeight < 0) return "WORKING";
         return "PRISTINE";
     }

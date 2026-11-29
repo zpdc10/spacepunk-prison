@@ -67,6 +67,15 @@ public interface MineService {
 
         /** The pit's block mix: material -> weight (not normalised). Empty if unknown. */
         default java.util.Map<org.bukkit.Material, Double> blockMix() { return java.util.Map.of(); }
+
+        /** Minimum prestige needed to enter (0 for normal mines; above 0 for prestige-only Black Site mines). */
+        default int requiredPrestige() { return 0; }
+
+        /** Hazard level 0..5 of a Black Site (0 = none). The prestige module applies the hazards. */
+        default int hazardLevel() { return 0; }
+
+        /** Multiplier on drill heat in this mine (Black Sites run hot; 1.0 = normal). */
+        default double heatMultiplier() { return 1.0; }
     }
 
     enum BreakCause { HAND, ENCHANT, MODULE, ADMIN }

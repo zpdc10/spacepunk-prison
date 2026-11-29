@@ -185,10 +185,14 @@ final class FishingManager implements FishingService {
         BaitDef b = activeBait(d);
         if (b != null) e.add(b.effects());
         for (Map.Entry<String, Double> m : rodModules(id).entrySet()) e.add(m.getKey(), m.getValue() - 1.0);
+        // Deep Waters perks (Shard perk tree): stats named "fishing.<effect>". Value is read in valueEffect().
+        for (String effect : PERK_EFFECTS) e.add(effect, dev.spacepunk.prison.api.Perks.value(id, dev.spacepunk.prison.api.Perks.FISHING_PREFIX + effect));
         // Server-wide boosts (Station Broadcasts, the Station Overseer's perks).
         for (Map.Entry<String, Double> b : dev.spacepunk.prison.api.Boosts.fishingBonuses().entrySet()) e.add(b.getKey(), b.getValue());
         return e;
     }
+
+    private static final String[] PERK_EFFECTS = {"bite-speed", "double-catch", "rare-luck", "treasure", "creature", "zone", "strength", "harpoon"};
 
     /** Rod Rig module multipliers (drill module system): stat -> multiplier. */
     private Map<String, Double> rodModules(UUID id) {
@@ -241,6 +245,7 @@ final class FishingManager implements FishingService {
         }
         Double mod = rodModules(id).get("value");
         if (mod != null) v += mod - 1.0;
+        v += dev.spacepunk.prison.api.Perks.value(id, dev.spacepunk.prison.api.Perks.FISHING_PREFIX + "value");
         return v;
     }
 
@@ -277,6 +282,12 @@ final class FishingManager implements FishingService {
         String best = null;
         for (Area a : cfg.areas.values()) if (a.grade() <= g) best = a.id();
         return best;
+    }
+
+    /** Gutting Scales after the Scale Collector perk (Shard perk tree). */
+    private static long perkScales(Player p, long scales) {
+        if (scales <= 0) return scales;
+        return Math.round(scales * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.FISHING_SCALES));
     }
 
     /** Scales for gutting one unit, or 0 if it cannot be gutted. */
@@ -771,6 +782,7 @@ final class FishingManager implements FishingService {
             ci.remove();
         }
         if (credits > 0) payCredits(p, credits);
+        scales = perkScales(p, scales);
         if (scales > 0) d.scales += scales;
         changed(p);
         return new Sale(credits, units, scales);
@@ -784,9 +796,10 @@ final class FishingManager implements FishingService {
         if (gut) {
             long g = gutValue(it);
             if (g <= 0) return new Sale(0, 0, 0);
-            d.scales += g * n;
+            long got = perkScales(p, g * n);
+            d.scales += got;
             changed(p);
-            return new Sale(0, n, g * n);
+            return new Sale(0, n, got);
         }
         long c = itemValue(p, it) * n;
         payCredits(p, c);

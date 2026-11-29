@@ -64,7 +64,7 @@ final class CargoMenu implements Listener {
         ItemStack filler = icon(Material.GRAY_STAINED_GLASS_PANE, "<dark_gray> ", List.of());
         for (int i = 0; i < inv.getSize(); i++) inv.setItem(i, filler);
 
-        long cap = cargo.capacity(d);
+        long cap = cargo.capacity(player.getUniqueId(), d);
         long value = cargo.estimatedValue(player, d);
         List<String> lore = new ArrayList<>();
         lore.add("<gray>Stored: <white>" + Numbers.shortFormat(d.used) + "</white> / " + Numbers.shortFormat(cap));
@@ -90,7 +90,7 @@ final class CargoMenu implements Listener {
         if (upCost < 0) {
             up.add("<green>Fully upgraded");
         } else {
-            up.add("<gray>Capacity: <white>" + Numbers.shortFormat(cap) + "</white> -> <green>" + Numbers.shortFormat(c.capacity(d.level + 1)));
+            up.add("<gray>Capacity: <white>" + Numbers.shortFormat(cap) + "</white> -> <green>" + Numbers.shortFormat(progression.capacity(player.getUniqueId(), d.level + 1)));
             up.add("<gray>Cost: " + economy.format(Currency.CREDITS, upCost));
             up.add("");
             up.add("<yellow>Click to upgrade");
