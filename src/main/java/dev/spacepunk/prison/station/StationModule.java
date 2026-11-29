@@ -42,6 +42,11 @@ public final class StationModule implements FeatureModule {
     private ShuttleBoard board;
     private final List<Listener> listeners = new ArrayList<>();
     private BukkitTask clock;
+    private final List<BukkitTask> tasks = new ArrayList<>();
+    private Leaderboards leaderboards;
+    private TravelingMerchant merchant;
+    /** Ambient emitters of the built layout (steam, sparks, reactor glow). */
+    private List<HubLayout.Emitter> emitters = List.of();
     /** Console and button positions -> terminal key, filled when the layout is drawn. */
     private final Map<Long, String> terminals = new HashMap<>();
     private boolean building;
@@ -61,6 +66,10 @@ public final class StationModule implements FeatureModule {
 
         board = new ShuttleBoard(warps);
         listeners.add(board);
+        leaderboards = new Leaderboards(this, new File(plugin.getDataFolder(), "station-leaderboards.yml"));
+        listeners.add(leaderboards);
+        merchant = new TravelingMerchant(this);
+        listeners.add(merchant);
         listeners.add(new StationListener(this));
         for (Listener l : listeners) plugin.getServer().getPluginManager().registerEvents(l, plugin);
 
@@ -68,12 +77,20 @@ public final class StationModule implements FeatureModule {
         plugin.addCommand("hub", "Return to the station concourse", List.of("spawn", "station"), commands.hub());
         plugin.addCommand("warp", "Take a shuttle to a destination", List.of(), commands.warp());
         plugin.addCommand("warps", "Open the shuttle board", List.of("shuttle"), commands.warps());
+        plugin.addCommand("top", "Station leaderboards", List.of("leaderboard", "leaderboards", "lb"), commands.top());
+        plugin.addCommand("merchant", "Where the traveling merchant is", List.of("trader", "rustbucket"), commands.merchant());
         plugin.addCommand("stationadmin", "Build the hub and manage warps", List.of("sadmin"), commands.admin());
 
         indexTerminals();
         World w = world(true);
         if (w != null) {
             clock = plugin.getServer().getScheduler().runTaskTimer(plugin, this::holdSky, 20L, 200L);
+            placeRuntime(w, new HubLayout(stationName()).draw());
+            var sched = plugin.getServer().getScheduler();
+            tasks.add(sched.runTaskTimer(plugin, leaderboards::tick, 60L, 600L));
+            tasks.add(sched.runTaskTimer(plugin, leaderboards::save, 6000L, 6000L));
+            tasks.add(sched.runTaskTimer(plugin, merchant::tick, 40L, 100L));
+            tasks.add(sched.runTaskTimer(plugin, this::ambient, 50L, 10L));
             int built = data.getInt("built-version", 0);
             if (config.getBoolean("world.auto-build", true) && built < HubLayout.VERSION) {
                 plugin.getLogger().info("[station] Hub layout v" + HubLayout.VERSION + " not built yet (have v" + built + "); building it now.");
@@ -85,6 +102,13 @@ public final class StationModule implements FeatureModule {
     @Override
     public void disable() {
         if (clock != null) clock.cancel();
+        for (BukkitTask t : tasks) t.cancel();
+        tasks.clear();
+        if (leaderboards != null) {
+            leaderboards.save();
+            leaderboards.removeHolograms(plugin.getServer().getWorld(worldName()));
+        }
+        if (merchant != null) merchant.removeEntities(plugin.getServer().getWorld(worldName()));
         for (Listener l : listeners) HandlerList.unregisterAll(l);
         listeners.clear();
     }
@@ -110,6 +134,9 @@ public final class StationModule implements FeatureModule {
     }
 
     YamlConfiguration config() { return config; }
+    YamlConfiguration data() { return data; }
+    Leaderboards leaderboards() { return leaderboards; }
+    TravelingMerchant merchant() { return merchant; }
     WarpManager warps() { return warps; }
     ShuttleBoard board() { return board; }
     SpacepunkPrison plugin() { return plugin; }
@@ -184,6 +211,8 @@ public final class StationModule implements FeatureModule {
         long start = System.currentTimeMillis();
         HubLayout layout = new HubLayout(stationName()).draw();
         indexTerminals(layout);
+        leaderboards.removeHolograms(w);
+        merchant.removeEntities(w);
         StationBuilder.build(plugin, w, layout, config.getInt("world.blocks-per-tick", 60000), () -> {
             building = false;
             data.set("built-version", HubLayout.VERSION);
@@ -196,9 +225,51 @@ public final class StationModule implements FeatureModule {
             plugin.getLogger().info("[station] Hub v" + HubLayout.VERSION + " built in "
                     + (System.currentTimeMillis() - start) + " ms (" + layout.canvas.volume() + " blocks, "
                     + layout.terminals.size() + " terminals).");
+            placeRuntime(w, layout);
+            leaderboards.tick();
+            merchant.tick();
             if (after != null) after.run();
         });
         return true;
+    }
+
+    /** Hands the layout's runtime spots (boards, merchant, emitters) to the systems that use them. */
+    private void placeRuntime(World w, HubLayout layout) {
+        leaderboards.place(w, layout.boards);
+        merchant.place(w, layout.merchantNpc, layout.merchantStatus);
+        emitters = List.copyOf(layout.emitters);
+    }
+
+    /** Ambient life: steam from vents and tanks, sparks from broken fittings, a glow off the reactor. Only near players. */
+    private void ambient() {
+        if (building || !config.getBoolean("ambient.enabled", true)) return;
+        World w = plugin.getServer().getWorld(worldName());
+        if (w == null || w.getPlayers().isEmpty()) return;
+        java.util.concurrent.ThreadLocalRandom r = java.util.concurrent.ThreadLocalRandom.current();
+        for (HubLayout.Emitter e : emitters) {
+            Location at = new Location(w, e.x(), e.y(), e.z());
+            boolean near = false;
+            for (Player p : w.getPlayers()) if (p.getLocation().distanceSquared(at) < 48 * 48) { near = true; break; }
+            if (!near) continue;
+            switch (e.kind()) {
+                case "steam" -> {
+                    if (r.nextInt(3) == 0) w.spawnParticle(org.bukkit.Particle.CAMPFIRE_COSY_SMOKE, at, 0, 0, 0.06, 0, 1);
+                    if (r.nextInt(4) == 0) w.spawnParticle(org.bukkit.Particle.CLOUD, at, 2, 0.2, 0.1, 0.2, 0.01);
+                }
+                case "sparks" -> {
+                    if (r.nextInt(5) == 0) {
+                        w.spawnParticle(org.bukkit.Particle.ELECTRIC_SPARK, at, 8, 0.2, 0.2, 0.2, 0.3);
+                        w.spawnParticle(org.bukkit.Particle.LAVA, at, 1, 0.1, 0.1, 0.1, 0);
+                        if (r.nextInt(3) == 0) w.playSound(at, org.bukkit.Sound.BLOCK_REDSTONE_TORCH_BURNOUT, 0.25f, 1.8f);
+                    }
+                }
+                case "core" -> {
+                    w.spawnParticle(org.bukkit.Particle.END_ROD, at, 1, 0.4, 0.8, 0.4, 0.01);
+                    if (r.nextInt(2) == 0) w.spawnParticle(org.bukkit.Particle.HAPPY_VILLAGER, at.clone().add(0, -8, 0), 2, 0.9, 5, 0.9, 0);
+                }
+                default -> { }
+            }
+        }
     }
 
     // ------------------------------------------------------------------ terminals
@@ -222,7 +293,8 @@ public final class StationModule implements FeatureModule {
 
     /**
      * Runs a terminal's action from station.yml. An action is one or more steps separated by "|"; the first
-     * usable one runs: "warp:ID" (skipped if no such warp is registered yet), "board:CAT,CAT", "command:LINE", "hub".
+     * usable one runs: "warp:ID" (skipped if no such warp is registered yet), "board:CAT,CAT", "command:LINE" (skipped
+     * while no such command exists), "menu:leaderboards", "menu:merchant", "hub".
      */
     void runTerminal(Player p, String key) {
         String action = config.getString("terminals." + key);
@@ -247,7 +319,19 @@ public final class StationModule implements FeatureModule {
                     return;
                 }
                 case "command" -> {
-                    p.performCommand(arg.startsWith("/") ? arg.substring(1) : arg);
+                    String line = arg.startsWith("/") ? arg.substring(1) : arg;
+                    String label = line.split(" ", 2)[0];
+                    // Skip a command nobody has registered yet (e.g. a terminal waiting for its module)
+                    if (!plugin.hasCommand(label) && plugin.getServer().getCommandMap().getCommand(label) == null) continue;
+                    p.performCommand(line);
+                    return;
+                }
+                case "menu" -> {
+                    switch (arg.toLowerCase(Locale.ROOT)) {
+                        case "leaderboards" -> leaderboards.open(p);
+                        case "merchant" -> merchant.open(p);
+                        default -> { continue; }
+                    }
                     return;
                 }
                 case "hub" -> {
@@ -309,7 +393,7 @@ public final class StationModule implements FeatureModule {
 
     List<String> adminWarpIds() { return List.copyOf(adminWarpIds); }
 
-    private void saveData() {
+    void saveData() {
         try {
             data.save(dataFile);
         } catch (IOException e) {
