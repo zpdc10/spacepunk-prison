@@ -20,7 +20,7 @@ import java.util.logging.Logger;
 public final class UndercroftConfig {
     public record Ring(int number, String id, String name, int xMin, int xMax, int prestige, String hotOre,
                        Material oreBlock, int veins, int veinSize, int cover, Material light,
-                       Map<String, Double> ingredients) {}
+                       Map<String, Double> ingredients, String biome) {}
 
     public record HotOre(String id, String name, String lore, long value) {}
 
@@ -53,6 +53,7 @@ public final class UndercroftConfig {
     // layout
     public final String checkpointName;
     public final int checkpointXMin, checkpointXMax;
+    public final long layoutSeed;
     public final List<Ring> rings = new ArrayList<>();
     // contraband
     public final Material depletedBlock;
@@ -106,6 +107,7 @@ public final class UndercroftConfig {
         killOnLogout = y.getBoolean("combat.kill-on-logout", true);
 
         checkpointName = y.getString("checkpoint.name", "Guard Checkpoint");
+        layoutSeed = y.getLong("world.layout-seed", 0x5C0FF);
         checkpointXMin = y.getInt("checkpoint.x-min", -16);
         checkpointXMax = y.getInt("checkpoint.x-max", 0);
         int prev = checkpointXMax;
@@ -118,11 +120,12 @@ public final class UndercroftConfig {
                     s.getInt("prestige", 0), s.getString("hot-ore", "hot_scrap"),
                     material(s.getString("ore-block"), Material.NETHER_GOLD_ORE, log), s.getInt("veins", 8),
                     s.getInt("vein-size", 5), s.getInt("cover", 20), material(s.getString("light"), Material.OCHRE_FROGLIGHT, log),
-                    doubles(s.getConfigurationSection("ingredients"))));
+                    doubles(s.getConfigurationSection("ingredients")),
+                    s.getString("biome", n == 2 ? "mangrove_swamp" : n == 3 ? "swamp" : "basalt_deltas").toLowerCase(Locale.ROOT)));
             prev = xMax;
         }
         if (rings.isEmpty()) rings.add(new Ring(1, "outer", "Outer Bilge", checkpointXMax, checkpointXMax + 60, 0,
-                "hot_scrap", Material.NETHER_GOLD_ORE, 8, 5, 20, Material.OCHRE_FROGLIGHT, Map.of()));
+                "hot_scrap", Material.NETHER_GOLD_ORE, 8, 5, 20, Material.OCHRE_FROGLIGHT, Map.of(), "mangrove_swamp"));
 
         depletedBlock = material(y.getString("hot-ore.depleted-block"), Material.BLACKSTONE, log);
         regrowSeconds = y.getInt("hot-ore.regrow-seconds", 60);

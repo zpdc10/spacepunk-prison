@@ -82,7 +82,12 @@ public final class DrillItems {
         ItemMeta meta = item.getItemMeta();
         meta.getPersistentDataContainer().set(ownerKey, PersistentDataType.STRING, owner.toString());
         meta.displayName(Text.item(f.coloredName() + " <#d8d0c0>Drill</#d8d0c0>"));
-        if (cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, "drill/" + f.id()));
+        if (cfg.useItemModels) {
+            // An equipped drill skin (cosmetics module) replaces the frame's model; stats and lore stay the frame's.
+            String skin = dev.spacepunk.prison.api.Services.find(dev.spacepunk.prison.api.CosmeticsService.class)
+                    .map(c -> c.drillSkinModel(owner)).orElse(null);
+            meta.setItemModel(new NamespacedKey(NS, skin != null && !skin.isBlank() ? skin : "drill/" + f.id()));
+        }
         meta.setUnbreakable(true);
         meta.setEnchantmentGlintOverride(f.index() >= 3);
         meta.setMaxStackSize(1);

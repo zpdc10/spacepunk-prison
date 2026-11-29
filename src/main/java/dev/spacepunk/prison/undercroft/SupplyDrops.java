@@ -59,7 +59,8 @@ final class SupplyDrops {
             World w = d.block.getWorld();
             Location c = d.block.getLocation().add(0.5, 0.5, 0.5);
             if (!d.landed) {
-                for (int y = 1; y < uc.cfg().ceilingHeight - 1; y += 2) w.spawnParticle(Particle.END_ROD, c.clone().add(0, y, 0), 1, 0.05, 0.2, 0.05, 0);
+                for (int y = 1; y < uc.cfg().ceilingHeight - 1 && d.block.getRelative(0, y, 0).getType().isAir(); y += 2)
+                    w.spawnParticle(Particle.END_ROD, c.clone().add(0, y, 0), 1, 0.05, 0.2, 0.05, 0);
                 if (now >= d.landAt) land(d);
                 continue;
             }
@@ -95,11 +96,12 @@ final class SupplyDrops {
         if (w == null || ring == null) return false;
         ThreadLocalRandom r = ThreadLocalRandom.current();
         int f = uc.cfg().floorY, hw = uc.cfg().halfWidth;
-        for (int tries = 0; tries < 40; tries++) {
+        for (int tries = 0; tries < 200; tries++) { // the sewers are mostly rock: keep looking for a tunnel floor
             int x = r.nextInt(ring.xMin() + 3, Math.max(ring.xMin() + 4, ring.xMax() - 3));
             int z = r.nextInt(-hw + 2, hw - 1);
             Block b = w.getBlockAt(x, f + 1, z);
-            if (!b.getType().isAir() || !b.getRelative(0, 1, 0).getType().isAir() || !w.getBlockAt(x, f, z).getType().isSolid()) continue;
+            if (!b.getType().isAir() || !b.getRelative(0, 1, 0).getType().isAir() || !b.getRelative(0, 2, 0).getType().isAir()
+                    || !w.getBlockAt(x, f, z).getType().isSolid()) continue;
             Drop d = new Drop(b, ringNumber);
             d.landAt = System.currentTimeMillis() + uc.cfg().dropWarning * 1000L;
             drops.add(d);

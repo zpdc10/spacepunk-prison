@@ -9,12 +9,22 @@ import dev.spacepunk.prison.core.FeatureModule;
 import dev.spacepunk.prison.util.Text;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The Undercroft: the lawless lower hull, the station's only PvP zone. Rings gated by prestige, hot ore, drug labs,
@@ -67,8 +77,9 @@ public final class UndercroftModule implements FeatureModule {
                 g.registerContractObjective("pvp_kills", "Undercroft kills");
                 g.registerContractObjective("contraband_smuggled", "Contraband smuggled out");
             });
-            if (!store.generated && manager.cfg().autoGenerate) {
-                plugin.getLogger().info("[undercroft] building the Undercroft layout (first run)...");
+            if ((!store.generated || store.layout < SewerLayout.VERSION) && manager.cfg().autoGenerate) {
+                plugin.getLogger().info("[undercroft] building the Undercroft sewer layout (" + (store.generated
+                        ? "layout v" + store.layout + " -> v" + SewerLayout.VERSION : "first run") + ")...");
                 generate();
             } else {
                 manager.world.regrowAll(store);
@@ -102,7 +113,47 @@ public final class UndercroftModule implements FeatureModule {
     private UndercroftConfig loadConfig() {
         File f = new File(plugin.getDataFolder(), "undercroft.yml");
         if (!f.exists()) plugin.saveResource("undercroft.yml", false);
+        else migrateLayout(f);
         return UndercroftConfig.load(f, plugin.getLogger());
+    }
+
+    /**
+     * Older undercroft.yml files describe the old three-room layout (narrow ring bands, old lab spots). Moves the
+     * ring bands, lab positions and biomes to the sewer defaults, keeping every other setting.
+     */
+    private void migrateLayout(File f) {
+        YamlConfiguration y = YamlConfiguration.loadConfiguration(f);
+        if (y.getInt("layout-version", 1) >= SewerLayout.VERSION) return;
+        InputStream in = plugin.getResource("undercroft.yml");
+        if (in == null) return;
+        YamlConfiguration def = YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
+        Map<String, Map<?, ?>> defRings = new HashMap<>();
+        for (Map<?, ?> m : def.getMapList("rings")) defRings.put(String.valueOf(m.get("id")), m);
+        List<Map<String, Object>> rings = new ArrayList<>();
+        for (Map<?, ?> m : y.getMapList("rings")) {
+            Map<String, Object> copy = new LinkedHashMap<>();
+            for (Map.Entry<?, ?> e : m.entrySet()) copy.put(String.valueOf(e.getKey()), e.getValue());
+            Map<?, ?> d = defRings.get(String.valueOf(m.get("id")));
+            if (d != null) {
+                copy.put("x-max", d.get("x-max"));
+                if (d.get("biome") != null) copy.putIfAbsent("biome", d.get("biome"));
+            }
+            rings.add(copy);
+        }
+        y.set("rings", rings);
+        ConfigurationSection sites = def.getConfigurationSection("labs.sites");
+        if (sites != null) for (String id : sites.getKeys(false)) {
+            if (!y.contains("labs.sites." + id)) continue;
+            y.set("labs.sites." + id + ".x", sites.getInt(id + ".x"));
+            y.set("labs.sites." + id + ".z", sites.getInt(id + ".z"));
+        }
+        y.set("layout-version", SewerLayout.VERSION);
+        try {
+            y.save(f);
+            plugin.getLogger().info("[undercroft] undercroft.yml moved to the sewer layout (ring bands and lab spots).");
+        } catch (IOException e) {
+            plugin.getLogger().warning("[undercroft] could not update undercroft.yml: " + e.getMessage());
+        }
     }
 
     void reload() {
@@ -112,6 +163,8 @@ public final class UndercroftModule implements FeatureModule {
     }
 
     void generate() {
+        if (drops != null) drops.clearAll();
+        if (labs != null) labs.cancelAll();
         manager.world.generate(manager.store);
         listener.reindexVeins();
     }

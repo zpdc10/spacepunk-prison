@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/** undercroft-data.yml: whether the layout was built, where the hot ore veins are, and who controls each lab. */
+/** undercroft-data.yml: whether (and which version of) the layout was built, where the hot ore veins are, and who controls each lab. */
 final class UndercroftStore {
     record Vein(int x, int y, int z, int ring) {}
     record Controller(String id, String name) {}
@@ -20,6 +20,8 @@ final class UndercroftStore {
     private final File file;
     private final Logger log;
     boolean generated;
+    /** Layout version the world was last built with (0 = before versioning). */
+    int layout;
     final List<Vein> veins = new ArrayList<>();
     final Map<String, Controller> controllers = new LinkedHashMap<>();
 
@@ -32,6 +34,7 @@ final class UndercroftStore {
     void load() {
         YamlConfiguration y = YamlConfiguration.loadConfiguration(file);
         generated = y.getBoolean("generated", false);
+        layout = y.getInt("layout-version", 0);
         veins.clear();
         for (String s : y.getStringList("veins")) {
             String[] p = s.split(",");
@@ -53,6 +56,7 @@ final class UndercroftStore {
     void save() {
         YamlConfiguration y = new YamlConfiguration();
         y.set("generated", generated);
+        y.set("layout-version", layout);
         y.set("veins", veins.stream().map(v -> v.x() + "," + v.y() + "," + v.z() + "," + v.ring()).toList());
         for (Map.Entry<String, Controller> e : controllers.entrySet()) {
             y.set("labs." + e.getKey() + ".controller", e.getValue().id());
