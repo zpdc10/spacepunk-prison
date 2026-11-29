@@ -192,3 +192,7 @@ parts, schematics, drill modules and guns. Nightmare vaults can hold Archive Sha
 
 - Kills, boss kills, bounties and raid clears count for quests and contracts, and for gang contracts.
 - Prestige perks in the Combat branch (monster damage, boss damage, monster loot) apply here.
+
+## Skill
+
+**Skills:** Combat Rating is the Combat skill in `/skills`, with 10 perks (shorter knockouts, more loot, more Bounty XP, more monster and boss damage). See [Skills](skills.md).

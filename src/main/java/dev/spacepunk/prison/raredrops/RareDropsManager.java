@@ -148,9 +148,16 @@ final class RareDropsManager {
 
     /** Gives the drop, records it and plays the tier's announcement. */
     void award(Player p, RareData d, Drop drop, boolean announce) {
-        boolean fit = give(p, d, drop, 1);
+        // Relic Hunter (Salvage perks): a relic sometimes comes as two.
+        int n = 1;
+        if (drop.type() == Type.RELIC) {
+            double twice = dev.spacepunk.prison.api.Perks.value(p.getUniqueId(), dev.spacepunk.prison.api.Perks.SALVAGE_RELIC);
+            if (twice > 0 && ThreadLocalRandom.current().nextDouble() < twice) n = 2;
+        }
+        boolean fit = give(p, d, drop, n);
+        if (n > 1) Text.send(p, "<#7fd6a0>Relic Hunter:</#7fd6a0> <gray>you found a second one.");
         d.totalFinds++;
-        d.found.merge(drop.id(), 1L, Long::sum);
+        d.found.merge(drop.id(), (long) n, Long::sum);
         save(p.getUniqueId());
         if (announce) announce(p, drop, fit);
         Objectives.report(p, ObjectiveTypes.RARE_DROP, 1, drop.id(), "rarity:" + drop.tier().id());
@@ -276,18 +283,21 @@ final class RareDropsManager {
         if (drop == null || drop.type() != Type.CACHE || d == null) return 0;
         int n = all ? stack.getAmount() : 1;
         stack.setAmount(stack.getAmount() - n);
+        // Cache Cracker / Safecracker (Salvage perks) put more in every cache.
         double scale = cacheScale(p.getUniqueId());
+        double skill = dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.SALVAGE_CACHE);
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         long credits = 0, tokens = 0;
         for (int i = 0; i < n; i++) {
-            if (drop.creditsMax() > 0) credits += Math.round(rng.nextLong(drop.creditsMin(), drop.creditsMax() + 1) * scale);
-            if (drop.tokensMax() > 0) tokens += rng.nextLong(drop.tokensMin(), drop.tokensMax() + 1);
+            if (drop.creditsMax() > 0) credits += Math.round(rng.nextLong(drop.creditsMin(), drop.creditsMax() + 1) * scale * skill);
+            if (drop.tokensMax() > 0) tokens += Math.round(rng.nextLong(drop.tokensMin(), drop.tokensMax() + 1) * skill);
         }
         EconomyService eco = Services.get(EconomyService.class);
         // Server-paid Credits use the income: prefix so they count toward this run's prestige payout.
         if (credits > 0) eco.give(p.getUniqueId(), Currency.CREDITS, credits, "income:salvage-cache");
         if (tokens > 0) eco.give(p.getUniqueId(), Currency.TOKENS, tokens, "raredrops:cache");
         d.cachesOpened += n;
+        dev.spacepunk.prison.api.Skills.activity(p, dev.spacepunk.prison.api.Skills.SALVAGE, "cache", n);
         save(p.getUniqueId());
         p.playSound(Sound.sound(Key.key("block.chest.open"), Sound.Source.MASTER, 0.8f, 0.9f));
         p.playSound(Sound.sound(Key.key("entity.player.levelup"), Sound.Source.MASTER, 0.5f, 1.6f));

@@ -118,7 +118,9 @@ final class ExchangeManager {
 
     int maxOrders(UUID player) {
         int prestige = Services.find(ProgressionService.class).map(ps -> ps.prestige(player)).orElse(0);
-        return cfg.maxOrders(prestige);
+        // Order Book perks (Commerce skill) add slots.
+        int extra = (int) Math.floor(Math.max(0, dev.spacepunk.prison.api.Perks.value(player, dev.spacepunk.prison.api.Perks.EXCHANGE_ORDERS)));
+        return cfg.maxOrders(prestige) + extra;
     }
 
     Map<String, Long> stockOf(UUID player) {
@@ -334,6 +336,13 @@ final class ExchangeManager {
     /** Pays a sale (gross minus tax) to the seller, now or on their next join. Returns the net. */
     private long paySeller(UUID seller, long gross) {
         long tax = cfg.tax(gross);
+        // Commerce skill: an online seller pays less tax (per level and Tax Lawyer perks) and earns Commerce XP from it.
+        Player online = Bukkit.getPlayer(seller);
+        if (online != null && tax > 0) {
+            tax = Math.max(0, Math.round(tax * dev.spacepunk.prison.api.Perks.multiplier(seller, dev.spacepunk.prison.api.Perks.EXCHANGE_TAX)));
+            dev.spacepunk.prison.api.Skills.activity(online, dev.spacepunk.prison.api.Skills.COMMERCE, "fee", tax);
+            dev.spacepunk.prison.api.Skills.activity(online, dev.spacepunk.prison.api.Skills.COMMERCE, "sale", 1);
+        }
         long net = gross - tax;
         state().taxCollected += tax;
         pay(seller, net, "exchange:sale");

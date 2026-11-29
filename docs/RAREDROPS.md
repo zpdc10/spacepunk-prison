@@ -29,3 +29,7 @@ Player guide: `wiki/docs/systems/rare-drops.md`. Module design: `docs/DRILL.md`.
   pay as server income (`income:salvage-cache`).
 - Relics drop only on their own deck. A full set gives a permanent sell bonus and Tokens.
 - Everything (parts, relics, fragments) is kept through prestige and tradable.
+
+## Skills (docs/SKILLS.md)
+
+Scrap odds read `salvage.scrap`; caches read `salvage.cache` (Credits and Tokens) and report `Skills.activity(p, SALVAGE, "cache", n)`; relic awards read `salvage.relic_double`. Salvage XP for drops and parts comes from the `rare_drop` / `scrap_find` objectives.

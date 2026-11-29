@@ -47,7 +47,9 @@ final class ScrapManager implements ScrapService {
         }
         boolean early = early(p);
         double chance = Math.min(1.0, src.chance() * chanceMultiplier * drill * (early ? cfg().scrapEarlyChance : 1.0)
-                * dev.spacepunk.prison.api.Boosts.multiplier(dev.spacepunk.prison.api.Boosts.SCRAP));
+                * dev.spacepunk.prison.api.Boosts.multiplier(dev.spacepunk.prison.api.Boosts.SCRAP)
+                // Salvage skill: scrap part odds per level and from Scrap Magnet / Junk Whisperer.
+                * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.SALVAGE_SCRAP));
         int hits = RareDropsManager.successes(trials, chance, src.maxPerEvent());
         int found = 0;
         for (int i = 0; i < hits; i++) {

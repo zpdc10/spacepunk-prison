@@ -493,9 +493,22 @@ final class ParkourManager {
                     + " run: <white>" + time(millis)));
         }
 
-        if (s != null && !today().equals(s.rewardDay)) {
+        boolean daily = s != null && !today().equals(s.rewardDay);
+        List<String> tags = new ArrayList<>(List.of("deck:" + ParkourConfig.deckOf(c.grade)));
+        if (daily) tags.add("daily");
+        if (c.expert) tags.add("expert");
+        if (pb) tags.add("pb");
+        if (record) tags.add("record");
+        dev.spacepunk.prison.api.Skills.activity(p, dev.spacepunk.prison.api.Skills.AGILITY, "run", 1, tags.toArray(String[]::new));
+        if (daily) {
             s.rewardDay = today();
             roll(p, c, mineName);
+            // Lucky Break (Agility perk): sometimes the daily reward rolls a second time.
+            double again = dev.spacepunk.prison.api.Perks.value(p.getUniqueId(), dev.spacepunk.prison.api.Perks.PARKOUR_DOUBLE);
+            if (again > 0 && ThreadLocalRandom.current().nextDouble() < again) {
+                Text.send(p, "<#e0c040>Lucky Break!</#e0c040> <gray>Your Agility earns a second roll.");
+                roll(p, c, mineName);
+            }
             Services.find(GangService.class).ifPresent(g -> g.addContractProgress(p.getUniqueId(), "parkour_runs", 1));
             if (c.expert) Objectives.report(p, ObjectiveTypes.PARKOUR_COMPLETE, 1, "mine:" + c.mineId, "deck:" + ParkourConfig.deckOf(c.grade), "expert");
             else Objectives.report(p, ObjectiveTypes.PARKOUR_COMPLETE, 1, "mine:" + c.mineId, "deck:" + ParkourConfig.deckOf(c.grade));
@@ -532,6 +545,10 @@ final class ParkourManager {
         long credits = pick.creditsBase() + Math.round(pick.creditsGradeCost() * Math.max(0, cost));
         long tokens = pick.tokensMax() <= pick.tokensMin() ? pick.tokensMin()
                 : ThreadLocalRandom.current().nextLong(pick.tokensMin(), pick.tokensMax() + 1);
+        // Agility skill: daily rewards grow with level and the Payday Runner perk.
+        double bonus = dev.spacepunk.prison.api.Perks.multiplier(id, dev.spacepunk.prison.api.Perks.PARKOUR_REWARD);
+        credits = Math.round(credits * bonus);
+        tokens = Math.round(tokens * bonus);
         if (eco != null) {
             if (credits > 0) { eco.give(id, Currency.CREDITS, credits, "income:parkour"); parts.add("<gold>+" + Numbers.shortFormat(credits) + " ¢"); }
             if (tokens > 0) { eco.give(id, Currency.TOKENS, tokens, "parkour"); parts.add("<aqua>+" + Numbers.shortFormat(tokens) + " ✦"); }
@@ -649,19 +666,22 @@ final class ParkourManager {
             if (m == null || p.getGameMode() == GameMode.SPECTATOR) continue;
             boolean grab = !p.isFlying() && p.getGameMode() != GameMode.CREATIVE;
             Location l = p.getLocation();
+            // Core Sense (Agility perk): sparks show from further away, and cores can be grabbed from a little further.
+            double sense = Math.max(0, dev.spacepunk.prison.api.Perks.value(p.getUniqueId(), dev.spacepunk.prison.api.Perks.PARKOUR_CORE_SENSE));
+            double hint = 14 + sense, grabR = 1.7 + sense / 8.0;
             for (Course c : courses.values()) {
-                if (c.cores.isEmpty() || !c.near(l, 16) || !canRun(p, c) || !expertUnlocked(p, c)) continue;
+                if (c.cores.isEmpty() || !c.near(l, (int) Math.ceil(16 + sense)) || !canRun(p, c) || !expertUnlocked(p, c)) continue;
                 Stats s = m.get(c.id);
                 for (int i = 0; i < c.cores.size(); i++) {
                     if (s != null && hasCore(s, i)) continue;
                     Pos at = c.cores.get(i);
                     Location centre = new Location(l.getWorld(), at.x() + 0.5, at.y() + 0.5, at.z() + 0.5);
                     double d2 = l.distanceSquared(centre);
-                    if (grab && d2 <= 1.7 * 1.7) {
+                    if (grab && d2 <= grabR * grabR) {
                         collect(p, c, i);
                         continue;
                     }
-                    if (cfg.coreHints && d2 <= 14 * 14) p.spawnParticle(org.bukkit.Particle.ELECTRIC_SPARK, centre, 3, 0.25, 0.3, 0.25, 0.02);
+                    if (cfg.coreHints && d2 <= hint * hint) p.spawnParticle(org.bukkit.Particle.ELECTRIC_SPARK, centre, 3, 0.25, 0.3, 0.25, 0.02);
                 }
             }
         }
@@ -778,6 +798,10 @@ final class ParkourManager {
         p.setVelocity(new Vector(0, 0, 0));
         p.teleportAsync(s.at(w));
         p.playSound(p.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 0.4f, 1.6f);
+        // Second Wind (Agility perk): a short burst of speed to win back the lost time.
+        double wind = dev.spacepunk.prison.api.Perks.value(p.getUniqueId(), dev.spacepunk.prison.api.Perks.PARKOUR_RECOVERY);
+        if (wind > 0) p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.SPEED,
+                (int) Math.round(wind * 20), 1, false, false, true));
     }
 
     void endRun(Player p, String message) {

@@ -30,6 +30,10 @@ final class UndercroftStore {
         int taken;
         /** Epoch millis when the last batch finished (0 while cooking). */
         long doneAt;
+        /** Cook speed (1 = normal) and thief time multiplier, from the cook's Chemistry skill when they started. */
+        double speed = 1, guard = 1;
+        /** Part-seconds of cooking carried between ticks when speed isn't 1. */
+        double carry;
 
         Still(UUID owner, String ownerName, String recipe, int batches) {
             this.owner = owner;
@@ -85,6 +89,9 @@ final class UndercroftStore {
                 v.elapsed = s.getInt("elapsed");
                 v.taken = s.getInt("taken");
                 v.doneAt = s.getLong("done-at");
+                v.speed = Math.max(0.1, s.getDouble("speed", 1));
+                v.guard = Math.max(0.1, s.getDouble("guard", 1));
+                v.carry = s.getDouble("carry", 0);
                 stills.put(id, v);
             } catch (IllegalArgumentException ignored) {
                 // bad owner id: drop it
@@ -111,6 +118,9 @@ final class UndercroftStore {
             y.set(k + "elapsed", v.elapsed);
             y.set(k + "taken", v.taken);
             y.set(k + "done-at", v.doneAt);
+            y.set(k + "speed", v.speed);
+            y.set(k + "guard", v.guard);
+            y.set(k + "carry", v.carry);
         }
         try {
             y.save(file);

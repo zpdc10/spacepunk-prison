@@ -49,6 +49,7 @@ Design doc (source of truth for gameplay): https://claude.ai/artifact/AJtY7m7ZK2
 | `cosmetics/` + `cosmetics.yml` | cosmetics | `CosmeticsService`: titles, drill skins, particle trails; owning/equipping (`/cosmetics` wardrobe), the Cosmetics Boutique (`/boutique`), the server chat format (`[title] [gang] name » msg`, AsyncChatEvent renderer at NORMAL). Other modules unlock cosmetics with `grant`, and can `define` their own (prestige milestones). The drill reads `drillSkinModel` for its item model. See `docs/COSMETICS.md` |
 | `drones/` + `drones.yml` | drones | `DroneService`: companion drones (item display following the player), XP from `ObjectiveProgressEvent`, marks (Shard sink), bonuses: sell (`OreSellEvent`), Token top-ups (`drone:siphon`), extra scrap rolls, Scales, Borer zaps (`breakBlocks` cause MODULE), `/drone`. See `docs/DRONES.md` |
 | `achievements/` + `achievements.yml` | achievements | `AchievementService`, fires `AchievementUnlockEvent`; config-driven goals counted from `ObjectiveProgressEvent` or stats, points, point milestones (cosmetics), `/achievements`. See `docs/ACHIEVEMENTS.md` |
+| `skills/` + `skills.yml` | skills | One 1-50 skill per activity (Engineering, Agility, Chemistry, Smuggling, Gunnery, Salvage, Commerce owned here; Mining, Fishing, Combat read from their modules) with per-level bonuses and perks, Station Rank (average level) milestones (Tokens, titles, drill skin), `/skills` `/skillsadmin`. Implements `api/Skills` (activities report XP) and is a `Perks` source (`skills`), so skill perks reach other modules as Perks stats. See `docs/SKILLS.md` |
 | `guide/` + `guide.yml` (read from the jar; an optional server `guide.yml` overrides keys) | guide | In-game onboarding: `/guide` (`/help`) chapters as books, first-visit briefings, boss bar checklists, info boards (station wings, mine pads, fishing hub, Undercroft checkpoint, each workshop bay), `/guideadmin`. Follows players through `ObjectiveProgressEvent`, warps, worlds, menus and commands; never calls into other packages. See `docs/GUIDE.md` |
 
 Changing anything in `api/` (new method, new event) affects everyone: keep it additive, and mention it
@@ -57,7 +58,7 @@ in your PR description. If you need something from another module, add an interf
 
 Modules are discovered by class name in `SpacepunkPrison.MODULE_CLASSES`
 (`dev.spacepunk.prison.<id>.<Name>Module`, implementing `core.FeatureModule` with a no-arg constructor).
-Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, trade, undercroft, guns, workshop, parkour, combat, prestige, drones, achievements, events, exchange, guide. Missing classes are skipped, so each module can
+Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, trade, undercroft, guns, workshop, parkour, combat, prestige, drones, achievements, skills, events, exchange, guide. Missing classes are skipped, so each module can
 land independently.
 
 ## Event flow when a player mines
@@ -107,6 +108,14 @@ other), `registerContractObjective` + `addContractProgress` to feed weekly gang 
 `addPoints` for the weekly leaderboard, `setTerritoryOwner` + `depositFromServer` for Undercroft labs. Gang bank
 moves use reasons `gang:deposit` / `gang:withdraw`, so they never count as server income for prestige.
 `GangMembershipEvent` fires on join/leave/rank/disband/recolor so tags can refresh.
+
+## Skills and permanent bonuses
+
+`api/Perks` is the one place every module reads permanent per-player bonuses. The prestige module is its main
+provider (Shard perk tree, milestones); extra sources added with `Perks.source(id, provider)` are summed in (the skills
+module is source `skills`). So a module that reads a stat gets both, and a new skill perk can reuse an existing stat.
+Activities report skill XP with `Skills.activity(player, skill, action, units, tags...)` (priced in `skills.yml`); see
+`docs/SKILLS.md` for the actions and the stats each module reads.
 
 ## Server-wide boosts
 
@@ -168,6 +177,7 @@ here in the same PR that needs them, and the pack falls back to a vanilla look u
 | `spacepunk:ui/heat_gauge` | Heat gauge, 9 stages: set `custom_model_data` floats `[heat 0.0-1.0]` |
 | `spacepunk:ui/enchant/<enchant_id>` | Drill bay enchant icons (`bore_speed`, `yield`, `token_siphon`, `shaped_charge`, `jackhammer`, `cutting_laser`, `overclock`, `salvage_sense`, `coolant`, plus `locked`) |
 | `spacepunk:ui/socket_empty`, `ui/socket_locked`, `ui/modules`, `ui/frame_upgrade`, `ui/close` | Drill bay sockets and buttons |
+| `spacepunk:drill_skin/station_legend` | Station Rank 50 drill skin (skills module; art in `tools/resourcepack/cosmetics_art.py`) |
 | `spacepunk:drill_skin/prestige_p10` ... `drill_skin/prestige_p100` | Prestige milestone drill skins (every 10 prestiges; art in `tools/resourcepack/prestige_art.py`) |
 | `spacepunk:currency/token` | Token item/icon |
 | `spacepunk:currency/shard` | Prestige Shard icon |

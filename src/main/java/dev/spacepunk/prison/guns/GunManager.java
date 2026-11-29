@@ -98,8 +98,18 @@ public final class GunManager implements GunService {
     /** The gun's numbers with this player's Weapon Rig modules for that gun model applied. */
     GunDef tune(Player p, GunDef g) {
         if (g == null) return null;
-        return Services.find(dev.spacepunk.prison.api.DrillService.class)
-                .map(d -> g.tuned(d.gearMultipliers(p.getUniqueId(), "gun:" + g.id()))).orElse(g);
+        java.util.Map<String, Double> m = new java.util.HashMap<>(Services.find(dev.spacepunk.prison.api.DrillService.class)
+                .map(d -> d.gearMultipliers(p.getUniqueId(), "gun:" + g.id())).orElse(java.util.Map.of()));
+        // Gunnery skill perks: handling only (spread, recoil, magazine), never damage.
+        UUID id = p.getUniqueId();
+        skill(m, "spread", dev.spacepunk.prison.api.Perks.multiplier(id, dev.spacepunk.prison.api.Perks.GUN_SPREAD));
+        skill(m, "recoil", dev.spacepunk.prison.api.Perks.multiplier(id, dev.spacepunk.prison.api.Perks.GUN_RECOIL));
+        skill(m, "magazine", dev.spacepunk.prison.api.Perks.multiplier(id, dev.spacepunk.prison.api.Perks.GUN_MAGAZINE));
+        return g.tuned(m);
+    }
+
+    private static void skill(java.util.Map<String, Double> m, String stat, double mult) {
+        if (mult != 1.0) m.merge(stat, Math.max(0.1, mult), (a, b) -> a * b);
     }
 
     /** Trigger pull from the listener. */
@@ -142,7 +152,11 @@ public final class GunManager implements GunService {
         int loaded = items.loaded(item);
         if (loaded <= 0) return;
         if (!canFire(p.getLocation())) return;
-        items.setLoaded(item, g, loaded - 1);
+        // Conservation / Scrounger (Gunnery perks): some shots don't use a round.
+        double save = dev.spacepunk.prison.api.Perks.value(p.getUniqueId(), dev.spacepunk.prison.api.Perks.GUN_AMMO_SAVE);
+        boolean saved = save > 0 && java.util.concurrent.ThreadLocalRandom.current().nextDouble() < Math.min(0.5, save);
+        if (!saved) items.setLoaded(item, g, loaded - 1);
+        else loaded++;
 
         Location eye = p.getEyeLocation();
         World w = p.getWorld();

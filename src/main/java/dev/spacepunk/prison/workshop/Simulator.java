@@ -44,6 +44,12 @@ final class Simulator {
 
         /** Chance (0..1) that a finished craft doubles its output (Shard perks). */
         default double doubleCraftChance(Bay bay) { return 0; }
+
+        /** Machine heat gain multiplier (Engineering perks). */
+        default double heatMultiplier(Bay bay) { return 1.0; }
+
+        /** Added to every machine's Refined chance; Pristine gets a third of it (Engineering perks). */
+        default double qualityBonus(Bay bay) { return 0; }
     }
 
     private final Supplier<WorkshopConfig> cfg;
@@ -219,6 +225,7 @@ final class Simulator {
         }
 
         // Heat: running machines heat up (more when packed together), everything cools, radiators help.
+        double heatMult = Math.max(0.1, hooks.heatMultiplier(bay));
         for (MachineData m : d.machines) {
             MachineDef def = c.machine(m.type);
             if (def == null) continue;
@@ -235,7 +242,7 @@ final class Simulator {
                 else if (n.running) runningNeighbours++;
             }
             if (m.running && def.heat() > 0) {
-                gain = def.heat() * t.heat() * m.lastEfficiency * (1 + c.neighbourHeat * runningNeighbours);
+                gain = def.heat() * t.heat() * m.lastEfficiency * (1 + c.neighbourHeat * runningNeighbours) * heatMult;
             }
             m.heat = Math.max(0, Math.min(c.heatMax, m.heat + (gain - c.baseCooling - radiatorCooling) * dt));
             if (m.heat >= c.heatMax && !m.overheated) {
@@ -315,8 +322,9 @@ final class Simulator {
         if (doubleChance > 0 && rng.nextDouble() < doubleChance) amount *= 2;
         int quality = 0;
         if (def.quality()) {
-            double pristine = t.pristine() + 0.15 * avgQ;
-            double refined = t.refined() + 0.25 * avgQ;
+            double skill = hooks.qualityBonus(bay);
+            double pristine = t.pristine() + 0.15 * avgQ + skill / 3.0;
+            double refined = t.refined() + 0.25 * avgQ + skill;
             double roll = rng.nextDouble();
             quality = roll < pristine ? 2 : roll < pristine + refined ? 1 : 0;
             quality = Math.min(quality, c.qualities.size() - 1);

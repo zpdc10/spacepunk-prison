@@ -26,3 +26,7 @@ scopes, the Gunsmith shop. Commands `/gunsmith` (`/guns`) and `/gun` (help + adm
 
 - Guns are hitscan with range falloff and headshot multipliers; all stats in `guns.yml` (`guns:`, `ammo:`).
 - Prices are Credits plus gun parts. The Plasma Lance needs Prestige 1.
+
+## Skills (docs/SKILLS.md)
+
+`GunManager#tune` folds `guns.spread`, `guns.recoil` and `guns.magazine` into the Weapon Rig multipliers; `fireOnce` reads `guns.ammo_save` (capped 50%). Gunnery XP comes from `GunHitEvent`. No skill stat touches damage.

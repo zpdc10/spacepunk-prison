@@ -52,3 +52,7 @@ back to their bounds.
 `/combatadmin reload | rebuild | clear | spawn <mob> [elite] | boss <zone> | give <player> <id> [n] | xp <player> <n> | tp | endraids`
 (permission `spacepunk.admin`). `rebuild` re-places every block of the world (needed after changing zone sizes or
 raid slots).
+
+## Skills (docs/SKILLS.md)
+
+Combat Rating is the Combat skill in `/skills`; its perks are Perks stats from skills.yml. Knockout slowness reads `combat.knockout`; bounty wins read `combat.bounty_xp`; `combat.pve_damage`, `boss_damage` and `pve_loot` work as before.

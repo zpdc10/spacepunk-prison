@@ -262,3 +262,4 @@ Conveyors don't count toward the machine limit.
 - The workshop builds every drill, rod, weapon and exo module (Assembly Bench) and repairs the scrap parts they need (Refurbisher).
 - Processed goods are worth trading on the [Black Market](black-market.md).
 - Processing counts for [contracts](quests.md) and [gang contracts](gangs.md) (goods processed).
+- **Engineering skill:** every item your machines finish trains Engineering (half during offline catch-up), and so do the Assembly Bench and Refurbisher. Its perks cool your machines, raise Refined chances, grow the locker and more. See [Skills](skills.md). Half of your Mining sell bonus also applies to workshop goods.

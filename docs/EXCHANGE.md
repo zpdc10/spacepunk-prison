@@ -16,3 +16,7 @@ Package `exchange/`, config `exchange.yml`, state `exchange.json` (`ExchangeStor
 - **Safety:** price cap `max-multiple-of-value x reference` (anti Credit laundering), spend lock from
   `spend-lock-grade` (21, like the Black Market), order limits per prestige, expiry after `expire-days`, and
   `PrestigeAttemptEvent` is denied while a player has open orders or uncollected stock.
+
+## Skills (docs/SKILLS.md)
+
+`maxOrders` adds `commerce.exchange_orders`. `paySeller` applies `commerce.exchange_tax` and reports Commerce XP only when the seller is online.

@@ -95,6 +95,12 @@ final class LabManager {
         return Math.min(s.batches, 1 + (s.elapsed - r.seconds()) / extraSeconds(r));
     }
 
+    /** Real seconds left on a cook, after the cook's speed. */
+    private int left(Still s, Recipe r) {
+        double speed = s.speed <= 0 ? 1 : s.speed;
+        return (int) Math.ceil(Math.max(0, cookSeconds(r, s.batches) - s.elapsed - s.carry) / speed);
+    }
+
     private int waiting(Still s) { return Math.max(0, done(s) - s.taken); }
 
     private boolean finished(Still s) { return done(s) >= s.batches; }
@@ -231,7 +237,7 @@ final class LabManager {
             info.add("<green>Done.");
         } else if (r != null) {
             info.add("<gray>Batch <white>" + (done(still) + 1) + "/" + still.batches + "</white>, <white>"
-                    + Math.max(0, cookSeconds(r, still.batches) - still.elapsed) + "s</white> left");
+                    + left(still, r) + "s</white> left");
         }
         info.add("<gray>Waiting in the still: <white>" + ready + "</white> doses");
         m.set(4, Menu.icon(Material.BREWING_STAND, "ui/info", lab.name(), info), null);
@@ -322,10 +328,14 @@ final class LabManager {
         batches = Math.min(Math.min(batches, maxBatches(lab)), affordable(p, r));
         if (batches <= 0) { Text.send(p, "<red>You're missing ingredients."); return; }
         for (Map.Entry<String, Integer> e : r.ingredients().entrySet()) take(p, e.getKey(), e.getValue() * batches);
-        uc.store.stills.put(lab.id(), new Still(p.getUniqueId(), p.getName(), r.id(), batches));
+        Still still = new Still(p.getUniqueId(), p.getName(), r.id(), batches);
+        // Chemistry skill: faster cooks, and stills that take thieves longer to crack. Fixed for this cook.
+        still.speed = Math.max(0.1, dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.CHEM_SPEED));
+        still.guard = Math.max(0.1, dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.CHEM_GUARD));
+        uc.store.stills.put(lab.id(), still);
         uc.store.save();
         Text.send(p, "<gray>The still starts to hiss: <white>" + batches + "x</white> " + stimName(r.id()) + "<gray>, ready in <white>"
-                + cookSeconds(r, batches) + "s</white>. It cooks on its own; come back to collect before someone else does.");
+                + left(still, r) + "s</white>. It cooks on its own; come back to collect before someone else does.");
         if (uc.cfg().announceCooking) {
             uc.broadcastZone("<#c070ff>Someone is cooking at " + lab.name() + "<#c070ff>. Smells like profit.");
         }
@@ -345,6 +355,15 @@ final class LabManager {
         cancelStealsAt(lab, mine ? "<red>" + still.ownerName + " came back for the batch." : "<red>Someone beat you to it.", p.getUniqueId());
 
         int doses = doses(lab, r) * batches;
+        if (mine) {
+            // Clean Glassware / Pure Batch / Master Cook (Chemistry perks): extra doses on your own collect.
+            double extra = doses * Math.max(0, dev.spacepunk.prison.api.Perks.value(p.getUniqueId(), dev.spacepunk.prison.api.Perks.CHEM_DOSES));
+            int whole = (int) Math.floor(extra);
+            if (java.util.concurrent.ThreadLocalRandom.current().nextDouble() < extra - whole) whole++;
+            doses += whole;
+            dev.spacepunk.prison.api.Skills.activity(p, dev.spacepunk.prison.api.Skills.CHEMISTRY, "dose", doses,
+                    "ring:" + uc.world.ringOfX(lab.x()));
+        }
         UndercroftStore.Controller ctl = uc.store.controllers.get(lab.id());
         int cut = ctl == null ? 0 : (int) Math.floor(doses * uc.cfg().controllerCut);
         StimCookedEvent ev = new StimCookedEvent(p, lab.id(), r.id(), doses - cut, ctl == null ? null : ctl.id(), cut);
@@ -373,7 +392,9 @@ final class LabManager {
         for (Steal s : steals.values()) {
             if (s.lab.id().equals(lab.id())) { Text.send(p, "<red>Someone else is already cracking this still."); return; }
         }
-        int secs = uc.cfg().stealSeconds;
+        // Booby Trap / Tripwire (the cook's Chemistry) slow thieves; Light Fingers (the thief's Smuggling) speeds them up.
+        int secs = Math.max(1, (int) Math.round(uc.cfg().stealSeconds * still.guard
+                * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.SMUGGLE_CRACK)));
         steals.put(p.getUniqueId(), new Steal(lab, p.getName(), secs));
         Text.send(p, "<gray>You start cracking the still. Stay close, don't get hit.");
         Player owner = uc.plugin().getServer().getPlayer(still.owner);
@@ -432,7 +453,10 @@ final class LabManager {
             Location at = w == null ? null : uc.world.labLocation(w, lab);
             if (!finished(s)) {
                 int before = done(s);
-                s.elapsed++;
+                s.carry += s.speed <= 0 ? 1 : s.speed;
+                int step = (int) Math.floor(s.carry);
+                s.carry -= step;
+                s.elapsed += step;
                 int now = done(s);
                 if (now > before) {
                     dirty = true;
@@ -521,7 +545,7 @@ final class LabManager {
         int ready = waiting(s) * perBatch;
         b.append("\n<white>").append(s.batches).append("x ").append(stimName(s.recipe));
         if (!finished(s) && r != null) {
-            int left = Math.max(0, cookSeconds(r, s.batches) - s.elapsed);
+            int left = left(s, r);
             b.append("\n<#c070ff>Cooking").append(s.batches > 1 ? " <gray>· batch <white>" + (done(s) + 1) + "/" + s.batches : "")
                     .append(" <gray>· <white>").append(left).append("s");
             if (ready > 0) b.append("\n<green>").append(ready).append(" doses ready for pickup");

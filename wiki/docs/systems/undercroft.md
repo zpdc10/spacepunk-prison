@@ -150,3 +150,4 @@ victim's grade, plus the victim's bounty, and 1 gang leaderboard point at the fe
 High risk, high reward: hot ore and stims sell for far more than ore, tech crates are a source of modules and
 Tokens, and gangs fight over the labs for hourly bank income. Stims are timed boosts with downsides, so players who
 skip PvP never fall far behind.
+- **Chemistry and Smuggling skills:** collecting your own cooks trains Chemistry (faster cooks, more doses, longer highs, shorter comedowns, harder-to-crack stills); getting contraband past the checkpoint trains Smuggling (lower scan odds, cheaper bribes, always-hidden stacks, better fence prices, faster still cracking). See [Skills](skills.md).

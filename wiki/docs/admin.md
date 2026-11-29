@@ -9,6 +9,7 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 | Economy | | `/eco` |
 | Mines | `mines.yml` | `/mineadmin` (`/madmin`) `generate [all/ID] / list / info / define / create / setspawn / remove / reset / reload` |
 | Mining level and mine events | `mining.yml` | `/miningadmin event [ore_surge/gas_leak/cave_in/patrol_drone/random] [mine] / stop [mine] / setlevel PLAYER N / addxp PLAYER N / reload` |
+| Skills and Station Rank | `skills.yml` | `/skillsadmin give PLAYER SKILL XP / set PLAYER SKILL LEVEL / info [PLAYER] / reload` (Mining, Fishing and Combat levels use their own admin commands) |
 | Progression | `progression.yml` | `/progression reload` and admin tools |
 | Perk tree and milestones | `prestige.yml` | `/perkadmin reload / costs / info <player> / set <player> <perk> <level> / reset <player> / claim <player>` |
 | Drill | `drill.yml`, `special-drills.yml` | `/drill admin give/module/frame/level/heat/reset <player> ...`, `/drill admin part <player> <part> [amount]`, `/drill admin special <player> <design>` (gives what it needs and builds it), `/drill admin reload` (both files) |

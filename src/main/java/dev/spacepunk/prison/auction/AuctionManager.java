@@ -82,10 +82,19 @@ final class AuctionManager {
 
     int maxListings(UUID id) {
         int prestige = Services.find(ProgressionService.class).map(p -> p.prestige(id)).orElse(0);
-        return cfg.maxListings(prestige);
+        // Market Stall perks (Commerce skill) add slots.
+        int extra = (int) Math.floor(Math.max(0, dev.spacepunk.prison.api.Perks.value(id, dev.spacepunk.prison.api.Perks.AUCTION_LISTINGS)));
+        return cfg.maxListings(prestige) + extra;
     }
 
     // ---- listing ----
+
+    /** The listing fee after the seller's Commerce skill (per-level discount and Haggler perks). */
+    long listingFee(UUID id, long price, int hours) {
+        long fee = cfg.listingFee(price, hours);
+        if (fee <= 0) return fee;
+        return Math.max(1, Math.round(fee * dev.spacepunk.prison.api.Perks.multiplier(id, dev.spacepunk.prison.api.Perks.AUCTION_FEE)));
+    }
 
     ListResult list(Player p, boolean auction, long price, int hours) {
         UUID id = p.getUniqueId();
@@ -97,8 +106,11 @@ final class AuctionManager {
         if (!cfg.durations.containsKey(hours)) return ListResult.BAD_DURATION;
         if (bySeller(id).size() >= maxListings(id)) return ListResult.TOO_MANY;
         if (claims(id).size() >= cfg.maxClaims) return ListResult.CLAIMS_FULL;
-        long fee = cfg.listingFee(price, hours);
+        long fee = listingFee(id, price, hours);
         if (!eco().take(id, Currency.CREDITS, fee, "auction:fee")) return ListResult.TOO_POOR;
+        // Commerce XP comes from the fees paid, so passing items between friends can't farm it for free.
+        dev.spacepunk.prison.api.Skills.activity(p, dev.spacepunk.prison.api.Skills.COMMERCE, "fee", fee);
+        dev.spacepunk.prison.api.Skills.activity(p, dev.spacepunk.prison.api.Skills.COMMERCE, "sale", 1);
 
         ItemStack item = hand.clone();
         p.getInventory().setItemInMainHand(null);

@@ -21,6 +21,8 @@ final class Bay {
     double pendingCredits;
     /** Totals since the counters were last read (offline catch-up report). */
     long reportCrafted;
+    /** True while the offline catch-up runs (crafts then pay half Engineering XP). Memory only. */
+    boolean catchingUp;
     long reportSold;
     /** Last Token find roll (millis), so processing rolls at most once per tokens.roll-seconds. */
     long lastTokenRoll;

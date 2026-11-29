@@ -84,3 +84,7 @@ or if the angler leaves.
 ## Admin
 
 `/fishadmin build | reload | resetweek | give <player> fish|lure|bait|scales|xp|rod ...`
+
+## Skills (docs/SKILLS.md)
+
+Fishing level is the Fishing skill in `/skills`; its perks are `fishing.<effect>` and `fishing.scales` Perks stats from skills.yml, read through the existing perk code (no fishing changes).

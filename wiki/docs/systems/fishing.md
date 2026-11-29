@@ -317,3 +317,4 @@ Bought in the bait shop for Credits (the price grows with your grade). One is us
 Fishing is a full alternative income: fish sell for real Credits that count as server income, and the Fish Market
 pays more as your grade rises. It also feeds Tokens (catch finds and Token Pouches), modules (Sealed Module Cases), daily and weekly
 [contracts](quests.md) and [gang contracts](gangs.md) (fish caught, sea creatures slain).
+- **Skills:** Fishing is one of the ten skills in `/skills`. It has 10 perks there (bite speed, line strength, treasure, catch zone, double catch, rare odds, Scales, sea creatures, harpoon damage, fish value) on top of the level bonus. See [Skills](skills.md).

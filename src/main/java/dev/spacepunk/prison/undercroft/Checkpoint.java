@@ -60,7 +60,20 @@ final class Checkpoint {
 
     long bribe(Player p, List<Stack> stacks) {
         long v = stacks.stream().mapToLong(Stack::value).sum();
-        return uc.scale(p, uc.cfg().bribeBase) + Math.round(v * uc.cfg().bribeShare);
+        // Greased Palms / Old Friends (Smuggling perks) make bribes cheaper.
+        return Math.round((uc.scale(p, uc.cfg().bribeBase) + Math.round(v * uc.cfg().bribeShare))
+                * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.SMUGGLE_BRIBE));
+    }
+
+    /** Stacks the scanner can't find: Smuggler's Linings plus the False Bottom perks (Smuggling skill). */
+    private int hidden(Player p, int stacks) {
+        int skill = (int) Math.floor(Math.max(0, dev.spacepunk.prison.api.Perks.value(p.getUniqueId(), dev.spacepunk.prison.api.Perks.SMUGGLE_HIDE)));
+        return Math.min(stacks, linings(p) * uc.cfg().liningHides + skill);
+    }
+
+    /** Chance the scanner finds one unhidden stack, after Smuggling perks. */
+    private double detect(Player p) {
+        return Math.max(0, Math.min(1, uc.cfg().detectChance * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.SMUGGLE_DETECT)));
     }
 
     /** A player at the checkpoint wants out (gate terminal, /undercroft leave, or a teleport we stopped). */
@@ -82,13 +95,13 @@ final class Checkpoint {
             return;
         }
         int items = stacks.stream().mapToInt(s -> s.item().getAmount()).sum();
-        int hidden = Math.min(stacks.size(), linings(p) * uc.cfg().liningHides);
+        int hidden = hidden(p, stacks.size());
         long bribe = bribe(p, stacks);
         Menu m = new Menu(3, "<#3a3028>" + Text.MM.stripTags(uc.cfg().checkpointName).toUpperCase());
         m.set(4, Menu.icon(Material.LODESTONE, "ui/info", "<#c8743a>Scanner gate", List.of(
                 "<gray>You're carrying <white>" + items + "</white> contraband in <white>" + stacks.size() + "</white> stacks.",
                 "<gray>Smuggler's Lining hides <white>" + hidden + "</white> of those stacks.",
-                "<gray>Each other stack has a <white>" + Math.round(uc.cfg().detectChance * 100) + "%</white> chance",
+                "<gray>Each other stack has a <white>" + Math.round(detect(p) * 100) + "%</white> chance",
                 "<gray>to be found and confiscated.")), null);
         m.set(11, Menu.icon(Material.LIME_DYE, "ui/confirm", "<green>Walk through the scanner", List.of(
                 "<gray>Take your chances.")), e -> { p.closeInventory(); scan(p, destination, false); });
@@ -110,12 +123,13 @@ final class Checkpoint {
     private void scan(Player p, Location destination, boolean bribed) {
         if (uc.world.ringAt(p.getLocation()) != 0) return;
         List<Stack> stacks = contraband(p);
-        int hidden = bribed ? stacks.size() : Math.min(stacks.size(), linings(p) * uc.cfg().liningHides);
+        int hidden = bribed ? stacks.size() : hidden(p, stacks.size());
         int out = 0, taken = 0;
+        double chance = detect(p);
         ThreadLocalRandom r = ThreadLocalRandom.current();
         for (int i = 0; i < stacks.size(); i++) {
             Stack s = stacks.get(i);
-            if (i >= hidden && r.nextDouble() < uc.cfg().detectChance) {
+            if (i >= hidden && r.nextDouble() < chance) {
                 taken += s.item().getAmount();
                 p.getInventory().setItem(s.slot(), null);
             } else {

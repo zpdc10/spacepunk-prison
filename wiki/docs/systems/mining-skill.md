@@ -31,6 +31,8 @@ XP to go from level L to L+1 is `200 × 1.13^(L-1)`. Rough pace for steady minin
 
 **Your Mining level is never reset.** Prestige wipes Credits and grades, not skill.
 
+Mining is one of the ten skills in `/skills`, and counts toward your Station Rank. Half of your Mining sell bonus also applies to workshop goods. See [Skills and Station Rank](skills.md).
+
 Every level makes mined ore sell for **+0.4% more** (+19.6% at level 50). This stacks with your grade, prestige and
 everything else.
 
