@@ -78,11 +78,13 @@ at P20.
 - Daily parkour rolls, with rare Token caches.
 - Bigger salvage caches and completed relic sets (1,500 to 100,000).
 - Undercroft Smuggled Tech Crates (2,000 to 8,000).
+- Achievements (50 to 15,000), and a **Siphon drone** adds up to +40% to mining, fishing and workshop finds.
 
 Workshop Tokens only drop while you're online; offline catch-up never pays Tokens.
 
 **What you spend them on:** drill enchants (Bore Speed, Yield, Token Siphon, Shaped Charge, Jackhammer, Cutting
-Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.md).
+Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.md). Also companion drones
+([Drone Bay](systems/drones.md)) and titles, drill skins and trails in the [Cosmetics Boutique](systems/cosmetics.md).
 
 **Prestige doesn't pay Tokens**, but each prestige makes every Token find 15% bigger (×2 at P5, ×4 at P10).
 
@@ -96,6 +98,7 @@ Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.
 - **Story quests:** 1 and 2 Shards from late chapter steps, and 10 for finishing "The Warden's Ledger".
 - **Contract Track milestones:** 2 Shards at 400 points, 3 at 800 and 5 at 1,200 every month.
 - **Rare parkour rolls:** 3 Shards on Hull Breach runs, 5 on Core Foundry runs.
+- **Achievements:** prestige, mining and playtime achievements pay 2 to 10 Shards.
 
 **What you spend them on**
 
@@ -107,6 +110,9 @@ Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.
 | Workshop bay level 3 | 10 | 5M Credits, grade 12 |
 | Workshop bay level 4 | 40 | 60M Credits, grade 18 |
 | Workshop bay level 5 | 120 | 400M Credits, grade 22 |
+| Drone marks (Mk II / III / IV) | 25 / 60 / 120 | Drone at its level cap, plus Tokens |
+| Borer drone | 10 | 4,000 Tokens, grade 10 |
+| Prestige cosmetics in the Boutique | 40 to 200 | Prestige 1 to 3 |
 
 ## Scales
 

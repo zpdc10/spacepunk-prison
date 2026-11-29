@@ -1,0 +1,240 @@
+# Cosmetics module: chat titles, drill skins and particle trails. Purely cosmetic (no stats).
+# Players equip what they own in /cosmetics (the wardrobe) and buy from the Cosmetics Boutique terminal in the
+# Crew Deck (/boutique). Anything without a price is unlocked elsewhere: achievements, prestige milestones
+# (defined in code by the prestige module), events or admins (/cosmetics give <player> <id>).
+#
+# Every entry: name (MiniMessage), rarity (common/rare/epic/legendary/mythic), source (shown when locked),
+# optional price: tokens: N | shards: N | credits: N, optional min-grade / min-prestige to buy, icon (material).
+# /cosmetics reload applies changes.
+
+use-item-models: true
+
+# Cosmetics everyone owns from their first join.
+starter: [title_inmate]
+
+chat:
+  enabled: true
+  # <title> = equipped title + space, <gang> = [TAG] + space when in a gang, <name>, <message>.
+  format: "<title><gang><gray><name></gray> <dark_gray>»</dark_gray> <white><message>"
+
+rarity-colors:
+  common: "<#d8d0c0>"
+  rare: "<#5aa8ff>"
+  epic: "<#c070ff>"
+  legendary: "<#ffb030>"
+  mythic: "<#ff4f6a>"
+
+trail-settings:
+  interval-ticks: 3
+  view-range: 32
+  # Worlds where trails never show (e.g. to keep PvP readable).
+  disabled-worlds: []
+
+titles:
+  title_inmate:
+    name: "Inmate"
+    tag: "<dark_gray>[<gray>Inmate</gray>]"
+    rarity: common
+    source: "Everyone starts with it"
+  title_rust_rat:
+    name: "Rust Rat"
+    tag: "<dark_gray>[<#c8743a>Rust Rat</#c8743a>]"
+    rarity: common
+    tokens: 400
+  title_slag_jockey:
+    name: "Slag Jockey"
+    tag: "<dark_gray>[<#9c8a6e>Slag Jockey</#9c8a6e>]"
+    rarity: common
+    tokens: 600
+  title_wrench_monkey:
+    name: "Wrench Monkey"
+    tag: "<dark_gray>[<#e0b354>Wrench Monkey</#e0b354>]"
+    rarity: rare
+    tokens: 1500
+  title_vent_crawler:
+    name: "Vent Crawler"
+    tag: "<dark_gray>[<#7fd65a>Vent Crawler</#7fd65a>]"
+    rarity: rare
+    tokens: 3000
+    min-grade: 6
+  title_cryo_ghost:
+    name: "Cryo Ghost"
+    tag: "<dark_gray>[<#8fd3ff>Cryo Ghost</#8fd3ff>]"
+    rarity: epic
+    tokens: 8000
+    min-grade: 11
+  title_hull_walker:
+    name: "Hull Walker"
+    tag: "<dark_gray>[<#b07cff>Hull Walker</#b07cff>]"
+    rarity: epic
+    tokens: 15000
+    min-grade: 16
+  title_foundry_born:
+    name: "Foundry Born"
+    tag: "<dark_gray>[<#ff5a3c>Foundry Born</#ff5a3c>]"
+    rarity: legendary
+    tokens: 40000
+    min-grade: 21
+  title_shard_eater:
+    name: "Shard Eater"
+    tag: "<dark_gray>[<#c070ff>Shard Eater</#c070ff>]"
+    rarity: epic
+    shards: 60
+    min-prestige: 1
+  title_neon_saint:
+    name: "Neon Saint"
+    tag: "<dark_gray>[<gradient:#3cd2dc:#c070ff>Neon Saint</gradient>]"
+    rarity: legendary
+    shards: 200
+    min-prestige: 3
+  # ---- achievement rewards (see achievements.yml)
+  title_first_shift:
+    name: "First Shift"
+    tag: "<dark_gray>[<#d8d0c0>First Shift</#d8d0c0>]"
+    rarity: common
+    source: "Achievement: Clocked In"
+  title_ore_hound:
+    name: "Ore Hound"
+    tag: "<dark_gray>[<#c8743a>Ore Hound</#c8743a>]"
+    rarity: rare
+    source: "Achievement: Million Blocks"
+  title_deep_angler:
+    name: "Deep Angler"
+    tag: "<dark_gray>[<#5aa8ff>Deep Angler</#5aa8ff>]"
+    rarity: rare
+    source: "Achievement: Legendary Catch"
+  title_drone_wrangler:
+    name: "Drone Wrangler"
+    tag: "<dark_gray>[<#3cd2dc>Drone Wrangler</#3cd2dc>]"
+    rarity: epic
+    source: "Achievement: Fleet Commander"
+  title_smuggler:
+    name: "Smuggler"
+    tag: "<dark_gray>[<#ff5a3c>Smuggler</#ff5a3c>]"
+    rarity: epic
+    source: "Achievement: Contraband King"
+  title_tycoon:
+    name: "Tycoon"
+    tag: "<dark_gray>[<#ffb030>Tycoon</#ffb030>]"
+    rarity: legendary
+    source: "Achievement: Billionaire"
+  title_trusted:
+    name: "Trusted"
+    tag: "<dark_gray>[<#7fd65a>Trusted</#7fd65a>]"
+    rarity: rare
+    source: "250 achievement points"
+  title_legend:
+    name: "Station Legend"
+    tag: "<dark_gray>[<gradient:#ffb030:#ff4f6a>Station Legend</gradient>]"
+    rarity: mythic
+    source: "1,000 achievement points"
+
+drill-skins:
+  skin_hazard_stripe:
+    name: "Hazard Stripe"
+    model: "drill_skin/hazard_stripe"
+    rarity: common
+    tokens: 800
+  skin_cobalt_runner:
+    name: "Cobalt Runner"
+    model: "drill_skin/cobalt_runner"
+    rarity: rare
+    tokens: 2000
+  skin_toxic_spill:
+    name: "Toxic Spill"
+    model: "drill_skin/toxic_spill"
+    rarity: rare
+    tokens: 3000
+    min-grade: 6
+  skin_frostbite:
+    name: "Frostbite"
+    model: "drill_skin/frostbite"
+    rarity: epic
+    tokens: 6000
+    min-grade: 11
+  skin_brass_baron:
+    name: "Brass Baron"
+    model: "drill_skin/brass_baron"
+    rarity: epic
+    shards: 40
+    min-prestige: 1
+  skin_voidglass:
+    name: "Voidglass"
+    model: "drill_skin/voidglass"
+    rarity: legendary
+    shards: 120
+    min-prestige: 3
+  skin_bloodrust:
+    name: "Bloodrust"
+    model: "drill_skin/bloodrust"
+    rarity: epic
+    source: "Achievement: Undercroft Veteran"
+  skin_gilded_warden:
+    name: "Gilded Warden"
+    model: "drill_skin/gilded_warden"
+    rarity: mythic
+    source: "1,000 achievement points"
+
+# particle: a Bukkit particle name (DUST takes color: "#rrggbb"); style: feet (while moving), ring, helix, halo.
+trails:
+  trail_embers:
+    name: "Embers"
+    particle: FLAME
+    style: feet
+    rarity: common
+    icon: BLAZE_POWDER
+    tokens: 600
+  trail_rust_dust:
+    name: "Rust Dust"
+    particle: DUST
+    color: "#c8743a"
+    style: feet
+    rarity: common
+    icon: BROWN_DYE
+    tokens: 600
+  trail_sparks:
+    name: "Live Wire"
+    particle: ELECTRIC_SPARK
+    style: feet
+    rarity: rare
+    icon: LIGHTNING_ROD
+    tokens: 2000
+  trail_frost_ring:
+    name: "Frost Ring"
+    particle: SNOWFLAKE
+    style: ring
+    rarity: epic
+    icon: SNOWBALL
+    tokens: 8000
+    min-grade: 11
+  trail_toxic_helix:
+    name: "Toxic Helix"
+    particle: DUST
+    color: "#5ac850"
+    style: helix
+    rarity: epic
+    icon: SLIME_BALL
+    tokens: 10000
+    min-grade: 6
+  trail_void_helix:
+    name: "Void Helix"
+    particle: PORTAL
+    style: helix
+    rarity: legendary
+    icon: ENDER_PEARL
+    shards: 80
+    min-prestige: 2
+  trail_soul_halo:
+    name: "Soul Halo"
+    particle: SOUL_FIRE_FLAME
+    style: halo
+    rarity: legendary
+    icon: SOUL_LANTERN
+    source: "Achievement: Ascended"
+  trail_angel_halo:
+    name: "Warden's Halo"
+    particle: END_ROD
+    style: halo
+    rarity: mythic
+    icon: END_ROD
+    source: "500 achievement points"

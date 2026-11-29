@@ -22,6 +22,9 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 | Gangs | `gangs.yml` | `/gang admin reload / disband / setbank / addpoints / weeklyreset / territory` |
 | Undercroft | `undercroft.yml` | `/undercroft admin generate / regrow / reload / tp / drop [ring] / give / lab` |
 | Guns | `guns.yml` | `/gun admin give/ammo/parts <player> ... / reload` |
+| Companion drones | `drones.yml` | `/drone reload`, `/drone xp <amount>` (gives your deployed drone XP) |
+| Achievements | `achievements.yml` | `/achievements reload / grant <player> <id> / revoke <player> <id>` |
+| Cosmetics | `cosmetics.yml` | `/cosmetics give <player> <id> / take <player> <id> / list / reload` |
 | Resource pack | `resourcepack.yml` | `/resourcepack reload` |
 | In-game guide | `guide.yml` (ships in the jar; a server copy only overrides keys) | `/guideadmin board add CHAPTER / board remove / board list / reset PLAYER [CHAPTER] / show PLAYER CHAPTER / reload` |
 

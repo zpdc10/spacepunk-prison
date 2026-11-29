@@ -16,6 +16,17 @@ Every player command on the server. Aliases are in brackets.
 | `/hud` (`/sidebar`) | Hide or show your sidebar |
 | `/balance` (`/bal`) | Show your Credits, Tokens and Shards |
 
+## Drones, achievements and cosmetics
+
+| Command | What it does |
+| --- | --- |
+| `/drone` (`/drones`) | The Drone Bay: buy, deploy, recall and upgrade drones |
+| `/drone hide`, `/drone recall` | Hide your drone (it keeps working), or put it away |
+| `/achievements [category]` (`/ach`) | Your achievements and points |
+| `/cosmetics` (`/wardrobe`, `/cos`) | Equip titles, drill skins and trails you own |
+| `/cosmetics titles\|skins\|trails`, `/cosmetics hidetrails` | Open one wardrobe tab, or hide other players' trails |
+| `/boutique` (`/cosmetics shop`) | The Cosmetics Boutique |
+
 ## Mining and progression
 
 | Command | What it does |

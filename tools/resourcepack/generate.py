@@ -1189,6 +1189,9 @@ def main():
     # Module rig cells, new drill modules and scrap parts (drill + raredrops modules); art lives in scrap_art.py.
     import scrap_art
     scrap_art.scrap(sys.modules[__name__])
+    # Drill skins (cosmetics module) and companion drones (drones module); art lives in cosmetics_art.py.
+    import cosmetics_art
+    cosmetics_art.cosmetics(sys.modules[__name__])
     pack_meta()
     print(f"wrote {len(written)} files under {ROOT}")
 

@@ -1,0 +1,533 @@
+# Achievements: permanent goals across every system. Each is worth points; point milestones unlock cosmetics.
+# Progress comes from quest objective reports (api/ObjectiveTypes), so any system that reports objectives
+# feeds achievements with no code. /achievements (or the Records Office terminal in the Crew Deck).
+#
+# Trigger, one of:
+#   objective: <type>   amount: N   [target: <one target the report must include>]   [absolute: true]
+#        counts the reported amounts over your whole career (absolute: the highest single report, e.g. reach_grade)
+#   stat: grade | prestige | fishing_level | fish_total | drone_level | points | unlocked   amount: N
+#        checked on join, every minute and when your grade changes (so it also counts what you did before)
+# Rewards (optional): tokens, shards, scales, drone-xp, cosmetic (id from cosmetics.yml).
+# hidden: true shows ??? until unlocked. /achievements reload (admin) applies changes.
+
+# Unlocks worth at least this many points are announced to the whole server.
+broadcast-min-points: 50
+
+categories:
+  mining:      { name: "<#c8743a>Mining", icon: IRON_PICKAXE }
+  progression: { name: "<#7fd65a>Clearance", icon: EXPERIENCE_BOTTLE }
+  economy:     { name: "<#e0b354>Economy", icon: GOLD_INGOT }
+  fishing:     { name: "<#5aa8ff>Fishing", icon: FISHING_ROD }
+  workshop:    { name: "<#e0b354>Workshop", icon: BLAST_FURNACE }
+  crime:       { name: "<#ff5a3c>Undercroft", icon: CROSSBOW }
+  social:      { name: "<#ff7a5a>Crews & Trade", icon: PLAYER_HEAD }
+  odd_jobs:    { name: "<#8fd3ff>Odd Jobs", icon: WRITABLE_BOOK }
+  drones:      { name: "<#3cd2dc>Drones", icon: IRON_NUGGET }
+  collector:   { name: "<#c070ff>Collector", icon: ENDER_CHEST }
+
+# Point milestones: cosmetics granted when your total reaches the number.
+point-rewards:
+  250: [title_trusted]
+  500: [trail_angel_halo]
+  1000: [title_legend, skin_gilded_warden]
+
+achievements:
+  # ------------------------------------------------------------------ mining
+  first_ore:
+    name: "Pick Up the Drill"
+    description: "Break your first block in a mine."
+    category: mining
+    icon: COBBLESTONE
+    points: 5
+    objective: mine_blocks
+    amount: 1
+  blocks_1k:
+    name: "Rubble Shifter"
+    description: "Break 1,000 blocks."
+    category: mining
+    icon: STONE
+    points: 10
+    objective: mine_blocks
+    amount: 1000
+    rewards: { tokens: 50 }
+  blocks_100k:
+    name: "Tunnel Rat"
+    description: "Break 100,000 blocks."
+    category: mining
+    icon: DEEPSLATE
+    points: 25
+    objective: mine_blocks
+    amount: 100000
+    rewards: { tokens: 400 }
+  blocks_1m:
+    name: "Million Blocks"
+    description: "Break 1,000,000 blocks."
+    category: mining
+    icon: NETHERITE_PICKAXE
+    points: 75
+    objective: mine_blocks
+    amount: 1000000
+    rewards: { tokens: 3000, cosmetic: title_ore_hound }
+  blocks_10m:
+    name: "Hollow Earth"
+    description: "Break 10,000,000 blocks."
+    category: mining
+    icon: BEDROCK
+    points: 150
+    objective: mine_blocks
+    amount: 10000000
+    rewards: { tokens: 15000, shards: 5 }
+  diamonds:
+    name: "Glitter Vein"
+    description: "Mine 5,000 diamond ore."
+    category: mining
+    icon: DIAMOND_ORE
+    points: 20
+    objective: mine_item
+    target: "minecraft:diamond_ore"
+    amount: 5000
+    rewards: { tokens: 250 }
+  foundry_miner:
+    name: "Into the Furnace"
+    description: "Break 50,000 blocks in the Core Foundry deck."
+    category: mining
+    icon: MAGMA_BLOCK
+    points: 40
+    objective: mine_blocks
+    target: "deck:5"
+    amount: 50000
+    rewards: { tokens: 1500 }
+  tokens_found:
+    name: "Token Sniffer"
+    description: "Find 10,000 Tokens while mining."
+    category: mining
+    icon: SUNFLOWER
+    points: 30
+    objective: earn_tokens
+    amount: 10000
+    rewards: { tokens: 500 }
+  # ------------------------------------------------------------------ progression
+  grade_5:
+    name: "Out of the Scrapyard"
+    description: "Reach Grade 5."
+    category: progression
+    icon: IRON_INGOT
+    points: 10
+    stat: grade
+    amount: 5
+    rewards: { tokens: 100 }
+  grade_10:
+    name: "Duct Runner"
+    description: "Reach Grade 10."
+    category: progression
+    icon: COPPER_INGOT
+    points: 20
+    stat: grade
+    amount: 10
+    rewards: { tokens: 300 }
+  grade_15:
+    name: "Cold Storage"
+    description: "Reach Grade 15."
+    category: progression
+    icon: PACKED_ICE
+    points: 30
+    stat: grade
+    amount: 15
+    rewards: { tokens: 600 }
+  grade_20:
+    name: "Breach Certified"
+    description: "Reach Grade 20."
+    category: progression
+    icon: AMETHYST_SHARD
+    points: 40
+    stat: grade
+    amount: 20
+    rewards: { tokens: 1000 }
+  grade_25:
+    name: "Top Clearance"
+    description: "Reach Grade 25."
+    category: progression
+    icon: NETHERITE_INGOT
+    points: 60
+    stat: grade
+    amount: 25
+    rewards: { tokens: 2000 }
+  prestige_1:
+    name: "Paroled"
+    description: "Prestige for the first time."
+    category: progression
+    icon: NETHER_STAR
+    points: 75
+    stat: prestige
+    amount: 1
+    rewards: { shards: 2 }
+  prestige_5:
+    name: "Repeat Offender"
+    description: "Reach Prestige 5."
+    category: progression
+    icon: END_CRYSTAL
+    points: 100
+    stat: prestige
+    amount: 5
+    rewards: { shards: 5 }
+  prestige_10:
+    name: "Ascended"
+    description: "Reach Prestige 10."
+    category: progression
+    icon: BEACON
+    points: 150
+    stat: prestige
+    amount: 10
+    rewards: { shards: 10, cosmetic: trail_soul_halo }
+  enchanter:
+    name: "Tinkerer"
+    description: "Buy 100 drill enchant levels."
+    category: progression
+    icon: ENCHANTED_BOOK
+    points: 20
+    objective: enchant_upgrade
+    amount: 100
+    rewards: { tokens: 200 }
+  frame_up:
+    name: "New Chassis"
+    description: "Install a new drill frame."
+    category: progression
+    icon: ANVIL
+    points: 15
+    objective: frame_upgrade
+    amount: 1
+  # ------------------------------------------------------------------ economy
+  first_sale:
+    name: "Clocked In"
+    description: "Sell ore for the first time."
+    category: economy
+    icon: EMERALD
+    points: 5
+    objective: sell_credits
+    amount: 1
+    rewards: { cosmetic: title_first_shift }
+  millionaire:
+    name: "Millionaire"
+    description: "Earn 1,000,000 Credits selling ore (career)."
+    category: economy
+    icon: GOLD_NUGGET
+    points: 20
+    objective: sell_credits
+    amount: 1000000
+    rewards: { tokens: 200 }
+  billionaire:
+    name: "Billionaire"
+    description: "Earn 1,000,000,000 Credits selling ore (career)."
+    category: economy
+    icon: GOLD_BLOCK
+    points: 100
+    objective: sell_credits
+    amount: 1000000000
+    rewards: { tokens: 5000, cosmetic: title_tycoon }
+  autosell:
+    name: "Hands Off"
+    description: "Unlock the Auto-Seller."
+    category: economy
+    icon: HOPPER
+    points: 15
+    objective: autosell_unlock
+    amount: 1
+  cargo_up:
+    name: "Bigger Hold"
+    description: "Buy 10 cargo hold upgrades."
+    category: economy
+    icon: BARREL
+    points: 15
+    objective: cargo_upgrade
+    amount: 10
+    rewards: { tokens: 150 }
+  # ------------------------------------------------------------------ fishing
+  first_fish:
+    name: "Line in the Water"
+    description: "Catch a fish."
+    category: fishing
+    icon: COD
+    points: 5
+    objective: catch_fish
+    amount: 1
+  fish_500:
+    name: "Regular at the Docks"
+    description: "Catch 500 fish."
+    category: fishing
+    icon: SALMON
+    points: 20
+    objective: catch_fish
+    amount: 500
+    rewards: { scales: 50 }
+  fish_5000:
+    name: "Net Worth"
+    description: "Catch 5,000 fish."
+    category: fishing
+    icon: TROPICAL_FISH
+    points: 50
+    objective: catch_fish
+    amount: 5000
+    rewards: { scales: 300, tokens: 1000 }
+  fish_rare:
+    name: "Something Shiny"
+    description: "Catch a rare fish."
+    category: fishing
+    icon: PRISMARINE_CRYSTALS
+    points: 10
+    objective: catch_fish
+    target: "rarity:rare"
+    amount: 1
+  fish_legendary:
+    name: "Legendary Catch"
+    description: "Catch a legendary fish."
+    category: fishing
+    icon: NAUTILUS_SHELL
+    points: 50
+    objective: catch_fish
+    target: "rarity:legendary"
+    amount: 1
+    rewards: { cosmetic: title_deep_angler }
+  fishing_25:
+    name: "Old Salt"
+    description: "Reach fishing level 25."
+    category: fishing
+    icon: HEART_OF_THE_SEA
+    points: 40
+    stat: fishing_level
+    amount: 25
+    rewards: { scales: 200 }
+  # ------------------------------------------------------------------ workshop
+  first_goods:
+    name: "Shop Floor"
+    description: "Produce an item in your workshop."
+    category: workshop
+    icon: FURNACE
+    points: 5
+    objective: process_item
+    amount: 1
+  goods_10k:
+    name: "Production Line"
+    description: "Produce 10,000 items in your workshop."
+    category: workshop
+    icon: BLAST_FURNACE
+    points: 30
+    objective: process_item
+    amount: 10000
+    rewards: { tokens: 600 }
+  goods_1m:
+    name: "Industrialist"
+    description: "Produce 1,000,000 items in your workshop."
+    category: workshop
+    icon: OBSERVER
+    points: 80
+    objective: process_item
+    amount: 1000000
+    rewards: { tokens: 4000 }
+  machines_20:
+    name: "Machinist"
+    description: "Build or upgrade 20 machines."
+    category: workshop
+    icon: PISTON
+    points: 20
+    objective: machine_upgrade
+    amount: 20
+    rewards: { tokens: 300 }
+  # ------------------------------------------------------------------ crime
+  first_blood:
+    name: "First Blood"
+    description: "Win a fight in the Undercroft."
+    category: crime
+    icon: IRON_SWORD
+    points: 10
+    objective: undercroft_win
+    amount: 1
+  undercroft_100:
+    name: "Undercroft Veteran"
+    description: "Win 100 fights in the Undercroft."
+    category: crime
+    icon: NETHERITE_SWORD
+    points: 60
+    objective: undercroft_win
+    amount: 100
+    rewards: { cosmetic: skin_bloodrust }
+  smuggler_1:
+    name: "Lined Pockets"
+    description: "Smuggle contraband out of the Undercroft."
+    category: crime
+    icon: BUNDLE
+    points: 10
+    objective: smuggle
+    amount: 1
+  smuggler_100:
+    name: "Contraband King"
+    description: "Smuggle 100 contraband items out."
+    category: crime
+    icon: CHEST
+    points: 60
+    objective: smuggle
+    amount: 100
+    rewards: { cosmetic: title_smuggler }
+  # ------------------------------------------------------------------ social
+  crewed_up:
+    name: "Crewed Up"
+    description: "Join or found a gang."
+    category: social
+    icon: WHITE_BANNER
+    points: 10
+    objective: gang_join
+    amount: 1
+  auction_seller:
+    name: "Black Marketeer"
+    description: "Sell 50 items on the Black Market."
+    category: social
+    icon: EMERALD_BLOCK
+    points: 20
+    objective: auction_sell
+    amount: 50
+    rewards: { tokens: 200 }
+  auction_buyer:
+    name: "Window Shopper"
+    description: "Buy an item on the Black Market."
+    category: social
+    icon: PAPER
+    points: 5
+    objective: auction_buy
+    amount: 1
+  # ------------------------------------------------------------------ odd jobs
+  parkour_1:
+    name: "Maintenance Run"
+    description: "Finish a daily parkour course."
+    category: odd_jobs
+    icon: FEATHER
+    points: 5
+    objective: parkour_complete
+    amount: 1
+  parkour_100:
+    name: "Free Runner"
+    description: "Finish 100 daily parkour courses."
+    category: odd_jobs
+    icon: RABBIT_FOOT
+    points: 40
+    objective: parkour_complete
+    amount: 100
+    rewards: { tokens: 1000 }
+  contracts_10:
+    name: "Contractor"
+    description: "Complete 10 contracts."
+    category: odd_jobs
+    icon: MAP
+    points: 15
+    objective: contract_complete
+    amount: 10
+    rewards: { tokens: 150 }
+  contracts_250:
+    name: "Company Man"
+    description: "Complete 250 contracts."
+    category: odd_jobs
+    icon: FILLED_MAP
+    points: 60
+    objective: contract_complete
+    amount: 250
+    rewards: { tokens: 2500 }
+  playtime_24h:
+    name: "Lifer"
+    description: "Play for 24 hours."
+    category: odd_jobs
+    icon: CLOCK
+    points: 30
+    objective: play_minutes
+    amount: 1440
+    rewards: { tokens: 500 }
+  playtime_500h:
+    name: "Part of the Furniture"
+    description: "Play for 500 hours."
+    category: odd_jobs
+    icon: RECOVERY_COMPASS
+    points: 100
+    objective: play_minutes
+    amount: 30000
+    hidden: true
+    rewards: { shards: 5 }
+  # ------------------------------------------------------------------ drones
+  drone_first:
+    name: "Wingman"
+    description: "Get a drone to level 5."
+    category: drones
+    icon: IRON_NUGGET
+    points: 10
+    stat: drone_level
+    amount: 5
+    rewards: { drone-xp: 500 }
+  drone_25:
+    name: "Well Oiled"
+    description: "Get a drone to level 25."
+    category: drones
+    icon: GOLD_NUGGET
+    points: 30
+    stat: drone_level
+    amount: 25
+    rewards: { tokens: 500 }
+  drone_50:
+    name: "Fleet Commander"
+    description: "Get a drone to level 50."
+    category: drones
+    icon: DIAMOND
+    points: 60
+    stat: drone_level
+    amount: 50
+    rewards: { cosmetic: title_drone_wrangler }
+  drone_100:
+    name: "Singularity"
+    description: "Get a drone to level 100."
+    category: drones
+    icon: NETHER_STAR
+    points: 150
+    stat: drone_level
+    amount: 100
+    hidden: true
+    rewards: { shards: 10 }
+  # ------------------------------------------------------------------ collector
+  rare_drop:
+    name: "Lucky Find"
+    description: "Find a rare drop."
+    category: collector
+    icon: CHEST_MINECART
+    points: 5
+    objective: rare_drop
+    amount: 1
+  rare_legendary:
+    name: "Jackpot"
+    description: "Find a legendary rare drop."
+    category: collector
+    icon: ENDER_CHEST
+    points: 40
+    objective: rare_drop
+    target: "rarity:legendary"
+    amount: 1
+    rewards: { tokens: 1000 }
+  scrap_1000:
+    name: "Scrap Hoarder"
+    description: "Find 1,000 scrap parts."
+    category: collector
+    icon: REDSTONE
+    points: 20
+    objective: scrap_find
+    amount: 1000
+    rewards: { tokens: 300 }
+  cosmetics_5:
+    name: "Dressed Up"
+    description: "Own 5 cosmetics."
+    category: collector
+    icon: LEATHER_CHESTPLATE
+    points: 15
+    objective: cosmetic_unlock
+    amount: 5
+  achievements_25:
+    name: "Overachiever"
+    description: "Unlock 25 achievements."
+    category: collector
+    icon: GOLDEN_APPLE
+    points: 30
+    stat: unlocked
+    amount: 25
+    rewards: { tokens: 750 }

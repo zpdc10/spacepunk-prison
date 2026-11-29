@@ -41,6 +41,9 @@ Design doc (source of truth for gameplay): https://claude.ai/artifact/AJtY7m7ZK2
 | `guns/` + `guns.yml` | guns | `GunService`, fires `GunHitEvent`; guns, ammo, gun parts, reload/recoil/spread/scopes, `/gunsmith`, `/gun` |
 | `workshop/` + `workshop.yml` | workshop | `WorkshopService`, private hull bays (own void world, plot grid), machines, power/heat/coolant, conveyors, Bay Locker, daily goods market, Assembly Bench, `/ws` `/wsadmin`, warp `workshop`. See `docs/WORKSHOP.md` |
 | `station/` + `station.yml` | station | Hub world + layout, `WarpService` (warps, hub spawn), terminals, `/hub` `/warp` `/warps` `/stationadmin`. See `docs/STATION.md` |
+| `cosmetics/` + `cosmetics.yml` | cosmetics | `CosmeticsService`: titles, drill skins, particle trails; owning/equipping (`/cosmetics` wardrobe), the Cosmetics Boutique (`/boutique`), the server chat format (`[title] [gang] name » msg`, AsyncChatEvent renderer at NORMAL). Other modules unlock cosmetics with `grant`, and can `define` their own (prestige milestones). The drill reads `drillSkinModel` for its item model. See `docs/COSMETICS.md` |
+| `drones/` + `drones.yml` | drones | `DroneService`: companion drones (item display following the player), XP from `ObjectiveProgressEvent`, marks (Shard sink), bonuses: sell (`OreSellEvent`), Token top-ups (`drone:siphon`), extra scrap rolls, Scales, Borer zaps (`breakBlocks` cause MODULE), `/drone`. See `docs/DRONES.md` |
+| `achievements/` + `achievements.yml` | achievements | `AchievementService`, fires `AchievementUnlockEvent`; config-driven goals counted from `ObjectiveProgressEvent` or stats, points, point milestones (cosmetics), `/achievements`. See `docs/ACHIEVEMENTS.md` |
 | `guide/` + `guide.yml` (read from the jar; an optional server `guide.yml` overrides keys) | guide | In-game onboarding: `/guide` (`/help`) chapters as books, first-visit briefings, boss bar checklists, info boards (station wings, mine pads, fishing hub, Undercroft checkpoint, each workshop bay), `/guideadmin`. Follows players through `ObjectiveProgressEvent`, warps, worlds, menus and commands; never calls into other packages. See `docs/GUIDE.md` |
 
 Changing anything in `api/` (new method, new event) affects everyone: keep it additive, and mention it
@@ -49,7 +52,7 @@ in your PR description. If you need something from another module, add an interf
 
 Modules are discovered by class name in `SpacepunkPrison.MODULE_CLASSES`
 (`dev.spacepunk.prison.<id>.<Name>Module`, implementing `core.FeatureModule` with a no-arg constructor).
-Load order: resourcepack, quests, mines, station, progression, drill, gangs, hud, fishing, raredrops, auction, undercroft, guns, workshop, parkour, guide. Missing classes are skipped, so each module can
+Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, gangs, hud, fishing, raredrops, auction, undercroft, guns, workshop, parkour, drones, achievements, guide. Missing classes are skipped, so each module can
 land independently.
 
 ## Event flow when a player mines
@@ -166,6 +169,8 @@ here in the same PR that needs them, and the pack falls back to a vanilla look u
 | `spacepunk:workshop/goods/copper_ingot`, `spacepunk:workshop/goods/wiring_harness` (and one per good in `workshop.yml`) | Workshop goods and components, drawn by `tools/resourcepack/workshop_art.py` |
 | `spacepunk:workshop/ui/bay`, `spacepunk:workshop/ui/locker`, `spacepunk:workshop/ui/market`, `spacepunk:workshop/ui/shop` (plus assembly, machines, expand, access, input, output, rotate, toggle_on, toggle_off, source, filter, pickup, decor) | Workshop menu icons |
 | `spacepunk:raredrop/<drop_id>` | Rare drop items from `raredrops.yml` (art in `tools/resourcepack/raredrops_art.py`): `scrap_cache`, `sealed_crate`, `armored_strongbox`, `vault_core`, `fragment_common`, `fragment_rare`, `fragment_epic`, `fragment_legendary`, relics `inmate_tag` ... `warden_key` |
+| `spacepunk:drill_skin/hazard_stripe`, `spacepunk:drill_skin/cobalt_runner`, `spacepunk:drill_skin/toxic_spill`, `spacepunk:drill_skin/frostbite`, `spacepunk:drill_skin/brass_baron`, `spacepunk:drill_skin/voidglass`, `spacepunk:drill_skin/bloodrust`, `spacepunk:drill_skin/gilded_warden` | Drill skins from `cosmetics.yml` (32x32 handheld, art in `tools/resourcepack/cosmetics_art.py`); replace the frame model on the drill item |
+| `spacepunk:drone/prospector`, `spacepunk:drone/siphon`, `spacepunk:drone/scavenger`, `spacepunk:drone/trawler`, `spacepunk:drone/borer` | Companion drones (item displays and Drone Bay icons; art in `cosmetics_art.py`) |
 
 UI icons available as `spacepunk:ui/<name>`: `panel` (default filler), `panel_rust`, `panel_hazard`, `divider`,
 `blank` (invisible), `back`, `previous`, `next`, `close`, `cancel`, `confirm`, `upgrade`, `add`, `info`, `sell`,
