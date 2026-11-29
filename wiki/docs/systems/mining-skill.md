@@ -2,25 +2,25 @@
 title: Mining level and events
 art: items/ui/rank.png
 kicker: Mining
-lede: Every block also earns Mining XP and fills an ore collection. Busy mines throw random events that pay anyone who joins in.
+lede: Every block you mine earns Mining XP and counts toward an ore collection. Mines with players in them start random events that pay everyone who helps.
 ---
 
-`/mining` opens your level, perks and stats. `/mining collections` shows ore collections and `/mining events` lists
-what each event does and where one is running. In a mine room your sidebar shows your level and any live event.
+`/mining` shows your level, perks and stats. `/mining collections` shows your ore collections. `/mining events` lists
+what each event does and which mines have one running. In a mine, the sidebar shows your level and any running event.
 
 ## Mining level
 
-Levels go from 1 to 50 and **never reset**, not even on prestige.
+Mining levels go from 1 to 50. Prestige **doesn't reset** them.
 
 | You get | XP |
 | --- | --- |
 | A block broken by hand | 1 |
-| A block broken by an enchant or module (Shaped Charge, Jackhammer...) | 0.2 |
+| A block broken by an enchant or module, such as Shaped Charge or Jackhammer | 0.2 |
 | Deeper mines | ×1.04 per grade above 1, so grade 25 pays about 2.5× grade 1 |
 | Mining during an Ore Surge | ×2 |
 | Being part of any mine event | +100 when it ends |
 
-Level L to L+1 costs `200 × 1.13^(L−1)` XP. For steady mining that's roughly:
+Level L to L+1 costs `200 × 1.13^(L−1)` XP. This table shows about how long each level takes if you mine without stopping:
 
 | Level | Total XP | Time |
 | --- | --- | --- |
@@ -30,8 +30,8 @@ Level L to L+1 costs `200 × 1.13^(L−1)` XP. For steady mining that's roughly:
 | 40 | 179,238 | 35 hours |
 | 50 | 612,123 | 100+ hours |
 
-Each level makes mined ore sell for **+0.4%** (+19.6% at 50), and half of that also applies to workshop goods. Mining
-is one of the ten [skills](skills.md) and counts toward Station Rank.
+Each level raises the price of mined ore by **0.4%**, so level 50 gives +19.6%. Workshop goods get half of that
+bonus. Mining is one of the ten [skills](skills.md), and it counts toward Station Rank.
 
 ### Perks
 
@@ -45,11 +45,12 @@ is one of the ten [skills](skills.md) and counts toward Station Rank.
 | 30 | Surge Rider | Ore Surges give you +100% ore instead of +50% |
 | 35 | Vein Instinct | Prospector gives triple ore instead of double |
 | 40 | Geologist | Ore collections fill 25% faster |
-| 50 | Foreman | Another +5% on mined ore, and the station hears about it |
+| 50 | Foreman | Another +5% on mined ore, and chat announces it to the server |
 
 ## Ore collections
 
-Every block type in the mines has a collection. Blocks count when you break them, by hand or by enchant, before Yield.
+Every block type in the mines has a collection. A block counts when you break it by hand or with an enchant. Yield
+doesn't add to the count.
 
 | Tier | Blocks | Mining XP | Tokens |
 | --- | --- | --- | --- |
@@ -60,47 +61,48 @@ Every block type in the mines has a collection. Blocks count when you break them
 | 5 | 200,000 | 40,000 | 250 |
 | 6 | 1,000,000 | 120,000 | 600 |
 
-Token rewards get the usual grade and prestige scaling. Each tier also makes **that ore** sell for +2% more, forever
-(+12% at tier 6).
+Token rewards get the normal grade and prestige scaling. Each tier also permanently raises the price of **that ore** by 2%, so tier
+6 gives +12%.
 
 ## Mine events
 
-Every minute, a mine with players in it has a 15% chance to start an event. After one ends the mine stays quiet for
-5 minutes, so a busy mine sees one about every 7 minutes. Nothing in an event can hurt you: the worst it does is heat
-your drill and waste your time.
+Every minute, each mine with players in it has a 15% chance to start an event. After an event ends, the mine waits
+5 minutes before it can start another. A mine with players in it has about one event every 7 minutes. Events can't
+damage you. The worst an event does is add drill heat.
 
-Everyone in the room gets a title and a chat message when one starts, and the sidebar counts it down.
+When an event starts, everyone in the mine sees a title and a chat message. The sidebar counts down the time left.
 
 ### Ore Surge
 
-Seams of the mine's **richest ore** light up across the pit, about 1.2% of it (up to 600 blocks). For **90 seconds**,
-everything mined in that mine gives **+50% ore** and **double Mining XP**. The surged blocks stay until the next reset,
-so there's no rush to dig them out first.
+About 1.2% of the pit turns into the mine's **richest ore**, up to 600 blocks. The new blocks glow. For **90 seconds**,
+every block mined in that mine gives **+50% ore** and **double Mining XP**. The new ore stays until the next refill.
 
 ### Gas Leak
 
-Three **ruptured valves** (green glowing rods with a label) appear on the walkway. Until they're sealed, every block you
-mine by hand adds 0.4% extra heat.
+Three **ruptured valves** appear on the walkway. Each valve is a glowing green rod with a label. Until the valves are
+sealed, every block you mine by hand adds 0.4% extra heat.
 
-- **Right-click a valve** to turn it. Four turns seals it, and anyone can chip in.
-- Everyone who helped seal one gets **3 to 6 Tokens** (scaled) and **150 Mining XP**.
-- Seal all three within **2 minutes** and the mine gets **+25% ore for 60 seconds**.
-- Leave them and the gas clears on its own. Nobody gets paid.
+- **Right-click a valve** to turn it. Four turns seal it, and any player can turn it.
+- Each player who helped seal a valve gets **3 to 6 Tokens**, scaled, and **150 Mining XP**.
+- If all three valves are sealed within **2 minutes**, the mine gets **+25% ore for 60 seconds**.
+- If nobody seals them, the gas clears after a while and nobody gets paid.
 
 ### Cave-In
 
-Dust starts falling over the most dug-out part of the pit. **Five seconds later**, rubble fills a radius-5 column with
-fresh blocks.
+Dust falls over the most mined-out part of the pit. **Five seconds later**, rubble fills a column with a radius of 5
+blocks.
 
-- Anyone under it gets lifted to the top and slowed for 3 seconds. No damage.
-- A **buried supply crate** sits on the rubble for 90 seconds. Everyone can right-click it once for 4 to 8 Tokens
-  (scaled), 200 Mining XP and two scrap part rolls.
+- Players under the rubble move up to the top and get Slowness for 3 seconds. They take no damage.
+- A **buried supply crate** sits on the rubble for 90 seconds. Each player can right-click it once for 4 to 8 Tokens,
+  scaled, 200 Mining XP and two scrap part rolls.
 
 ### Patrol Drone
 
-A red security drone circles the pit for up to **2.5 minutes**. Every 6 seconds it **jams** someone's drill for +15% heat.
+A red security drone flies around the pit for up to **2.5 minutes**. Every 6 seconds it **jams** one player's drill,
+which adds 15% heat.
 
-- **Hit it** with left or right click. It has 30 hull points, plus 15 for each extra player in the mine.
-- When it goes down, everyone with **3 or more hits** gets 6 to 12 Tokens (scaled), 400 Mining XP and three scrap part
-  rolls at triple chance. Whoever hit it most gets double Tokens.
-- If nobody takes it down, it leaves.
+- **Hit the drone** with left-click or right-click. It has 30 hull points, plus 15 for each player in the mine after
+  the first.
+- When the drone breaks, each player with **3 or more hits** gets 6 to 12 Tokens, scaled, 400 Mining XP and three scrap
+  part rolls at triple chance. The player with the most hits gets double Tokens.
+- If nobody breaks the drone, it leaves.

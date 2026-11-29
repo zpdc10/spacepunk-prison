@@ -2,7 +2,7 @@
 title: Gangs
 art: items/raredrop/warden_badge.png
 kicker: Money and crews
-lede: Crews with a shared bank, upgrades, a private hideout, weekly contracts, Undercroft turf and wars. Unlocks at Prestige 1.
+lede: A gang is a crew with a shared bank, upgrades, a private hideout, weekly contracts, Undercroft labs and wars. Gangs unlock at Prestige 1.
 ---
 
 ## Commands
@@ -21,13 +21,13 @@ lede: Crews with a shared bank, upgrades, a private hideout, weekly contracts, U
 | `/gang war surrender [crew]` | Officer: give up a war (counts as a loss) |
 | `/gang war list` | Your crew's wars |
 
-The crew terminal (`/gang`, or the Gang terminal on the Crew Deck) has everything on one screen: level, weekly rank,
-upkeep, turf, the bank and its log, contracts, the roster, and buttons for upgrades, the hideout, boosters and wars.
+Open the gang menu with `/gang` or the Gang terminal on the Crew Deck. It shows your level, weekly rank, upkeep, labs,
+bank and bank log, contracts and roster. Its buttons open upgrades, the hideout, boosters and wars.
 
 ## Founding and joining
 
-You need **Prestige 1** to found or join. Founding costs **25,000 Credits**; names are 3 to 16 characters and tags 2
-to 5. A new gang has **6 member slots**, and invites expire after 5 minutes.
+You need **Prestige 1** to found or join a gang. Founding costs **25,000 Credits**. A name is 3 to 16 characters,
+and a tag is 2 to 5. A new gang has **6 member slots**. An invite expires after 5 minutes.
 
 ## Ranks
 
@@ -38,11 +38,11 @@ to 5. A new gang has **6 member slots**, and invites expire after 5 minutes.
 | Member | Deposit, chat, contribute, use the Stash Locker |
 | Recruit | Deposit, chat, contribute |
 
-Gangmates can't hurt each other, with fists or guns.
+Members of the same gang can't hurt each other with any weapon.
 
 ## Gang points and levels
 
-Points come from pretty much everything your members do:
+Members earn gang points from most activities:
 
 | Source | Points |
 | --- | --- |
@@ -55,30 +55,31 @@ Points come from pretty much everything your members do:
 | Undercroft kills that drop a bounty tag | 15 × the ring number |
 | Winning a gang war | 4,000 (800 for the loser, if they scored) |
 
-**Lifetime points** set your gang level, which unlocks upgrade levels. Levels 2 to 10 need 2.5K, 10K, 30K, 75K, 160K,
-300K, 520K, 850K and 1.3M.
+**Lifetime points** set your gang level, and the level unlocks upgrade levels. Levels 2 to 10 need 2.5K, 10K, 30K,
+75K, 160K, 300K, 520K, 850K and 1.3M points.
 
-**Weekly points** decide the leaderboard. At the Monday 00:00 reset, the top three gangs get **2M, 1M and 500K** in
-the bank, and everyone gets new contracts.
+**Weekly points** set the leaderboard. At the reset on Monday at 00:00, the top three gangs get **2M, 1M and 500K**
+in their banks. Every gang gets new contracts.
 
 ## The bank and the prestige lock
 
-The bank pays for upgrades and upkeep and holds 5M to start. Since prestige wipes Credits, it's set up so nobody can
-use it to hide them:
+The bank pays for upgrades and upkeep. It holds up to 5M at the start. Prestige wipes Credits, so the bank has rules
+that stop you from keeping your Credits in it through a prestige:
 
-- What you deposit is **parked** under your name for the rest of your run.
-- From **grade 21**, you can't deposit and nobody else can withdraw your parked Credits. You can always take your own
-  back out.
-- When you **prestige**, whatever you still have parked is removed from the bank.
-- Spending uses unparked money first, then everyone's parked Credits evenly, so your prestige never costs another
-  member anything. Contract, weekly and lab payouts are never parked.
-- Leave the gang and your parked Credits stay locked for 14 days, then become gang money.
+- Credits you deposit are **parked** under your name for the rest of your run.
+- From **grade 21**, you can't deposit, and other members can't withdraw your parked Credits. You can always withdraw
+  your own.
+- When you **prestige**, the bank removes the Credits you still have parked.
+- Spending uses unparked Credits first. After that, it takes the same share from each member's parked Credits. Your
+  prestige never removes another member's Credits. Payouts from contracts, the weekly board and labs are never
+  parked.
+- If you leave the gang, your parked Credits stay locked for 14 days. After that they belong to the gang.
 
-Minimum deposit is 100. Bank moves count as player money, not income.
+The smallest deposit is 100. Deposits and withdrawals count as player money, not income.
 
 ## Upgrades
 
-Officers buy these with bank Credits. Level L costs base × growth^(L−1).
+Officers buy upgrades with bank Credits. Level L costs base × growth^(L−1).
 
 | Upgrade | Effect per level | Levels | Level 1 cost | Growth | Gang level needed |
 | --- | --- | --- | --- | --- | --- |
@@ -86,27 +87,27 @@ Officers buy these with bank Credits. Level L costs base × growth^(L−1).
 | Strongbox | +100% bank capacity | 5 | 250K | ×2.5 | 1, 2, 4, 6, 8 |
 | Fence Network | +2% ore sell price for every member | 5 | 750K | ×2.4 | 2, 3, 5, 7, 9 |
 | Dispatch Board | +1 weekly contract | 2 | 600K | ×3.0 | 3, 6 |
-| Crew Hideout | Builds the hideout; each level makes it bigger | 3 | 500K | ×4.0 | 2, 4, 7 |
+| Crew Hideout | Builds the hideout. Each level makes it bigger | 3 | 500K | ×4.0 | 2, 4, 7 |
 | Stash Locker | +1 row (9 slots) of shared storage in the hideout | 6 | 300K | ×1.9 | 2, 3, 4, 5, 7, 9 |
 | Scrap Sniffers | +4% Token finds (mining, fishing, workshop) for every member | 5 | 900K | ×2.3 | 3, 4, 6, 8, 10 |
 | Hull Plating | −4% damage taken from players in the Undercroft | 3 | 1.2M | ×2.6 | 3, 5, 8 |
 | Contract Broker | +15% points and Credits from weekly contracts | 3 | 800K | ×2.5 | 3, 5, 7 |
 | Booster Rig | Unlocks one crew booster per level | 3 | 700K | ×2.5 | 2, 4, 6 |
-| War Room | Declare wars; more stake and wars per window | 3 | 1M | ×3.0 | 3, 5, 8 |
+| War Room | Declare wars. Each level raises the stake and wars per window | 3 | 1M | ×3.0 | 3, 5, 8 |
 
-Stash Locker, Booster Rig and War Room need the Crew Hideout first.
+The Stash Locker, Booster Rig and War Room need the Crew Hideout.
 
-**Upkeep** comes out every 24 hours: **2,500 per member plus 5,000 per upgrade level**. If the bank can't cover it,
-the perks (sell bonus, Token finds, plating, broker, boosters) switch off until it can. A 10-member gang with 15
-upgrade levels pays 100,000 a day.
+The bank pays **upkeep** every 24 hours. Upkeep is **2,500 per member plus 5,000 per upgrade level**. A gang with 10
+members and 15 upgrade levels pays 100,000 a day. If the bank can't pay, these perks turn off until it can: the sell
+bonus, Token finds, plating, the broker and boosters.
 
 ## The crew hideout
 
-The **Crew Hideout** upgrade (gang level 2) gives your crew a private room in the station's dead decks. Only members
-can be in it. Get there with `/gang hideout`, the terminal button, or the Crew Hideout warp. It's 15 blocks across, then
-21, then 27 as you upgrade.
+The **Crew Hideout** upgrade unlocks at gang level 2. It gives your crew a private room in the station's abandoned
+decks. Only members can enter it. Go there with `/gang hideout`, the button in the gang menu or the Crew Hideout warp.
+The room is 15 blocks wide. Upgrades make it 21 and then 27 blocks wide.
 
-The stations along the back wall:
+These stations stand along the back wall:
 
 | Station | Block | Needs | Does |
 | --- | --- | --- | --- |
@@ -116,13 +117,13 @@ The stations along the back wall:
 | War Table | Cartography table | War Room | Declare, accept and follow wars |
 | Shuttle Pad | Lodestone (by the door) | the hideout | Back to the hub |
 
-The east wall is the **trophy wall**, with a banner for every war you've won. Stash items belong to the crew, and if
-the gang disbands they're gone.
+The east wall is the **trophy wall**. It has a banner for every war your gang has won. Items in the stash belong to
+the gang. If the gang disbands, the stash is deleted.
 
 ## Crew boosters
 
-Officers start these at the Booster Rig or with `/gang boost <id>`. They're paid from the bank and last an hour for
-every member. The cooldown starts when the booster does.
+Officers start boosters at the Booster Rig or with `/gang boost <id>`. The bank pays for them. A booster lasts one
+hour and applies to every member. Its cooldown starts when the booster starts.
 
 | Booster | Effect | Cost | Cooldown | Rig level |
 | --- | --- | --- | --- | --- |
@@ -132,15 +133,21 @@ every member. The cooldown starts when the booster does.
 
 ## Gang wars
 
-Wars happen in the [Undercroft](undercroft.md) during fixed windows: **Wednesday and Saturday at 20:00** server time,
-**45 minutes** each.
+Wars take place in the [Undercroft](undercroft.md) during war windows. A window starts **Wednesday and Saturday at
+20:00** server time and lasts **45 minutes**.
 
-An officer with a **War Room** declares on another crew and puts up a **stake** from the bank: 250K up to 2M, 6M or
-15M depending on War Room level. The war goes into the first window at least an hour away. The defenders can
-**accept** by matching the stake, but the war happens whether they do or not.
+An officer with a **War Room** declares war on another gang and puts up a **stake** from the bank. The stake is at
+least 250K. The most is 2M, 6M or 15M, by War Room level. The war takes place in the first window that starts at
+least an hour later. The defenders can **accept** by matching the stake. The war takes place even if they don't
+accept.
 
-During the window, crews score **10 × the ring number** per enemy member killed, **40** for seizing a lab and **2 a
-minute** for each lab held. Your sidebar shows the score. Highest score wins.
+During the window, gangs score points:
+
+- **10 × the ring number** for each enemy member killed
+- **40** for seizing a lab
+- **2 a minute** for each lab held
+
+Your sidebar shows the score. The gang with the higher score wins.
 
 | Result | Accepted war | Unanswered war |
 | --- | --- | --- |
@@ -148,13 +155,13 @@ minute** for each lab held. Your sidebar shows the score. Highest score wins.
 | Defenders win | Defenders take both stakes, minus 10% | Defenders take the attackers' stake, minus 10% |
 | Draw | Both stakes refunded | Stake refunded |
 
-Surrendering counts as a loss. A win puts a trophy on your wall and pays 4,000 gang points, as long as the war
-actually ran and you scored. A War Room handles 1, 2 or 3 wars per window by level, and no crew can be the target of
-more than 2 in one window.
+A surrender counts as a loss. A win adds a trophy to your wall and pays 4,000 gang points, if the war ran and your
+gang scored. A War Room can run 1, 2 or 3 wars per window, by level. A gang can be the target of at most 2 wars in one
+window.
 
 ## Weekly gang contracts
 
-Three a week, more with Dispatch Board. Targets scale with member count.
+Your gang gets three contracts a week. The Dispatch Board upgrade adds more. Targets grow with the number of members.
 
 | Contract | Goal | Target | Points | Bank Credits |
 | --- | --- | --- | --- | --- |
@@ -168,21 +175,22 @@ Three a week, more with Dispatch Board. Targets scale with member count.
 | Through the Checkpoint | Contraband smuggled out | 40 + 15 per member | 3,000 | 500K |
 | Bad Blood | Undercroft kills of other crews' members | 10 + 3 per member | 3,000 | 450K |
 
-Finished quests, contracts and maintenance runs can count toward these too.
+Finished quests, contracts and maintenance runs can also count toward gang contracts.
 
 ## Undercroft turf
 
-Each ring of the [Undercroft](undercroft.md) has a drug lab your gang can seize: the **Bilge Still** (ring 1),
-**Rustworks** (ring 2) and the **Sump Kitchen** (ring 3).
+Each ring of the [Undercroft](undercroft.md) has a drug lab that your gang can seize. Ring 1 has the **Bilge Still**,
+ring 2 has **Rustworks** and ring 3 has the **Sump Kitchen**.
 
-To take one, keep your crew within 6 blocks of the lab with no other gang around for **60 seconds**. If another gang
-shows up the progress pauses, and if you leave it drains. The current owner gets a warning.
+To seize a lab, keep members of your gang within 6 blocks of it for **60 seconds**, with no other gang nearby. If
+another gang arrives, progress pauses. If you leave, progress goes back down. The gang that holds the lab gets a
+warning.
 
-A lab pays **40K, 90K or 180K an hour** to your bank depending on the ring, plus **a cut of every batch** someone
-outside your crew cooks there: 25% of the doses, paid as 12,000 bank Credits each. Your own members keep their full
-batch.
+A lab pays your bank **40K, 90K or 180K an hour**, by ring. It also takes **25% of the doses** from every batch that a
+player outside your gang cooks there. The bank gets 12,000 Credits for each of those doses. Your own members keep
+their whole batch.
 
-## Why bother
+## What a gang pays
 
-The Fence Network is one of the few sell bonuses you can stack early in a run. Lab income and the weekly top-3 prizes
-are big bank payouts. And the contracts mostly pay you for things you were doing anyway.
+The Fence Network adds to your sell price early in a run, when few other bonuses are available. Lab income and the
+weekly top-3 prizes add large amounts to the bank. Most contract goals are activities you do while you progress.

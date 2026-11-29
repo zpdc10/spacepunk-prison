@@ -14,13 +14,11 @@ hide:
 <div><b>Prestige</b><span>At grade 25, reset for <span class="cur shards">Shards</span> and a sell bonus that stays.</span></div>
 </div>
 
-That loop is the whole game for your first few hours. Everything else on the station either feeds it (fishing, the
-workshop, contracts) or gives you something to spend it on. A first run to grade 25 takes most players around 70
-hours.
+Your first hours are this loop. Fishing, the workshop and contracts earn more Credits and Tokens for it. The other
+systems give you places to spend them. A first run to grade 25 takes about 70 hours.
 
-New? Read [your first hour](getting-started.md) and [currencies](currencies.md), then come back here when you hit
-something you don't understand. In game, `/guide` has the short version of every page and `/wiki drill` (or any
-chapter name) links you straight to the right one.
+If you're new, read [your first hour](getting-started.md) and [currencies](currencies.md) first. In game, `/guide`
+has a short version of every page. `/wiki <chapter>` sends you a link to that chapter's page, for example `/wiki drill`.
 
 <h2 class="sp-section">Mining</h2>
 
@@ -60,7 +58,7 @@ chapter name) links you straight to the right one.
 <div class="sp-cards">
 <a class="sp-card" href="systems/combat/"><img src="img/items/combat/foreman_core.png" alt=""><b>Derelict Hulls</b><span>Monsters, bosses, bounties and raids</span></a>
 <a class="sp-card" href="systems/melee/"><img src="img/items/melee/chainblade.png" alt=""><b>Melee weapons</b><span>Eight weapons and the Armory</span></a>
-<a class="sp-card" href="systems/undercroft/"><img src="img/items/stim/overdrive.png" alt=""><b>The Undercroft</b><span>The only PvP zone: contraband and smuggling</span></a>
+<a class="sp-card" href="systems/undercroft/"><img src="img/items/stim/overdrive.png" alt=""><b>The Undercroft</b><span>The only PvP zone, with contraband and smuggling</span></a>
 <a class="sp-card" href="systems/guns/"><img src="img/items/gun/bolt_rifle.png" alt=""><b>Guns</b><span>Five guns, ammo and mods</span></a>
 </div>
 
@@ -76,5 +74,5 @@ chapter name) links you straight to the right one.
 </div>
 
 !!! note "The numbers"
-    Every number here is copied from the server's config files. Admins can retune things, so if the game and this
-    wiki disagree, trust the game and tell staff the page is out of date.
+    Every number on this wiki comes from the server's config files. Staff can change those files. If the game and
+    this wiki disagree, the game is right. Tell staff which page is out of date.

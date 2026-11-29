@@ -2,7 +2,7 @@
 title: Perk tree and Black Sites
 art: items/currency/shard.png
 kicker: Prestige
-lede: Where your Shards go. Four branches of permanent perks, a milestone every 5 prestiges, and six mines only prestiged players can enter.
+lede: You spend Shards on four branches of permanent perks. Every 5 prestiges pays a milestone, and six Black Site mines open only to prestiged players.
 ---
 
 ## Commands
@@ -16,21 +16,22 @@ lede: Where your Shards go. Four branches of permanent perks, a milestone every 
 
 ## How the tree works
 
-Click a perk to buy its next level. Each level costs more than the last, and some perks need a prestige level or
-another perk first (the tooltip says which). Bonuses kick in immediately and stack with everything else.
+Click a perk to buy its next level. Each level costs more than the one before. Some perks need a prestige level or
+another perk first, and the tooltip names the requirement. A bonus starts working when you buy it, and it stacks with
+every other bonus.
 
-Maxing the whole tree costs about **17,000 Shards**. Prestiging all the way to 100 pays about 14,000 plus milestone
-bonuses, so you won't get everything. Pick the branch that matches how you play.
+Every level of every perk costs about **17,000 Shards** in total. Prestige 1 to 100 pays about 14,000 Shards plus the
+milestone Shards, which isn't enough for the whole tree. Spend first on the branch for the activity you do most.
 
-Changed your mind? The grindstone on `/perks` wipes every perk and refunds 80% of the Shards. Once a day.
+The grindstone in `/perks` removes every perk and refunds 80% of the Shards. You can use it once a day.
 
 !!! tip "Spending your first 12"
-    Prestige 1 pays 12 Shards. The Industrial frame (5) plus one level of Ore Broker (6, +2% on everything you
-    sell) is a solid start, and Ore Broker is the gate to Deep Seams and Head Start later.
+    Prestige 1 pays 12 Shards. Spend 5 on the Industrial frame and 6 on one level of Ore Broker, which adds 2% to
+    everything you sell. Deep Seams and Head Start both need Ore Broker.
 
 ## Excavation
 
-Mining, selling, Tokens and the Black Sites. 5,290 Shards to max.
+Excavation covers mining, selling, Tokens and the Black Sites. Every level costs 5,290 Shards in total.
 
 | Perk | Per level | Max | Prestige | Needs | Cost (level 1 → max) |
 | --- | --- | --- | --- | --- | --- |
@@ -47,7 +48,7 @@ Mining, selling, Tokens and the Black Sites. 5,290 Shards to max.
 
 ## Deep Waters
 
-Fishing: bites, rare fish, sea creatures, Scales. 4,921 Shards to max.
+Deep Waters covers fishing bites, rare fish, sea creatures and Scales. Every level costs 4,921 Shards in total.
 
 | Perk | Per level | Max | Prestige | Needs | Cost (level 1 → max) |
 | --- | --- | --- | --- | --- | --- |
@@ -65,7 +66,7 @@ Fishing: bites, rare fish, sea creatures, Scales. 4,921 Shards to max.
 
 ## Fabrication
 
-Your workshop bay: speed, offline work, sales. 3,142 Shards to max.
+Fabrication covers your workshop bay's speed, offline work and sales. Every level costs 3,142 Shards in total.
 
 | Perk | Per level | Max | Prestige | Needs | Cost (level 1 → max) |
 | --- | --- | --- | --- | --- | --- |
@@ -79,7 +80,7 @@ Your workshop bay: speed, offline work, sales. 3,142 Shards to max.
 
 ## Enforcer
 
-Guns, armor and monster hunting. 3,887 Shards to max.
+Enforcer covers guns, armor and monster fights. Every level costs 3,887 Shards in total.
 
 | Perk | Per level | Max | Prestige | Needs | Cost (level 1 → max) |
 | --- | --- | --- | --- | --- | --- |
@@ -93,14 +94,14 @@ Guns, armor and monster hunting. 3,887 Shards to max.
 | **Giant Slayer** | +5% damage to bosses | 5 | P10 | Exterminator 5 | 30 → 152 |
 | **Adrenal Siphon** | +2% of damage dealt healed back | 5 | P25 | Reinforced Frame 2, Marksman 3 | 150 → 759 |
 
-**Head Start** pays Credits the moment you prestige: 2× the grade 1 to 2 rank-up cost per level, so 10× at max.
-That's enough to skip the first few grades of every run. It doesn't count as "earned this run".
+**Head Start** pays Credits when you prestige. Each level pays 2 times the grade 1 to 2 rank-up cost, so level 5
+pays 10 times. That buys the first few grades of each run. Head Start Credits don't count as earned during the run.
 
-**Motherlode** multiplies one block's ore by 10 when it hits. It only rolls on blocks you break by hand.
+**Motherlode** multiplies one block's ore by 10 when it triggers. It only rolls on blocks you break by hand.
 
 ## Milestones
 
-You get these automatically when you reach the prestige. Titles and skins go to your wardrobe (`/cosmetics`), and the
+You get each milestone when you reach its prestige level. Titles and skins go to your wardrobe in `/cosmetics`. The
 bonus is permanent.
 
 | Prestige | Title | Drill skin | Bonus Shards | Permanent bonus |
@@ -126,15 +127,15 @@ bonus is permanent.
 | 95 | [Last Light] | - | 285 | 0.5% chance per hand-mined block to strike a Motherlode (x10 ore) |
 | 100 | [Escapee] | Escape Velocity | 300 | +10% Credits from selling ore and goods, +10% Credits for goods sold (market and Trade Chutes), +10% fish value, +10% every Token find (mining, fishing, workshop) |
 
-From Prestige 25 on, the whole station hears about each milestone.
+From Prestige 25, chat announces each milestone to the server.
 
 ## Black Sites
 
-Condemned sections of each deck. Once you have the prestige, a Black Site opens at its **deck's first grade**, which
-means the early grades of every later run go a lot faster. The ore is far richer. The air is bad and your drill runs
-hot.
+A Black Site is a closed-off section of a deck. When you have its prestige level, the Black Site opens at its
+**deck's first grade** in every run. Its ore sells for much more than the normal mines, so the early grades of each
+run go faster. Black Sites have hazards, and your drill heats up faster there.
 
-`/mine` won't send you to one on its own. Use `/blacksites`, `/mines`, or `/mine <id>`.
+`/mine` doesn't send you to a Black Site. Use `/blacksites`, `/mines` or `/mine <id>`.
 
 | Black Site | Prestige | Grade | Hazard | Drill heat | Avg block value |
 | --- | --- | --- | --- | --- | --- |
@@ -145,7 +146,7 @@ hot.
 | Reactor Heart (`blacksite-foundry`) | 50 | 21 | 5 | ×1.7 | 246 |
 | The Singularity Pit (`blacksite-singularity`) | 75 | 25 | 5 | ×2.0 | 368 |
 
-**Hazards** hit while you're down in the pit. Rebreather and the Prestige 35 milestone each knock the level down.
+**Hazards** apply while you're in the pit. Rebreather and the Prestige 35 milestone each lower the hazard level.
 
 | Level | Darkness pulse | Mining Fatigue | Slowness |
 | --- | --- | --- | --- |
@@ -156,5 +157,5 @@ hot.
 | 5 | every 25s | II | I |
 
 !!! tip "Bring a built drill"
-    Shaped Charge, Jackhammer and Cutting Laser ignore Mining Fatigue, so area enchants clear a Black Site far
-    faster than hand mining does. Heat Sinks take the edge off the extra heat.
+    Shaped Charge, Jackhammer and Cutting Laser ignore Mining Fatigue. In a Black Site, these enchants break blocks
+    much faster than hand mining. Heat Sinks reduce the extra heat.

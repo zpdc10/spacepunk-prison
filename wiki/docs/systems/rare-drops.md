@@ -2,24 +2,24 @@
 title: Salvage
 art: items/raredrop/armored_strongbox.png
 kicker: Side work
-lede: While you mine you'll dig up caches, relics and blueprint fragments. Every activity also turns up scrap parts for building modules.
+lede: Mining finds salvage caches, relics and blueprint fragments. Every activity also finds scrap parts, which you use to build modules.
 ---
 
-`/salvage` (or the Salvage terminal in the Exchange) opens your relic collections and the blueprint decoder.
+`/salvage` or the Salvage terminal in the Exchange opens your relic collections and the blueprint decoder.
 
-## How often
+## Drop chance
 
-Each block you break **by hand** has a **0.2%** chance. Blocks from area enchants (Shaped Charge, Jackhammer, Cutting
-Laser) roll at 15% of that, with at most 3 finds per blast. **Salvage Sense** adds 4% to the odds per level and the
-**Scavenger Rig** module doubles them.
+Each block you break **by hand** has a **0.2%** chance to find salvage. Blocks broken by Shaped Charge, Jackhammer and
+Cutting Laser have 15% of that chance, and one blast finds at most 3 items. Each level of **Salvage Sense** adds 4% to
+the chance. The **Scavenger Rig** module doubles it.
 
-A find picks a tier first, then something from that tier that drops on your deck. It goes to your inventory, or on the
-floor if you're full.
+The game picks a tier first. Then it picks an item of that tier from your deck's list. The item goes into your
+inventory. If your inventory is full, it drops at your feet, glows, and only you can pick it up.
 
 | Tier | Share | At base odds, ~3,000 blocks an hour | Who hears |
 | --- | --- | --- | --- |
-| <span class="r-common">Common</span> | 55% | Several an hour | Just you |
-| <span class="r-uncommon">Uncommon</span> | 28% | A couple an hour | Just you |
+| <span class="r-common">Common</span> | 55% | Several an hour | Only you |
+| <span class="r-uncommon">Uncommon</span> | 28% | Two or three an hour | Only you |
 | <span class="r-rare">Rare</span> | 12% | About every 1.5 hours | You get a title on screen |
 | <span class="r-epic">Epic</span> | 4% | About every 4 hours | The server |
 | <span class="r-legendary">Legendary</span> | 0.9% | About every 18 hours | The server, with a sound |
@@ -27,9 +27,9 @@ floor if you're full.
 
 ## Salvage caches
 
-Right-click to open. The Credits inside scale with **whoever opens it**: ×1.26 per grade and +50% per prestige. That
-keeps a cache worth roughly the same few minutes of mining at any point, so there's no reason to hoard them. Just open
-them.
+Right-click a cache to open it. The Credits inside depend on the grade and prestige of **the player who opens it**.
+They rise 1.26 times per grade and 50% per prestige. A cache pays about the same as a few minutes of mining at any
+grade, so keeping caches to open later gains nothing.
 
 | Cache | Tier | Credits at grade 1 | Tokens |
 | --- | --- | --- | --- |
@@ -40,12 +40,13 @@ them.
 
 ## Module schematics
 
-Blueprint fragments drop on every deck. Get enough of one rarity and **decode** them in `/salvage` to learn a random
-[module](drill.md#modules-and-the-module-rig) schematic of that rarity you don't have yet. It could be a drill,
-[rod](fishing.md#the-rod-rig), [weapon](guns.md#weapon-rigs) or [exo](exo-rig.md) module. Schematics are permanent:
-build the module as many times as you like at the [Assembly Bench](workshop.md#the-assembly-bench).
+Blueprint fragments drop on every deck. When you have enough fragments of one rarity, **decode** them in `/salvage`.
+You learn a random [module](drill.md#modules-and-the-module-rig) schematic of that rarity that you don't know yet.
+It can be a drill, [rod](fishing.md#the-rod-rig), [weapon](guns.md#weapon-rigs) or [exo](exo-rig.md) module. You keep
+a schematic forever. Build its module as many times as you want at the
+[Assembly Bench](workshop.md#the-assembly-bench).
 
-Once you know every schematic of a rarity, its fragments build a random module of that rarity instead.
+After you know every schematic of a rarity, decoding its fragments gives you a random module of that rarity.
 
 | Fragment | Drops as | Needed |
 | --- | --- | --- |
@@ -54,18 +55,19 @@ Once you know every schematic of a rarity, its fragments build a random module o
 | Epic Module Blueprint | Epic | 5 |
 | Legendary Module Blueprint | Legendary | 4 |
 
-Everyone starts with Servo Actuator, Ore Sifter, Reel Servo, Extended Mag and Servo Greaves.
+Every player starts with the Servo Actuator, Ore Sifter, Reel Servo, Extended Mag and Servo Greaves schematics.
 
 ## Scrap parts
 
-Old electronics and machine bits. They come from **every activity**, and you need them to build modules at the
-Assembly Bench and to fuse Mk III to Mk V.
+Scrap parts are old electronics and machine parts. **Every activity** finds them. You need them to build modules at
+the Assembly Bench and to fuse modules to Mk III, Mk IV and Mk V.
 
-Parts turn up **Fried** (80%), **Working** (14%) or **Pristine** (6%). Fried ones need fixing at the
-[Refurbisher](workshop.md#the-refurbisher) first. Pristine counts as working, and Mk IV and Mk V fusing needs it.
+A part is **Fried** 80% of the time, **Working** 14% and **Pristine** 6%. Repair fried parts at the
+[Refurbisher](workshop.md#the-refurbisher) before you use them. A pristine part also counts as working. Fusing to Mk IV
+or Mk V needs pristine parts.
 
-On your first run, below grade 6, you find scrap **2.5× as often** and only about 40% of it is fried. Use that window
-to build your first few modules.
+On your first run, below grade 6, you find scrap parts **2.5 times as often**, and only about 40% are fried. This is
+the cheapest time to build your first modules.
 
 | Part | Tier | Found in |
 | --- | --- | --- |
@@ -74,7 +76,7 @@ to build your first few modules.
 | Capacitor | Uncommon | Every activity |
 | Servo Motor | Uncommon | Every activity |
 | Power Cell | Uncommon | Every activity |
-| Quantum Core | Legendary | Every activity, very rarely |
+| Quantum Core | Legendary | Every activity, at a very low chance |
 | Seismic Sensor | Rare | Mining only |
 | Sonar Array | Rare | Fishing and sea creatures only |
 | Gyro Stabilizer | Rare | Daily parkour only |
@@ -87,20 +89,20 @@ to build your first few modules.
 | Mining | 0.1% per hand-broken block (about 3 to 4 an hour) |
 | Fishing | 5% per catch |
 | Sea creature kill | 30% |
-| Daily parkour reward | Always: 2 parts per rewarded run |
+| Daily parkour reward | 2 parts on every rewarded run |
 | Workshop | 5% each minute your bay is processing while you're online |
 | Undercroft kill | 25% per player downed |
 | Smuggling | 60% per run that gets contraband out |
 | Daily or weekly contract | 60% |
 | Story quest step | Always |
 
-The Scavenger Rig, Quantum Sorter and Salvage family bonus raise all of these. Parts survive prestige and can be
-traded.
+The Scavenger Rig, the Quantum Sorter and the Salvage family bonus raise all of these chances. You can trade scrap
+parts, and prestige doesn't remove them.
 
 ## Relic collections
 
-Each deck has four relics that only drop there. **Catalog** one of each in `/salvage` to finish the set, which pays
-Tokens once and adds a sell bonus for good.
+Each deck has four relics that only drop on that deck. **Catalog** one of each in `/salvage` to finish the set. A
+finished set pays Tokens once and adds a permanent sell bonus.
 
 | Set | Relics (uncommon, rare, epic, legendary) | Sell bonus | Tokens |
 | --- | --- | --- | --- |
@@ -111,10 +113,10 @@ Tokens once and adds a sell bonus for good.
 | Core Foundry Relics | Slagged Gold Tooth, Foundry Crown Gear, Warden's Ledger Page, Neutronium Heart | +6% | 25,000 |
 | Anomalies | The Warden's Master Key (mythic, any deck) | +10% | 100,000 |
 
-All six sets add up to +30% sell price, which makes relics one of the biggest permanent bonuses in the game. Spares
-sell well on the [Black Market](black-market.md).
+All six sets add +30% to your sell price. That is one of the largest permanent bonuses in the game. You can sell
+spare relics on the [Black Market](black-market.md).
 
-## Related
+## Drill parts and the Salvage skill
 
-- Rare **drill parts** are separate from salvage. They build [special drills](special-drills.md).
-- Every rare drop, scrap part and cache trains the **Salvage** [skill](skills.md), whose perks raise these odds further.
+- Rare **drill parts** are a different drop. They build [special drills](special-drills.md).
+- Every rare drop, scrap part and cache trains the **Salvage** [skill](skills.md). Its perks raise these chances.

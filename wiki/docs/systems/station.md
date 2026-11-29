@@ -2,57 +2,57 @@
 title: The hub
 art: items/ui/info.png
 kicker: Station life
-lede: You spawn on the concourse, and everything else on the server is a terminal or a shuttle ride from it.
+lede: You spawn on the concourse. Every system has a terminal or a shuttle on the hub.
 ---
 
 <figure markdown>
 ![Cutaway of the station hub](../img/station-hub-cutaway.png)
-<figcaption>Cutaway rendered from the hub's layout. It looks dirtier in game.</figcaption>
+<figcaption>A cutaway of the hub, rendered from its layout file. In game the blocks have more wear and dirt.</figcaption>
 </figure>
 
 ## Layout
 
-A domed **concourse** wraps around the reactor core. Four short corridors lead off it to the wings.
+The **concourse** is a domed room around the reactor core. Four short corridors lead from it to the wings.
 
 | Wing | Where | What's there |
 | --- | --- | --- |
-| **Mine Lifts** | North | A lift per deck (Scrapyard, Reactor Ducts, Cryo Vaults, Hull Breach, Core Foundry), a "best mine" lift, the mine directory and the parkour board |
+| **Mine Lifts** | North | One lift per deck, a lift to your best mine, the mine directory and the parkour board |
 | **Exchange** | East | Sell, Cargo, Drill, Rank Up, Grades, Black Market, Auction Claims and Salvage terminals, and the Cosmetics Boutique corner |
-| **Crew Deck** | West | Quests, Contracts and Gang terminals, the Records Office (achievements), Drone Bay and Wardrobe, a bar and lounge, the story characters, and the Top Crews projector |
-| **Shuttle Bay** | South | The Shuttle Board, the Fishing airlock, the Workshop airlock, and the Rustbucket (the traveling merchant's stall) |
+| **Crew Deck** | West | Quests, Contracts and Gang terminals, the Records Office for achievements, the Drone Bay, the Wardrobe, a bar and lounge, the story characters and the Top Crews projector |
+| **Shuttle Bay** | South | The Shuttle Board, the Fishing airlock, the Workshop airlock and the Rustbucket, which is the traveling merchant's stall |
 | **Guard Checkpoint** | Off the Shuttle Bay | The Undercroft gate |
 
-**Terminals** are lodestone consoles with a button. Right-click either one. Every terminal just runs a command, so
-if you know the command you never have to walk there.
+A **terminal** is a lodestone console with a button. Right-click the console or the button to use it. Each terminal
+runs a command, so you can type the command from anywhere instead.
 
 ## Leaderboards
 
-Four holo-projectors on the concourse and one on the Crew Deck show live top-10s, refreshed every 30 seconds.
-Right-click the console under one, or type `/top`, to see every board and where you sit.
+Four holo-projectors on the concourse and one on the Crew Deck show top-10 boards. They update every 30 seconds.
+Right-click the console under a projector, or type `/top`, to see every board and your place on it.
 
 | Board | What counts | Resets |
 | --- | --- | --- |
-| **Top Earners** | Credits you earn from the station (selling ore, quests, contracts, parkour...). Trades and auctions don't count. | Every Monday, 00:00 UTC |
-| **Deepest Diggers** | Blocks you mine, enchant procs included | Every Monday |
+| **Top Earners** | Credits the server pays you, such as ore sales, quests, contracts and parkour. Trades and auctions don't count | Every Monday, 00:00 UTC |
+| **Deepest Diggers** | Blocks you mine, including blocks from enchant procs | Every Monday |
 | **Top Anglers** | Fish you've caught | Never |
 | **Most Decorated** | Prestige, then grade | Never |
 | **Top Crews** | Your gang's weekly contract points | Every Monday |
 
-Last week's top three stay on the weekly boards until the next reset.
+The weekly boards also show last week's top three until the next reset.
 
 ## The traveling merchant
 
-**The Rustbucket** is Juno Vex's stall on the west side of the Shuttle Bay. Juno docks for **3 hours**, leaves for
-**1 hour**, and brings **6 new offers** each visit. Everyone sees the same stock, and chat announces when the ship
-docks. The sign over the stall says how long it's open.
+**The Rustbucket** is Juno Vex's stall on the west side of the Shuttle Bay. Juno docks for **3 hours** and then leaves
+for **1 hour**. Each visit has **6 new offers**. Every player sees the same offers. Chat announces when the ship
+docks, and the sign over the stall shows how long it stays.
 
-- Right-click Juno or the counter console to shop. `/merchant` tells you if it's docked, from anywhere.
-- Each offer has a limit **per player per visit** (usually 1 or 2).
-- One offer per visit is the **Deal of the Visit**, 30% off (it glows).
-- Credit prices are a share of **your next rank-up cost**, so they cost about the same effort at any grade. Other
-  offers cost Tokens or, now and then, Shards.
+- Right-click Juno or the counter console to shop. `/merchant` tells you if the ship is docked.
+- Each offer has a limit **per player per visit**, usually 1 or 2.
+- One offer each visit is the **Deal of the Visit**. It costs 30% less, and its icon glows.
+- Credit prices are a percentage of **your next rank-up cost**, so the price grows with your grade. Other offers
+  cost Tokens, and a few cost Shards.
 
-Six of these show up each visit:
+Each visit picks 6 offers from this list:
 
 | Offer | Price | Limit |
 | --- | --- | --- |
@@ -72,8 +72,8 @@ Six of these show up each visit:
 | Wiring Harness x8 | 5% of your next rank-up (min 1.5K) | 1 |
 | Prestige Shard (Prestige 1+) | 400 Tokens | 1 |
 
-Crates, bait and parts show up most visits. The Vault Core, Quantum Core, Twin Hook and the Shard are rare, so grab
-them when you see them.
+Crates, bait and parts appear on most visits. The Vault Core, the Quantum Core, the Twin Hook and the Shard appear
+less often.
 
 ## Commands
 
@@ -83,24 +83,24 @@ them when you see them.
 | `/warps` (`/shuttle`) | Open the Shuttle Board |
 | `/warp <id>` | Travel to a warp by id |
 | `/top` (`/lb`, `/leaderboard`) | All the leaderboards and your rank |
-| `/merchant` | Is the traveling merchant docked, and for how long |
+| `/merchant` | Whether the traveling merchant is docked, and for how long |
 
 ## Warps
 
-Each zone adds its own destinations to the boards.
+Each zone adds its own warps to the Shuttle Board.
 
 | Warp | Where it goes |
 | --- | --- |
 | `fishing` | The Bilge Hub in the station waters |
-| `fishing-<pool>` | A fishing pool, e.g. `fishing-cryo` |
-| `workshop` | Your own hull bay (built on the spot the first time) |
+| `fishing-<pool>` | A fishing pool, for example `fishing-cryo` |
+| `workshop` | Your own hull bay. The game builds it the first time you go |
 | `undercroft` | The Undercroft's Guard Checkpoint |
-| `parkour-<mine>` | A mine's maintenance run, e.g. `parkour-scrapyard-1` |
+| `parkour-<mine>` | A mine's maintenance run, for example `parkour-scrapyard-1` |
 
-The Shuttle Board lists **planetside** and **danger** destinations. `/warps` also shows parkour and station warps.
-Your workshop is private: get there through its terminal or `/warp workshop`.
+The Shuttle Board lists **planetside** and **danger** destinations. `/warps` also lists parkour and station warps.
+Your workshop is private. Go there with its terminal or with `/warp workshop`.
 
 ## Who's who
 
-The story characters (Foreman Rusk, Tech Vell, Archivist Nhem, Kade and the Warden) hang around the Crew Deck.
-Right-click any of them to open your quest log.
+The story characters stand on the Crew Deck. They are Foreman Rusk, Tech Vell, Archivist Nhem, Kade and the Warden.
+Right-click one to open your quest log.

@@ -2,12 +2,12 @@
 title: Black Market
 art: items/ui/sell.png
 kicker: Money and crews
-lede: The player auction house. Buy-it-now listings or timed auctions, for anything you can carry.
+lede: The Black Market is the player auction house. Sell at a fixed price or run a timed auction.
 ---
 
-Modules, relics, workshop goods, fish, lures, gun parts: if you can hold it, you can sell it here for
-<span class="cur credits">Credits</span>. For a swap with one person, [trade directly](trading.md) instead. For bulk
-ore and goods, the [Commodity Exchange](exchange.md) is usually better.
+You can sell any item you can carry for <span class="cur credits">Credits</span>. That includes modules, relics,
+workshop goods, fish, lures and gun parts. To swap with one player, [trade](trading.md) with them. To sell ore and
+goods in bulk, use the [Commodity Exchange](exchange.md).
 
 ## Commands
 
@@ -20,38 +20,47 @@ ore and goods, the [Commodity Exchange](exchange.md) is usually better.
 | `/ah mine` (`stalls`, `listings`) | Your active listings |
 | `/ah claims` (`claim`, `collect`) | Collect items you bought, unsold items and sale proceeds |
 
-The Exchange wing has Black Market and Auction Claims terminals.
+The Exchange wing has a Black Market terminal and an Auction Claims terminal.
 
 ## Listing
 
-Listings run **6, 12, 24 or 48 hours**. Buy-it-now defaults to 24, auctions to 12.
+A listing runs for **6, 12, 24 or 48 hours**. Buy-it-now listings run for 24 hours unless you choose another length.
+Auctions run for 12.
 
-You pay a **listing fee** up front, and you don't get it back if the item doesn't sell: 1% of the price, times 0.75
-(6h), 1.0 (12h), 1.5 (24h) or 2.5 (48h), minimum 25 Credits. When it sells, **5%** comes off as tax.
+You pay a **listing fee** when you list. You don't get it back if the item doesn't sell. The fee is 1% of the price,
+times a multiplier for the length:
 
-**Example:** a module listed at 200,000 for 24 hours costs 3,000 to list. If it sells you get 190,000.
+| Length | Multiplier |
+| --- | --- |
+| 6 hours | 0.75 |
+| 12 hours | 1.0 |
+| 24 hours | 1.5 |
+| 48 hours | 2.5 |
 
-- Minimum price is 10 Credits.
-- You get 3 **stalls** (listings at once), plus 1 per prestige, up to 14.
-- With 45 or more things waiting in your claims, you can't list anything new. Collect first.
-- Your drill, your rod and a few admin blocks can't be listed.
+The smallest fee is 25 Credits. When the item sells, the game takes **5%** of the price as tax. A module listed at
+200,000 for 24 hours costs 3,000 to list. If it sells, you get 190,000.
+
+- The lowest price is 10 Credits.
+- You have 3 **stalls**, which is how many listings you can have at once. Each prestige adds 1, up to 14.
+- If 45 or more items wait in your claims, you can't list anything. Collect them first.
+- You can't list your drill, your rod or admin blocks.
 
 ## Bidding
 
-Each bid has to beat the current one by **5%** (at least 10 Credits). A bid in the last 60 seconds pushes the end
-back to 60 seconds from now, so sniping doesn't work. If someone outbids you, your Credits come straight back.
+Each bid must be **5%** higher than the current bid, and at least 10 Credits higher. A bid in the last 60 seconds
+moves the end time to 60 seconds after that bid. When another player outbids you, the game returns your Credits.
 
 ## Prestige lock
 
-From **grade 21** you can't buy or bid until you prestige, though you can still sell. Otherwise people would dump
-their Credits into a friend's junk listing right before prestiging and get them back later. The gang bank and
-[trading](trading.md) lock at the same grade. You also can't prestige while you're top bidder on something.
+From **grade 21** until you prestige, you can't buy or bid. You can still sell. Without this lock, a player could
+spend all their Credits on a friend's cheap listing before prestige and get them back after. The gang bank and
+[trading](trading.md) lock at the same grade. You also can't prestige while you're the top bidder on an auction.
 
-Sales of **1,000,000 Credits** or more get announced to the server.
+Chat announces every sale of **1,000,000 Credits** or more.
 
-## Good to know
+## Fees, skills and income
 
-- Auction money comes from players, so it doesn't count toward gang points or "earn Credits" quests.
-- Fees and tax pull Credits out of the economy, which keeps prices from running away.
-- Listing fees train the **Commerce** [skill](skills.md), which lowers fees and adds stalls.
-- Your first sale finishes the "The Exchange" tutorial.
+- Auction money comes from players, so it doesn't count for gang points or "earn Credits" quests.
+- Fees and tax remove Credits from the server, which slows price inflation.
+- Listing fees train the **Commerce** [skill](skills.md). Its perks lower fees and add stalls.
+- Your first sale completes the "The Exchange" tutorial.

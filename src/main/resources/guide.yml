@@ -38,69 +38,69 @@ chapters:
     icon: COMPASS
     bar-color: YELLOW
     wiki: "getting-started/"
-    summary: ["Mine ore, sell it, rank up.", "The loop everything else builds on."]
+    summary: ["Mine ore, sell it, rank up.", "Every other system adds to this."]
     triggers: [join]
-    title: ["<#c8743a><bold>WELCOME, INMATE", "<gray>Mine. Sell. Rank up. <white>/guide</white> explains everything."]
+    title: ["<#c8743a><bold>WELCOME, INMATE", "<gray>Mine, sell and rank up. <white>/guide</white> explains each system."]
     brief:
-      - "<gray>You start at <white>Grade 1</white> with a soulbound <white>drill</white> that's yours for good."
-      - "<gray>Mine ore, sell it for <#e0b354>Credits</#e0b354>, and buy higher grades to reach richer mines."
-      - "<gray>The <white>checklist bar</white> at the top of your screen walks you through your first steps."
-      - "<gray>New places and systems brief you the first time you find them. <white>/guide</white> has them all."
+      - "<gray>You start at <white>Grade 1</white> with a soulbound <white>drill</white>. You can't lose it."
+      - "<gray>Mine ore and sell it for <#e0b354>Credits</#e0b354>. Credits buy grades, and each grade opens a mine with better ore."
+      - "<gray>The <white>checklist bar</white> at the top of your screen shows your next step."
+      - "<gray>Each new place sends you a short briefing the first time you visit. <white>/guide</white> has every briefing."
     steps:
       - on: objective:mine_blocks
         amount: 25
         text: "Mine 25 blocks"
         hint:
-          - "Type <white>/mine</white> (or take a Mine Lift in the north wing) and break the blocks in the pit."
+          - "Type <white>/mine</white>, or take a Mine Lift in the north wing. Break the blocks in the pit."
           - "Ore goes into your <white>cargo hold</white>, not your inventory."
       - on: menu:CargoMenu
         text: "Open your cargo hold"
-        hint: ["<white>/cargo</white> shows what you're carrying and how full you are."]
+        hint: ["<white>/cargo</white> shows what your hold carries and how full it is."]
       - on: objective:sell_credits
         text: "Sell your cargo"
-        hint: ["<white>/sell</white> sells the whole hold, or use the <white>Sell</white> console in the Exchange (east wing)."]
+        hint: ["<white>/sell</white> sells the whole hold. The <white>Sell</white> console in the Exchange, in the east wing, does the same."]
       - on: menu:drill.
         text: "Open the drill bay"
         hint:
-          - "<white>Shift + right-click</white> your drill (or <white>/drill</white>)."
-          - "Enchants cost <#7fd65a>Tokens</#7fd65a>, which you find now and then while mining."
+          - "<white>Shift + right-click</white> your drill, or type <white>/drill</white>."
+          - "Enchants cost <#7fd65a>Tokens</#7fd65a>. Tokens drop at a low chance while you mine."
       - on: objective:rank_up
         text: "Rank up to Grade 2"
-        hint: ["Grade 2 costs 4,000 Credits. <white>/rankup</white> buys it and opens the next mine."]
-    done: "That's the core loop. Every other system briefs you when you first reach it, and <white>/guide</white> explains them all."
+        hint: ["Grade 2 costs 4,000 Credits. <white>/rankup</white> buys it, and <white>/mine</white> then takes you to the next mine."]
+    done: "You've finished the first rank-up. Each other system sends a briefing when you first reach it. <white>/guide</white> explains every system."
     pages:
       - |
         <h>STATION GUIDE</h>
 
-        You're an inmate on a derelict penal station. Work pays: mine ore, sell it, and buy clearance grades to reach richer decks.
+        You're an inmate on an abandoned prison station. Mine ore, sell it, and buy clearance grades to reach better mines.
 
-        Every page has clickable commands like [[/guide]].
+        Click a command such as [[/guide]] to run it.
       - |
         <h>THE LOOP</h>
 
-        1. [[/mine]] go mine
+        1. [[/mine]] go to your mine
         2. Ore fills your <em>cargo hold</em>
         3. [[/sell]] for Credits
-        4. [[/rankup]] next grade
-        5. Upgrade your drill: shift + right-click it
+        4. [[/rankup]] buys the next grade
+        5. Shift + right-click your drill to upgrade it
 
-        Repeat, deeper.
+        Each grade opens a deeper mine.
       - |
         <h>CURRENCIES</h>
 
-        <em>Credits</em> selling. Grades, gear. Wiped on prestige.
-        <em>Tokens</em> found while mining, fishing, working. Drill enchants.
-        <em>Shards</em> from prestige. The biggest upgrades.
-        <em>Scales</em> fishing upgrades.
+        <em>Credits</em> from selling. Buy grades and gear. Prestige wipes them.
+        <em>Tokens</em> drop while you mine, fish and run your workshop. Buy drill enchants.
+        <em>Shards</em> from prestige. Buy frames and perks.
+        <em>Scales</em> from gutting fish. Buy rod upgrades.
 
         [[/bal]] your balances
       - |
         <h>YOUR SCREEN</h>
 
-        <em>Sidebar</em> grade, money, tracked quest. [[/hud]] hides it.
-        <em>Action bar</em> what you just mined, vent prompt.
-        <em>XP bar</em> drill heat while the drill is in hand.
-        <em>Boss bars</em> mine fill, cargo hold, this guide's checklist.
+        <em>Sidebar</em> your grade, balances and tracked quest. [[/hud]] hides it.
+        <em>Action bar</em> what you just mined, and the vent prompt.
+        <em>XP bar</em> drill heat, while you hold the drill.
+        <em>Boss bars</em> ore left in the mine, your cargo hold and this guide's checklist.
       - |
         <h>WHAT'S NEXT</h>
 
@@ -110,7 +110,7 @@ chapters:
         [[/ws]] your workshop
         [[/waters]] fishing
 
-        <note>Each one briefs you the first time you go.</note>
+        <note>Each one sends a briefing the first time you go.</note>
 
   station:
     name: "The Station"
@@ -118,18 +118,18 @@ chapters:
     icon: LODESTONE
     model: "ui/info"
     wiki: "systems/station/"
-    summary: ["The hub. Four wings, consoles", "to everything. /hub comes back here."]
+    summary: ["The hub. Four wings with a console", "for each system. /hub returns here."]
     triggers: ["region:station:-18:31:18:60"]
     brief:
-      - "<gray><white>Shuttle Bay</white>: the <white>Shuttle Board</white> flies you planetside, the airlocks lead to <white>fishing</white> and your <white>workshop</white>."
-      - "<gray>The <red>Guard Checkpoint</red> to the east is the way down to the Undercroft (PvP)."
+      - "<gray>In the <white>Shuttle Bay</white>, the <white>Shuttle Board</white> flies you planetside. Its airlocks lead to <white>fishing</white> and your <white>workshop</white>."
+      - "<gray>The <red>Guard Checkpoint</red> to the east leads down to the Undercroft, the only PvP zone."
     pages:
       - |
         <h>THE STATION</h>
 
-        The hub of everything. You arrive and respawn on the concourse.
+        You arrive and respawn on the concourse.
 
-        Right-click a <em>console</em> (lodestone and button) to use it.
+        A <em>console</em> is a lodestone with a button. Right-click it to use it.
 
         [[/hub]] back here
         [[/warps]] Shuttle Board
@@ -137,20 +137,20 @@ chapters:
         <h>THE WINGS</h>
 
         <em>North</em> Mine Lifts, parkour
-        <em>East</em> Exchange: sell, cargo, drill, rank up, Black Market, salvage
-        <em>West</em> Crew Deck: quests, contracts, gangs
-        <em>South</em> Shuttle Bay: shuttles, fishing, workshop, Undercroft
+        <em>East</em> Exchange. Sell, cargo, drill, rank up, Black Market, salvage
+        <em>West</em> Crew Deck. Quests, contracts, gangs
+        <em>South</em> Shuttle Bay. Shuttles, fishing, workshop, Undercroft
       - |
         <h>AROUND THE HUB</h>
 
         <em>Projectors</em> on the concourse show the leaderboards. Right-click one for the full list.
 
-        <em>The Rustbucket</em> docks in the Shuttle Bay every few hours with new stock.
+        <em>The Rustbucket</em> is a merchant ship. It docks in the Shuttle Bay for 3 hours, then leaves for 1 hour.
 
         [[/top]] leaderboards
-        [[/merchant]] is it docked?
+        [[/merchant]] shows if it's docked
       - |
-        <h>HANDY</h>
+        <h>USEFUL COMMANDS</h>
 
         [[/hub]] concourse
         [[/warps]] all trips
@@ -167,25 +167,25 @@ chapters:
     icon: IRON_PICKAXE
     model: "ui/rank"
     wiki: "systems/mines/"
-    summary: ["25 mines over 5 decks, one", "per grade. Shared and safe."]
+    summary: ["25 mines on 5 decks, one per", "grade. Shared, with no PvP."]
     triggers: ["world:mines"]
-    title: ["<#c8743a><bold>THE MINES", "<gray>Break the pit. Ore goes to your cargo hold."]
+    title: ["<#c8743a><bold>THE MINES", "<gray>Mine the pit. Ore goes to your cargo hold."]
     brief:
-      - "<gray>Mines are shared and safe: no PvP, no fall damage. Only the pit can be broken."
-      - "<gray>Your drill <white>heats up</white> as you mine. Press <white>Q</white> with it in hand to <white>vent</white>: best between 75% and 95% for a speed burst. Your XP bar shows the heat."
-      - "<gray>The boss bar shows the ore left. At 80% mined you get a minute's warning, then it refills and moves you clear."
-      - "<gray>The doorway in the north wall leads to this mine's daily <white>maintenance run</white> (parkour)."
+      - "<gray>Mines are shared. PvP is off, and you take no fall damage. You can only break blocks in the pit."
+      - "<gray>Your drill <white>heats up</white> as you mine, and the XP bar shows the heat. Press <white>Q</white> to <white>vent</white>. A vent between 75% and 95% gives the biggest speed burst."
+      - "<gray>The boss bar shows the ore left. At 80% mined, a one-minute countdown starts. Then the game moves you out and refills the pit."
+      - "<gray>The door in the north wall leads to this mine's daily parkour course, the <white>maintenance run</white>."
     board:
       - "<#c8743a><bold>ⓘ THE MINES</bold>"
-      - "<gray>Break the pit. Ore fills your <white>cargo hold</white>."
+      - "<gray>Mine the pit. Ore fills your <white>cargo hold</white>."
       - "<gray><white>Q</white> vents drill heat. <white>/sell</white> when the hold is full."
-      - "<gray>North doorway: daily maintenance run"
+      - "<gray>The north door leads to the daily maintenance run."
       - "<dark_gray>/guide mining"
     pages:
       - |
         <h>THE MINES</h>
 
-        Every grade has its own mine; you can use any mine at or below your grade.
+        Every grade has its own mine. You can use any mine at or below your grade.
 
         [[/mine]] your best mine
         [[/mines]] list, click to go
@@ -199,22 +199,22 @@ chapters:
         <em>4 Hull Breach</em> G16-20
         <em>5 Core Foundry</em> G21-25
 
-        Deeper ore sells for more. Drill heat grows deeper too.
+        Ore on deeper decks sells for more. Your drill also heats faster there.
       - |
         <h>HOW A MINE WORKS</h>
 
-        Shared with everyone. PvP off, no fall damage.
+        Every player at that grade shares the mine. PvP is off, and you take no fall damage.
 
-        A boss bar shows ore left. At 80% mined it <em>refills</em>, after a 1 minute countdown.
+        A boss bar shows the ore left. At 80% mined, a 1-minute countdown starts, then the pit <em>refills</em>.
 
-        Ladders climb every pit wall.
+        Every pit wall has ladders.
       - |
         <h>DRILL HEAT</h>
 
         Each block heats your drill. At 100% it <bad>stalls</bad> for 3 s.
-        Your <em>XP bar</em> is the heat gauge: the number is heat %.
+        The <em>XP bar</em> shows heat. The level number is the heat in percent.
 
-        Press <em>Q</em> to vent: dumps the heat for a speed burst. Vent at <em>75-95%</em> for a perfect vent (double burst).
+        Press <em>Q</em> to vent. A vent clears the heat and gives a speed burst. A vent at <em>75 to 95%</em> is a perfect vent, with twice the burst.
 
   selling:
     name: "Cargo and Selling"
@@ -222,38 +222,38 @@ chapters:
     icon: BARREL
     model: "ui/cargo"
     wiki: "systems/selling/"
-    summary: ["Ore fills your cargo hold.", "Sell it for Credits."]
+    summary: ["Ore fills your cargo hold.", "Sell the hold for Credits."]
     triggers: ["objective:sell_credits"]
     brief:
-      - "<gray>Sold! Upgrade your hold in <white>/cargo</white> so you mine longer between trips."
-      - "<gray>At <white>Grade 8</white> the <white>Auto-Seller</white> sells as you mine (90% price). Your sell price grows with grade and prestige."
+      - "<gray>You sold your hold. Upgrade the hold in <white>/cargo</white> to mine longer between sales."
+      - "<gray>At <white>Grade 8</white>, the <white>Auto-Seller</white> sells ore as you mine it, at 90% of the price. Your sell price rises with grade and prestige."
     pages:
       - |
         <h>CARGO HOLD</h>
 
-        Mined ore goes into your hold, measured in units. Starts at 500.
+        Mined ore goes into your hold. The first hold carries 500 blocks.
 
-        Full hold = mining stops filling it. The boss bar turns yellow at 60%, red at 90%.
+        When the hold is full, new ore doesn't go in. The bar turns yellow at 60% and red at 90%.
 
         [[/cargo]] open it
       - |
         <h>SELLING</h>
 
         [[/sell]] sells everything.
-        Or the <em>Sell</em> console in the Exchange.
+        The <em>Sell</em> console in the Exchange does the same.
 
-        Price = base price x your multiplier: +2% per grade, +10% per prestige, plus relic sets and gang perks.
+        You get the base price times your multiplier. The multiplier adds 2% per grade and 10% per prestige. Relic sets and gang perks add more.
       - |
         <h>UPGRADES</h>
 
-        <em>Bigger hold</em> in [[/cargo]], x1.5 each level. Kept through prestige.
+        <em>Bigger hold</em> in [[/cargo]]. Each level is 1.5 times bigger. Prestige keeps it.
 
-        <em>Auto-Seller</em> Grade 8, 50,000 Credits. Sells as you mine at 90%.
-        [[/autosell]] toggles it.
+        <em>Auto-Seller</em> Grade 8, 50,000 Credits. Sells ore as you mine it, at 90%.
+        [[/autosell]] turns it on or off.
       - |
         <h>OR PROCESS IT</h>
 
-        Ore is worth more as goods. A <em>Cargo Intake</em> in your workshop pulls straight from your hold.
+        Goods made from ore sell for more than the ore. A <em>Cargo Intake</em> in your workshop pulls ore from your hold.
 
         [[/guide workshop]]
 
@@ -264,13 +264,13 @@ chapters:
     model: "ui/enchant"
     bar-color: GREEN
     wiki: "systems/drill/"
-    summary: ["Enchants, frames, modules and heat.", "Shift + right-click it."]
+    summary: ["Enchants, frames, modules and heat.", "Shift + right-click the drill."]
     triggers: ["objective:earn_tokens", "menu:drill."]
-    title: ["<#7fd65a><bold>DRILL BAY", "<gray>Spend Tokens on enchants: <white>shift + right-click</white> your drill"]
+    title: ["<#7fd65a><bold>DRILL BAY", "<gray><white>Shift + right-click</white> your drill to spend Tokens on enchants"]
     brief:
-      - "<gray><#7fd65a>Tokens</#7fd65a> turn up while you mine, fish and run your workshop. They buy <white>drill enchants</white>."
-      - "<gray>In the drill bay: <white>left-click</white> +1 level, <white>right-click</white> +10, <white>shift-click</white> as many as you can afford."
-      - "<gray>Start with <white>Bore Speed</white> (faster) and <white>Yield</white> (more ore per block)."
+      - "<gray><#7fd65a>Tokens</#7fd65a> drop while you mine, fish and run your workshop. They buy <white>drill enchants</white>."
+      - "<gray>In the drill bay, <white>left-click</white> buys 1 level and <white>right-click</white> buys 10. <white>Shift-click</white> buys as many as you can afford."
+      - "<gray>Buy <white>Bore Speed</white> first for faster mining, and <white>Yield</white> for more ore per block."
     steps:
       - on: objective:enchant_upgrade
         text: "Buy an enchant level"
@@ -278,38 +278,38 @@ chapters:
       - on: menu:RigMenu
         text: "Open your module rig"
         hint:
-          - "<white>/rig</white> opens it. Fit the free <white>Bent Servo</white> from your inventory into a slot."
-          - "More starter modules: 300 Credits each at the workshop <white>Assembly Bench</white>."
-    done: "Your frame caps each enchant. The <white>Salvaged</white> frame (Grade 10) raises the caps and grows the rig."
+          - "<white>/rig</white> opens the rig. Place the free <white>Bent Servo</white> from your inventory in a cell."
+          - "The workshop <white>Assembly Bench</white> builds more starter modules for 300 Credits each."
+    done: "Your frame sets each enchant's cap. The <white>Salvaged</white> frame at Grade 10 raises the caps and makes the rig bigger."
     pages:
       - |
         <h>YOUR DRILL</h>
 
-        Soulbound: you can't drop or lose it, and you keep it through prestige.
+        Your drill is soulbound. You can't drop or lose it, and prestige doesn't remove it.
 
-        <em>Shift + right-click</em> it, or [[/drill]], for the drill bay.
+        <em>Shift + right-click</em> it, or type [[/drill]], to open the drill bay.
         <em>Q</em> vents heat.
       - |
         <h>ENCHANTS</h>
 
-        Bought with <em>Tokens</em>, one level at a time.
+        Enchants cost <em>Tokens</em>. You buy one level at a time.
 
-        Bore Speed: faster
-        Yield: more ore
-        Token Siphon: more Tokens
-        Shaped Charge, Cutting Laser, Jackhammer: blast many blocks
+        <em>Bore Speed</em> faster mining
+        <em>Yield</em> more ore
+        <em>Token Siphon</em> more Tokens
+        <em>Shaped Charge</em>, <em>Cutting Laser</em>, <em>Jackhammer</em> break many blocks at once
       - |
         <h>MORE ENCHANTS</h>
 
-        Overclock: speed bursts
-        Coolant System: more heat room
-        Salvage Sense: rare drops and modules
+        <em>Overclock</em> speed bursts
+        <em>Coolant System</em> more heat capacity
+        <em>Salvage Sense</em> more rare drops and modules
 
-        Each costs a little more per level.
+        Each level costs more than the one before.
       - |
         <h>FRAMES</h>
 
-        The frame caps every enchant and sets your Module Rig size. Kept forever.
+        The frame sets every enchant's cap and your Module Rig size. You keep every frame.
 
         <em>Rusted</em> start, 2x1
         <em>Salvaged</em> G10, 175K, 2x2
@@ -319,66 +319,66 @@ chapters:
       - |
         <h>THE MODULE RIG</h>
 
-        A grid in the drill bay. Modules are shaped pieces: fit them together like a puzzle.
+        The rig is a grid in the drill bay. Modules are shaped pieces that you place on it.
 
-        Click a module in your inventory to hold it, <em>rotate</em>, then click a cell.
+        Click a module in your inventory to pick it up. <em>Rotate</em> it, then click a cell.
 
         Every module has an upside and a downside.
       - |
         <h>STARTER MODULES</h>
 
-        New drills come with a <em>Bent Servo</em>. Fit it: [[/rig]]
+        New drills come with a <em>Bent Servo</em>. Place it with [[/rig]].
 
-        Five <em>scrap-grade</em> modules (drill, rod, gun, exo) cost 300 Credits, 32 Slag Dust and one part at the workshop <em>Assembly Bench</em>.
+        The workshop <em>Assembly Bench</em> builds five <em>scrap-grade</em> modules for the drill, rod, guns and exo-rig. Each costs 300 Credits, 32 Slag Dust and one part.
 
-        Build two, fuse them into a Mk II.
+        Build two of one and fuse them into a Mk II.
       - |
         <h>RIG RULES</h>
 
-        <em>Orange core cells</em> take only Legendary modules.
-        One of each module.
-        Families have a limit: 2 Arc, 1 Void.
-        Some need the edge, or a neighbour of a family. Broken rules put a module <bad>offline</bad>.
+        <em>Orange core cells</em> only take Legendary modules.
+        A rig holds one of each module.
+        A rig holds at most 2 Arc modules and 1 Void module.
+        Some modules must touch the edge or a family. If you break a rule, the module goes <bad>offline</bad>.
 
         Shards buy extra rig columns.
       - |
         <h>FAMILIES AND COMBOS</h>
 
-        2+ modules of one family give a <em>set bonus</em>: Thermal, Kinetic, Salvage, Arc, Void.
+        Two or more modules of one family give a <em>set bonus</em>. The families are Thermal, Kinetic, Salvage, Arc and Void.
 
-        Some pairs placed side by side unlock a <em>hidden combo</em>. Find them yourself.
+        Some pairs of modules give a <em>hidden combo</em> when they sit next to each other. The game doesn't list them.
       - |
         <h>MODULE MARKS</h>
 
-        <em>Fuse</em> two of the same module and mark into the next mark, up to Mk V.
+        <em>Fuse</em> two of the same module at the same mark to get the next mark, up to Mk V.
 
-        Higher marks: bigger upside, smaller downside. Mk III and up also cost scrap parts.
+        Each mark raises the upside and lowers the downside. Fusing to Mk III and higher also costs scrap parts.
 
-        Modules are kept through prestige and can be traded.
+        Prestige doesn't remove modules, and you can trade them.
       - |
         <h>ROD AND WEAPON RIGS</h>
 
-        The same system for your other gear. [[/rig]] has a tab per rig.
+        Your other gear uses the same system. [[/rig]] has a tab for each rig.
 
-        <em>Rod Rig</em> [[/rig rod]] grows with your rod tier. Rod modules come from fishing.
+        <em>Rod Rig</em> [[/rig rod]] grows with your rod tier. Rod modules drop from fishing.
 
-        <em>Weapon Rigs</em> [[/rig gun]] one per gun model. Weapon modules come from the Undercroft.
+        <em>Weapon Rigs</em> [[/rig gun]] one for each gun model. Weapon modules drop in the Undercroft.
       - |
         <h>EXO-RIG</h>
 
-        A body rig, always on: speed, health, armour, jumps, sell price. [[/rig exo]]
+        A rig for your body. It works in every world and changes speed, health, armor, jumps and sell price. [[/rig exo]]
 
-        Buy the frame in the rig (Grade 5). Exo modules come from parkour and contracts.
+        Buy the first frame in the rig at Grade 2. Exo modules drop from parkour and contracts, and the Assembly Bench builds them.
 
-        <em>Gadget</em> modules: <em>sneak + F</em> to dash, scan, stim or cloak.
+        <em>Gadget</em> modules give an ability. Press <em>sneak + F</em> to dash, scan, stim or cloak.
       - |
         <h>HEAT</h>
 
         Every block adds heat. At 100% the drill stalls for 3 s.
 
-        <em>Q</em> vents: heat to zero plus a speed burst. A <em>perfect vent</em> at 75-95% doubles the burst.
+        <em>Q</em> vents. A vent sets heat to zero and gives a speed burst. A <em>perfect vent</em> at 75 to 95% doubles the burst.
 
-        Deeper decks run hotter.
+        Deeper decks add more heat per block.
 
   ranks:
     name: "Grades and Rank-ups"
@@ -389,13 +389,13 @@ chapters:
     summary: ["25 clearance grades.", "Each one opens a richer mine."]
     triggers: ["objective:rank_up"]
     brief:
-      - "<gray>Each grade opens a new mine; every 5 grades is a new <white>deck</white>. <white>/grades</white> lists the costs."
-      - "<gray>Each rank-up costs about 45% more than the last. At <white>Grade 25</white> you can <white>prestige</white>."
+      - "<gray>Each grade opens a new mine, and every 5 grades start a new <white>deck</white>. <white>/grades</white> lists the costs."
+      - "<gray>Each rank-up costs 45% more than the one before. At <white>Grade 25</white> you can <white>prestige</white>."
     pages:
       - |
         <h>CLEARANCE GRADES</h>
 
-        25 grades over 5 decks. Credits buy them.
+        The station has 25 grades on 5 decks. Credits buy them.
 
         [[/rankup]] next grade
         [[/grades]] every grade and cost
@@ -403,15 +403,15 @@ chapters:
       - |
         <h>COSTS</h>
 
-        Grade 2 costs 4,000 Credits. Each grade costs about 45% more than the one before.
+        Grade 2 costs 4,000 Credits. Each grade costs 45% more than the one before.
 
-        A first run to Grade 25 takes around 70 hours of play. Workshop, fishing and contracts speed it up.
+        A first run to Grade 25 takes about 70 hours. Income from the workshop, fishing and contracts shortens it.
       - |
         <h>WHAT A GRADE GIVES</h>
 
         A new mine with better ore
         +2% sell price
-        New systems: cargo upgrades, the Auto-Seller (G8), the Salvaged frame (G10), workshop machines
+        New unlocks, such as cargo upgrades, the Auto-Seller at G8, the Salvaged frame at G10 and workshop machines
 
   prestige:
     name: "Prestige"
@@ -420,19 +420,19 @@ chapters:
     model: "ui/prestige"
     bar-color: RED
     wiki: "systems/prestige/"
-    summary: ["At Grade 25: reset for Shards", "and permanent bonuses."]
+    summary: ["At Grade 25, reset to Grade 1", "for Shards and permanent bonuses."]
     triggers: ["grade:25"]
     title: ["<#ff5a3c><bold>GRADE 25", "<gray>You can prestige. <white>/guide prestige</white> first."]
     brief:
-      - "<gray>Prestige resets you to Grade 1 and <red>wipes your Credits</red>, for <white>Prestige Shards</white> and permanent bonuses."
-      - "<gray>You keep your drill, enchants, frames, Tokens, workshop, cargo upgrades and fishing gear. Spend your Credits first."
+      - "<gray>Prestige resets you to Grade 1 and <red>wipes your Credits</red>. It pays <white>Prestige Shards</white> and permanent bonuses."
+      - "<gray>You keep your drill, enchants, frames, Tokens, workshop, cargo upgrades and fishing gear. Spend your Credits before you prestige."
     pages:
       - |
         <h>PRESTIGE</h>
 
-        At Grade 25: back to Grade 1, for good bonuses.
+        At Grade 25 you can reset to Grade 1 for permanent bonuses.
 
-        [[/prestige]] see what you get
+        [[/prestige]] shows what you get
         <note>Then /prestige confirm.</note>
       - |
         <h>YOU LOSE</h>
@@ -450,7 +450,7 @@ chapters:
         <em>10 + 2 x P Shards</em>
         <em>+10% sell price</em> per level
         <em>+15% Tokens</em> per level
-        Unlocks: Industrial frame (P1), gangs (P1), deeper Undercroft rings
+        Unlocks the Industrial frame and gangs at P1, and deeper Undercroft rings
 
         Rank-ups cost 50% more per level.
 
@@ -461,23 +461,23 @@ chapters:
     model: "workshop/ui/bay"
     bar-color: YELLOW
     wiki: "systems/workshop/"
-    summary: ["Your own hull bay. Machines turn", "ore into goods worth more."]
+    summary: ["Your own hull bay. Machines turn", "ore into goods that sell for more."]
     triggers: ["world:workshop"]
-    title: ["<#c8743a><bold>YOUR HULL BAY", "<gray>Turn ore into goods worth more. Read the board."]
+    title: ["<#c8743a><bold>YOUR HULL BAY", "<gray>Turn ore into goods that sell for more. Read the board."]
     brief:
-      - "<gray>This bay is yours. <white>Machines</white> take ore from your cargo hold and process it into goods worth more than raw ore."
-      - "<gray>The <white>terminal</white> on the wall behind you opens the workshop menu: <white>Machine Shop</white>, <white>Bay Locker</white>, market."
-      - "<gray>The checklist on the bar walks you through your first production line."
+      - "<gray>This bay is yours. <white>Machines</white> take ore from your cargo hold and make goods that sell for more than the ore."
+      - "<gray>The <white>terminal</white> on the wall behind you opens the workshop menu. It has the <white>Machine Shop</white>, the <white>Bay Locker</white> and the market."
+      - "<gray>The checklist bar shows each step of your first production line."
     steps:
       - on: menu:workshop.
         text: "Open the workshop terminal"
-        hint: ["Right-click the lodestone <white>terminal</white> on the wall behind you (or <white>/ws menu</white>)."]
+        hint: ["Right-click the lodestone <white>terminal</white> on the wall behind you, or type <white>/ws menu</white>."]
       - on: objective:machine_upgrade
         target: "machine:intake"
         text: "Place a Cargo Intake"
         hint:
-          - "Buy one in the <white>Machine Shop</white> (1,500 Credits), hold it and <white>right-click the floor</white>."
-          - "Machines push out of their <white>front</white>: the way you face when you place them."
+          - "Buy one in the <white>Machine Shop</white> for 1,500 Credits. Hold it and <white>right-click the floor</white>."
+          - "Machines push items out of their <white>front</white>. The front faces the way you face when you place the machine."
       - on: objective:machine_upgrade
         target: "machine:crusher"
         text: "Place a Jaw Crusher in front of the Intake"
@@ -485,48 +485,48 @@ chapters:
       - on: objective:machine_upgrade
         target: "machine:depot"
         text: "Place a Depot Hatch in front of the Crusher"
-        hint: ["It drops whatever reaches it into your <white>Bay Locker</white>. 1,000 Credits."]
+        hint: ["It puts everything that reaches it into your <white>Bay Locker</white>. 1,000 Credits."]
       - on: objective:machine_upgrade
         target: "machine:generator"
         text: "Place a Slag Burner for power"
         hint:
-          - "Anywhere in the bay. 2,500 Credits. You start with 200 <white>Slag Dust</white> fuel in your Bay Locker."
-          - "It also burns <white>Slag</white> from your cargo hold, slag dust the Crusher makes, and fuel you click in from your inventory in its menu."
-          - "Short on power, every machine runs slower."
+          - "Place it anywhere in the bay. 2,500 Credits. Your Bay Locker starts with 200 <white>Slag Dust</white> for fuel."
+          - "It also burns <white>Slag</white> from your cargo hold, the slag dust the Crusher makes, and fuel you add from its menu."
+          - "When the bay is short on power, every machine runs slower."
       - on: objective:process_item
         text: "Process your first goods"
         hint:
-          - "Keep ore in your <white>cargo hold</white>: the Intake pulls it in by itself while you're online."
-          - "Click a machine to see what it's doing, rotate it or upgrade it."
-          - "Placed one wrong? <white>Sneak + right-click</white> a machine or conveyor to pick it back up."
-    done: "Your line is running. Sell goods from the <white>Bay Locker</white> at the market in the terminal, or add a <white>Trade Chute</white> later. Next: Heat Sinks, Sludge Washer, Arc Furnace. <white>/guide workshop</white>"
+          - "Keep ore in your <white>cargo hold</white>. The Intake pulls it in while you're online."
+          - "Click a machine to see its status, rotate it or upgrade it."
+          - "To move a machine or conveyor, <white>sneak + right-click</white> it to pick it up."
+    done: "Your line is running. Sell goods from the <white>Bay Locker</white> at the market in the terminal, or add a <white>Trade Chute</white> later. Add a Heat Sink, a Sludge Washer and an Arc Furnace next. <white>/guide workshop</white>"
     board:
-      - "<#c8743a><bold>HULL BAY · YOUR FIRST LINE</bold>"
-      - "<gray>Ore in, goods out. Goods sell for more than ore."
+      - "<#c8743a><bold>HULL BAY, YOUR FIRST LINE</bold>"
+      - "<gray>Machines turn ore into goods. Goods sell for more than ore."
       - ""
-      - "<white>1 </white><gray>Terminal on the wall behind you</gray> <white>→ Machine Shop"
-      - "<white>2 </white><gray>Place in a row, each facing the next:"
-      - "<white>   Cargo Intake → Jaw Crusher → Depot Hatch"
-      - "<white>3 </white><gray>A <white>Slag Burner</white> anywhere for power"
-      - "<gray>   Fuel: locker slag dust, Slag in cargo, or click in"
-      - "<white>4 </white><gray>Keep ore in your cargo hold. It runs itself."
+      - "<white>1 </white><gray>Open the terminal behind you, then the</gray> <white>Machine Shop"
+      - "<white>2 </white><gray>Place these in a row, each facing the next:"
+      - "<white>   Cargo Intake, Jaw Crusher, Depot Hatch"
+      - "<white>3 </white><gray>Place a <white>Slag Burner</white> anywhere for power"
+      - "<gray>   It burns slag dust from the locker and Slag from cargo"
+      - "<white>4 </white><gray>Keep ore in your cargo hold. The line runs while you're online."
       - ""
-      - "<gray>Machines push out their <white>front</white> (the way you faced)."
-      - "<dark_gray>/guide workshop · /ws menu"
+      - "<gray>Machines push out of their <white>front</white>, the way you faced."
+      - "<dark_gray>/guide workshop, /ws menu"
     pages:
       - |
         <h>YOUR WORKSHOP</h>
 
-        A private hull bay where machines turn ore into goods worth more than raw ore.
+        A private hull bay. Machines turn ore into goods that sell for more than the ore.
 
         [[/ws]] go to your bay
         [[/ws menu]] the terminal menu
 
-        <note>Bays survive prestige.</note>
+        <note>Prestige doesn't remove your bay.</note>
       - |
         <h>FIRST LINE</h>
 
-        Buy at the <em>Machine Shop</em> (terminal). Place in a row:
+        Buy machines at the <em>Machine Shop</em> in the terminal. Place them in a row:
 
         <em>Cargo Intake</em> pulls ore from your hold
         <em>Jaw Crusher</em> ore to grit
@@ -535,46 +535,46 @@ chapters:
       - |
         <h>FACING</h>
 
-        Machines push out of their <em>front</em>: the way you faced when you placed them.
+        Machines push items out of their <em>front</em>. The front faces the way you faced when you placed the machine.
 
-        The next machine (or a <em>conveyor</em>) must sit on that block.
+        The next machine or a <em>conveyor</em> must sit on the block in front.
 
-        Click a machine to rotate, toggle or upgrade it. <em>Sneak + right-click</em> a machine or conveyor to pick it up.
+        Click a machine to rotate, switch off or upgrade it. <em>Sneak + right-click</em> a machine or conveyor to pick it up.
       - |
         <h>THE CHAIN</h>
 
-        Intake
-        > Crusher (grit)
-        > Sludge Washer (G4)
-        > Arc Furnace (G6): ingots
-        > Alloy Forge (G11)
-        > Fabricator (G16): components
+        1. Intake
+        2. Crusher makes grit
+        3. Sludge Washer, G4
+        4. Arc Furnace, G6, makes ingots
+        5. Alloy Forge, G11
+        6. Fabricator, G16, makes components
 
         Each step multiplies the value.
       - |
-        <h>POWER, HEAT</h>
+        <h>POWER AND HEAT</h>
 
-        <em>Slag Burners</em> make power from fuel. Too little: slower machines.
+        <em>Slag Burners</em> make power from fuel. Without enough power, machines slow down.
 
-        Fuel: locker slag dust, <em>Slag</em> in cargo, or click it in.
+        Burners use slag dust from the locker, <em>Slag</em> from cargo, or fuel you add.
 
-        Running machines heat up, more when they touch. At 100 a machine <bad>jams</bad>. A <em>Heat Sink</em> next to it cools it.
+        Running machines heat up, faster when they touch. At 100 a machine <bad>jams</bad>. A <em>Heat Sink</em> next to it cools it.
 
         Washers and forges need a <em>Coolant Pump</em>.
       - |
         <h>SELLING GOODS</h>
 
-        Goods collect in your <em>Bay Locker</em>. Sell them at the <em>market</em> in the terminal: prices change daily, three priority goods pay x1.5.
+        Goods collect in your <em>Bay Locker</em>. Sell them at the <em>market</em> in the terminal. Prices change every day, and three priority goods pay x1.5.
 
-        A <em>Trade Chute</em> (G6) sells automatically at 90%.
+        A <em>Trade Chute</em>, at G6, sells goods as they arrive, at 90%.
       - |
-        <h>BEYOND</h>
+        <h>LATER UPGRADES</h>
 
-        Expand your bay for more machines.
-        Upgrade machines to Mk II and III: faster, with a chance of Refined and Pristine goods.
-        The <em>Assembly Bench</em> builds drill modules you have a schematic for, from goods and scrap parts. The <em>Refurbisher</em> repairs fried parts.
+        Expand your bay to fit more machines.
+        Upgrade machines to Mk II and III. They run faster and can make Refined and Pristine goods.
+        The <em>Assembly Bench</em> builds modules you have a schematic for, from goods and scrap parts. The <em>Refurbisher</em> repairs fried parts.
 
-        Runs while online; catches up 4 h at half speed.
+        The bay runs while you're online. When you return, it catches up on up to 4 h at half speed.
 
   fishing:
     name: "Fishing"
@@ -583,43 +583,43 @@ chapters:
     model: "fishing/waters"
     bar-color: BLUE
     wiki: "systems/fishing/"
-    summary: ["A second income. Fish for Credits,", "gut them for Scales, fight sea creatures."]
+    summary: ["Sell fish for Credits, gut them", "for Scales, and fight sea creatures."]
     triggers: ["world:station_waters"]
-    title: ["<#5fb4c8><bold>STATION WATERS", "<gray>Cast, hook, reel. <white>Hold sneak</white> to keep the line tight."]
+    title: ["<#5fb4c8><bold>STATION WATERS", "<gray>Cast, hook and reel. <white>Hold sneak</white> to raise the line tension."]
     brief:
-      - "<gray><white>/rod</white> gets you a rod. Cast into a pool; when the <white>action bar flashes</white>, right-click to hook."
-      - "<gray>Better fish <white>fight</white>: your XP bar becomes the line tension. <white>Hold sneak</white> to pull, let go to ease, keep it in the middle."
-      - "<gray>Sell or gut fish at the <white>Fish Market</white> (<white>/fish</white>). Gutting gives <white>Scales</white> for rod upgrades."
+      - "<gray><white>/rod</white> gives you a rod. Cast into a pool. When the <white>action bar flashes</white>, right-click to hook the fish."
+      - "<gray>Rarer fish <white>fight</white>, and the XP bar shows line tension. <white>Hold sneak</white> to raise it and release to lower it. Keep it in the middle."
+      - "<gray>Sell or gut fish at the <white>Fish Market</white> with <white>/fish</white>. Gutting gives <white>Scales</white> for rod upgrades."
     steps:
       - on: objective:catch_fish
         text: "Catch a fish"
-        hint: ["<white>/rod</white> if you have no rod. Cast, wait for the flash, right-click."]
+        hint: ["If you have no rod, type <white>/rod</white>. Cast, wait for the flash and right-click."]
       - on: objective:catch_fish
         amount: 5
         text: "Catch 5 more fish"
-        hint: ["When the XP bar turns into a tension meter, hold <white>sneak</white> to keep it in the middle band."]
+        hint: ["When the XP bar shows line tension, hold <white>sneak</white> to keep it in the middle band."]
       - on: menu:fishing.
         text: "Visit the Fish Market"
-        hint: ["<white>/fish</white>: sell fish for Credits or gut them for Scales."]
+        hint: ["<white>/fish</white> opens the market. Sell fish for Credits or gut them for Scales."]
     done: "Each pool has its own fish and sea creatures. Spend Scales on rod tiers and enchants in <white>/rod</white>."
     board:
       - "<#5fb4c8><bold>ⓘ STATION WATERS</bold>"
-      - "<gray><white>/rod</white> for a rod. Cast, wait for the flash, right-click."
-      - "<gray>Fish fight back: <white>hold sneak</white> to keep the XP bar"
-      - "<gray>(line tension) in the middle."
-      - "<gray>Fly to a pool from the <white>Dock Terminal</white> or <white>/waters</white>."
+      - "<gray>Type <white>/rod</white> for a rod. Cast, wait for the flash and right-click."
+      - "<gray>Rarer fish fight. <white>Hold sneak</white> to keep the XP bar,"
+      - "<gray>which shows line tension, in the middle."
+      - "<gray>Travel to a pool with the <white>Dock Terminal</white> or <white>/waters</white>."
       - "<#e0b354>Right-click the ⓘ for the full guide"
     pages:
       - |
         <h>FISHING</h>
 
-        A second way to earn, next to mining.
+        Fishing pays Credits and Scales.
 
         [[/waters]] the pools
-        [[/rod]] your rod / rod bay
+        [[/rod]] your rod and rod bay
         [[/fish]] Fish Market, bait, collections
 
-        Safe: no PvP, you keep your stuff.
+        PvP is off, and you can't lose items here.
       - |
         <h>CATCHING</h>
 
@@ -627,13 +627,13 @@ chapters:
 
         When the <em>action bar flashes</em>, right-click to hook.
 
-        Commons land at once. Better fish <em>fight</em>.
+        Common fish come in at once. Rarer fish <em>fight</em>.
       - |
         <h>REELING IN</h>
 
-        Your <em>XP bar</em> is the line tension; the level number is your catch %.
+        The <em>XP bar</em> shows line tension. The level number shows your catch progress.
 
-        <em>Hold sneak</em> to pull, let go to ease. Keep it in the middle band (30-70%). Too tight or slack and it slips.
+        <em>Hold sneak</em> to raise the tension and release to lower it. Keep it between 30 and 70%. Outside that band, your progress drops.
       - |
         <h>SELL OR GUT</h>
 
@@ -641,21 +641,21 @@ chapters:
         <em>Sell</em> for Credits
         <em>Gut</em> for Scales
 
-        Scales buy rod tiers and rod enchants: faster bites, rarer fish, a wider reel zone.
+        Scales buy rod tiers and rod enchants for faster bites, rarer fish and a wider reel band.
       - |
         <h>MORE</h>
 
-        Five pools, one per deck, each with its own fish. Fly there from the <em>Dock Terminal</em> or [[/waters]].
-        <em>Sea creatures</em> (3.5% of bites) fight; bosses drop the best loot.
-        Treasure, bait, lures, collections and a weekly biggest-catch board.
+        Five pools, one for each deck, each with its own fish. Travel with the <em>Dock Terminal</em> or [[/waters]].
+        <em>Sea creatures</em> are 3.5% of bites. Bosses drop the best loot.
+        Fishing also has treasure, bait, lures, collections and a weekly biggest-catch board.
       - |
         <h>ROD RIG</h>
 
-        Rod modules are shaped pieces you fit on a grid: [[/rig rod]] or the rod bay.
+        Rod modules are shaped pieces that you place on a grid. Open it with [[/rig rod]] or the rod bay.
 
-        Bigger bonuses than lures, each with a downside. A better rod tier gives a bigger rig.
+        They give bigger bonuses than lures, and each has a downside. A higher rod tier gives a bigger rig.
 
-        Found while fishing, or built at the workshop Assembly Bench.
+        They drop while you fish, and the workshop Assembly Bench builds them.
 
   quests:
     name: "Quests and Contracts"
@@ -665,18 +665,18 @@ chapters:
     wiki: "systems/quests/"
     summary: ["A story, tutorials, daily and weekly", "contracts, and a monthly track."]
     triggers: ["region:station:-54:-14:-31:14", "menu:quests."]
-    title: ["<#8fd3ff><bold>CREW DECK", "<gray>Quests, contracts and gangs. Talk to the crew."]
+    title: ["<#8fd3ff><bold>CREW DECK", "<gray>Quests, contracts and gangs. Right-click the crew."]
     brief:
-      - "<gray>The crew here hand out the story, <white>The Warden's Ledger</white>. <white>Right-click</white> anyone for your quest log."
-      - "<gray><white>/contracts</white>: three daily and three weekly jobs. Their points climb the monthly <white>Contract Track</white>."
+      - "<gray>The crew here give out the story, <white>The Warden's Ledger</white>. <white>Right-click</white> one of them to open your quest log."
+      - "<gray><white>/contracts</white> shows three daily and three weekly jobs. Their points fill the monthly <white>Contract Track</white>."
       - "<gray>Click a quest in the log to <white>track</white> it on your sidebar."
     steps:
       - on: menu:quests.
         text: "Open your quest log"
-        hint: ["<white>/quests</white>, or right-click one of the crew here."]
+        hint: ["Type <white>/quests</white>, or right-click one of the crew here."]
       - on: objective:contract_complete
         text: "Finish a contract"
-        hint: ["<white>/contracts</white> shows today's three. Finish all three for a daily bonus."]
+        hint: ["<white>/contracts</white> shows today's three. Finish all three for a bonus."]
     done: "Claim Contract Track tiers in <white>/quests track</white>. The track resets on the 1st of each month."
     pages:
       - |
@@ -690,56 +690,56 @@ chapters:
       - |
         <h>THE STORY</h>
 
-        <em>The Warden's Ledger</em>: five chapters, one per deck, told by the crew on the Crew Deck.
+        <em>The Warden's Ledger</em> has five chapters, one for each deck. The crew on the Crew Deck tell it.
 
-        One step at a time. Progress is kept forever, through prestige too.
+        One step is active at a time. Prestige doesn't reset your progress.
       - |
         <h>TUTORIALS</h>
 
-        One per system, starting when you unlock it. Small rewards for trying each one.
+        Each system has one tutorial. It starts when you unlock the system and pays a small reward.
 
         <note>Delivery quests take ore from your cargo hold when you click them.</note>
       - |
         <h>CONTRACTS</h>
 
-        <em>3 daily</em> (reset at midnight)
-        <em>3 weekly</em> (reset Monday)
+        <em>3 daily</em>, reset at midnight
+        <em>3 weekly</em>, reset on Monday
 
-        Credits, Tokens and <em>points</em>. Points climb the monthly <em>Contract Track</em>: 30 tiers of rewards, including Shards and modules.
+        They pay Credits, Tokens and <em>points</em>. Points fill the monthly <em>Contract Track</em>, which has 30 reward tiers with Shards and modules.
 
   parkour:
     name: "Maintenance Runs"
     color: "<#7fd65a>"
     icon: CHAINMAIL_BOOTS
     wiki: "systems/parkour/"
-    summary: ["A parkour run at every mine.", "One reward roll per run per day."]
+    summary: ["A parkour course at every mine.", "One reward roll per course per day."]
     triggers: ["warp:parkour-*", "menu:parkour.", "objective:parkour_complete", "command:/parkour,/pk,/runs"]
     brief:
-      - "<gray>Every mine has a <white>maintenance run</white> through the doorway in its north wall."
-      - "<gray>Step on the <white>iron plate</white> to start the clock. <white>Gold plates</white> are checkpoints; fall and you go back to the last one."
-      - "<gray>Finishing pays a <white>reward roll</white> once a day per run: Credits, Tokens, sometimes modules or Shards."
+      - "<gray>Every mine has a parkour course, the <white>maintenance run</white>, behind the door in its north wall."
+      - "<gray>Step on the <white>iron plate</white> to start the clock. <white>Gold plates</white> are checkpoints. If you fall, you go back to the last one."
+      - "<gray>Your first finish each day pays a <white>reward roll</white> of Credits and Tokens. Rare rolls pay modules or Shards."
     pages:
       - |
         <h>MAINTENANCE RUNS</h>
 
-        A parkour course next to every mine, through its north doorway.
+        Every mine has a parkour course behind the door in its north wall.
 
-        [[/parkour]] runs, times, click to go
+        [[/parkour]] runs and times. Click one to go
         [[/parkour cp]] last checkpoint
         [[/parkour leave]] quit
       - |
         <h>HOW</h>
 
-        <em>Iron plate</em> starts the clock.
-        <em>Gold plates</em> are checkpoints and the finish.
+        The <em>iron plate</em> starts the clock.
+        <em>Gold plates</em> are checkpoints, and the last one is the finish.
 
-        Fall and you're put back on the last checkpoint.
+        If you fall, you go back to the last checkpoint.
       - |
         <h>REWARDS</h>
 
-        One reward roll per run per day. Deeper decks: harder runs, better loot, with rare Token caches, modules and Shards.
+        Each run pays one reward roll a day. Runs on deeper decks are harder and pay more. Rare rolls pay Token caches, modules and Shards.
 
-        Best times and records are kept.
+        The game saves your best times and the course records.
 
   salvage:
     name: "Salvage and Relics"
@@ -747,13 +747,13 @@ chapters:
     icon: AMETHYST_SHARD
     bar-color: PURPLE
     wiki: "systems/rare-drops/"
-    summary: ["Rare finds while mining: caches,", "relics and schematic fragments."]
+    summary: ["Rare mining finds. Caches,", "relics and blueprint fragments."]
     triggers: ["objective:rare_drop", "menu:raredrops."]
     title: ["<#b07cff><bold>SALVAGE FIND", "<gray>Right-click caches to open. <white>/salvage</white> for relics and schematics."]
     brief:
-      - "<gray>Mining sometimes digs something up. <white>Caches</white>: right-click to open for Credits and Tokens."
+      - "<gray>Mining has a small chance to find salvage. Right-click a <white>cache</white> to open it for Credits and Tokens."
       - "<gray><white>Relics</white> fill collections for a permanent sell bonus. <white>Blueprint fragments</white> decode into module schematics."
-      - "<gray>Relics and blueprints live in <white>/salvage</white>. If your inventory is full, finds drop at your feet, glowing, and only you can pick them up."
+      - "<gray><white>/salvage</white> shows your relics and blueprints. If your inventory is full, a find drops at your feet and glows. Only you can pick it up."
     pages:
       - |
         <h>SALVAGE</h>
@@ -764,9 +764,9 @@ chapters:
       - |
         <h>CACHES</h>
 
-        Right-click to open. Credits and Tokens scale with the grade of whoever opens it, so open them any time.
+        Right-click a cache to open it. Its Credits and Tokens scale with your grade when you open it, so you gain nothing by waiting.
 
-        Scrap Cache > Supply Crate > Strongbox > Vault Core
+        From lowest to highest: Scrap Cache, Supply Crate, Strongbox, Vault Core
       - |
         <h>RELICS</h>
 
@@ -774,9 +774,9 @@ chapters:
       - |
         <h>BLUEPRINTS</h>
 
-        5 fragments of one rarity (4 Legendary) decode a <em>schematic</em> in [[/salvage]]: you learn to build that module at the workshop Assembly Bench, forever.
+        Decode 5 fragments of one rarity, or 4 Legendary ones, in [[/salvage]] to learn a <em>schematic</em>. The workshop Assembly Bench then builds that module. You keep the schematic forever.
 
-        Know them all? Fragments build a random module instead.
+        When you know every schematic of a rarity, its fragments give a random module.
 
         Spare finds sell on the Black Market.
 
@@ -786,52 +786,52 @@ chapters:
     icon: COPPER_INGOT
     bar-color: YELLOW
     wiki: "systems/drill/"
-    summary: ["Electronics found in every activity.", "Build and upgrade modules."]
+    summary: ["Every activity finds them.", "They build and upgrade modules."]
     triggers: ["objective:scrap_find"]
-    title: ["<#c8a070><bold>SCRAP PART", "<gray>Parts build and upgrade <white>drill modules</white>"]
+    title: ["<#c8a070><bold>SCRAP PART", "<gray>Parts build and upgrade <white>modules</white>"]
     brief:
-      - "<gray>Mining, fishing, parkour, contracts, the workshop and the Undercroft all turn up <white>scrap parts</white>."
-      - "<gray>Most are <red>fried</red>: repair them at the workshop <white>Refurbisher</white>. A few come <#ffe08a>pristine</#ffe08a>."
+      - "<gray>Mining, fishing, parkour, contracts, the workshop and the Undercroft all find <white>scrap parts</white>."
+      - "<gray>Most are <red>fried</red>. Repair them at the workshop <white>Refurbisher</white>. A few are <#ffe08a>pristine</#ffe08a>."
       - "<gray>Parts build modules at the <white>Assembly Bench</white> and fuse modules to higher marks."
     pages:
       - |
         <h>SCRAP PARTS</h>
 
-        Wiring, circuit boards, capacitors, servos, power cells and the rare <em>quantum core</em> turn up anywhere.
+        Every activity finds wiring, circuit boards, capacitors, servos, power cells and the rare <em>quantum core</em>.
 
-        Each activity also has its own <em>signature part</em>: seismic sensors from mining, sonar arrays from fishing...
+        Some parts only drop from one activity. Seismic sensors come from mining, and sonar arrays from fishing.
       - |
         <h>CONDITION</h>
 
-        <bad>Fried</bad> broken. Repair it.
+        <bad>Fried</bad> broken. Repair it first.
         <em>Working</em> ready to use.
-        <em>Pristine</em> rare. Needed for Mk IV and V.
+        <em>Pristine</em> rare. Mk IV and V need it.
 
         The workshop <em>Refurbisher</em> repairs fried parts for Credits and goods, with a chance of pristine.
       - |
         <h>USING PARTS</h>
 
-        <em>Assembly Bench</em> (workshop terminal): build a module you have a schematic for.
+        The <em>Assembly Bench</em> in the workshop terminal builds a module you have a schematic for.
 
-        <em>Fuse</em> (drill bay, Module Rig): two of a module plus parts make the next mark.
+        <em>Fuse</em> in the Module Rig. Two of a module plus parts make the next mark.
 
-        Parts are tradable and kept through prestige.
+        You can trade parts, and prestige doesn't remove them.
 
   blackmarket:
     name: "The Black Market"
     color: "<#b07cff>"
     icon: GOLD_INGOT
     wiki: "systems/black-market/"
-    summary: ["Player auction house. Sell and", "buy anything you can hold."]
+    summary: ["The player auction house. Buy and", "sell any item you can hold."]
     triggers: ["menu:auction."]
     brief:
-      - "<gray>Hold an item and <white>/ah sell PRICE</white> for buy-it-now, or <white>/ah auction START</white> for a timed auction."
-      - "<gray>Bought items, unsold items and your earnings wait in <white>/ah claims</white>. A 5% tax comes off each sale."
+      - "<gray>Hold an item and type <white>/ah sell PRICE</white> for a fixed price, or <white>/ah auction START</white> for a timed auction."
+      - "<gray>Items you buy, unsold items and your sale Credits wait in <white>/ah claims</white>. Each sale pays 5% tax."
     pages:
       - |
         <h>BLACK MARKET</h>
 
-        The player auction house. Modules, relics, goods, fish, gun parts...
+        The player auction house. Players sell modules, relics, goods, fish and gun parts here.
 
         [[/ah]] browse
         [[/ah mine]] your listings
@@ -843,36 +843,36 @@ chapters:
         [[~/ah sell ]] PRICE
         [[~/ah auction ]] START
 
-        Add hours (6/12/24/48) at the end.
-        Listing fee up front, 5% tax on the sale.
+        Add 6, 12, 24 or 48 hours at the end.
+        You pay a listing fee when you list, and 5% tax when it sells.
       - |
         <h>BUYING</h>
 
-        Click a listing to buy or bid. A bid must beat the top bid by 5%; late bids extend the auction to stop sniping.
+        Click a listing to buy or bid. A bid must beat the top bid by 5%. A bid in the last 60 s extends the auction.
 
-        Outbid? Your Credits come back.
+        When someone outbids you, your Credits come back.
       - |
         <h>RULES</h>
 
-        Stalls: 3, +1 per prestige.
-        Soulbound items can't be sold.
-        Sales are player money: they don't count as earned income for quests or gangs.
+        You have 3 stalls, plus 1 per prestige.
+        You can't sell soulbound items.
+        Sales are player money. They don't count as income for quests or gangs.
 
   gangs:
     name: "Gangs"
     color: "<#ff5a3c>"
     icon: WHITE_BANNER
     wiki: "systems/gangs/"
-    summary: ["Crews with a bank, upgrades, contracts", "and Undercroft turf. Prestige 1."]
+    summary: ["Crews with a bank, upgrades, contracts", "and Undercroft labs. Prestige 1."]
     triggers: ["menu:gangs.", "prestige:1"]
     brief:
-      - "<gray><white>Gangs</white> unlock at Prestige 1: a shared bank, upgrades, weekly gang contracts, crew chat and Undercroft turf."
-      - "<gray><white>/gang</white> opens the crew terminal (also on the Crew Deck). Founding costs 25,000 Credits."
+      - "<gray><white>Gangs</white> unlock at Prestige 1. A gang has a shared bank, upgrades, weekly gang contracts, crew chat and Undercroft labs."
+      - "<gray><white>/gang</white> opens the crew terminal, which is also on the Crew Deck. Founding a gang costs 25,000 Credits."
     pages:
       - |
         <h>GANGS</h>
 
-        Crews of players. Unlock at <em>Prestige 1</em>.
+        Gangs are crews of players. They unlock at <em>Prestige 1</em>.
 
         [[/gang]] crew terminal
         [[~/gc ]] crew chat
@@ -880,35 +880,35 @@ chapters:
       - |
         <h>JOINING</h>
 
-        Found one for 25,000 Credits, or accept an invite (they last 5 minutes).
+        Found one for 25,000 Credits, or accept an invite. Invites expire after 5 minutes.
 
-        Ranks: Leader, Officer, Member, Recruit.
-        Gangmates can't hurt each other.
+        The ranks are Leader, Officer, Member and Recruit.
+        Members of a gang can't hurt each other.
       - |
         <h>POINTS</h>
 
-        Everything the crew does earns points: mining, income, rank-ups, prestige, contracts, Undercroft labs and kills.
+        Members earn points from mining, income, rank-ups, prestige, contracts, Undercroft labs and kills.
 
-        Points level the gang (unlocking upgrades) and rank it weekly: top 3 win bank Credits.
+        Points raise the gang's level, which unlocks upgrades. They also rank gangs each week, and the top 3 win bank Credits.
       - |
         <h>THE BANK</h>
 
         Members deposit, officers withdraw.
 
-        <bad>Credits in the bank don't survive your prestige.</bad> The bank rules stop parking money through a reset.
+        <bad>Prestige removes the Credits you deposited during that run.</bad> You can't keep Credits in the bank through a prestige.
       - |
         <h>HIDEOUT</h>
 
-        Buy the <em>Crew Hideout</em> upgrade for a private den: a shared stash, a booster rig and a war table.
+        The <em>Crew Hideout</em> upgrade gives your gang a private room with a shared stash, a booster rig and a war table.
 
         [[/gang hideout]] go there
         [[/gang boost]] crew boosters
       - |
         <h>GANG WARS</h>
 
-        With a <em>War Room</em>, declare war on a crew and stake bank Credits. Wars run Wed and Sat 20:00 in the Undercroft.
+        With a <em>War Room</em>, declare war on a gang and stake bank Credits. Wars run Wednesday and Saturday at 20:00 in the Undercroft.
 
-        Kills, lab captures and labs held score. Winner takes the stakes.
+        Kills, lab captures and labs held score points. The winner gets the stakes.
 
         [[/gang war list]] your wars
 
@@ -918,24 +918,24 @@ chapters:
     icon: IRON_SWORD
     bar-color: RED
     wiki: "systems/undercroft/"
-    summary: ["The only PvP zone. Hot ore, drug labs,", "bounties. Get your loot out alive."]
+    summary: ["The only PvP zone. Hot ore, drug labs", "and bounties. Carry loot out to sell."]
     triggers: ["region:station:20:44:30:58", "world:undercroft", "warp:undercroft"]
     title: ["<red><bold>UNDERCROFT", "<gray>PvP past the gate. You drop everything but your drill."]
     brief:
-      - "<gray>The lower hull is the <red>only PvP zone</red>. If you die there you drop <white>everything except your drill</white>."
-      - "<gray>Leaving the checkpoint gives a few seconds of <white>grace</white>. Hits <white>combat-tag</white> you: logging out while tagged kills you."
-      - "<gray>Mine glowing <white>hot ore</white>, cook <white>stims</white> at labs, grab supply drops, then get out through the checkpoint and sell at <white>/fence</white>."
+      - "<gray>The lower hull is the <red>only PvP zone</red>. If you die there, you drop <white>everything except your drill</white>."
+      - "<gray>When you leave the checkpoint, you get a few seconds of <white>grace</white>. A hit <white>combat-tags</white> you, and logging out while tagged kills you."
+      - "<gray>Mine glowing <white>hot ore</white>, cook <white>stims</white> at labs and open supply drops. Then leave through the checkpoint and sell at <white>/fence</white>."
     board:
       - "<red><bold>ⓘ UNDERCROFT</bold>"
       - "<gray>PvP on. You drop everything but your drill."
-      - "<gray>Grace on exit. Combat tag 15 s. Logging out tagged = death."
-      - "<gray>Out only through this checkpoint. Sell loot at <white>/fence</white>."
+      - "<gray>Combat tag lasts 15 s. Logging out while tagged kills you."
+      - "<gray>You can only leave through this checkpoint. Sell loot at <white>/fence</white>."
       - "<#e0b354>Right-click the ⓘ for the full guide"
     pages:
       - |
         <h>THE UNDERCROFT</h>
 
-        The lawless lower hull and the <bad>only PvP zone</bad>. Optional: nothing in the main loop needs it.
+        The lower hull is the <bad>only PvP zone</bad>. You don't need it to progress.
 
         [[/undercroft]] go to the checkpoint
         [[/undercroft leave]] leave
@@ -943,9 +943,9 @@ chapters:
       - |
         <h>THE RULES</h>
 
-        <em>Grace</em>: 10 s (30 s for new players) after leaving the checkpoint.
-        <em>Combat tag</em>: 15 s after a hit. Most commands blocked; logging out kills you.
-        <em>Death</em>: you drop everything but your drill.
+        <em>Grace</em> 10 s after you leave the checkpoint, or 30 s for new players.
+        <em>Combat tag</em> 15 s after a hit. Most commands don't work, and logging out kills you.
+        <em>Death</em> you drop everything but your drill.
       - |
         <h>THE RINGS</h>
 
@@ -955,67 +955,67 @@ chapters:
         <em>Smuggler's Run</em> Prestige 1
         <em>The Sump</em> Prestige 3
 
-        Richer and deadlier the deeper you go.
+        Each ring pays more and is harder than the one before.
       - |
         <h>CONTRABAND</h>
 
         <em>Hot ore</em> from glowing veins
-        <em>Stims</em> cooked at drug labs, up to 8 batches at once. The still cooks alone, but anyone can steal what's left in it
+        <em>Stims</em> cooked at drug labs, up to 8 batches at once. You can leave while it cooks, but other players can steal doses from the still
         <em>Bounty tags</em> from players you down
         <em>Tech crates</em> from supply drops
 
-        Sell at [[/fence]], outside.
+        Sell them at [[/fence]], outside the Undercroft.
       - |
         <h>GETTING OUT</h>
 
-        The only way out is the checkpoint: its gate terminal or [[/undercroft leave]] there.
+        You can only leave from the checkpoint, with its gate terminal or [[/undercroft leave]].
 
-        Teleports from the rings are blocked. A scan at the gate checks for contraband; a bribe or a Smuggler's Lining helps.
+        The game blocks teleports from the rings. The gate scanner checks for contraband. A bribe or a Smuggler's Lining gets it past.
 
   guns:
     name: "Guns"
     color: "<#ff5a3c>"
     icon: CROSSBOW
     wiki: "systems/guns/"
-    summary: ["Server-side guns. They fire in the", "Undercroft rings and the Derelict Hulls."]
+    summary: ["Five guns. They fire in the Undercroft", "rings and the Derelict Hulls."]
     triggers: ["menu:guns.", "command:/gun,/gunsmith,/guns"]
     brief:
-      - "<gray>Guns fire in the <red>Undercroft rings</red> and at monsters in the <white>Derelict Hulls</white>. <white>Right-click</white> fires, <white>Q</white> or <white>F</white> reloads, <white>sneak</white> aims (and zooms scoped guns)."
+      - "<gray>Guns fire in the <red>Undercroft rings</red> and at monsters in the <white>Derelict Hulls</white>. <white>Right-click</white> fires, and <white>Q</white> or <white>F</white> reloads. <white>Sneak</white> aims, and scoped guns zoom."
       - "<gray>Buy guns and ammo at <white>/gunsmith</white>. Bigger guns also need <white>gun parts</white> from supply drops, tech crates and hull monsters."
     pages:
       - |
         <h>GUNS</h>
 
-        Fire in the Undercroft rings and at monsters in the Derelict Hulls. They drop when you die in the Undercroft.
+        Guns fire in the Undercroft rings and at monsters in the Derelict Hulls. You drop them when you die in the Undercroft.
 
         [[/gunsmith]] buy guns and ammo
         [[/gun]] quick help
       - |
         <h>CONTROLS</h>
 
-        <em>Right-click</em> fire (hold for SMG bursts)
+        <em>Right-click</em> fire. Hold it for SMG bursts
         <em>Q</em> or <em>F</em> reload
-        <em>Sneak</em> tighter aim; scoped guns zoom
+        <em>Sneak</em> tighter aim. Scoped guns zoom
 
-        Headshots hit harder; damage falls off with range. Jumping spreads shots.
+        Headshots do more damage, and damage drops with range. Jumping widens the spread.
       - |
         <h>THE GUNS</h>
 
-        Rivet Pistol: cheap
-        Scrap SMG: bursts
-        Breach Shotgun: close
-        Bolt Rifle: scoped
-        Plasma Lance: P1
+        <em>Rivet Pistol</em> cheap
+        <em>Scrap SMG</em> bursts
+        <em>Breach Shotgun</em> close range
+        <em>Bolt Rifle</em> scoped
+        <em>Plasma Lance</em> needs P1
 
         Bigger ones need <em>gun parts</em> from supply drops and tech crates.
       - |
         <h>WEAPON RIGS</h>
 
-        Each gun model has a module grid: [[/rig gun]] or the gunsmith.
+        Each gun model has a module grid. Open it with [[/rig gun]] or at the gunsmith.
 
-        Damage, fire rate, mags, spread... every module has a downside.
+        Modules change damage, fire rate, magazine size and spread. Every module has a downside.
 
-        Found on Undercroft kills and smuggling runs, or built at the Assembly Bench.
+        They drop from Undercroft kills and smuggling runs, and the Assembly Bench builds them.
 
 # Info boards. Text floats above a clickable ⓘ (right-click or hit it for the chapter's book). Boards are not saved
 # into the world: they appear whenever their chunk is loaded, so editing this list moves them.
@@ -1032,7 +1032,7 @@ boards:
         - "<#c8743a><bold>ⓘ NEW HERE?</bold>"
         - "<gray>Mine ore, sell it, rank up."
         - "<gray>The bar at the top of your screen shows your next step."
-        - "<#e0b354>Right-click the ⓘ · <white>/guide</white> any time"
+        - "<#e0b354>Right-click the ⓘ, or type <white>/guide</white>"
     mine-lifts:
       chapter: mining
       world: station
@@ -1041,8 +1041,8 @@ boards:
       z: -35.5
       lines:
         - "<#c8743a><bold>ⓘ MINE LIFTS</bold>"
-        - "<gray>One lift per deck, plus your best mine."
-        - "<gray>Each grade opens a richer mine. <white>/mine</white> works anywhere."
+        - "<gray>One lift for each deck, and one to your best mine."
+        - "<gray>Each grade opens a better mine. <white>/mine</white> works from anywhere."
         - "<#e0b354>Right-click the ⓘ for the full guide"
     exchange:
       chapter: selling
@@ -1052,8 +1052,8 @@ boards:
       z: -8.5
       lines:
         - "<#e0b354><bold>ⓘ THE EXCHANGE</bold>"
-        - "<gray>Sell ore · cargo upgrades · drill bay · rank up"
-        - "<gray>Black Market · auction claims · salvage"
+        - "<gray>Sell ore, cargo upgrades, drill bay, rank up"
+        - "<gray>Black Market, auction claims, salvage"
         - "<#e0b354>Right-click the ⓘ for the full guide"
     crew-deck:
       chapter: quests
@@ -1064,7 +1064,7 @@ boards:
       lines:
         - "<#8fd3ff><bold>ⓘ CREW DECK</bold>"
         - "<gray>Right-click the crew for your quest log."
-        - "<gray>Contracts board · gang terminal"
+        - "<gray>Contracts board and gang terminal"
         - "<#e0b354>Right-click the ⓘ for the full guide"
     shuttle-bay:
       chapter: station
@@ -1074,9 +1074,9 @@ boards:
       z: 35.5
       lines:
         - "<#ff7a5a><bold>ⓘ SHUTTLE BAY</bold>"
-        - "<gray>Shuttle Board: planetside trips"
-        - "<gray>Airlocks: <white>fishing</white> · <white>your workshop</white>"
-        - "<gray>East: Guard Checkpoint, the Undercroft (PvP)"
+        - "<gray>Shuttle Board for planetside trips"
+        - "<gray>Airlocks to <white>fishing</white> and <white>your workshop</white>"
+        - "<gray>East is the Guard Checkpoint to the Undercroft, the PvP zone"
         - "<#e0b354>Right-click the ⓘ for the full guide"
     checkpoint:
       chapter: undercroft

@@ -2,7 +2,7 @@
 title: Currencies
 art: items/currency/credit.png
 kicker: Start here
-lede: Four kinds of money, each earned and spent in a different place. Only one of them dies when you prestige.
+lede: The server has four currencies. Prestige resets Credits to zero and leaves the other three alone.
 ---
 
 <div class="sp-stats">
@@ -16,32 +16,31 @@ Your balances are on the sidebar and at the bottom of the tab list. `/bal` print
 
 ## Credits
 
-The everyday money. Selling ore is the main source, but nearly everything on the station pays Credits:
+Credits pay for grades and most gear. These pay Credits:
 
-- selling ore (`/sell`, the sell terminals, or the Auto-Seller)
+- selling ore with `/sell`, a sell terminal or the Auto-Seller
 - the Fish Market, and sea creature kills
 - workshop goods sold at the Trade Terminal or Trade Chute
 - quests, contracts and the Contract Track
 - salvage caches you dig up
 - daily parkour rolls
-- the Undercroft fence (hot ore, stims, bounty tags)
+- the Undercroft fence, which buys hot ore, stims and bounty tags
 - other players: Black Market sales, `/trade`, and gang bank withdrawals
 
-You spend them on grades (`/rankup`), cargo upgrades, the Auto-Seller, the Salvaged drill frame, workshop machines
-and bay expansions, bait, guns and ammo, Undercroft bribes, and pretty much anything other players sell you.
+You spend Credits on grades with `/rankup`, cargo upgrades, the Auto-Seller, the Salvaged drill frame, workshop machines,
+bay expansions, bait, guns, ammo, Undercroft bribes and anything other players sell.
 
 !!! warning "Prestige wipes Credits"
-    Spend them first. Parking them in a gang bank doesn't help either: banks refuse deposits from grade 21 on, and
-    anything you put in that run is clawed back.
+    Spend your Credits before you prestige. A gang bank won't keep them. Banks refuse your deposits from grade 21,
+    and prestige removes everything you deposited during that run.
 
-Credits the **server** pays you (selling, fishing, the workshop, quests, caches, the fence, parkour) count as
-income. Credits that come **from other players** don't. Only income counts toward gang points and "earn X Credits"
-quest goals, so shuffling money between alts gets you nowhere.
+Credits that the server pays you count as income. Credits from other players don't count. Gang points and "earn X
+Credits" quests only count income, so moving Credits between your own accounts doesn't progress them.
 
 ## Tokens
 
-Tokens buy drill enchants. They drop while you do things, and they're uncommon rather than rare: a couple of hours in
-a mine buys a couple of upgrades. When one drops the action bar flashes "✦ Token find +N" with a chime.
+Tokens buy drill enchants. They drop while you mine, fish and run your workshop. Two hours of mining pays for about
+two enchant levels. Each time Tokens drop, the action bar shows "✦ Token find +N" and a chime plays.
 
 | Source | Chance | Amount | Per hour at grade 1 |
 | --- | --- | --- | --- |
@@ -49,8 +48,8 @@ a mine buys a couple of upgrades. When one drops the action bar flashes "✦ Tok
 | Fishing | 3% per catch | 4 to 7 | about 25 |
 | Workshop (only while you're online) | 6% each minute | 4 to 7 | about 20 |
 
-Every find is multiplied by **1.10^(grade − 1)** and by **1.15^prestige**. For mining, "grade" means the mine you're
-standing in, so going deeper pays a lot more:
+The game multiplies every Token find by **1.10^grade−1** and by **1.15^prestige**. For mining, the grade is the
+grade of the mine you're in. The table shows mining Tokens per hour by mine grade:
 
 | Mine grade | Mining Tokens per hour, Prestige 0 |
 | --- | --- |
@@ -60,42 +59,48 @@ standing in, so going deeper pays a lot more:
 | 20 | about 605 |
 | 25 | about 975 |
 
-Over a whole first run that adds up to roughly **40,000 Tokens**, enough to max the Rusted frame and get most of the
-way through the Salvaged one. Later runs pay much more: about 62K at Prestige 1, 185K at P5, 480K at P10, 1.1M at P15
-and 2.4M at P20.
+A first run of about 71 hours earns about **40,000 Tokens**. That maxes every enchant on the Rusted frame and most of
+the Salvaged frame. Later runs earn about 62K at Prestige 1, 185K at P5, 480K at P10, 1.1M at P15 and 2.4M at P20.
 
-Other ways to get Tokens:
+These also give Tokens:
 
-- **Token Siphon** enchant: +0.015% find chance per level. Level 10 is about +25%, and it caps at +250%.
-- **Token Condenser** module: +30%. (The Magnet Coil module does the opposite: −70% mining Tokens.)
-- **Salvage Sense** Token caches while mining, scaled the same way.
-- Fishing's Token Pouch treasure (20 to 50, scaled).
+- The **Token Siphon** enchant adds 0.015% find chance per level. Level 10 gives about 25% more Tokens. The cap is
+  +250%.
+- The **Token Condenser** module adds 30%. The Magnet Coil module cuts mining Tokens by 70%.
+- **Salvage Sense** finds Token caches while you mine, with the same scaling.
+- Fishing's Token Pouch treasure holds 20 to 50 Tokens, scaled.
 - Quests, contracts and Contract Track tiers.
-- Parkour daily rolls, weekly time-trial prizes and hidden data cores ([maintenance runs](systems/parkour.md)).
-- Big salvage caches and finished relic sets (1,500 to 100,000).
-- Smuggled Tech Crates in the Undercroft (2,000 to 8,000).
-- Achievements (50 to 15,000).
+- [Maintenance runs](systems/parkour.md) pay Tokens from daily rolls, weekly time trials and hidden data cores.
+- Big salvage caches and finished relic sets pay 1,500 to 100,000.
+- Smuggled Tech Crates in the Undercroft pay 2,000 to 8,000.
+- Achievements pay 50 to 15,000.
 - A **Siphon drone** adds up to +40% to mining, fishing and workshop finds.
-- A **Token Rush** broadcast doubles every find server-wide for a while, and some Overseers add a few percent. See
-  [Broadcasts](systems/station-events.md).
+- A **Token Rush** [broadcast](systems/station-events.md) doubles every find on the server for 20 minutes. Some
+  Overseers add a few percent.
 
 You spend Tokens on [drill enchants](systems/drill.md), [drones](systems/drones.md), and titles, skins and trails in
-the [Cosmetics Boutique](systems/cosmetics.md). Tokens you donate to the Station Fund are gone.
+the [Cosmetics Boutique](systems/cosmetics.md). Tokens you put in the Station Fund don't come back.
 
-Prestige doesn't pay Tokens. It makes every future find 15% bigger instead, compounding: ×2 at P5, ×4 at P10.
+Prestige doesn't pay Tokens. Each prestige makes every later find 15% bigger, and the bonus compounds. At P5 finds are
+about twice as big, and at P10 about four times.
 
 ## Prestige Shards
 
-Shards pay for the big permanent stuff. You get them from:
+Shards buy drill frames, bay levels and perks. These pay Shards:
 
-- **Prestiging:** 10 + 2 × your new prestige level. 12 at P1, 20 at P5, 30 at P10, 40 at P15.
-- **The story:** 1 and 2 from late chapter steps, and 10 for finishing "The Warden's Ledger".
-- **Contract Track milestones:** 2 at 400 points, 3 at 800 and 5 at 1,200, every month.
-- **Rare parkour rolls:** 3 on Hull Breach runs, 5 on Core Foundry. Expert runs: 2 (Cryo Vaults), 5 (Hull Breach),
-  8 (Core Foundry).
-- **Parkour time trials** (1st place 2, 2nd place 1) and data core milestones (1 to 8).
-- **Prestige milestones:** every 5 prestiges, 3 × the prestige level. 15 at P5, 150 at P50.
-- **Achievements:** the prestige, mining and playtime ones pay 2 to 10.
+| Source | Shards |
+| --- | --- |
+| Prestige | 10 + 2 × your new prestige level. 12 at P1, 20 at P5, 30 at P10, 40 at P15 |
+| Story | 1 and 2 from late chapter steps, 10 for finishing "The Warden's Ledger" |
+| Contract Track, every month | 2 at 400 points, 3 at 800, 5 at 1,200 |
+| Rare parkour rolls | 3 on Hull Breach, 5 on Core Foundry |
+| Rare expert parkour rolls | 2 on Cryo Vaults, 5 on Hull Breach, 8 on Core Foundry |
+| Parkour time trials | 2 for 1st place, 1 for 2nd |
+| Data core milestones | 1 to 8 |
+| Prestige milestones, every 5 prestiges | 3 × the prestige level. 15 at P5, 150 at P50 |
+| Prestige, mining and playtime achievements | 2 to 10 |
+
+You spend Shards here:
 
 | What | Shards | Also needs |
 | --- | --- | --- |
@@ -112,8 +117,8 @@ Shards pay for the big permanent stuff. You get them from:
 
 ## Scales
 
-Fishing's own currency. You get Scales by **gutting** fish instead of selling them (1 for a common, up to 100 for a
-legendary), from sea creature kills, Scale Cache treasure, fishing collection tiers, and the weekly biggest-catch
-board (600, 300 and 150 for the top three).
+Scales buy rod tiers and rod enchants. The top rod, the Void Angler, costs 140,000.
 
-They buy rod tiers (the Void Angler costs 140,000) and rod enchants. See [Fishing](systems/fishing.md).
+Gutting a fish at the Fish Market gives 1 Scale for a common and up to 100 for a legendary. Sea creature kills, Scale
+Cache treasure and fishing collection tiers also pay Scales. Every Monday the three heaviest catches of the week win
+600, 300 and 150. See [Fishing](systems/fishing.md).

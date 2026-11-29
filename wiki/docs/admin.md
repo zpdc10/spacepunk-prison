@@ -2,11 +2,11 @@
 title: For admins
 art: items/ui/enchant.png
 kicker: Start here
-lede: Config files, admin commands, and setting up a fresh server.
+lede: This page lists each system's config file and admin command, and how to set up a new server.
 ---
 
-Admin commands need `spacepunk.admin` (ops have it). Every system's numbers are in its own config file in
-`plugins/SpacepunkPrison/`, and they reload without a restart.
+Admin commands need the `spacepunk.admin` permission. Ops have it. Each system keeps its numbers in its own config
+file in `plugins/SpacepunkPrison/`. You can reload a config without restarting the server.
 
 | System | Config file | Admin command |
 | --- | --- | --- |
@@ -38,17 +38,20 @@ Admin commands need `spacepunk.admin` (ops have it). Every system's numbers are 
 | Achievements | `achievements.yml` | `/achievements reload / grant <player> <id> / revoke <player> <id>` |
 | Cosmetics | `cosmetics.yml` | `/cosmetics give <player> <id> / take <player> <id> / list / reload` |
 | Resource pack | `resourcepack.yml` | `/resourcepack reload` |
-| In-game guide | `guide.yml` (ships in the jar; a server copy only overrides keys) | `/guideadmin board add CHAPTER / board remove / board list / reset PLAYER [CHAPTER] / show PLAYER CHAPTER / reload` |
+| In-game guide | `guide.yml`. The jar has the full file, and a server copy only overrides the keys it sets | `/guideadmin board add CHAPTER / board remove / board list / reset PLAYER [CHAPTER] / show PLAYER CHAPTER / reload` |
 
 ## Fresh server setup
 
-1. Start the server once. The station hub, fishing waters, Undercroft and workshop world build themselves.
-2. `/mineadmin generate all` builds all 25 mines and the 6 Black Sites. On a running server, mines added to `mines.yml` later (like the Black Sites) are built automatically on the next start (`layout.auto-place-new`).
-3. `/parkouradmin generate all` builds a maintenance run, an expert run and their data cores for each mine. Run it
-   again after an update that adds parkour features (it keeps records, but wipes that week's time-trial boards).
+1. Start the server once. The plugin builds the station hub, the fishing waters, the Undercroft and the workshop
+   world on the first start.
+2. Run `/mineadmin generate all` to build the 25 mines and the 6 Black Sites. If you add a mine to `mines.yml` later,
+   the plugin builds it on the next start. The `layout.auto-place-new` setting controls this.
+3. Run `/parkouradmin generate all` to build each mine's maintenance run, expert run and data cores. Run it again
+   after an update that adds parkour features. It keeps records and clears that week's time-trial boards.
 4. The quest characters place themselves on the Crew Deck.
 
 ## This wiki
 
-Built from the repo's `wiki/` folder with MkDocs Material. Change a system, change its page in the same PR. Item icons
-come from the resource pack via `tools/wiki/export_icons.py`; re-run it after changing pack art.
+MkDocs Material builds this wiki from the repo's `wiki/` folder. When you change a system, change its page in the
+same PR. `tools/wiki/export_icons.py` copies the item icons from the resource pack. Run it again after you change pack
+art.

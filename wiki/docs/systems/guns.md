@@ -2,11 +2,11 @@
 title: Guns
 art: items/gun/bolt_rifle.png
 kicker: Fighting
-lede: Five server-side guns with recoil, spread, headshots and falloff. They fire in the Undercroft rings and the Derelict Hulls.
+lede: The server has five guns with recoil, spread, headshots and damage falloff. They only fire in the Undercroft rings and the Derelict Hulls.
 ---
 
-Anywhere else, they don't fire. Guns drop when you die in the Undercroft, same as the rest of your gear. For close
-range, see [melee weapons](melee.md).
+If you die in the Undercroft, you drop your guns with the rest of your gear. For close-range weapons, see
+[melee weapons](melee.md).
 
 ## Commands
 
@@ -20,26 +20,28 @@ range, see [melee weapons](melee.md).
 
 | Do | How |
 | --- | --- |
-| Fire | **Right-click** (hold for the SMG's bursts) |
+| Fire | **Right-click**. Hold it to fire the SMG's bursts |
 | Reload | <kbd>Q</kbd> or <kbd>F</kbd>, from ammo in your inventory |
 | Aim | <kbd>Sneak</kbd> tightens spread. The Bolt Rifle and Plasma Lance zoom too |
 
-Jumping widens spread, and recoil nudges your view up each shot. **Headshots** hit harder, and damage **falls off**
-with range. Your action bar shows ammo and a reload bar, and the gun's durability bar is the magazine.
+Spread is wider while you jump. Recoil moves your view up with each shot. **Headshots** do more damage, and damage
+**drops** over range. The action bar shows your ammo and a reload bar. The gun's durability bar shows the rounds left
+in the magazine.
 
 ## The guns
 
-Damage is per pellet, in hit points (players have 20). Prices are at grade 1 and go up ×1.21 per grade.
+Damage is per pellet, in hit points. Players have 20 hit points. Prices are for grade 1, and they rise 1.21 times for
+each grade.
 
 | Gun | Role | Damage | Headshot | Magazine | Range | Ammo | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| <img class="px" src="../../img/items/gun/rivet_pistol.png" alt=""> Rivet Pistol | Cheap, reliable sidearm | 4.5 | ×1.6 | 12 | 40 | Rivet Rounds | 15K |
+| <img class="px" src="../../img/items/gun/rivet_pistol.png" alt=""> Rivet Pistol | Cheap sidearm | 4.5 | ×1.6 | 12 | 40 | Rivet Rounds | 15K |
 | <img class="px" src="../../img/items/gun/scrap_smg.png" alt=""> Scrap SMG | 3-round bursts, close range | 2.6 | ×1.4 | 30 | 30 | Rivet Rounds | 60K + 4 parts |
-| <img class="px" src="../../img/items/gun/breach_shotgun.png" alt=""> Breach Shotgun | 8 pellets, brutal up close | 2.4 ×8 | ×1.3 | 6 | 18 | Breach Shells | 90K + 6 parts |
+| <img class="px" src="../../img/items/gun/breach_shotgun.png" alt=""> Breach Shotgun | 8 pellets, strongest at close range | 2.4 ×8 | ×1.3 | 6 | 18 | Breach Shells | 90K + 6 parts |
 | <img class="px" src="../../img/items/gun/bolt_rifle.png" alt=""> Bolt Rifle | Scoped, slow, pierces one target | 13 | ×1.75 | 4 | 90 | Bolt Slugs | 150K + 10 parts |
 | <img class="px" src="../../img/items/gun/plasma_lance.png" alt=""> Plasma Lance | Accurate, pierces two (Prestige 1) | 8 | ×1.5 | 8 | 55 | Plasma Cells | 400K + 24 parts |
 
-**Gun parts** come from Undercroft supply drops, Smuggled Tech Crates and hull monsters. Tech crates can also contain a
+**Gun parts** drop from Undercroft supply drops, Smuggled Tech Crates and hull monsters. A Tech Crate can also hold a
 whole Bolt Rifle or Plasma Lance.
 
 ## Ammo
@@ -54,8 +56,8 @@ whole Bolt Rifle or Plasma Lance.
 ## Weapon Rigs
 
 Each gun **model** has a module grid that works like the drill's [Module Rig](drill.md#modules-and-the-module-rig).
-The rig is yours, not the item's: every Rivet Pistol you pick up uses your Rivet Pistol rig, so losing a gun in the
-rings doesn't lose the modules. Open it with `/rig gun <gun>` or the Weapon Rigs button at the gunsmith.
+The rig belongs to you, not to the gun item. Every Rivet Pistol you hold uses your Rivet Pistol rig. If you lose a gun
+in the rings, you keep its modules. Open a rig with `/rig gun <gun>` or with the Weapon Rigs button at the gunsmith.
 
 | Gun | Weapon Rig |
 | --- | --- |
@@ -83,15 +85,15 @@ Weapon modules multiply the gun's stats. For spread, recoil and reload time, low
 | Ballistic | Magazine +10% | Damage +5% |
 | Optics | Spread −10% | Headshot +10%, recoil −15% |
 
-There are two hidden combos on Weapon Rigs.
+Weapon Rigs have two hidden combos.
 
-Weapon modules drop on **3% of Undercroft kills** and **5% of smuggling runs**, or build them at the
-[Assembly Bench](workshop.md#the-assembly-bench). Everyone starts with Extended Mag. They fuse to Mk V, trade, and
-survive prestige.
+Weapon modules drop from **3% of Undercroft kills** and **5% of smuggling runs**. You can also build them at the
+[Assembly Bench](workshop.md#the-assembly-bench). Every player starts with the Extended Mag schematic. You can fuse
+weapon modules up to Mk V and trade them. Prestige doesn't remove them.
 
-## Good to know
+## Damage and skills
 
-- The Static stim gives ×1.2 gun damage.
-- Gangmates can't shoot each other.
-- Every hit trains **Gunnery** ([skills](skills.md)). Its perks are handling only: spread, recoil, magazine, reload,
-  ammo saving. Nothing in the game adds raw gun damage from skills.
+- The Static stim multiplies gun damage by 1.2.
+- Members of the same gang can't shoot each other.
+- Every hit trains the **Gunnery** [skill](skills.md). Its perks improve spread, recoil, magazine size, reload time and
+  ammo use. No skill raises gun damage.

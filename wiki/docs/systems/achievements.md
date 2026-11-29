@@ -2,16 +2,17 @@
 title: Achievements
 art: items/raredrop/founders_rivet.png
 kicker: Station life
-lede: One-off goals for every part of the station. Each is worth points, most pay something, and a few unlock cosmetics.
+lede: Achievements are one-time goals in every system. Each one is worth points. Most pay a reward, and some unlock cosmetics.
 ---
 
-Open them with `/ach` or at the Records Office terminal on the Crew Deck. Each category has progress bars. Hidden ones
-show as `???` until you get them.
+Open the list with `/ach` or at the Records Office terminal on the Crew Deck. Each category shows your progress.
+Hidden achievements show as `???` until you earn them.
 
-Progress counts across your whole time on the server, through prestiges. Grade, prestige, fishing level and drone
-level achievements are checked when you join, so anything you'd already reached counts.
+Progress counts over all your time on the server, and prestige doesn't reset it. The game checks grade, prestige,
+fishing level and drone level achievements each time you join. If you reached a goal before the achievement existed,
+you still get it.
 
-## Some of them
+## Examples
 
 | Achievement | Goal | Points | Reward |
 | --- | --- | --- | --- |
@@ -27,7 +28,7 @@ level achievements are checked when you join, so anything you'd already reached 
 | Fleet Commander | Get a drone to level 50 | 60 | Title *Drone Wrangler* |
 | Billionaire | Earn 1B Credits selling ore | 100 | 5,000 Tokens + title *Tycoon* |
 
-55 achievements, 2,125 points in total.
+There are 55 achievements, worth 2,125 points in total.
 
 ## Point milestones
 
@@ -37,4 +38,4 @@ level achievements are checked when you join, so anything you'd already reached 
 | 500 | *Warden's Halo* trail |
 | 1,000 | Title *Station Legend* and the *Gilded Warden* drill skin |
 
-Anything worth 50 points or more gets announced to everyone online.
+When you earn an achievement worth 50 points or more, chat announces it to everyone online.
