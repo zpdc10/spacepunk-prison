@@ -21,6 +21,21 @@ public interface MineService {
      */
     int breakBlocks(Player player, Collection<Block> blocks, BreakCause cause);
 
+    /**
+     * Sets blocks inside mine pits on behalf of a system (mine events: ore surges, cave-in rubble) and keeps each
+     * mine's ore count right. Blocks outside any mine, or in a mine that is refilling, are skipped. Fires no event.
+     * Returns how many blocks changed.
+     */
+    default int setBlocks(java.util.Map<Block, org.bukkit.Material> changes) {
+        int n = 0;
+        for (var e : changes.entrySet()) {
+            if (mineAt(e.getKey()).isEmpty()) continue;
+            e.getKey().setType(e.getValue(), false);
+            n++;
+        }
+        return n;
+    }
+
     /** Every configured mine in grade order (placed or not). */
     default Collection<? extends MineInfo> mines() { return java.util.List.of(); }
 
@@ -37,6 +52,21 @@ public interface MineService {
 
         /** Where /mine sends players, or null if the mine is not placed. */
         default org.bukkit.Location spawn() { return null; }
+
+        /** World of the pit, or null if the mine is not placed. */
+        default org.bukkit.World world() { return null; }
+
+        /**
+         * The breakable pit as block coordinates: min corner inclusive, max corner exclusive (so a 33-wide pit is 33
+         * long on that axis). Null if the mine is not placed.
+         */
+        default org.bukkit.util.BoundingBox pitBounds() { return null; }
+
+        /** True while the pit is being refilled (blocks are being rewritten; don't touch them). */
+        default boolean refilling() { return false; }
+
+        /** The pit's block mix: material -> weight (not normalised). Empty if unknown. */
+        default java.util.Map<org.bukkit.Material, Double> blockMix() { return java.util.Map.of(); }
     }
 
     enum BreakCause { HAND, ENCHANT, MODULE, ADMIN }

@@ -9,6 +9,8 @@ Every player command on the server. Aliases are in brackets.
 | `/hub` (`/spawn`, `/station`) | Back to the station concourse |
 | `/warps` (`/shuttle`) | Open the Shuttle Board |
 | `/warp <id>` | Travel to a warp |
+| `/top` (`/lb`, `/leaderboard`) | Station leaderboards and your rank |
+| `/merchant` (`/trader`) | Is the traveling merchant docked, and for how long |
 | `/guide [chapter]` (`/help`, `/tutorial`) | The Station Guide: every system explained in game |
 | `/guide bar`, `/guide tips` | Hide or show the checklist bar, turn first-visit briefings off or on |
 | `/guide skip`, `/guide restart <chapter>` | Drop the current checklist, or run a chapter's checklist again |
@@ -22,6 +24,7 @@ Every player command on the server. Aliases are in brackets.
 | --- | --- |
 | `/mine [id or grade]` | Go to your best mine, or a specific one |
 | `/mines` | List the mines |
+| `/mining [collections\|events]` (`/mininglevel`, `/ores`) | Mining level, perks, ore collections and mine events |
 | `/rankup` (`/ru`) | Buy your next grade |
 | `/grades` (`/ranks`) | List grades and costs |
 | `/prestige`, `/prestige confirm` | Prestige at grade 25 |
@@ -40,6 +43,8 @@ Every player command on the server. Aliases are in brackets.
 | `/contracts` (`/contract`) | Daily and weekly contracts |
 | `/parkour` (`/pk`, `/runs`) | Maintenance runs menu |
 | `/parkour go <mine>` | Go to a mine's run |
+| `/parkour expert <mine>` | Go to a mine's expert run |
+| `/parkour top <mine> [expert]` | This week's time-trial board |
 | `/parkour cp` | Back to your last checkpoint |
 | `/parkour leave` | Quit a run |
 

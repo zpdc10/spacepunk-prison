@@ -87,3 +87,9 @@ takes a little longer than the last.
   [story chapter](quests.md) you're on.
 - Grade 25 unlocks [prestige](prestige.md).
 - From grade 21, you can't deposit into a [gang bank](gangs.md).
+
+## Mining level and mine events
+
+Every block you mine also earns Mining XP (level 1 to 50, never reset), fills an ore collection, and mines with
+players in them get random events: Ore Surges, Gas Leaks, Cave-Ins and Patrol Drones. See
+[Mining level, collections and events](mining-skill.md).

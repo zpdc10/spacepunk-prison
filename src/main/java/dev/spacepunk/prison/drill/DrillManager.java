@@ -180,6 +180,8 @@ public final class DrillManager implements DrillService {
         return true;
     }
 
+    @Override public void refreshDrill(Player p) { refreshItem(p); }
+
     public void refreshItem(Player p) {
         DrillData d = data.get(p.getUniqueId());
         if (d == null) return;
@@ -684,6 +686,18 @@ public final class DrillManager implements DrillService {
     @Override public boolean autoSell(UUID player) {
         DrillMath.Effective e = effective(player);
         return e != null && e.autoSell;
+    }
+
+    private HeatManager heat;
+
+    /** Set by the drill module once the heat manager exists, for {@link #addHeat}. */
+    void heatManager(HeatManager heat) { this.heat = heat; }
+
+    @Override public void addHeat(org.bukkit.entity.Player player, double fractionOfCapacity) {
+        if (heat == null || fractionOfCapacity <= 0) return;
+        DrillMath.Effective e = effective(player.getUniqueId());
+        if (e == null) return;
+        heat.add(player, e.heatCapacity * fractionOfCapacity);
     }
 
     @Override public double sellMultiplier(UUID player) {

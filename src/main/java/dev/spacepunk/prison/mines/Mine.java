@@ -37,6 +37,16 @@ public final class Mine implements MineService.MineInfo {
 
     @Override public boolean contains(Block block) { return region != null && region.contains(block); }
 
+    @Override public org.bukkit.World world() { return placed() ? region.bukkitWorld() : null; }
+
+    @Override public org.bukkit.util.BoundingBox pitBounds() {
+        if (region == null) return null;
+        return new org.bukkit.util.BoundingBox(region.minX(), region.minY(), region.minZ(),
+                region.maxX() + 1, region.maxY() + 1, region.maxZ() + 1);
+    }
+
+    @Override public java.util.Map<org.bukkit.Material, Double> blockMix() { return def.mix().weights(); }
+
     public MinesConfig.MineDef def() { return def; }
     /** May be null if the mine's deck id is not in config. */
     public MinesConfig.Deck deck() { return deck; }
@@ -62,12 +72,14 @@ public final class Mine implements MineService.MineInfo {
 
     public long remaining() { return remaining; }
     void removed(long n) { remaining = Math.max(0, remaining - n); }
+    /** Blocks put back into the pit by a mine event (cave-in rubble). */
+    void restored(long n) { remaining = region == null ? 0 : Math.min(region.volume(), remaining + n); }
     void filled() {
         remaining = region == null ? 0 : region.volume();
         lastRefillMillis = System.currentTimeMillis();
     }
 
-    public boolean refilling() { return refilling; }
+    @Override public boolean refilling() { return refilling; }
     void refilling(boolean b) { refilling = b; }
     boolean refillPending() { return refillPending; }
     void refillPending(boolean b) { refillPending = b; }

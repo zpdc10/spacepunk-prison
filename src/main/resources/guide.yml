@@ -139,6 +139,15 @@ chapters:
         <em>West</em> Crew Deck: quests, contracts, gangs
         <em>South</em> Shuttle Bay: shuttles, fishing, workshop, Undercroft
       - |
+        <h>AROUND THE HUB</h>
+
+        <em>Projectors</em> on the concourse show the leaderboards. Right-click one for the full list.
+
+        <em>The Rustbucket</em> docks in the Shuttle Bay every few hours with new stock.
+
+        [[/top]] leaderboards
+        [[/merchant]] is it docked?
+      - |
         <h>HANDY</h>
 
         [[/hub]] concourse
@@ -878,6 +887,21 @@ chapters:
         Members deposit, officers withdraw.
 
         <bad>Credits in the bank don't survive your prestige.</bad> The bank rules stop parking money through a reset.
+      - |
+        <h>HIDEOUT</h>
+
+        Buy the <em>Crew Hideout</em> upgrade for a private den: a shared stash, a booster rig and a war table.
+
+        [[/gang hideout]] go there
+        [[/gang boost]] crew boosters
+      - |
+        <h>GANG WARS</h>
+
+        With a <em>War Room</em>, declare war on a crew and stake bank Credits. Wars run Wed and Sat 20:00 in the Undercroft.
+
+        Kills, lab captures and labs held score. Winner takes the stakes.
+
+        [[/gang war list]] your wars
 
   undercroft:
     name: "The Undercroft"

@@ -28,10 +28,13 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.resourcepack.ResourcePackModule",
             // Quests first so every later module can register its quest objective types from enable().
             "dev.spacepunk.prison.quests.QuestsModule",
+            // Cosmetics early so later modules can define/grant cosmetics (prestige milestones, achievements).
+            "dev.spacepunk.prison.cosmetics.CosmeticsModule",
             "dev.spacepunk.prison.mines.MinesModule",
             "dev.spacepunk.prison.station.StationModule",
             "dev.spacepunk.prison.progression.ProgressionModule",
             "dev.spacepunk.prison.drill.DrillModule",
+            "dev.spacepunk.prison.mining.MiningModule",
             "dev.spacepunk.prison.gangs.GangsModule",
             "dev.spacepunk.prison.hud.HudModule",
             "dev.spacepunk.prison.fishing.FishingModule",
@@ -42,6 +45,8 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.guns.GunsModule",
             "dev.spacepunk.prison.workshop.WorkshopModule",
             "dev.spacepunk.prison.parkour.ParkourModule",
+            "dev.spacepunk.prison.drones.DronesModule",
+            "dev.spacepunk.prison.achievements.AchievementsModule",
             // Last: the in-game guide only reads other modules' services and events.
             "dev.spacepunk.prison.guide.GuideModule"
     );
@@ -123,6 +128,14 @@ public final class SpacepunkPrison extends JavaPlugin {
     /** Modules call this from enable() to add a command. Registered with Brigadier after all modules load. */
     public void addCommand(String label, String description, Collection<String> aliases, BasicCommand command) {
         commands.add(new PendingCommand(label, description, List.copyOf(aliases), command));
+    }
+
+    /** True if a module registered this command label or alias through {@link #addCommand}. */
+    public boolean hasCommand(String label) {
+        for (PendingCommand c : commands) {
+            if (c.label.equalsIgnoreCase(label) || c.aliases.stream().anyMatch(a -> a.equalsIgnoreCase(label))) return true;
+        }
+        return false;
     }
 
     public List<FeatureModule> modules() { return List.copyOf(modules); }

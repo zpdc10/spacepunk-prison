@@ -23,8 +23,8 @@ import java.util.UUID;
 /** /gang and /gc. */
 final class GangCommands {
     private static final List<String> SUBS = List.of("create", "invite", "accept", "deny", "leave", "kick", "promote", "demote",
-            "transfer", "disband", "info", "top", "bank", "deposit", "withdraw", "upgrade", "contracts", "chat", "color", "motd", "help");
-    private static final List<String> ADMIN = List.of("reload", "disband", "setbank", "addpoints", "weeklyreset", "territory");
+            "transfer", "disband", "info", "top", "bank", "deposit", "withdraw", "upgrade", "contracts", "chat", "color", "motd", "hideout", "stash", "boost", "war", "help");
+    private static final List<String> ADMIN = List.of("reload", "disband", "setbank", "addpoints", "weeklyreset", "territory", "hideout", "war");
 
     private final GangManager gangs;
     private final GangMenu menu;
@@ -85,6 +85,15 @@ final class GangCommands {
                         else gangs.buyUpgrade(p, a1);
                     }
                     case "contracts", "menu" -> menu.open(p);
+                    case "hideout", "home", "base", "den" -> {
+                        if (gangs.hideouts() != null) gangs.hideouts().teleport(p);
+                    }
+                    case "stash" -> { if (gangs.hideouts() != null) gangs.hideouts().openStash(p); }
+                    case "boost", "boosters", "booster" -> {
+                        if (a1 == null) menu.openBoosters(p);
+                        else gangs.startBooster(p, a1);
+                    }
+                    case "war", "wars" -> war(p, Arrays.copyOfRange(args, 1, args.length));
                     case "chat", "c" -> {
                         if (args.length > 1) gangs.chat(p, String.join(" ", Arrays.copyOfRange(args, 1, args.length)));
                         else gangs.toggleChat(p);
@@ -125,14 +134,21 @@ final class GangCommands {
                         case "top" -> { return filter(List.of("weekly", "level"), pre); }
                         case "deposit", "withdraw" -> { return filter(List.of("all", "10K", "100K", "1M"), pre); }
                         case "upgrade" -> { return filter(new ArrayList<>(gangs.cfg().upgrades.keySet()), pre); }
+                        case "boost" -> { return filter(new ArrayList<>(gangs.cfg().boosters.keySet()), pre); }
+                        case "war" -> { return filter(List.of("declare", "accept", "surrender", "list"), pre); }
                         case "color" -> { return filter(new ArrayList<>(gangs.cfg().colors.keySet()), pre); }
                         case "disband" -> { return filter(List.of("confirm"), pre); }
                         case "admin" -> { return s.hasPermission("spacepunk.admin") ? filter(ADMIN, pre) : List.of(); }
                         default -> { return List.of(); }
                     }
                 }
+                if (sub.equals("war") && args.length == 3 && List.of("declare", "accept", "surrender").contains(args[1].toLowerCase(Locale.ROOT))) {
+                    return filter(gangs.all().stream().map(g -> g.name).toList(), args[2]);
+                }
                 if (sub.equals("admin") && s.hasPermission("spacepunk.admin") && args.length == 3) {
                     String a = args[1].toLowerCase(Locale.ROOT);
+                    if (a.equals("war")) return filter(List.of("start", "end"), args[2]);
+                    if (a.equals("hideout")) return filter(gangs.all().stream().map(g -> g.name).toList(), args[2]);
                     if (a.equals("territory")) {
                         List<String> ids = new ArrayList<>(gangs.cfg().territories.keySet());
                         Services.find(dev.spacepunk.prison.api.UndercroftService.class)
@@ -177,11 +193,49 @@ final class GangCommands {
                 {"/gang accept|deny [gang]", "answer an invite"},
                 {"/gang deposit|withdraw <amount|all>", "gang bank (Credits)"},
                 {"/gang upgrade <id>", "buy an upgrade from the bank"},
+                {"/gang hideout · /gang stash", "crew hideout and its shared stash"},
+                {"/gang boost [id]", "crew boosters (Booster Rig)"},
+                {"/gang war declare|accept|surrender <crew> [stake]", "gang wars in the Undercroft"},
                 {"/gc <message>", "crew chat (/gang chat toggles it)"},
                 {"/gang info [gang] · /gang top [level]", "look up crews"},
                 {"/gang leave · transfer · disband · color · motd", ""}};
         for (String[] l : lines) {
             p.sendMessage(Text.mm("  <white>" + Text.MM.escapeTags(l[0]) + (l[1].isEmpty() ? "" : " <dark_gray>- <gray>" + l[1])));
+        }
+    }
+
+    private void war(Player p, String[] args) {
+        WarManager wm = gangs.wars();
+        if (wm == null) return;
+        String sub = args.length > 0 ? args[0].toLowerCase(Locale.ROOT) : "list";
+        String a1 = args.length > 1 ? args[1] : null;
+        switch (sub) {
+            case "declare" -> {
+                if (a1 == null) { Text.send(p, "<gray>/gang war declare <crew> [stake]"); return; }
+                wm.declare(p, a1, args.length > 2 ? args[2] : null);
+            }
+            case "accept" -> wm.accept(p, a1);
+            case "surrender", "yield" -> wm.surrender(p, a1);
+            case "list" -> {
+                Gang g = gangs.requireGang(p);
+                if (g == null) return;
+                Text.send(p, "<dark_red><b>WARS</b> <gray>windows " + wm.windowsLabel() + " <dark_gray>(" + gangs.cfg().warDurationMinutes + " min)");
+                List<War> mine = wm.of(g);
+                if (mine.isEmpty()) p.sendMessage(Text.mm("  <dark_gray>No wars. Open the war table: /gang (Gang Wars)."));
+                for (War w : mine) {
+                    boolean att = g.id.equals(w.attacker);
+                    String enemy = att ? w.defenderName : w.attackerName;
+                    long me = att ? w.attackerScore : w.defenderScore, them = att ? w.defenderScore : w.attackerScore;
+                    String state = switch (w.state) {
+                        case BOOKED -> "<#c8743a>booked " + wm.when(w.startsAt) + (w.accepted ? " <green>accepted" : " <dark_gray>not accepted");
+                        case LIVE -> "<dark_red>LIVE <white>" + me + " - " + them;
+                        case OVER -> (w.winner == null ? "<gray>draw " : g.id.equals(w.winner) ? "<green>won " : "<red>lost ") + me + " - " + them;
+                    };
+                    p.sendMessage(Text.mm("  <gray>vs <white>" + enemy + "</white> <dark_gray>·</dark_gray> " + state
+                            + " <dark_gray>· stake " + Numbers.shortFormat(w.stake)));
+                }
+            }
+            default -> menu.openWars(p);
         }
     }
 
@@ -275,6 +329,21 @@ final class GangCommands {
                 if (g == null && !args[2].equalsIgnoreCase("none")) { Text.send(s, "<red>No gang " + args[2]); return; }
                 gangs.setTerritoryOwner(args[1], g == null ? null : g.id);
                 Text.send(s, "<gray>Territory " + args[1] + " -> " + (g == null ? "nobody" : g.name));
+            }
+            case "hideout" -> {
+                Gang g = args.length > 1 ? gangs.byName(args[1]) : null;
+                if (g == null || gangs.hideouts() == null) { Text.send(s, "<red>/gang admin hideout <gang>  (rebuilds it)"); return; }
+                if (!gangs.hideouts().has(g)) { Text.send(s, "<red>" + g.name + " has no hideout."); return; }
+                g.hideoutBuilt = 0;
+                gangs.hideouts().build(g);
+                Text.send(s, "<gray>Rebuilding " + g.name + "'s hideout.");
+            }
+            case "war" -> {
+                WarManager wm = gangs.wars();
+                String a = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
+                if (wm == null || !(a.equals("start") || a.equals("end"))) { Text.send(s, "<red>/gang admin war start|end  (all booked wars start now / all live wars end now)"); return; }
+                int n = a.equals("start") ? wm.startAllNow() : wm.endAllNow();
+                Text.send(s, "<gray>" + (a.equals("start") ? "Started " : "Ended ") + n + " war" + (n == 1 ? "" : "s") + ".");
             }
             default -> Text.send(s, "<gray>/gang admin " + String.join("|", ADMIN));
         }

@@ -19,8 +19,10 @@ import java.util.List;
 
 /**
  * Daily parkour: one maintenance run per mine, built next to it by /parkouradmin generate, finishable once a day
- * for a reward roll with a small chance at something rare. Personal bests and course records are kept.
- * Config: parkour.yml; built courses: parkour-data.yml.
+ * for a reward roll with a small chance at something rare. Each mine also gets a harder expert run floating above it
+ * (unlocked by finishing the normal one), every run has a weekly time-trial board that pays prizes on Monday, and
+ * hidden data cores sit on side ledges off the main line. Personal bests and course records are kept.
+ * Config: parkour.yml; built courses: parkour-data.yml; weekly boards: parkour-weekly.json.
  */
 public final class ParkourModule implements FeatureModule {
     private SpacepunkPrison plugin;
@@ -37,7 +39,7 @@ public final class ParkourModule implements FeatureModule {
         this.plugin = plugin;
         File file = new File(plugin.getDataFolder(), "parkour.yml");
         if (!file.exists()) plugin.saveResource("parkour.yml", false);
-        config = ParkourConfig.load(file, plugin.getLogger());
+        config = ParkourConfig.load(file, plugin.getLogger(), defaults());
         manager = new ParkourManager(plugin, () -> config);
         ParkourCommands commands = new ParkourCommands(this);
         menu = new ParkourMenu(manager, commands);
@@ -51,10 +53,12 @@ public final class ParkourModule implements FeatureModule {
                 .ifPresent(ps -> ps.allowUse("parkour", (p, b) -> manager.hitAt(b) != null));
         ticker = Bukkit.getScheduler().runTaskTimer(plugin, manager::tick, 2L, 2L);
         Objectives.register(ObjectiveTypes.PARKOUR_COMPLETE, "Finish maintenance runs");
+        Objectives.register(ObjectiveTypes.PARKOUR_CORE, "Recover hidden data cores");
 
         // One tick later every module is up: station warps and gang contract objectives.
         Bukkit.getScheduler().runTask(plugin, () -> {
             manager.registerWarps();
+            manager.checkWeek(false); // settle a week that turned while the server was down
             Services.find(GangService.class).ifPresent(g -> g.registerContractObjective("parkour_runs", "Maintenance runs finished"));
         });
 
@@ -73,7 +77,17 @@ public final class ParkourModule implements FeatureModule {
         Services.find(dev.spacepunk.prison.api.ProtectionService.class).ifPresent(ps -> ps.clearRules("parkour"));
     }
 
-    void reload() { config = ParkourConfig.load(new File(plugin.getDataFolder(), "parkour.yml"), plugin.getLogger()); }
+    void reload() { config = ParkourConfig.load(new File(plugin.getDataFolder(), "parkour.yml"), plugin.getLogger(), defaults()); }
+
+    private org.bukkit.configuration.file.YamlConfiguration defaults() {
+        try (java.io.InputStream in = plugin.getResource("parkour.yml")) {
+            if (in == null) return null;
+            return org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(
+                    new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+        } catch (java.io.IOException e) {
+            return null;
+        }
+    }
 
     ParkourManager manager() { return manager; }
     ParkourMenu menu() { return menu; }

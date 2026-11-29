@@ -35,9 +35,9 @@ final class CourseGenerator {
     private final Map<Pos, String> blocks = new LinkedHashMap<>();
     private final Set<Pos> solid = new HashSet<>();
 
-    private CourseGenerator(ParkourConfig cfg, int deck, long seed) {
+    private CourseGenerator(ParkourConfig cfg, int deck, boolean expert, long seed) {
         this.cfg = cfg;
-        this.tier = cfg.tier(deck);
+        this.tier = cfg.tier(deck, expert);
         this.theme = cfg.theme(deck);
         this.rnd = new Random(seed);
     }
@@ -47,26 +47,36 @@ final class CourseGenerator {
      * @param baseY y of the rim surface block (the start pad is built at this level)
      * @param gateZ z of the parapet in front of the spawn, or {@code Integer.MIN_VALUE} if there is none
      * @param spawnZ z of the spawn block
+     * @param expert build the expert run instead: no catwalk, its start pad floats {@code expert.lift} blocks up
      */
-    static Course plan(ParkourConfig cfg, String mineId, String world, int grade, int sx, int baseY, int gateZ, int spawnZ, long seed) {
+    static Course plan(ParkourConfig cfg, String mineId, String world, int grade, int sx, int baseY, int gateZ, int spawnZ, long seed,
+                       boolean expert) {
         // The planner is greedy and can box itself in early. Try a series of seeds and keep the first layout that
         // places every jump, or else the longest one found.
-        int want = cfg.jumps(grade);
+        int want = cfg.jumps(grade, expert);
         Course best = null;
         for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
             long s = seed + attempt * 0x9E3779B97F4A7C15L;
-            Course c = new CourseGenerator(cfg, ParkourConfig.deckOf(grade), s).build(mineId, world, grade, sx, baseY, gateZ, spawnZ, s);
-            if (best == null || c.jumps > best.jumps) best = c;
-            if (c.jumps >= want) break;
+            Course c = new CourseGenerator(cfg, ParkourConfig.deckOf(grade), expert, s)
+                    .build(mineId, world, grade, sx, baseY, gateZ, spawnZ, s, expert);
+            int wantCores = expert ? cfg.coresPerExpert : cfg.coresPerCourse;
+            boolean full = c.jumps >= want && (!cfg.coresEnabled || c.cores.size() >= wantCores);
+            if (best == null || score(c) > score(best)) best = c;
+            if (full) break;
         }
         return best;
     }
 
+    /** Length first, then how many data cores fitted. */
+    private static int score(Course c) { return c.jumps * 10 + c.cores.size(); }
+
     /** Layouts tried per course before settling for the longest. */
     static final int ATTEMPTS = 40;
 
-    private Course build(String mineId, String world, int grade, int sx, int baseY, int gateZ, int spawnZ, long seed) {
+    private Course build(String mineId, String world, int grade, int sx, int baseY, int gateZ, int spawnZ, long seed, boolean expert) {
         Course c = new Course();
+        c.id = Course.idFor(mineId, expert);
+        c.expert = expert;
         c.mineId = mineId;
         c.world = world;
         c.grade = grade;
@@ -74,7 +84,8 @@ final class CourseGenerator {
 
         // Catwalk from the rim through the parapet gap, then a 3x3 start pad.
         int walkZ = gateZ == Integer.MIN_VALUE ? spawnZ - 2 : gateZ - 1;
-        for (int dx = -1; dx <= 1; dx++) put(new Pos(sx + dx, baseY, walkZ), theme.pad());
+        if (expert) baseY += cfg.expertLift; // floats above the normal run, reached by /parkour expert
+        else for (int dx = -1; dx <= 1; dx++) put(new Pos(sx + dx, baseY, walkZ), theme.pad());
         int padZ = walkZ - 2;
         pad(sx, baseY, padZ, theme.pad(), theme.light());
         c.start = new Pos(sx, baseY + 1, padZ);
@@ -85,7 +96,9 @@ final class CourseGenerator {
         int xMin = sx - cfg.halfWidth, xMax = sx + cfg.halfWidth;
         int yMax = baseY + cfg.maxRise;
 
-        int jumps = cfg.jumps(grade);
+        int jumps = cfg.jumps(grade, expert);
+        List<Jump> path = new ArrayList<>();
+        List<Boolean> special = new ArrayList<>(); // checkpoint or finish: no cores branch off these
         Pos front = new Pos(sx, baseY, padZ - 1);
         List<Pos> prev = new ArrayList<>(); // previous platform: excluded from the spacing check
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) prev.add(new Pos(sx + dx, baseY, padZ + dz));
@@ -123,6 +136,8 @@ final class CourseGenerator {
             prev = jump.cells;
             front = jump.front;
             placedJumps++;
+            path.add(jump);
+            special.add(checkpoint || jump.finish);
             sectionMin = Math.min(sectionMin, jump.landing.y());
             if (jump.finish) {
                 c.finish = jump.landing.up();
@@ -146,6 +161,8 @@ final class CourseGenerator {
         }
         c.fallY.add(sectionMin - 2);
         c.jumps = placedJumps;
+        if (!special.isEmpty()) special.set(special.size() - 1, true);
+        if (cfg.coresEnabled) placeCores(c, path, special, expert ? cfg.coresPerExpert : cfg.coresPerCourse, xMin, xMax, zMin, zMax, baseY, yMax);
 
         int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
         int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
@@ -248,6 +265,66 @@ final class CourseGenerator {
 
         Map<Pos, Material> ordered = new LinkedHashMap<>(mats);
         return new Jump(cells, ordered, extra, land, front, dir, last);
+    }
+
+    /**
+     * Hides data cores on short side platforms off the main line: a two-block ledge one jump (2-3 gap, up to one block
+     * up or down) to the side of a platform, with the core on its far end. The ledge keeps two blocks of air around it so
+     * the core can only be grabbed by making the detour jump, and never sits on the heading of the next jump.
+     */
+    private void placeCores(Course c, List<Jump> path, List<Boolean> special, int count,
+                            int xMin, int xMax, int zMin, int zMax, int yMin, int yMax) {
+        if (count <= 0 || path.size() < 4) return;
+        List<Integer> order = new ArrayList<>();
+        for (int i = 1; i < path.size() - 1; i++) if (!special.get(i)) order.add(i);
+        java.util.Collections.shuffle(order, rnd);
+        List<Integer> used = new ArrayList<>();
+        for (int i : order) {
+            if (c.cores.size() >= count) break;
+            if (used.stream().anyMatch(u -> Math.abs(u - i) < 3)) continue; // spread them along the course
+            Jump j = path.get(i), next = path.get(i + 1);
+            for (int attempt = 0; attempt < 6; attempt++) {
+                int side = rnd.nextBoolean() ? 1 : -1;
+                int[] perp = {-j.dir[1] * side, j.dir[0] * side};
+                if (next.dir[0] == perp[0] && next.dir[1] == perp[1]) continue;
+                // Take off from the platform's edge on that side.
+                Pos from = j.cells.get(0);
+                for (Pos q : j.cells) {
+                    if ((q.x() - from.x()) * perp[0] + (q.z() - from.z()) * perp[1] > 0) from = q;
+                }
+                int dy = rnd.nextInt(3) - 1;
+                int gap = dy == 0 ? 2 + rnd.nextInt(2) : 2;
+                Pos a = new Pos(from.x() + perp[0] * (gap + 1), from.y() + dy, from.z() + perp[1] * (gap + 1));
+                Pos b = new Pos(a.x() + perp[0], a.y(), a.z() + perp[1]);
+                Pos core = b.up();
+                boolean ok = true;
+                for (Pos q : List.of(a, b, core)) {
+                    if (q.x() < xMin || q.x() > xMax || q.z() < zMin || q.z() > zMax || q.y() < yMin || q.y() > yMax + 1) ok = false;
+                }
+                if (!ok || spaced(a, j.cells) || spaced(b, j.cells)) continue;
+                for (int k = 1; k <= gap && ok; k++) for (int h = -1; h <= 3 && ok; h++) {
+                    if (solid.contains(new Pos(from.x() + perp[0] * k, from.y() + h, from.z() + perp[1] * k))) ok = false;
+                }
+                if (!ok) continue;
+                Material m = theme.blocks().get(rnd.nextInt(theme.blocks().size()));
+                put(a, m);
+                put(b, m);
+                blocks.put(core, data(cfg.coreBlock, false));
+                solid.add(core);
+                c.cores.add(core);
+                used.add(i);
+                break;
+            }
+        }
+    }
+
+    /** True if any earlier block (other than the given platform) is within 2 blocks sideways and 3 up or down. */
+    private boolean spaced(Pos p, List<Pos> except) {
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) for (int y = -3; y <= 3; y++) {
+            Pos q = new Pos(p.x() + x, p.y() + y, p.z() + z);
+            if (solid.contains(q) && !except.contains(q)) return true;
+        }
+        return false;
     }
 
     /** True if an earlier block (other than the given platform) is within 1 block sideways and 3 up or down. */
