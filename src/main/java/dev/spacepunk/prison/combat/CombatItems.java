@@ -2,7 +2,8 @@ package dev.spacepunk.prison.combat;
 
 import dev.spacepunk.prison.combat.CombatConfig.ItemDef;
 import dev.spacepunk.prison.combat.CombatConfig.PlatingDef;
-import dev.spacepunk.prison.combat.CombatConfig.WeaponDef;
+import dev.spacepunk.prison.api.MeleeService;
+import dev.spacepunk.prison.api.Services;
 import dev.spacepunk.prison.util.Text;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -19,8 +20,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Combat items: salvage, Override Chips and consumables ("item:<id>"), melee weapons ("weapon:<id>") and Hull
- * Plating pieces ("plating:<set>:<slot>"). The id lives in the item's persistent data, so renames never break them.
+ * Combat items: salvage, Override Chips and consumables ("item:<id>") and Hull Plating pieces ("plating:<set>:<slot>").
+ * Melee weapons ("melee:<id>" in recipes) are the melee module's, made through {@link MeleeService}. The id lives in the item's persistent data, so renames never break them.
  */
 final class CombatItems {
     static final String[] PLATING_SLOTS = {"helmet", "chest", "legs", "boots"};
@@ -35,7 +36,7 @@ final class CombatItems {
 
     void config(CombatConfig cfg) { this.cfg = cfg; }
 
-    /** "item:scrap_servo", "weapon:shock_baton", "plating:riot:chest" or null. */
+    /** "item:scrap_servo", "plating:riot:chest" (or a pre-melee-module "weapon:shock_baton") or null. */
     String id(ItemStack it) {
         if (it == null || it.getType().isAir() || !it.hasItemMeta()) return null;
         return it.getItemMeta().getPersistentDataContainer().get(idKey, PersistentDataType.STRING);
@@ -47,9 +48,10 @@ final class CombatItems {
         return id != null && id.startsWith("item:") ? id.substring(5) : null;
     }
 
-    WeaponDef weapon(ItemStack it) {
+    /** Weapon id of a pre-melee-module Quartermaster weapon ("weapon:<id>"), or null. Converted on join. */
+    String legacyWeapon(ItemStack it) {
         String id = id(it);
-        return id != null && id.startsWith("weapon:") ? cfg.weapons.get(id.substring(7)) : null;
+        return id != null && id.startsWith("weapon:") ? id.substring(7) : null;
     }
 
     PlatingDef plating(ItemStack it) {
@@ -74,25 +76,6 @@ final class CombatItems {
         m.getPersistentDataContainer().set(idKey, PersistentDataType.STRING, "item:" + id);
         if (cfg.itemModels) m.setItemModel(new NamespacedKey("spacepunk", "combat/" + id));
         if (id.startsWith("chip_")) m.setEnchantmentGlintOverride(true);
-        it.setItemMeta(m);
-        return it;
-    }
-
-    ItemStack weapon(String id) {
-        WeaponDef w = cfg.weapons.get(id);
-        if (w == null) return null;
-        ItemStack it = new ItemStack(w.material());
-        ItemMeta m = it.getItemMeta();
-        m.displayName(Text.item(w.name()));
-        m.lore(Text.lore(List.of("<dark_gray>Melee weapon",
-                "<#8a8070><i>" + w.lore(),
-                "",
-                "<gray>+<white>" + fmt(w.damage()) + "</white> damage to hull threats",
-                "<dark_gray>Bonus only applies in the Derelict Hulls")));
-        m.setUnbreakable(true);
-        m.addItemFlags(ItemFlag.HIDE_UNBREAKABLE);
-        m.getPersistentDataContainer().set(idKey, PersistentDataType.STRING, "weapon:" + id);
-        if (cfg.itemModels) m.setItemModel(new NamespacedKey("spacepunk", "combat/weapon/" + id));
         it.setItemMeta(m);
         return it;
     }
@@ -127,13 +110,14 @@ final class CombatItems {
         return it;
     }
 
-    /** "item:x" / "weapon:x" / "plating:set:slot" -> a fresh stack. */
+    /** "item:x" / "melee:x" / "plating:set:slot" -> a fresh stack. */
     ItemStack create(String fullId, int amount) {
         if (fullId == null) return null;
         String[] parts = fullId.split(":");
         return switch (parts[0].toLowerCase(Locale.ROOT)) {
             case "item" -> parts.length > 1 ? item(parts[1], amount) : null;
-            case "weapon" -> parts.length > 1 ? weapon(parts[1]) : null;
+            case "melee", "weapon" -> parts.length > 1
+                    ? Services.find(MeleeService.class).flatMap(m -> m.createWeapon(parts[1])).orElse(null) : null;
             case "plating" -> parts.length > 2 ? plating(parts[1], parts[2]) : null;
             default -> null;
         };

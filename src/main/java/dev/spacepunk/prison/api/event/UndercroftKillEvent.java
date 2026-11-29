@@ -28,7 +28,7 @@ public class UndercroftKillEvent extends Event {
     public int ring() { return ring; }
     /** False when the kill was a repeat on the same victim (anti-farm), so no bounty tag dropped. */
     public boolean tagDropped() { return tagDropped; }
-    /** Gun id (e.g. "bolt_rifle") or "melee". */
+    /** Gun id (e.g. "bolt_rifle"), melee weapon id (e.g. "chainblade", melee.yml) or "melee" for bare hands. */
     public String weapon() { return weapon; }
 
     @Override public @NotNull HandlerList getHandlers() { return HANDLERS; }

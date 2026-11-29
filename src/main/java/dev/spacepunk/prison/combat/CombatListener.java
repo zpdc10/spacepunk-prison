@@ -2,7 +2,6 @@ package dev.spacepunk.prison.combat;
 
 import dev.spacepunk.prison.api.event.GunHitEvent;
 import dev.spacepunk.prison.combat.CombatConfig.ItemDef;
-import dev.spacepunk.prison.combat.CombatConfig.WeaponDef;
 import dev.spacepunk.prison.combat.Monsters.Monster;
 import dev.spacepunk.prison.data.ProfileLoadedEvent;
 import dev.spacepunk.prison.util.Text;
@@ -62,6 +61,20 @@ final class CombatListener implements Listener {
         module.manager().load(e.profile());
         CombatData d = module.manager().data(e.player().getUniqueId());
         if (d != null && d.bounty != null) d.bounty.summoned = false; // the hunt itself didn't survive the logout
+        convertLegacyWeapons(e.player());
+    }
+
+    /** Quartermaster weapons from before the melee module become the melee module's version (Mk I). */
+    private void convertLegacyWeapons(Player p) {
+        var melee = dev.spacepunk.prison.api.Services.find(dev.spacepunk.prison.api.MeleeService.class).orElse(null);
+        if (melee == null) return;
+        ItemStack[] c = p.getInventory().getContents();
+        for (int i = 0; i < c.length; i++) {
+            String id = module.items().legacyWeapon(c[i]);
+            if (id == null) continue;
+            int slot = i;
+            melee.createWeapon(id).ifPresent(w -> p.getInventory().setItem(slot, w));
+        }
     }
 
     @EventHandler(priority = EventPriority.LOW)
@@ -143,13 +156,8 @@ final class CombatListener implements Listener {
             boolean gun = victim.getUniqueId().equals(gunTarget);
             gunTarget = null;
             double dmg = e.getDamage();
-            if (!gun) {
-                if (e.getDamager() == p) {
-                    WeaponDef w = module.items().weapon(p.getInventory().getItemInMainHand());
-                    if (w != null) dmg += w.damage() * Math.max(0.2, p.getAttackCooldown());
-                }
-                dmg *= module.manager().damageMult(p, target);
-            }
+            // Melee weapon bonuses are added by the melee module (LOW) before this, so they get the multiplier too.
+            if (!gun) dmg *= module.manager().damageMult(p, target);
             e.setDamage(dmg / target.hpScale);
             return;
         }

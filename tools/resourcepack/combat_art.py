@@ -1,7 +1,7 @@
 """
-Combat item art (Derelict Hulls: salvage, Override Chips, bounty badges, Med-Patch, melee weapons) for the combat
+Combat item art (Derelict Hulls: salvage, Override Chips, bounty badges, Med-Patch) for the combat
 module. Called from generate.py main(); draws into assets/spacepunk/textures/item/combat/ and writes
-spacepunk:combat/<id> and spacepunk:combat/weapon/<id> item definitions. Reuses the rare drop sprite shapes and adds a
+spacepunk:combat/<id> item definitions (melee weapons are in melee_art.py). Reuses the rare drop sprite shapes and adds a
 few of its own (original art). Same grid letters as raredrops_art.py.
 """
 from __future__ import annotations
@@ -137,15 +137,6 @@ def items(g):
     }
 
 
-def weapons(g):
-    return {
-        "pipe_wrench": ("wrench", (g.GUN_D, g.RUST, g.RUST_L, g.RUST_H, g.RUST_D, g.RUST_L)),
-        "shock_baton": ("baton", (g.GUN_D, g.GUN, g.GUN_L, g.WHITE, g.LAPIS, g.CYAN_L)),
-        "arc_cleaver": ("cleaver", (g.GUN_D, g.STEEL, g.STEEL_L, g.WHITE, g.MAGMA, g.MAGMA_L)),
-        "void_edge": ("blade", (g.VOID_D, g.GUN, g.VIOLET, g.WHITE, g.VIOLET, g.VIOLET_L)),
-    }
-
-
 def draw(g, sprite: str, pal):
     if sprite in SPRITES:
         raredrops_art.SPRITES.setdefault(sprite, SPRITES[sprite])
@@ -161,10 +152,3 @@ def combat(g):
         d, m, a = colors(g)
         draw(g, "badge", (d, m, a, g.WHITE, m, a)).save(out / f"bounty_badge_{fam}.png")
         g.generated_model(f"combat/bounty_badge_{fam}")
-    wout = out / "weapon"
-    for wid, (sprite, pal) in weapons(g).items():
-        draw(g, sprite, pal).save(wout / f"{wid}.png")
-        key = f"combat/weapon/{wid}"
-        g.write_json(g.SP / "models" / "item" / f"{key}.json", {
-            "parent": "minecraft:item/handheld", "textures": {"layer0": f"spacepunk:item/{key}"}})
-        g.item_definition(key)

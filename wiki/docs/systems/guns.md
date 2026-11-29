@@ -1,7 +1,7 @@
 # Guns
 
 Guns are server-side weapons for the [Undercroft](undercroft.md). They **only fire in PvP zones**, and they drop on
-death like any other gear.
+death like any other gear. For close range, see [melee weapons](melee.md).
 
 ## Commands
 

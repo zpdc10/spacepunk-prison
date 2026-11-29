@@ -58,7 +58,6 @@ final class CombatConfig {
     // ---- items
     final boolean itemModels;
     final Map<String, ItemDef> items = new LinkedHashMap<>();
-    final Map<String, WeaponDef> weapons = new LinkedHashMap<>();
     final Map<String, PlatingDef> plating = new LinkedHashMap<>();
     final Map<String, Recipe> recipes = new LinkedHashMap<>();
 
@@ -104,7 +103,6 @@ final class CombatConfig {
 
     record ItemDef(String id, String name, Material material, long sell, String lore, double heal, int cooldown) {}
 
-    record WeaponDef(String id, String name, Material material, double damage, String lore) {}
 
     record PlatingDef(String id, String name, Color color, double resist) {}
 
@@ -289,13 +287,6 @@ final class CombatConfig {
             if (c == null) continue;
             items.put(id, new ItemDef(id, c.getString("name", id), material(c.getString("material"), Material.PAPER),
                     c.getLong("sell", 0), c.getString("lore", ""), c.getDouble("heal", 0), c.getInt("cooldown", 0)));
-        }
-        ConfigurationSection ws = sec(y, "weapons");
-        for (String id : ws.getKeys(false)) {
-            ConfigurationSection c = ws.getConfigurationSection(id);
-            if (c == null) continue;
-            weapons.put(id, new WeaponDef(id, c.getString("name", id), material(c.getString("material"), Material.STONE_SWORD),
-                    c.getDouble("damage", 3), c.getString("lore", "")));
         }
         ConfigurationSection ps = sec(y, "plating");
         for (String id : ps.getKeys(false)) {

@@ -136,3 +136,5 @@ See [The Derelict Hulls](systems/combat.md).
 | `/gunsmith` (`/guns`) | Buy guns and ammo |
 | `/gun` | How guns work |
 | `/rig gun <gun>` | Open a gun's Weapon Rig |
+| `/armory` | Craft, upgrade and retune [melee weapons](systems/melee.md) |
+| `/melee` | How melee weapons work |

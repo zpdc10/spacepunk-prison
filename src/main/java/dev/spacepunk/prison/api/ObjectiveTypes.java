@@ -71,6 +71,8 @@ public final class ObjectiveTypes {
     public static final String SMUGGLE = "smuggle";
     /** Guns: shots hit or kills with guns. Targets: "gun:&lt;id&gt;". */
     public static final String GUN_KILL = "gun_kill";
+    /** Melee: players (in PvP rings) and hull monsters killed with a melee weapon. Targets: "weapon:&lt;id&gt;", "kind:&lt;player|monster&gt;". */
+    public static final String MELEE_KILL = "melee_kill";
     /** Mining: took part in a mine event (surge, gas leak, cave-in, drone). Targets: "event:&lt;id&gt;", "mine:&lt;id&gt;". */
     public static final String MINE_EVENT = "mine_event";
     /** Mining: Mining level reached (amount 1 per level gained). Targets: "level:&lt;n&gt;". */

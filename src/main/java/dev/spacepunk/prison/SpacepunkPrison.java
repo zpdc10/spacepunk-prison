@@ -43,6 +43,8 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.trade.TradeModule",
             "dev.spacepunk.prison.undercroft.UndercroftModule",
             "dev.spacepunk.prison.guns.GunsModule",
+            // Melee weapons (Undercroft rings + hull monsters); before combat, whose Quartermaster crafts the hull line.
+            "dev.spacepunk.prison.melee.MeleeModule",
             "dev.spacepunk.prison.workshop.WorkshopModule",
             "dev.spacepunk.prison.parkour.ParkourModule",
             // After guns, drill and raredrops: hull monsters drop ammo, gun parts, modules and scrap.

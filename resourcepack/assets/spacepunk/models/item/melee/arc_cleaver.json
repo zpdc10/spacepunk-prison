@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "spacepunk:item/combat/weapon/shock_baton"
+    "layer0": "spacepunk:item/melee/arc_cleaver"
   }
 }
