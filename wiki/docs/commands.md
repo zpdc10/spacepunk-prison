@@ -61,6 +61,14 @@ Every player command on the server. Aliases are in brackets.
 | `/ws open`, `/ws close` | Open your bay to visitors, or close it |
 | `/ws crew add/remove <player>` | Share building and machines with a player |
 
+## Station events
+
+| Command | What it does |
+| --- | --- |
+| `/events` (`/boosts`) | Live Station Broadcast, all broadcast types, active boosts, the Station Fund |
+| `/events fund <amount>` | Put Tokens in the Station Fund |
+| `/overseer` (`/vote`) | Vote for the Station Overseer |
+
 ## Trading and gangs
 
 | Command | What it does |
@@ -70,6 +78,10 @@ Every player command on the server. Aliases are in brackets.
 | `/ah auction <start bid> [hours]` | Auction the held item |
 | `/ah mine` | Your listings |
 | `/ah claims` | Collect purchases, unsold items and proceeds |
+| `/exchange` (`/cx`) | The Commodity Exchange: buy orders and sell offers for ore, fish, goods and parts |
+| `/exchange buy/sell <commodity> <amount> <price>` | Place a buy order or sell offer |
+| `/exchange instabuy/instasell <commodity> <amount>` | Buy or sell now at the best prices |
+| `/exchange orders / cancel <id> / collect` | Your orders, cancel one, collect bought goods |
 | `/trade <player>` (`/tr`) | Ask a player to trade items and Credits |
 | `/trade accept/deny <player>` | Answer a trade request (or click it in chat) |
 | `/trade history` | Your last 10 trades |

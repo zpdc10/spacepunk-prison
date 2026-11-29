@@ -42,6 +42,9 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.guns.GunsModule",
             "dev.spacepunk.prison.workshop.WorkshopModule",
             "dev.spacepunk.prison.parkour.ParkourModule",
+            // Server-wide boosts (broadcasts, Overseer) and the commodity exchange read other modules' services.
+            "dev.spacepunk.prison.events.EventsModule",
+            "dev.spacepunk.prison.exchange.ExchangeModule",
             // Last: the in-game guide only reads other modules' services and events.
             "dev.spacepunk.prison.guide.GuideModule"
     );

@@ -185,6 +185,8 @@ final class FishingManager implements FishingService {
         BaitDef b = activeBait(d);
         if (b != null) e.add(b.effects());
         for (Map.Entry<String, Double> m : rodModules(id).entrySet()) e.add(m.getKey(), m.getValue() - 1.0);
+        // Server-wide boosts (Station Broadcasts, the Station Overseer's perks).
+        for (Map.Entry<String, Double> b : dev.spacepunk.prison.api.Boosts.fishingBonuses().entrySet()) e.add(b.getKey(), b.getValue());
         return e;
     }
 
@@ -977,6 +979,35 @@ final class FishingManager implements FishingService {
     }
 
     // ------------------------------------------------------------------ FishingService
+
+    @Override public List<String> fishIds() { return List.copyOf(cfg.fish.keySet()); }
+
+    @Override public String fishName(String fishId) {
+        FishDef f = cfg.fish.get(fishId);
+        return f == null ? fishId : cfg.rarity(f.rarity()).color() + f.name();
+    }
+
+    @Override public String fishRarity(String fishId) {
+        FishDef f = cfg.fish.get(fishId);
+        return f == null ? null : f.rarity();
+    }
+
+    @Override public double fishValue(String fishId) {
+        FishDef f = cfg.fish.get(fishId);
+        return f == null ? 0 : f.value();
+    }
+
+    @Override public java.util.Optional<ItemStack> createFish(String fishId, int amount) {
+        FishDef f = cfg.fish.get(fishId);
+        return f == null ? java.util.Optional.empty() : java.util.Optional.of(items.fish(f, amount));
+    }
+
+    @Override public java.util.Optional<String> fishId(ItemStack item) {
+        String tag = items.tag(item);
+        if (tag == null || !"fish".equals(items.kind(tag))) return java.util.Optional.empty();
+        String id = items.id(tag);
+        return cfg.fish.containsKey(id) ? java.util.Optional.of(id) : java.util.Optional.empty();
+    }
 
     @Override public int rodTier(UUID player) {
         FishingData d = data(player);

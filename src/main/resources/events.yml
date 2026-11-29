@@ -1,0 +1,197 @@
+# Server-wide events: Station Broadcasts, the Station Fund and the Station Overseer election.
+#
+# Boost stats (used under "boosts:" below). Multipliers: 1.0 = no change, 2.0 = double; stacks multiply.
+#   ore-yield        ore from mining (every break, drill enchants included)
+#   sell             ore and workshop goods sell prices (OreSellEvent)
+#   tokens           every activity Token find (mining, fishing, workshop) through TokenDrops
+#   rare-drops       rare drop odds while mining
+#   scrap            scrap part find odds
+#   workshop-speed   workshop machine processing speed
+#   exchange-tax     Commodity Exchange tax (0.5 = half tax)
+#   event-frequency  how often scheduled Station Broadcasts happen (1.5 = 50% more often)
+#   event-duration   how long Station Broadcasts last
+# Fishing effects are additive amounts like a lure (0.15 = +15%), named fishing.<effect> with the effect names
+# from fishing.yml: fishing.bite-speed, fishing.double-catch, fishing.rare-luck, fishing.treasure, fishing.creature,
+# fishing.value ...
+
+broadcasts:
+  enabled: true
+  # Minutes between scheduled broadcasts (random in this range), counted from the end of the last one.
+  interval-minutes: [100, 160]
+  # Chat warning this many minutes before a scheduled broadcast (0 = none).
+  warning-minutes: 5
+  # Scheduled broadcasts wait until at least this many players are online.
+  min-players: 1
+  boss-bar: true
+  sidebar: true
+  titles: true
+  types:
+    ore_surge:
+      name: "<#e0a050>Ore Surge"
+      description: "A seam shift cracked every deck open. Double ore from mining."
+      minutes: 20
+      weight: 3
+      icon: RAW_IRON
+      boosts: { ore-yield: 2.0 }
+    market_frenzy:
+      name: "<#f2c14e>Market Frenzy"
+      description: "A freighter is buying everything. Ore and goods sell for 50% more."
+      minutes: 20
+      weight: 3
+      icon: GOLD_INGOT
+      boosts: { sell: 1.5 }
+    token_rush:
+      name: "<#b48cff>Token Rush"
+      description: "The payroll terminal glitched. Double Token finds everywhere."
+      minutes: 20
+      weight: 2
+      icon: AMETHYST_SHARD
+      boosts: { tokens: 2.0 }
+    salvage_storm:
+      name: "<#7fd1b9>Salvage Storm"
+      description: "Debris is raining through the decks. Double rare drops and scrap parts."
+      minutes: 20
+      weight: 2
+      icon: CHEST
+      boosts: { rare-drops: 2.0, scrap: 2.0 }
+    feeding_frenzy:
+      name: "<#8fd3ff>Feeding Frenzy"
+      description: "Coolant leak upstream. The fish are biting hard."
+      minutes: 20
+      weight: 2
+      icon: COD
+      boosts: { fishing.bite-speed: 0.30, fishing.double-catch: 0.15, fishing.rare-luck: 0.20 }
+    overclock_shift:
+      name: "<#ff8c42>Overclock Shift"
+      description: "The grid is running hot. Workshop machines process twice as fast."
+      minutes: 30
+      weight: 2
+      icon: BLAST_FURNACE
+      boosts: { workshop-speed: 2.0 }
+
+# The Station Fund: players put Tokens in; every time it reaches the goal, a random broadcast starts (or queues up
+# behind the one running). Tokens put in are gone (a Token sink).
+fund:
+  enabled: true
+  goal: 10000
+  # Menu buttons: left-click, right-click, shift-click.
+  amounts: [100, 1000, 5000]
+  # Broadcast ids the fund can buy (empty = any, by weight).
+  events: []
+
+# The Station Overseer: an election every term. The winner's perks apply to everyone until the next one ends.
+overseer:
+  enabled: true
+  term-days: 5
+  # The very first election (on a fresh server) is shorter.
+  first-election-days: 2
+  # Candidates on each ballot, drawn at random.
+  ballot-size: 4
+  # false = the winner sits out the next ballot, so perks rotate.
+  incumbent-can-run: false
+  # Players below this grade can't vote (anyone who has prestiged can). Keeps fresh alts out.
+  vote-min-grade: 2
+  # Tokens for casting your first vote in each election (0 = none).
+  vote-reward-tokens: 25
+  candidates:
+    rusk:
+      name: "<#e0a050>Foreman Rusk"
+      title: "Deck Foreman"
+      lore: "Forty years on the drills. Still has all his fingers."
+      icon: IRON_PICKAXE
+      perks:
+        double_shifts:
+          name: "Double Shifts"
+          description: "+20% ore from mining."
+          boosts: { ore-yield: 1.2 }
+        hazard_pay:
+          name: "Hazard Pay"
+          description: "+5% ore sell prices."
+          boosts: { sell: 1.05 }
+    vale:
+      name: "<#f2c14e>Broker Vale"
+      title: "Exchange Broker"
+      lore: "Smiles with too many teeth. Always has a buyer."
+      icon: GOLD_NUGGET
+      perks:
+        free_trade:
+          name: "Free Trade"
+          description: "Commodity Exchange tax is halved."
+          boosts: { exchange-tax: 0.5 }
+        market_maker:
+          name: "Market Maker"
+          description: "+10% ore and goods sell prices."
+          boosts: { sell: 1.10 }
+    ilse:
+      name: "<#8fd3ff>Dockmaster Ilse"
+      title: "Flooded Decks Dockmaster"
+      lore: "Knows every drain pipe by its smell."
+      icon: FISHING_ROD
+      perks:
+        chum_the_water:
+          name: "Chum the Water"
+          description: "+15% bite speed."
+          boosts: { fishing.bite-speed: 0.15 }
+        full_nets:
+          name: "Full Nets"
+          description: "+8% double catch and +10% rare luck."
+          boosts: { fishing.double-catch: 0.08, fishing.rare-luck: 0.10 }
+    kade:
+      name: "<#ff8c42>Engineer Kade"
+      title: "Hull Bay Chief Engineer"
+      lore: "Rewired the station's grid with a paperclip. Twice."
+      icon: REDSTONE
+      perks:
+        overtime:
+          name: "Overtime"
+          description: "+25% workshop processing speed."
+          boosts: { workshop-speed: 1.25 }
+        spare_parts:
+          name: "Spare Parts"
+          description: "+25% scrap part finds."
+          boosts: { scrap: 1.25 }
+    moth:
+      name: "<#7fd1b9>Warden Moth"
+      title: "Salvage Warden"
+      lore: "Keeps a ledger of every crate that ever fell off a cart."
+      icon: CHEST
+      perks:
+        deep_salvage:
+          name: "Deep Salvage"
+          description: "+30% rare drop odds."
+          boosts: { rare-drops: 1.3 }
+        finders_fee:
+          name: "Finder's Fee"
+          description: "+5% Token finds."
+          boosts: { tokens: 1.05 }
+    juno:
+      name: "<#b48cff>Quartermaster Juno"
+      title: "Station Quartermaster"
+      lore: "Hands out ration cards like they're medals."
+      icon: AMETHYST_SHARD
+      perks:
+        ration_cards:
+          name: "Ration Cards"
+          description: "+15% Token finds."
+          boosts: { tokens: 1.15 }
+        requisitions:
+          name: "Requisitions"
+          description: "+10% rare drop odds."
+          boosts: { rare-drops: 1.1 }
+    sable:
+      name: "<#e05a5a>Agitator Sable"
+      title: "Pirate Radio Host"
+      lore: "Broadcasts from somewhere behind the reactor. Nobody knows where."
+      icon: JUKEBOX
+      perks:
+        pirate_radio:
+          name: "Pirate Radio"
+          description: "Station Broadcasts come 50% more often."
+          boosts: { event-frequency: 1.5 }
+        long_play:
+          name: "Long Play"
+          description: "Station Broadcasts last 30% longer."
+          boosts: { event-duration: 1.3 }
+
+# Menu icons use the resource pack's spacepunk:ui/* models.
+use-item-models: true

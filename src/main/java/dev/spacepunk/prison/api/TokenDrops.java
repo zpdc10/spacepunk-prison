@@ -21,9 +21,10 @@ public final class TokenDrops {
     /** Token drop multiplier gained per prestige level (1.15 = +15%). */
     public static double prestigeGrowth() { return prestigeGrowth; }
 
-    /** Multiplier for a drop at this grade (mine grade, or the player's grade) and prestige level. */
+    /** Multiplier for a drop at this grade (mine grade, or the player's grade) and prestige level, times server boosts. */
     public static double scale(int grade, int prestige) {
-        return Math.pow(gradeGrowth, Math.max(0, grade - 1)) * Math.pow(prestigeGrowth, Math.max(0, prestige));
+        return Math.pow(gradeGrowth, Math.max(0, grade - 1)) * Math.pow(prestigeGrowth, Math.max(0, prestige))
+                * Boosts.multiplier(Boosts.TOKENS);
     }
 
     /** Multiplier for a drop to this player, using their current grade and prestige. */

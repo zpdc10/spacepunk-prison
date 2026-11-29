@@ -84,6 +84,10 @@ Workshop Tokens only drop while you're online; offline catch-up never pays Token
 **What you spend them on:** drill enchants (Bore Speed, Yield, Token Siphon, Shaped Charge, Jackhammer, Cutting
 Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.md).
 
+Server boosts multiply every Token find too: a **Token Rush** broadcast doubles them, and some Station Overseers add a
+few percent. See [Station Broadcasts and the Overseer](systems/station-events.md). Tokens put in the Station Fund are
+spent.
+
 **Prestige doesn't pay Tokens**, but each prestige makes every Token find 15% bigger (×2 at P5, ×4 at P10).
 
 ## ◆ Prestige Shards
