@@ -32,7 +32,7 @@ public final class DrillCommand implements BasicCommand {
         DrillManager drills = module.drills();
         if (args.length == 0 || !args[0].equalsIgnoreCase("admin")) {
             if (!(sender instanceof Player p)) {
-                Text.send(sender, "<gray>/drill admin <module|schematic|frame|level|heat|give|reset|reload> ...");
+                Text.send(sender, "<gray>/drill admin <module|schematic|frame|level|heat|part|special|give|reset|reload> ...");
                 return;
             }
             if (drills.data(p.getUniqueId()) == null) {
@@ -54,7 +54,7 @@ public final class DrillCommand implements BasicCommand {
         String sub = args[1].toLowerCase(Locale.ROOT);
         if (sub.equals("reload")) {
             module.reload();
-            Text.send(sender, "<gray>drill.yml reloaded.");
+            Text.send(sender, "<gray>drill.yml and special-drills.yml reloaded.");
             return;
         }
         if (args.length < 3) {
@@ -127,6 +127,40 @@ public final class DrillCommand implements BasicCommand {
                 }
                 Text.send(sender, "<gray>Set heat.");
             }
+            case "part" -> {
+                if (args.length < 4) { usage(sender); return; }
+                SpecialConfig.PartDef part = cfg.specials.part(args[3].toLowerCase(Locale.ROOT));
+                if (part == null) { Text.send(sender, "<red>Unknown drill part. Options: " + String.join(", ", cfg.specials.parts.keySet())); return; }
+                int amount = 1;
+                if (args.length >= 5) {
+                    try { amount = Math.max(1, Math.min(64, Integer.parseInt(args[4]))); } catch (NumberFormatException ignored) { }
+                }
+                module.specials().give(target, part, amount, false);
+                Text.send(sender, "<gray>Gave " + target.getName() + " " + amount + "x " + part.coloredName());
+            }
+            case "special" -> {
+                if (args.length < 4) { usage(sender); return; }
+                SpecialConfig.Design des = cfg.specials.design(args[3].toLowerCase(Locale.ROOT));
+                if (des == null) { Text.send(sender, "<red>Unknown design. Options: " + String.join(", ", cfg.specials.designs.keySet())); return; }
+                // Give everything it needs, then build it the normal way.
+                for (var en : des.parts().entrySet()) {
+                    SpecialConfig.PartDef part = cfg.specials.part(en.getKey());
+                    if (part != null) module.specials().give(target, part, en.getValue(), false);
+                }
+                var scrap = dev.spacepunk.prison.api.Services.find(dev.spacepunk.prison.api.ScrapService.class).orElse(null);
+                if (scrap != null) {
+                    for (var en : des.scrap().entrySet()) {
+                        var item = scrap.create(en.getKey(), dev.spacepunk.prison.api.ScrapService.State.WORKING, en.getValue());
+                        if (item != null) scrap.give(target, item);
+                    }
+                }
+                if (des.tokens() > 0) {
+                    dev.spacepunk.prison.api.Services.get(dev.spacepunk.prison.api.EconomyService.class)
+                            .give(target.getUniqueId(), dev.spacepunk.prison.api.Currency.TOKENS, des.tokens(), "admin:special-drill");
+                }
+                String why = module.specials().build(target, des);
+                Text.send(sender, why == null ? "<gray>Built " + des.coloredName() + " <gray>for " + target.getName() : "<red>" + why);
+            }
             case "reset" -> {
                 d.frame = cfg.firstFrame().id();
                 d.levels.clear();
@@ -153,6 +187,8 @@ public final class DrillCommand implements BasicCommand {
                 /drill admin frame <player> <frame>
                 /drill admin level <player> <enchant> <level>
                 /drill admin heat <player> <amount>
+                /drill admin part <player> <drill part> [amount]
+                /drill admin special <player> <design>
                 /drill admin reset <player>
                 /drill admin reload""");
     }
@@ -163,13 +199,15 @@ public final class DrillCommand implements BasicCommand {
         DrillConfig cfg = module.drills().cfg();
         return switch (args.length) {
             case 0, 1 -> List.of("admin");
-            case 2 -> List.of("give", "module", "schematic", "frame", "level", "heat", "reset", "reload");
+            case 2 -> List.of("give", "module", "schematic", "frame", "level", "heat", "part", "special", "reset", "reload");
             case 3 -> Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
             case 4 -> switch (args[1].toLowerCase(Locale.ROOT)) {
                 case "module" -> List.copyOf(cfg.modules.keySet());
                 case "schematic" -> { List<String> l = new java.util.ArrayList<>(cfg.modules.keySet()); l.add("all"); yield l; }
                 case "frame" -> cfg.frames.stream().map(FrameDef::id).toList();
                 case "level" -> Arrays.stream(Enchant.values()).map(Enchant::id).toList();
+                case "part" -> List.copyOf(cfg.specials.parts.keySet());
+                case "special" -> List.copyOf(cfg.specials.designs.keySet());
                 default -> List.of();
             };
             default -> List.of();

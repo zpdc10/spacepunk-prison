@@ -39,10 +39,14 @@ Every player command on the server. Aliases are in brackets.
 | `/rankup` (`/ru`) | Buy your next grade |
 | `/grades` (`/ranks`) | List grades and costs |
 | `/prestige`, `/prestige confirm` | Prestige at grade 25 |
+| `/perks [branch]` (`/shards`, `/perktree`) | Spend Shards on the perk tree |
+| `/milestones` (`/prestigerewards`) | Prestige milestones every 5 levels |
+| `/blacksites` | Prestige-only Black Site mines |
 | `/sell` (`/sellall`) | Sell your cargo hold |
 | `/cargo` (`/hold`, `/backpack`, `/bp`) | Open your cargo hold |
 | `/autosell` | Install or toggle the Auto-Seller |
 | `/drill` (`/pickaxe`, `/pick`) | Open the drill bay |
+| `/forge` (`/drillforge`, `/hangar`) | Open the Drill Forge: build [special drills](systems/special-drills.md) from drill parts, manage your hangar |
 | `/rig [drill\|rod\|exo\|gun <gun>]` (`/modules`) | Open your Module Rig, Rod Rig, Exo-Rig or a Weapon Rig (tabs switch between them) |
 | `/salvage` | Relic collections and decoding blueprints into module schematics |
 
@@ -77,6 +81,14 @@ Every player command on the server. Aliases are in brackets.
 | `/ws open`, `/ws close` | Open your bay to visitors, or close it |
 | `/ws crew add/remove <player>` | Share building and machines with a player |
 
+## Station events
+
+| Command | What it does |
+| --- | --- |
+| `/events` (`/boosts`) | Live Station Broadcast, all broadcast types, active boosts, the Station Fund |
+| `/events fund <amount>` | Put Tokens in the Station Fund |
+| `/overseer` (`/vote`) | Vote for the Station Overseer |
+
 ## Trading and gangs
 
 | Command | What it does |
@@ -86,6 +98,10 @@ Every player command on the server. Aliases are in brackets.
 | `/ah auction <start bid> [hours]` | Auction the held item |
 | `/ah mine` | Your listings |
 | `/ah claims` | Collect purchases, unsold items and proceeds |
+| `/exchange` (`/cx`) | The Commodity Exchange: buy orders and sell offers for ore, fish, goods and parts |
+| `/exchange buy/sell <commodity> <amount> <price>` | Place a buy order or sell offer |
+| `/exchange instabuy/instasell <commodity> <amount>` | Buy or sell now at the best prices |
+| `/exchange orders / cancel <id> / collect` | Your orders, cancel one, collect bought goods |
 | `/trade <player>` (`/tr`) | Ask a player to trade items and Credits |
 | `/trade accept/deny <player>` | Answer a trade request (or click it in chat) |
 | `/trade history` | Your last 10 trades |
@@ -94,6 +110,20 @@ Every player command on the server. Aliases are in brackets.
 | `/gang` (`/crew`, `/gangs`) | Crew terminal |
 | `/gc <message>` (`/crewchat`) | Crew chat |
 | `/gang chat` | Toggle crew chat mode |
+
+## Derelict Hulls (PvE)
+
+| Command | What it does |
+| --- | --- |
+| `/combat` (`/hulls`) | Go to the Salvage Dock, or open the Hull Map there |
+| `/combat map` / `/combat stats` / `/combat qm` | Hull Map, Service Record, Quartermaster |
+| `/bounty` | Bounty Board, or your open bounty's progress |
+| `/bounty summon` / `/bounty cancel` | Flush out a ready target / drop the contract |
+| `/raid` | Raid Airlock |
+| `/raid invite <player>` / `/raid accept` / `/raid leave` | Raid party |
+| `/raid start <tier>` / `/raid vault` | Start a Derelict Run / open your vault loot |
+
+See [The Derelict Hulls](systems/combat.md).
 
 ## Undercroft and guns
 

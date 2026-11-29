@@ -44,10 +44,17 @@ public final class MiningListener implements Listener {
     /** Last block each player started breaking; fallback origin when the event carries none. */
     private final Map<UUID, Block> lastTarget = new HashMap<>();
 
+    private SpecialDrills specials;
+
     public MiningListener(DrillManager drills, HeatManager heat) {
         this.drills = drills;
         this.heat = heat;
     }
+
+    void specials(SpecialDrills specials) { this.specials = specials; }
+
+    /** Last block the player started breaking (for effects fired by venting or overheating). */
+    public Block lastTarget(UUID id) { return lastTarget.get(id); }
 
     public void forget(UUID id) { lastTarget.remove(id); }
 
@@ -103,7 +110,8 @@ public final class MiningListener implements Listener {
         // Tokens: uncommon finds (base + Token Siphon), bigger in deeper mines and at higher prestige,
         // reduced for enchant-broken blocks.
         double rate = hand ? 1.0 : cfg.tokenEnchantRate;
-        double scale = cfg.tokenScale(e.mine().requiredGrade(), prestigeOf(id));
+        double scale = cfg.tokenScale(e.mine().requiredGrade(), prestigeOf(id))
+                * dev.spacepunk.prison.api.Perks.multiplier(id, dev.spacepunk.prison.api.Perks.TOKEN_FIND);
         long tokens = 0;
         if (eff.tokenMultiplier > 0) {
             int baseHits = successes(count, cfg.tokenHandChance * rate, rng);
@@ -118,12 +126,18 @@ public final class MiningListener implements Listener {
             tokens = Math.round(tokens * eff.tokenMultiplier);
         }
 
-        double deckMul = cfg.heat.deckMultiplier(e.mine().requiredGrade());
+        // Black Site mines run hotter; Heat Sink perks cool every source of heat.
+        double deckMul = cfg.heat.deckMultiplier(e.mine().requiredGrade()) * e.mine().heatMultiplier()
+                * dev.spacepunk.prison.api.Perks.multiplier(id, dev.spacepunk.prison.api.Perks.HEAT);
         if (hand) heat.add(p, cfg.heat.handBlock() * eff.handHeatMultiplier * deckMul * count);
 
         if (hand && !heat.stalled(p)) {
             tokens += salvage(p, d, eff, rng, scale);
             procs(p, e, eff, deckMul, rng);
+            // Drill part finds, then the installed special drill's signature and quirks.
+            if (specials != null && !heat.stalled(p)) {
+                specials.onBlock(p, e, eff, e.origin() != null ? e.origin() : lastTarget.get(id));
+            }
         }
 
         if (tokens > 0) {

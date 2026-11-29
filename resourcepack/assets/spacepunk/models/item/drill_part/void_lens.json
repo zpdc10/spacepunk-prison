@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "spacepunk:item/drill_part/void_lens"
+  }
+}

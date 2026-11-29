@@ -1,0 +1,499 @@
+# Special drills (drill module, /forge). Players find rare drill parts in every activity, build whole new drills from
+# them at the Drill Forge, and keep the drills in a hangar. One drill is installed at a time: it takes over the drill's
+# look and name and adds its own traits and signature effect on top of the frame, enchants and module rig the player
+# already has (those stay the player's, whatever drill is installed).
+#
+# Every build rolls hidden quirks (and maybe a flaw). They show as "???" with a hint until they first happen.
+# Passive quirks (stats only) reveal after the drill has hand-mined `reveal-after` blocks.
+# Built drills, parts seen and quirks discovered are kept through prestige. Parts are items: tradeable and sellable
+# on the Black Market. Built drills stay in the hangar (soulbound).
+#
+# Admin: /drill admin part <player> <part> [amount], /drill admin special <player> <design>, /drill admin reload.
+
+settings:
+  # Most drills a player can keep in the hangar.
+  hangar-size: 6
+  # Hidden quirks each build rolls (from the design's own pool plus the shared pool, no repeats).
+  quirks-per-build: 2
+  # Chance a build also rolls one flaw from the flaws pool.
+  flaw-chance: 0.35
+  # Re-tuning rerolls every quirk and flaw: costs this share of the design's Token price plus one of its first part.
+  retune-token-share: 0.25
+  # Dismantling gives back this share of the design's drill parts (rounded down, at least 1). Scrap and Tokens are lost.
+  dismantle-share: 0.5
+  # Use the resource pack's spacepunk:drill/special/<design> and spacepunk:drill_part/<part> models.
+  use-item-models: true
+  # Announce finished builds and drill part finds of these tiers server-wide.
+  broadcast-builds: true
+
+# Drill part drop chances by source. Mining rolls only on hand-broken blocks and only on the part's deck, and is
+# multiplied by the drill's rare drop odds (Salvage Sense, Scavenger Rig). Other sources roll once per event.
+# At ~3,000 hand blocks an hour, mining 0.00012 is about one part every 3 hours on a deck.
+# "boss" is reserved for bosses and monsters (DrillService.rollDrillPart(player, "boss")).
+sources:
+  mining: 0.00012
+  parkour: 0.15          # per maintenance run finished
+  mine_event: 0.20       # per mine event you take part in
+  fishing: 0.004         # per fish or treasure caught
+  sea_creature: 0.04     # per sea creature killed
+  undercroft_kill: 0.06  # per player downed in the Undercroft
+  smuggle: 0.12          # per smuggling run that gets contraband out
+  contract: 0.10         # per daily or weekly contract finished
+  boss: 1.0              # per boss kill (when bosses exist)
+
+# Part tiers: colour and whether a find is announced to everyone.
+tiers:
+  rare: { name: Rare, color: "<#5aa0ff>", broadcast: false }
+  epic: { name: Epic, color: "<#c070ff>", broadcast: true }
+  legendary: { name: Legendary, color: "<#ffb030>", broadcast: true }
+
+# Drill parts. source: one of the sources above. decks: for mining, which decks drop it (1 Scrapyard .. 5 Core
+# Foundry). hint: shown in the forge before the player has ever held one ("???  <hint>").
+parts:
+  chewed_gearbox:
+    name: Chewed Gearbox
+    tier: rare
+    material: CHAIN
+    source: mining
+    decks: [1]
+    lore: "Teeth marks on the casing. Not from a machine."
+    hint: "Turns up in the Scrapyard mines"
+  reactor_coil:
+    name: Reactor Feed Coil
+    tier: rare
+    material: COPPER_INGOT
+    source: mining
+    decks: [2]
+    lore: "Still warm. It has been warm for forty years."
+    hint: "Buried in the Reactor Duct mines"
+  cryo_lattice:
+    name: Cryo Lattice
+    tier: epic
+    material: PRISMARINE_SHARD
+    source: mining
+    decks: [3]
+    lore: "Frost grows back on it as fast as you wipe it off."
+    hint: "Frozen into the Cryo Vault mines"
+  void_lens:
+    name: Void-Ground Lens
+    tier: epic
+    material: AMETHYST_SHARD
+    source: mining
+    decks: [4]
+    lore: "Look through it and the rock looks back."
+    hint: "Lodged in the Hull Breach mines"
+  slag_heart:
+    name: Slag Heart
+    tier: legendary
+    material: MAGMA_CREAM
+    source: mining
+    decks: [5]
+    lore: "It beats. Slowly. Once a minute."
+    hint: "Deep in the Core Foundry mines"
+  gyro_spindle:
+    name: Gyro Spindle
+    tier: rare
+    material: CLOCK
+    source: parkour
+    lore: "Pulled from a maintenance drone that fell a long way."
+    hint: "Found on maintenance runs (parkour)"
+  surge_capacitor:
+    name: Surge Capacitor
+    tier: rare
+    material: LIGHTNING_ROD
+    source: mine_event
+    lore: "Charged by an ore surge. Crackles if you shake it."
+    hint: "Left behind by mine events"
+  pressure_seal:
+    name: Deep-Water Pressure Seal
+    tier: rare
+    material: NAUTILUS_SHELL
+    source: fishing
+    lore: "Off a hatch that was never meant to open."
+    hint: "Reeled up while fishing"
+  abyssal_gland:
+    name: Abyssal Gland
+    tier: epic
+    material: INK_SAC
+    source: sea_creature
+    lore: "It glows in the dark and smells worse."
+    hint: "Cut from sea creatures"
+  contraband_coil:
+    name: Contraband Coil
+    tier: epic
+    material: TRIPWIRE_HOOK
+    source: smuggle
+    lore: "Military issue. The serial number has been filed off."
+    hint: "Smuggled out of the Undercroft"
+  warden_servo:
+    name: Warden Servo
+    tier: legendary
+    material: NETHERITE_SCRAP
+    source: undercroft_kill
+    lore: "From a riot-control frame. It still twitches."
+    hint: "Taken from fighters downed in the Undercroft"
+  contract_seal:
+    name: Requisition Seal
+    tier: epic
+    material: PAPER
+    source: contract
+    lore: "Official stamp. Authorises 'one (1) heavy bore'."
+    hint: "Paid out by contracts"
+
+# Effects (signatures, quirks and flaws) all share one shape:
+#   when: what makes it happen
+#     on: block (each hand-broken block, default) | overheat | vent | perfect-vent
+#     chance: 0-1 per trigger (default 1)      every: every Nth hand-broken block with this drill
+#     heat-above / heat-below: share of the heat limit (0-1)
+#     decks: [1, 2]   event: true (a mine event is running)   black-site: true   overclocked: true
+#     sneaking: true  airborne: true   depth-below: 0.3 (bottom 30% of the pit)
+#     crowded: 3 (at least this many players in the pit)   alone: true (nobody else in the pit)
+#   do: what happens
+#     type: sphere (radius, ahead) | tunnel (length, width) | column (depth, width) | layer |
+#           yield (multiplier on this block's ore) | tokens (min, max: scaled like Token finds) |
+#           cool (fraction of the heat limit removed) | heat (fraction added) | overclock (seconds) |
+#           scrap (trials: rolls scrap part finds at x50 the mining chance) | part (rolls a drill part for this deck)
+#   stats: passive multipliers, same names as module stats (break-speed, yield, tokens, rare, scrap, sell,
+#          heat-capacity, hand-heat, cooling, proc-heat, shaped-chance, laser-length, jack-chance, stall, burst...)
+#   reveal-after: for passive quirks, hand-mined blocks with the drill before it is revealed (default 1500)
+#   text: what it does, shown once known.   hint: shown while hidden.
+
+# Quirks any design can roll.
+shared-quirks:
+  lucky_strike:
+    name: Lucky Strike
+    hint: "Sometimes the bit bites deeper than it should."
+    text: "0.6% per block: this block gives x4 ore"
+    when: { chance: 0.006 }
+    do: { type: yield, multiplier: 4 }
+  token_nose:
+    name: Token Nose
+    hint: "It seems to sniff for something."
+    text: "0.4% per block: a small Token find"
+    when: { chance: 0.004 }
+    do: { type: tokens, min: 3, max: 8 }
+  scrap_magnet:
+    name: Scrap Magnet
+    hint: "Bits of junk keep sticking to the housing."
+    text: "0.3% per block: rolls a scrap part find"
+    when: { chance: 0.003 }
+    do: { type: scrap, trials: 1 }
+  cold_start:
+    name: Cold Start
+    hint: "It runs best when it's barely warm."
+    text: "Below 20% heat, 2% per block: blast a radius-2 sphere"
+    when: { heat-below: 0.2, chance: 0.02 }
+    do: { type: sphere, radius: 2 }
+  heavy_hands:
+    name: Heavy Hands
+    hint: "Time will tell how it really handles."
+    text: "+6% ore per block, -4% break speed"
+    stats: { yield: 1.06, break-speed: 0.96 }
+    reveal-after: 1500
+  crowd_pleaser:
+    name: Crowd Pleaser
+    hint: "It likes company."
+    text: "With 3+ players in the pit, 1.5% per block: blast a radius-3 sphere"
+    when: { crowded: 3, chance: 0.015 }
+    do: { type: sphere, radius: 3 }
+  loner:
+    name: Loner
+    hint: "It works differently when nobody's watching."
+    text: "Alone in the pit, 0.8% per block: a Token find"
+    when: { alone: true, chance: 0.008 }
+    do: { type: tokens, min: 4, max: 10 }
+  storm_chaser:
+    name: Storm Chaser
+    hint: "Something about chaos wakes it up."
+    text: "During a mine event, 3% per block: Overclock for 3s"
+    when: { event: true, chance: 0.03 }
+    do: { type: overclock, seconds: 3 }
+  bottom_feeder:
+    name: Bottom Feeder
+    hint: "It gets greedy the deeper you dig."
+    text: "In the bottom 25% of a pit, 2% per block: x3 ore"
+    when: { depth-below: 0.25, chance: 0.02 }
+    do: { type: yield, multiplier: 3 }
+  quiet_vent:
+    name: Quiet Vent
+    hint: "Venting doesn't seem to empty it all the way. Or does it?"
+    text: "Venting: 40% chance for a small Token find"
+    when: { on: vent, chance: 0.4 }
+    do: { type: tokens, min: 4, max: 9 }
+
+# Flaws: rolled on top of quirks at flaw-chance. Hidden the same way.
+flaws:
+  sputter:
+    name: Sputter
+    hint: "Now and then it coughs."
+    text: "1% per block: +8% heat"
+    when: { chance: 0.01 }
+    do: { type: heat, fraction: 0.08 }
+  rattle:
+    name: Rattle
+    hint: "Something inside is loose."
+    text: "-5% break speed"
+    stats: { break-speed: 0.95 }
+    reveal-after: 800
+  hot_casing:
+    name: Hot Casing
+    hint: "The grip gets uncomfortably warm."
+    text: "+12% heat from hand mining"
+    stats: { hand-heat: 1.12 }
+    reveal-after: 800
+  backdraft:
+    name: Backdraft
+    hint: "Vents don't always clear."
+    text: "Venting: 25% chance to keep 20% heat"
+    when: { on: vent, chance: 0.25 }
+    do: { type: heat, fraction: 0.2 }
+
+# Designs. requires: frame (minimum frame id), grade, prestige. parts: drill part id -> amount. scrap: scrap part id ->
+# amount (any working or pristine state). tokens: Token price. stats: always-on traits (shown). signature: one effect,
+# always shown. quirks: this design's own hidden quirk pool (rolled together with shared-quirks).
+designs:
+  scrapjaw:
+    name: Scrapjaw
+    color: "#c8743a"
+    material: IRON_PICKAXE
+    lore: "Three gearboxes, one bad attitude. It chews."
+    requires: { grade: 4 }
+    parts: { chewed_gearbox: 2, gyro_spindle: 1 }
+    scrap: { copper_wiring: 4, servo_motor: 2 }
+    tokens: 1500
+    stats: { break-speed: 1.10, yield: 0.95 }
+    signature:
+      name: Chew
+      text: "Every 60th block: chews a 3-wide tunnel 4 blocks ahead"
+      when: { every: 60 }
+      do: { type: tunnel, length: 4, width: 3 }
+    quirks:
+      lockjaw:
+        name: Lockjaw
+        hint: "It doesn't like letting go."
+        text: "Every 250th block: chews a 3-wide tunnel 10 blocks ahead"
+        when: { every: 250 }
+        do: { type: tunnel, length: 10, width: 3 }
+      grinder:
+        name: Grinder
+        hint: "Listen to the teeth after a while."
+        text: "+8% ore per block"
+        stats: { yield: 1.08 }
+        reveal-after: 2000
+      scrapyard_dog:
+        name: Scrapyard Dog
+        hint: "It feels at home somewhere."
+        text: "On deck 1, 1% per block: rolls a scrap part find"
+        when: { decks: [1], chance: 0.01 }
+        do: { type: scrap, trials: 1 }
+      sneak_bite:
+        name: Sneak Bite
+        hint: "Hold still and it gets bolder."
+        text: "Sneaking, 3% per block: chews a 3-wide tunnel 5 ahead"
+        when: { sneaking: true, chance: 0.03 }
+        do: { type: tunnel, length: 5, width: 3 }
+
+  magma_bore:
+    name: Magma Bore
+    color: "#ff7a2a"
+    material: GOLDEN_PICKAXE
+    lore: "Runs on reactor runoff. Ore comes out half-smelted."
+    requires: { grade: 8 }
+    parts: { reactor_coil: 2, surge_capacitor: 1 }
+    scrap: { capacitor: 3, power_cell: 2 }
+    tokens: 6000
+    stats: { sell: 1.06, heat-capacity: 0.85 }
+    signature:
+      name: Meltdown
+      text: "Overheating erupts: blasts a radius-4 sphere where you're drilling"
+      when: { on: overheat }
+      do: { type: sphere, radius: 4 }
+    quirks:
+      slagfall:
+        name: Slagfall
+        hint: "When it's close to the limit, things start falling."
+        text: "Above 85% heat, 4% per block: melts a column 6 deep"
+        when: { heat-above: 0.85, chance: 0.04 }
+        do: { type: column, depth: 6, width: 1 }
+      afterburn:
+        name: Afterburn
+        hint: "Overheating isn't all bad."
+        text: "Overheating pays out: a Token find"
+        when: { on: overheat }
+        do: { type: tokens, min: 10, max: 25 }
+      forge_blood:
+        name: Forge Blood
+        hint: "It seems to remember where it came from."
+        text: "On decks 2 and 5, 1% per block: x3 ore"
+        when: { decks: [2, 5], chance: 0.01 }
+        do: { type: yield, multiplier: 3 }
+      molten_core:
+        name: Molten Core
+        hint: "It purrs when it's running hot."
+        text: "Above 70% heat, 2.5% per block: blast a radius-3 sphere"
+        when: { heat-above: 0.7, chance: 0.025 }
+        do: { type: sphere, radius: 3 }
+
+  cryo_auger:
+    name: Cryo Auger
+    color: "#8cd8f8"
+    material: DIAMOND_PICKAXE
+    lore: "A cryo-vault coolant loop wrapped around a bit. Your hands go numb."
+    requires: { grade: 12 }
+    parts: { cryo_lattice: 2, pressure_seal: 1, gyro_spindle: 1 }
+    scrap: { capacitor: 4, copper_wiring: 6 }
+    tokens: 15000
+    stats: { hand-heat: 0.6, break-speed: 0.92 }
+    signature:
+      name: Flash Freeze
+      text: "A perfect vent shatters a radius-5 sphere where you're drilling"
+      when: { on: perfect-vent }
+      do: { type: sphere, radius: 5 }
+    quirks:
+      permafrost:
+        name: Permafrost
+        hint: "It never quite warms up."
+        text: "+15% cooling"
+        stats: { cooling: 1.15 }
+        reveal-after: 1500
+      ice_fracture:
+        name: Ice Fracture
+        hint: "Cold rock cracks easily."
+        text: "Below 30% heat, 1.5% per block: a radius-3 sphere"
+        when: { heat-below: 0.3, chance: 0.015 }
+        do: { type: sphere, radius: 3 }
+      deep_freeze:
+        name: Deep Freeze
+        hint: "It likes the vaults."
+        text: "On deck 3, 2% per block: sheds 15% heat"
+        when: { decks: [3], chance: 0.02 }
+        do: { type: cool, fraction: 0.15 }
+      cold_snap:
+        name: Cold Snap
+        hint: "Any vent, really."
+        text: "Venting: 50% chance to Overclock for 4s"
+        when: { on: vent, chance: 0.5 }
+        do: { type: overclock, seconds: 4 }
+
+  tidebreaker:
+    name: Tidebreaker
+    color: "#3fc0b0"
+    material: PRISMARINE_SHARD
+    lore: "Built around a deep-water pump. Rock pours out like water."
+    requires: { grade: 15 }
+    parts: { pressure_seal: 2, abyssal_gland: 1, surge_capacitor: 1 }
+    scrap: { sonar_array: 1, servo_motor: 3, power_cell: 2 }
+    tokens: 25000
+    stats: { scrap: 1.25, rare: 1.10, break-speed: 0.95 }
+    signature:
+      name: Undertow
+      text: "3% per block: the floor collapses, a column 8 deep"
+      when: { chance: 0.03 }
+      do: { type: column, depth: 8, width: 1 }
+    quirks:
+      riptide:
+        name: Riptide
+        hint: "Every so often it drags everything down."
+        text: "Every 300th block: a 3-wide column 10 deep"
+        when: { every: 300 }
+        do: { type: column, depth: 10, width: 3 }
+      tidepool:
+        name: Tidepool
+        hint: "Low down, it finds things."
+        text: "In the bottom 30% of a pit, 0.8% per block: rolls a scrap find"
+        when: { depth-below: 0.3, chance: 0.008 }
+        do: { type: scrap, trials: 1 }
+      salvage_current:
+        name: Salvage Current
+        hint: "The water brings things in."
+        text: "+15% rare drop odds"
+        stats: { rare: 1.15 }
+        reveal-after: 2500
+      flood_gate:
+        name: Flood Gate
+        hint: "Something about jumping."
+        text: "In the air, 6% per block: a column 6 deep"
+        when: { airborne: true, chance: 0.06 }
+        do: { type: column, depth: 6, width: 1 }
+
+  void_lance:
+    name: Void Lance
+    color: "#b080ff"
+    material: NETHERITE_PICKAXE
+    lore: "The lens focuses something that isn't light."
+    requires: { frame: industrial }
+    parts: { void_lens: 2, abyssal_gland: 1, contraband_coil: 1 }
+    scrap: { quantum_core: 1, capacitor: 6, circuit_board: 6 }
+    tokens: 60000
+    stats: { laser-length: 1.5, laser-chance: 1.25, tokens: 0.92 }
+    signature:
+      name: Rift
+      text: "0.8% per block: tears a radius-3 void pocket 6 blocks ahead"
+      when: { chance: 0.008 }
+      do: { type: sphere, radius: 3, ahead: 6 }
+    quirks:
+      event_horizon:
+        name: Event Horizon
+        hint: "Chaos makes the rift hungrier."
+        text: "During a mine event, 2% per block: a radius-4 pocket 8 ahead"
+        when: { event: true, chance: 0.02 }
+        do: { type: sphere, radius: 4, ahead: 8 }
+      null_space:
+        name: Null Space
+        hint: "Overclocked, it reaches further."
+        text: "While overclocked, 5% per block: a 1-wide tunnel 15 ahead"
+        when: { overclocked: true, chance: 0.05 }
+        do: { type: tunnel, length: 15, width: 1 }
+      dark_matter:
+        name: Dark Matter
+        hint: "The breach mines are where it was ground."
+        text: "On deck 4, 0.3% per block: rolls a drill part"
+        when: { decks: [4], chance: 0.003 }
+        do: { type: part }
+      long_sight:
+        name: Long Sight
+        hint: "Give it time to focus."
+        text: "+25% Cutting Laser length"
+        stats: { laser-length: 1.25 }
+        reveal-after: 2500
+
+  wardens_breaker:
+    name: Warden's Breaker
+    color: "#ffd24a"
+    material: NETHERITE_PICKAXE
+    lore: "The riot drill. It was built to open cells, not rock."
+    requires: { frame: industrial, prestige: 3 }
+    parts: { slag_heart: 1, warden_servo: 2, contract_seal: 2, void_lens: 1 }
+    scrap: { quantum_core: 2, military_relay: 3, data_core: 2 }
+    tokens: 200000
+    stats: { yield: 1.12, jack-chance: 1.3, heat-capacity: 0.9 }
+    signature:
+      name: Lockdown
+      text: "Every 400th block: clears the whole layer"
+      when: { every: 400 }
+      do: { type: layer }
+    quirks:
+      riot_control:
+        name: Riot Control
+        hint: "It works the crowd."
+        text: "With 3+ players in the pit, every 150th block: clears the layer"
+        when: { crowded: 3, every: 150 }
+        do: { type: layer }
+      black_ops:
+        name: Black Ops
+        hint: "It was built for worse places than this."
+        text: "In a Black Site, 1.5% per block: a radius-4 sphere"
+        when: { black-site: true, chance: 0.015 }
+        do: { type: sphere, radius: 4 }
+      master_key:
+        name: Master Key
+        hint: "It opens things."
+        text: "0.15% per block: a big Token find"
+        when: { chance: 0.0015 }
+        do: { type: tokens, min: 30, max: 80 }
+      solitary:
+        name: Solitary
+        hint: "Locked up alone, it does its best work."
+        text: "Alone in the pit, every 200th block: clears the layer"
+        when: { alone: true, every: 200 }
+        do: { type: layer }

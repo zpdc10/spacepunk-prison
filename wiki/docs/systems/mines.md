@@ -86,6 +86,7 @@ takes a little longer than the last.
   [fishing pool](fishing.md) you can fish, which [workshop machines](workshop.md) you can buy, and which
   [story chapter](quests.md) you're on.
 - Grade 25 unlocks [prestige](prestige.md).
+- Prestige opens six **Black Sites**: hazardous, richer prestige-only mines (see [Black Sites](perks.md#black-sites)).
 - From grade 21, you can't deposit into a [gang bank](gangs.md).
 
 ## Mining level and mine events

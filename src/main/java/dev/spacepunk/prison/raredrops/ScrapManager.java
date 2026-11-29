@@ -46,7 +46,8 @@ final class ScrapManager implements ScrapService {
             drill = fishing ? ds.gearMultipliers(p.getUniqueId(), "rod").getOrDefault("scrap", 1.0) : ds.scrapMultiplier(p.getUniqueId());
         }
         boolean early = early(p);
-        double chance = Math.min(1.0, src.chance() * chanceMultiplier * drill * (early ? cfg().scrapEarlyChance : 1.0));
+        double chance = Math.min(1.0, src.chance() * chanceMultiplier * drill * (early ? cfg().scrapEarlyChance : 1.0)
+                * dev.spacepunk.prison.api.Boosts.multiplier(dev.spacepunk.prison.api.Boosts.SCRAP));
         int hits = RareDropsManager.successes(trials, chance, src.maxPerEvent());
         int found = 0;
         for (int i = 0; i < hits; i++) {

@@ -24,4 +24,24 @@ public interface FishingService {
 
     /** Rod tier index (0 = first tier in fishing.yml rod.tiers). */
     int rodTier(UUID player);
+
+    // ---- Fish as items (for the commodity exchange and rewards). Defaults keep other implementations compiling. ----
+
+    /** Every fish species id, in fishing.yml order. */
+    default java.util.List<String> fishIds() { return java.util.List.of(); }
+
+    /** Coloured display name (MiniMessage) of a species, or the id if unknown. */
+    default String fishName(String fishId) { return fishId; }
+
+    /** Rarity id of a species ("common".."legendary"), or null if unknown. */
+    default String fishRarity(String fishId) { return null; }
+
+    /** Base market value of one fish of this species (Credits, before bonuses). 0 if unknown. */
+    default double fishValue(String fishId) { return 0; }
+
+    /** A stack of ordinary (non-trophy) fish of this species, or empty for an unknown id. */
+    default java.util.Optional<org.bukkit.inventory.ItemStack> createFish(String fishId, int amount) { return java.util.Optional.empty(); }
+
+    /** Species id of an ordinary fish item (trophies, junk and other items are empty). */
+    default java.util.Optional<String> fishId(org.bukkit.inventory.ItemStack item) { return java.util.Optional.empty(); }
 }

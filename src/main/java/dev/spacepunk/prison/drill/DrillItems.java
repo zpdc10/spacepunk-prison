@@ -38,6 +38,10 @@ public final class DrillItems {
 
     public void config(DrillConfig cfg) { this.cfg = cfg; }
 
+    private SpecialDrills specials;
+
+    void specials(SpecialDrills specials) { this.specials = specials; }
+
     // ---- recognising ----
 
     /** Owner UUID if this is a drill, else null. */
@@ -81,12 +85,17 @@ public final class DrillItems {
         FrameDef f = eff.frame;
         ItemMeta meta = item.getItemMeta();
         meta.getPersistentDataContainer().set(ownerKey, PersistentDataType.STRING, owner.toString());
-        meta.displayName(Text.item(f.coloredName() + " <#d8d0c0>Drill</#d8d0c0>"));
+        SpecialConfig.Design special = eff.design;
+        meta.displayName(Text.item(special != null ? special.coloredName()
+                : f.coloredName() + " <#d8d0c0>Drill</#d8d0c0>"));
         if (cfg.useItemModels) {
-            // An equipped drill skin (cosmetics module) replaces the frame's model; stats and lore stay the frame's.
+            // An equipped drill skin (cosmetics module) replaces the model; then an installed special drill; then the
+            // frame. Stats and lore stay the drill's.
             String skin = dev.spacepunk.prison.api.Services.find(dev.spacepunk.prison.api.CosmeticsService.class)
                     .map(c -> c.drillSkinModel(owner)).orElse(null);
-            meta.setItemModel(new NamespacedKey(NS, skin != null && !skin.isBlank() ? skin : "drill/" + f.id()));
+            String model = skin != null && !skin.isBlank() ? skin
+                    : special != null && cfg.specials.useItemModels ? "drill/special/" + special.id() : "drill/" + f.id();
+            meta.setItemModel(new NamespacedKey(NS, model));
         }
         meta.setUnbreakable(true);
         meta.setEnchantmentGlintOverride(f.index() >= 3);
@@ -100,7 +109,16 @@ public final class DrillItems {
         List<String> lore = new ArrayList<>();
         ModuleRig rig = eff.rig;
         lore.add("<dark_gray>" + f.name() + " frame" + (rig.cellCount() > 0 ? " · " + rig.width + "x" + rig.height + " module rig" : ""));
-        if (!f.lore().isEmpty()) lore.add("<#8a8070><i>" + f.lore());
+        if (special != null) {
+            lore.add("<" + special.color() + ">Special drill</" + special.color() + "> <dark_gray>· built at the Drill Forge");
+            if (!special.lore().isEmpty()) lore.add("<#8a8070><i>" + special.lore());
+            if (specials != null) {
+                lore.add("");
+                lore.addAll(specials.describe(eff.special, special));
+            }
+        } else if (!f.lore().isEmpty()) {
+            lore.add("<#8a8070><i>" + f.lore());
+        }
         lore.add("");
         boolean any = false;
         for (Enchant e : Enchant.values()) {

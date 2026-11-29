@@ -45,8 +45,15 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.guns.GunsModule",
             "dev.spacepunk.prison.workshop.WorkshopModule",
             "dev.spacepunk.prison.parkour.ParkourModule",
+            // After guns, drill and raredrops: hull monsters drop ammo, gun parts, modules and scrap.
+            "dev.spacepunk.prison.combat.CombatModule",
+            // After every system its perks touch; reads cosmetics (registered earlier) for milestone titles and skins.
+            "dev.spacepunk.prison.prestige.PrestigeModule",
             "dev.spacepunk.prison.drones.DronesModule",
             "dev.spacepunk.prison.achievements.AchievementsModule",
+            // Server-wide boosts (broadcasts, Overseer) and the commodity exchange read other modules' services.
+            "dev.spacepunk.prison.events.EventsModule",
+            "dev.spacepunk.prison.exchange.ExchangeModule",
             // Last: the in-game guide only reads other modules' services and events.
             "dev.spacepunk.prison.guide.GuideModule"
     );

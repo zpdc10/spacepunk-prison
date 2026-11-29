@@ -401,7 +401,7 @@ final class QuestManager implements QuestService {
         if (mines != null) {
             MineService.MineInfo best = null;
             for (MineService.MineInfo m : mines.mines()) {
-                if (m.requiredGrade() <= grade && (best == null || m.requiredGrade() >= best.requiredGrade())) best = m;
+                if (m.requiredPrestige() == 0 && m.requiredGrade() <= grade && (best == null || m.requiredGrade() >= best.requiredGrade())) best = m;
             }
             if (best != null) { mineId = best.id(); mineName = best.displayName(); mineGrade = best.requiredGrade(); }
         }

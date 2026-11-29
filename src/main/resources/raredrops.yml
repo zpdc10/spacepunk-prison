@@ -394,6 +394,7 @@ scrap:
     smuggle: { chance: 0.6 }              # per smuggling run that gets contraband out
     contract: { chance: 0.6 }             # per daily or weekly contract
     story: { chance: 1.0 }                # per story quest
+    combat: { chance: 0.5 }               # per scrap roll from hull bosses, bounty targets and raid vaults (combat.yml)
 
 # sources: which activities drop it (all = every one). weight = share of that activity's finds.
 parts:

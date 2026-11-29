@@ -1189,6 +1189,15 @@ def main():
     # Module rig cells, new drill modules and scrap parts (drill + raredrops modules); art lives in scrap_art.py.
     import scrap_art
     scrap_art.scrap(sys.modules[__name__])
+    # Prestige milestone drill skins (prestige module, worn through the cosmetics wardrobe); art in prestige_art.py.
+    import prestige_art
+    prestige_art.prestige(sys.modules[__name__])
+    # Derelict Hulls salvage, chips, badges and melee weapons (combat module); art lives in combat_art.py.
+    import combat_art
+    combat_art.combat(sys.modules[__name__])
+    # Special drills and drill parts (drill module, special-drills.yml); art in special_drills_art.py.
+    import special_drills_art
+    special_drills_art.special_drills(sys.modules[__name__])
     # Drill skins (cosmetics module) and companion drones (drones module); art lives in cosmetics_art.py.
     import cosmetics_art
     cosmetics_art.cosmetics(sys.modules[__name__])

@@ -28,7 +28,7 @@ Design doc (source of truth for gameplay): https://claude.ai/artifact/AJtY7m7ZK2
 | `api/`, `core/`, `data/`, `economy/`, `util/`, `SpacepunkPrison.java`, `build.gradle.kts` | core (main thread) | Services registry, profiles, 3-currency economy, `/balance`, `/eco`; `core/SafeZones` (no damage/hunger/death drops outside `UndercroftService#pvpAllowed`), `core/WorldRules` (weather off, vanilla mob spawning + stray mobs, daylight, phantoms, raids, fire spread, advancement chat off in every world; vanilla XP fully off: no orbs/gains, XP zeroed on join, no enchanting/anvil/grindstone; the XP bar is only drawn client-side by fishing) |
 | `mines/` + `mines.yml` | mines | `MineService`, fires `MineBlocksBrokenEvent`, mine refills, `/mine` |
 | `progression/` + `progression.yml` | progression | `ProgressionService`, grades 1-25, prestige, cargo hold, selling, `/rankup` `/prestige` `/sell` |
-| `drill/` + `drill.yml` | drill | The drill item, frames, enchants, modules, heat, drill menu |
+| `drill/` + `drill.yml` + `special-drills.yml` | drill | The drill item, frames, enchants, modules, heat, drill menu; special drills (rare drill parts from every activity, the Drill Forge `/forge`, hangar, hidden quirks). `DrillService.rollDrillPart(player, source)` lets any module drop drill parts (source `boss` is reserved for bosses) |
 | `mining/` + `mining.yml` | mining | `MiningService`: Mining level 1-50 + perks (kept through prestige), ore collections (tier sell bonus via `OreSellEvent`), random mine events (Ore Surge, Gas Leak, Cave-In, Patrol Drone) in occupied mines, sidebar section `mining`, `/mining` `/miningadmin`. See `docs/MINING.md` |
 | `hud/` + `hud.yml` | hud | `HudService` (shared action bar), sidebar, tab list, per-break feedback, `/hud` |
 | `gangs/` + `gangs.yml` | gangs | `GangService`, crews and ranks, gang bank (prestige lock), crew chat, upgrades, crew boosters, weekly contracts and leaderboard, turf ownership, crew hideouts (world `gang_hideouts`, warp `hideout`, shared stash), scheduled gang wars in the Undercroft, `/gang` `/gc`. See `docs/GANGS.md` |
@@ -41,7 +41,11 @@ Design doc (source of truth for gameplay): https://claude.ai/artifact/AJtY7m7ZK2
 | `undercroft/` + `undercroft.yml` | undercroft | `UndercroftService` (PvP zones, drug labs for gangs), the Undercroft world: prestige-gated rings, grace + combat tag, death drops, bounty tags, hot ore, labs + stims, supply drops, checkpoint scan/bribe, `/fence`, `/undercroft`. Warp `undercroft`. See `docs/UNDERCROFT.md` |
 | `guns/` + `guns.yml` | guns | `GunService`, fires `GunHitEvent`; guns, ammo, gun parts, reload/recoil/spread/scopes, `/gunsmith`, `/gun` |
 | `workshop/` + `workshop.yml` | workshop | `WorkshopService`, private hull bays (own void world, plot grid), machines, power/heat/coolant, conveyors, Bay Locker, daily goods market, Assembly Bench, `/ws` `/wsadmin`, warp `workshop`. See `docs/WORKSHOP.md` |
+| `prestige/` + `prestige.yml` | prestige | Shard perk tree (`api/Perks` stat lookups every module reads), milestones every 5 prestiges (titles/skins via `CosmeticsService`, bonus Shards, permanent stats), Head Start, Black Site hazards, `/perks` `/milestones` `/blacksites` `/perkadmin`. See `docs/PRESTIGE.md` |
 | `station/` + `station.yml` | station | Hub world + layout, `WarpService` (warps, hub spawn), terminals, leaderboard holograms + `/top`, the traveling merchant + `/merchant`, ambient effects, `/hub` `/warp` `/warps` `/stationadmin`. See `docs/STATION.md` |
+| `combat/` + `combat.yml` | combat | `CombatService` (`pveZone`, `isMonster`, `combatLevel`, `bountyLevel`), fires `MonsterKilledEvent` / `RaidCompletedEvent`; the Derelict Hulls world (`derelict_hulls`): Salvage Dock, infested hull sections with airlocks, boss arenas with Override Consoles, raid instance slots; monsters (virtual HP above 1000), knockouts instead of deaths, zone bosses with abilities/phases and contribution loot, Bounties with per-family Bounty Levels, the Derelict Run raid (parties, waves, lives, ranks, vault), Combat Rating, Quartermaster (melee weapons, Hull Plating, chips, Med-Patches), `/combat` `/bounty` `/raid` `/combatadmin`, warps `derelict` + `derelict-<zone>`. Guns fire in the hulls via `pveZone`. See `docs/COMBAT.md` |
+| `events/` + `events.yml` | events | Station Broadcasts (timed server-wide boosts, boss bar + sidebar section `events`), the Station Fund (Tokens sink that buys a broadcast), the Station Overseer election (term perks), `events.json`, `/events` `/overseer`. Publishes boosts through `api/Boosts` (sources `event`, `overseer`) and applies the ore-yield and sell boosts itself |
+| `exchange/` + `exchange.yml` | exchange | The Commodity Exchange: a pooled order book (buy orders + sell offers, price-time matching, fills at the resting price) for ore (cargo hold), fish and scrap parts (inventory) and workshop goods (Bay Locker); escrow, 2% seller tax, `exchange.json`, `/exchange`. Blocks prestige while a player has open orders or uncollected goods |
 | `cosmetics/` + `cosmetics.yml` | cosmetics | `CosmeticsService`: titles, drill skins, particle trails; owning/equipping (`/cosmetics` wardrobe), the Cosmetics Boutique (`/boutique`), the server chat format (`[title] [gang] name » msg`, AsyncChatEvent renderer at NORMAL). Other modules unlock cosmetics with `grant`, and can `define` their own (prestige milestones). The drill reads `drillSkinModel` for its item model. See `docs/COSMETICS.md` |
 | `drones/` + `drones.yml` | drones | `DroneService`: companion drones (item display following the player), XP from `ObjectiveProgressEvent`, marks (Shard sink), bonuses: sell (`OreSellEvent`), Token top-ups (`drone:siphon`), extra scrap rolls, Scales, Borer zaps (`breakBlocks` cause MODULE), `/drone`. See `docs/DRONES.md` |
 | `achievements/` + `achievements.yml` | achievements | `AchievementService`, fires `AchievementUnlockEvent`; config-driven goals counted from `ObjectiveProgressEvent` or stats, points, point milestones (cosmetics), `/achievements`. See `docs/ACHIEVEMENTS.md` |
@@ -53,7 +57,7 @@ in your PR description. If you need something from another module, add an interf
 
 Modules are discovered by class name in `SpacepunkPrison.MODULE_CLASSES`
 (`dev.spacepunk.prison.<id>.<Name>Module`, implementing `core.FeatureModule` with a no-arg constructor).
-Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, undercroft, guns, workshop, parkour, drones, achievements, guide. Missing classes are skipped, so each module can
+Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, trade, undercroft, guns, workshop, parkour, combat, prestige, drones, achievements, events, exchange, guide. Missing classes are skipped, so each module can
 land independently.
 
 ## Event flow when a player mines
@@ -89,7 +93,8 @@ current mine's fill; the hud uses none (cargo lives on the sidebar).
 ## Money that never counts toward prestige
 
 Prestige wipes Credits (and pays Shards, never Tokens). Server income (EconomyService reasons starting
-`sell:` or `income:`) is tracked per run as "earned this run". Player-to-player money must use any other reason: the auction house uses `auction:buy`,
+`sell:` or `income:`) is tracked per run as "earned this run". Player-to-player money must use any other reason (the Commodity Exchange uses `exchange:escrow`, `exchange:refund`,
+`exchange:sale`): the auction house uses `auction:buy`,
 `auction:bid`, `auction:sale`, `auction:refund` and `auction:fee`. Anything that holds a player's Credits outside
 their balance (escrow, banks) must stop that money surviving a prestige: listen to `PrestigeAttemptEvent` and
 `deny(...)` it while the player has money held (the auction house does this for leading bids).
@@ -102,6 +107,17 @@ other), `registerContractObjective` + `addContractProgress` to feed weekly gang 
 `addPoints` for the weekly leaderboard, `setTerritoryOwner` + `depositFromServer` for Undercroft labs. Gang bank
 moves use reasons `gang:deposit` / `gang:withdraw`, so they never count as server income for prestige.
 `GangMembershipEvent` fires on join/leave/rank/disband/recolor so tags can refresh.
+
+## Server-wide boosts
+
+`api/Boosts` holds server-wide bonuses by source (the events module sets `event` for a Station Broadcast and
+`overseer` for the elected Overseer's perks); sources stack. Multiplier stats (1.0 = none): `ore-yield` and `sell`
+(applied by the events module through `MineBlocksBrokenEvent` / `OreSellEvent`), `tokens` (inside
+`TokenDrops.scale`, so every activity Token find), `rare-drops` (raredrops), `scrap` (`ScrapService#roll`),
+`workshop-speed` (workshop processors), `exchange-tax`, `event-frequency`, `event-duration`. Additive fishing stats
+`fishing.<effect>` (e.g. `fishing.bite-speed`) are added to the angler's effects. A new system that should feel
+"double X" events reads `Boosts.multiplier("<its stat>")` where it computes the reward, and the new stat can then be
+used in `events.yml`.
 
 ## Map protection (default deny)
 
@@ -145,11 +161,14 @@ here in the same PR that needs them, and the pack falls back to a vanilla look u
 | `spacepunk:drill/industrial` | Drill, Industrial frame |
 | `spacepunk:drill/military` | Drill, Military frame |
 | `spacepunk:drill/prototype` | Drill, Prototype frame |
+| `spacepunk:drill/special/scrapjaw`, `spacepunk:drill/special/magma_bore`, `spacepunk:drill/special/cryo_auger`, `spacepunk:drill/special/tidebreaker`, `spacepunk:drill/special/void_lance`, `spacepunk:drill/special/wardens_breaker` | Special drills built at the Drill Forge (`special-drills.yml` designs; art in `tools/resourcepack/special_drills_art.py`). Shown on the drill while installed (a drill skin still wins) |
+| `spacepunk:drill_part/chewed_gearbox`, `spacepunk:drill_part/reactor_coil`, `spacepunk:drill_part/cryo_lattice`, `spacepunk:drill_part/void_lens`, `spacepunk:drill_part/slag_heart`, `spacepunk:drill_part/gyro_spindle`, `spacepunk:drill_part/surge_capacitor`, `spacepunk:drill_part/pressure_seal`, `spacepunk:drill_part/abyssal_gland`, `spacepunk:drill_part/contraband_coil`, `spacepunk:drill_part/warden_servo`, `spacepunk:drill_part/contract_seal` | Drill parts (`special-drills.yml` parts), the rare finds special drills are built from |
 | `spacepunk:module/<module_id>` | Every drill, rod, weapon and exo module has art at its id (drill.yml `modules:`, e.g. `magnet_coil`, `bent_servo`, `phase_cloak`), plus `unknown` (fallback for modules without art yet) |
 | `spacepunk:ui/<name>` | Menu icons and filler panes, see the list below |
 | `spacepunk:ui/heat_gauge` | Heat gauge, 9 stages: set `custom_model_data` floats `[heat 0.0-1.0]` |
 | `spacepunk:ui/enchant/<enchant_id>` | Drill bay enchant icons (`bore_speed`, `yield`, `token_siphon`, `shaped_charge`, `jackhammer`, `cutting_laser`, `overclock`, `salvage_sense`, `coolant`, plus `locked`) |
 | `spacepunk:ui/socket_empty`, `ui/socket_locked`, `ui/modules`, `ui/frame_upgrade`, `ui/close` | Drill bay sockets and buttons |
+| `spacepunk:drill_skin/prestige_p10` ... `drill_skin/prestige_p100` | Prestige milestone drill skins (every 10 prestiges; art in `tools/resourcepack/prestige_art.py`) |
 | `spacepunk:currency/token` | Token item/icon |
 | `spacepunk:currency/shard` | Prestige Shard icon |
 | `spacepunk:currency/credit` | Credits (scrip) icon |
@@ -170,6 +189,8 @@ here in the same PR that needs them, and the pack falls back to a vanilla look u
 | `spacepunk:workshop/goods/copper_ingot`, `spacepunk:workshop/goods/wiring_harness` (and one per good in `workshop.yml`) | Workshop goods and components, drawn by `tools/resourcepack/workshop_art.py` |
 | `spacepunk:workshop/ui/bay`, `spacepunk:workshop/ui/locker`, `spacepunk:workshop/ui/market`, `spacepunk:workshop/ui/shop` (plus assembly, machines, expand, access, input, output, rotate, toggle_on, toggle_off, source, filter, pickup, decor) | Workshop menu icons |
 | `spacepunk:raredrop/<drop_id>` | Rare drop items from `raredrops.yml` (art in `tools/resourcepack/raredrops_art.py`): `scrap_cache`, `sealed_crate`, `armored_strongbox`, `vault_core`, `fragment_common`, `fragment_rare`, `fragment_epic`, `fragment_legendary`, relics `inmate_tag` ... `warden_key` |
+| `spacepunk:combat/<item_id>` | Combat items from `combat.yml` (art in `tools/resourcepack/combat_art.py`): `scrap_servo`, `optic_lens`, `vermin_hide`, `rot_gland`, `volatile_gel`, `null_crystal`, `foreman_core`, `matriarch_heart`, `sigma_reactor`, `brood_egg`, `hauler_engine`, `derelict_keycard`, `archive_shard`, `bounty_badge_security`, `bounty_badge_vermin`, `bounty_badge_reactor`, `chip_spine`, `chip_coolant`, `chip_reactor`, `chip_hive`, `chip_archive`, `med_patch` |
+| `spacepunk:combat/weapon/<id>` | Melee weapons: `pipe_wrench`, `shock_baton`, `arc_cleaver`, `void_edge` |
 | `spacepunk:drill_skin/hazard_stripe`, `spacepunk:drill_skin/cobalt_runner`, `spacepunk:drill_skin/toxic_spill`, `spacepunk:drill_skin/frostbite`, `spacepunk:drill_skin/brass_baron`, `spacepunk:drill_skin/voidglass`, `spacepunk:drill_skin/bloodrust`, `spacepunk:drill_skin/gilded_warden` | Drill skins from `cosmetics.yml` (32x32 handheld, art in `tools/resourcepack/cosmetics_art.py`); replace the frame model on the drill item |
 | `spacepunk:drone/prospector`, `spacepunk:drone/siphon`, `spacepunk:drone/scavenger`, `spacepunk:drone/trawler`, `spacepunk:drone/borer` | Companion drones (item displays and Drone Bay icons; art in `cosmetics_art.py`) |
 

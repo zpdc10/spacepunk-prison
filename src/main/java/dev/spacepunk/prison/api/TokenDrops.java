@@ -21,16 +21,17 @@ public final class TokenDrops {
     /** Token drop multiplier gained per prestige level (1.15 = +15%). */
     public static double prestigeGrowth() { return prestigeGrowth; }
 
-    /** Multiplier for a drop at this grade (mine grade, or the player's grade) and prestige level. */
+    /** Multiplier for a drop at this grade (mine grade, or the player's grade) and prestige level, times server boosts. */
     public static double scale(int grade, int prestige) {
-        return Math.pow(gradeGrowth, Math.max(0, grade - 1)) * Math.pow(prestigeGrowth, Math.max(0, prestige));
+        return Math.pow(gradeGrowth, Math.max(0, grade - 1)) * Math.pow(prestigeGrowth, Math.max(0, prestige))
+                * Boosts.multiplier(Boosts.TOKENS);
     }
 
-    /** Multiplier for a drop to this player, using their current grade and prestige. */
+    /** Multiplier for a drop to this player: their current grade and prestige, times their Token find perks. */
     public static double scale(UUID player) {
         return Services.find(ProgressionService.class)
                 .map(s -> scale(s.grade(player), s.prestige(player)))
-                .orElse(1.0);
+                .orElse(1.0) * Perks.multiplier(player, Perks.TOKEN_FIND);
     }
 
     /** A random amount in [min, max] times the player's scale, at least 1. */

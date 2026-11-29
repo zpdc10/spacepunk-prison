@@ -35,7 +35,11 @@ public final class HeatManager {
     private final DrillManager drills;
     private final Map<UUID, State> states = new HashMap<>();
 
+    private SpecialDrills specials;
+
     public HeatManager(DrillManager drills) { this.drills = drills; }
+
+    void specials(SpecialDrills specials) { this.specials = specials; }
 
     static final class State {
         double heat;
@@ -126,6 +130,7 @@ public final class HeatManager {
         p.playSound(p.getLocation(), Sound.BLOCK_LAVA_EXTINGUISH, 1f, 0.6f);
         p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_LAND, 0.4f, 0.5f);
         p.getWorld().spawnParticle(Particle.LARGE_SMOKE, eyeFront(p), 20, 0.3, 0.3, 0.3, 0.02);
+        if (specials != null) specials.onOverheat(p);
     }
 
     /** Q while holding the drill. */
@@ -173,6 +178,7 @@ public final class HeatManager {
         } else {
             flash(p, "<aqua>Vented</aqua> <gray>+" + Math.round(bonus * 100) + "% speed for " + DrillMath.fmt(seconds) + "s");
         }
+        if (specials != null) specials.onVent(p, perfect);
     }
 
     /** Overclock proc. */

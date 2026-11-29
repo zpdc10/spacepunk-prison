@@ -87,6 +87,10 @@ Workshop Tokens only drop while you're online; offline catch-up never pays Token
 Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.md). Also companion drones
 ([Drone Bay](systems/drones.md)) and titles, drill skins and trails in the [Cosmetics Boutique](systems/cosmetics.md).
 
+Server boosts multiply every Token find too: a **Token Rush** broadcast doubles them, and some Station Overseers add a
+few percent. See [Station Broadcasts and the Overseer](systems/station-events.md). Tokens put in the Station Fund are
+spent.
+
 **Prestige doesn't pay Tokens**, but each prestige makes every Token find 15% bigger (×2 at P5, ×4 at P10).
 
 ## ◆ Prestige Shards
@@ -101,6 +105,7 @@ Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.
 - **Rare parkour rolls:** 3 Shards on Hull Breach runs, 5 on Core Foundry runs; expert runs 2 (Cryo Vaults), 5 (Hull
   Breach) and 8 (Core Foundry).
 - **Parkour weekly time trials** (1st place 2 Shards, 2nd 1) and **data core milestones** (1 to 8 Shards).
+- **Prestige milestones:** every 5 prestiges, 3 × the prestige level (15 at P5, 150 at P50, 300 at P100).
 - **Achievements:** prestige, mining and playtime achievements pay 2 to 10 Shards.
 
 **What you spend them on**
@@ -113,6 +118,7 @@ Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.
 | Workshop bay level 3 | 10 | 5M Credits, grade 12 |
 | Workshop bay level 4 | 40 | 60M Credits, grade 18 |
 | Workshop bay level 5 | 120 | 400M Credits, grade 22 |
+| [Shard perk tree](systems/perks.md) perks | 6 to 759 per level (about 17,000 for everything) | Prestige 1 to 25 per perk |
 | Drone marks (Mk II / III / IV) | 25 / 60 / 120 | Drone at its level cap, plus Tokens |
 | Borer drone | 10 | 4,000 Tokens, grade 10 |
 | Prestige cosmetics in the Boutique | 40 to 200 | Prestige 1 to 3 |

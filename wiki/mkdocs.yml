@@ -55,7 +55,9 @@ nav:
       - Mining level, collections and events: systems/mining-skill.md
       - Cargo and selling: systems/selling.md
       - Prestige: systems/prestige.md
+      - Perk tree, milestones, Black Sites: systems/perks.md
       - The drill: systems/drill.md
+      - Special drills (Drill Forge): systems/special-drills.md
       - Exo-Rig: systems/exo-rig.md
   - The station:
       - Station hub and warps: systems/station.md
@@ -69,10 +71,15 @@ nav:
       - Maintenance runs (parkour): systems/parkour.md
       - Fishing: systems/fishing.md
       - Workshop (hull bays): systems/workshop.md
+  - Station events:
+      - Broadcasts and the Overseer: systems/station-events.md
   - Players and trade:
       - The Black Market: systems/black-market.md
       - Direct trading: systems/trading.md
+      - Commodity Exchange: systems/exchange.md
       - Gangs (crews): systems/gangs.md
+  - Combat:
+      - The Derelict Hulls (monsters, bosses, raids): systems/combat.md
   - High risk:
       - The Undercroft: systems/undercroft.md
       - Guns: systems/guns.md

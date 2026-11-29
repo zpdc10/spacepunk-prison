@@ -9,7 +9,8 @@ One Paper plugin (this repo) plus a required server resource pack. Vanilla clien
    order, the mining event flow, HUD rules, money rules, map protection, asset keys. Required before any change.
 2. The developer note for the system you're touching, `docs/<SYSTEM>.md`: `MINES`, `PROGRESSION`, `DRILL`
    (also modules, Module Rig, rod/weapon/exo rigs), `RAREDROPS` (salvage + scrap parts), `AUCTION`, `TRADE`,
-   `GANGS`, `FISHING`, `WORKSHOP`, `QUESTS`, `PARKOUR`, `STATION`, `UNDERCROFT`, `GUNS`, `HUD`, `GUIDE`.
+   `GANGS`, `FISHING`, `WORKSHOP`, `QUESTS`, `PARKOUR`, `STATION`, `UNDERCROFT`, `GUNS`, `HUD`, `GUIDE`, `PRESTIGE`,
+   `COMBAT` (PvE: Derelict Hulls, bosses, bounties, raids).
 3. `docs/progression-balance.md`: the pacing model (grade costs, Token rates, ~71 hours to first prestige).
 4. The player wiki `wiki/docs/` (one page per system, real numbers). It's the clearest description of how each
    system plays today.
@@ -38,7 +39,8 @@ One Paper plugin (this repo) plus a required server resource pack. Vanilla clien
   holds a player's Credits outside their wallet must deny `PrestigeAttemptEvent`, because prestige wipes Credits.
 - Use `HudService` for the action bar and sidebar; never `sendActionBar` directly.
 - Map protection is deny-by-default in every world; register allow rules through `ProtectionService`.
-- Nobody dies outside Undercroft PvP rings, and vanilla XP, mobs, weather and raids are off everywhere (`core/`).
+- Nobody dies outside Undercroft PvP rings (the Derelict Hulls knock players out instead), and vanilla XP, mobs,
+  weather and raids are off everywhere (`core/`); the only monsters are the combat module's own spawns.
 
 ## When a system changes
 
