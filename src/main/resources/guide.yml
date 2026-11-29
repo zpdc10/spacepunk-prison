@@ -173,7 +173,7 @@ chapters:
     brief:
       - "<gray>Mines are shared and safe: no PvP, no fall damage. Only the pit can be broken."
       - "<gray>Your drill <white>heats up</white> as you mine. Press <white>Q</white> with it in hand to <white>vent</white>: best between 75% and 95% for a speed burst. Your XP bar shows the heat."
-      - "<gray>The boss bar shows the ore left. At 65% mined the mine refills and moves you clear."
+      - "<gray>The boss bar shows the ore left. At 80% mined you get a minute's warning, then it refills and moves you clear."
       - "<gray>The doorway in the north wall leads to this mine's daily <white>maintenance run</white> (parkour)."
     board:
       - "<#c8743a><bold>ⓘ THE MINES</bold>"
@@ -205,7 +205,7 @@ chapters:
 
         Shared with everyone. PvP off, no fall damage.
 
-        A boss bar shows ore left. At 65% mined (or every 10 min) it <em>refills</em>; you get 3 seconds of warning.
+        A boss bar shows ore left. At 80% mined it <em>refills</em>, after a 1 minute countdown.
 
         Ladders climb every pit wall.
       - |
@@ -753,14 +753,14 @@ chapters:
     brief:
       - "<gray>Mining sometimes digs something up. <white>Caches</white>: right-click to open for Credits and Tokens."
       - "<gray><white>Relics</white> fill collections for a permanent sell bonus. <white>Blueprint fragments</white> decode into module schematics."
-      - "<gray>All of it lives in <white>/salvage</white>. Anything that doesn't fit your inventory goes to your stash there."
+      - "<gray>Relics and blueprints live in <white>/salvage</white>. If your inventory is full, finds drop at your feet, glowing, and only you can pick them up."
     pages:
       - |
         <h>SALVAGE</h>
 
         Each block you break by hand has a small chance of a find. <em>Salvage Sense</em> raises it.
 
-        [[/salvage]] collections, schematics, stash
+        [[/salvage]] relic collections and schematics
       - |
         <h>CACHES</h>
 
@@ -977,16 +977,16 @@ chapters:
     color: "<#ff5a3c>"
     icon: CROSSBOW
     wiki: "systems/guns/"
-    summary: ["Server-side guns for the Undercroft.", "They only fire in PvP zones."]
+    summary: ["Server-side guns. They fire in the", "Undercroft rings and the Derelict Hulls."]
     triggers: ["menu:guns.", "command:/gun,/gunsmith,/guns"]
     brief:
-      - "<gray>Guns only fire in <red>PvP zones</red>. <white>Right-click</white> fires, <white>Q</white> or <white>F</white> reloads, <white>sneak</white> aims (and zooms scoped guns)."
-      - "<gray>Buy guns and ammo at <white>/gunsmith</white>. Bigger guns also need <white>gun parts</white> from Undercroft supply drops."
+      - "<gray>Guns fire in the <red>Undercroft rings</red> and at monsters in the <white>Derelict Hulls</white>. <white>Right-click</white> fires, <white>Q</white> or <white>F</white> reloads, <white>sneak</white> aims (and zooms scoped guns)."
+      - "<gray>Buy guns and ammo at <white>/gunsmith</white>. Bigger guns also need <white>gun parts</white> from supply drops, tech crates and hull monsters."
     pages:
       - |
         <h>GUNS</h>
 
-        Only fire in PvP zones (the Undercroft). They drop on death like other gear.
+        Fire in the Undercroft rings and at monsters in the Derelict Hulls. They drop when you die in the Undercroft.
 
         [[/gunsmith]] buy guns and ammo
         [[/gun]] quick help

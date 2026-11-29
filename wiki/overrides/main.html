@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  <meta name="theme-color" content="#120f0c">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Saira+Stencil+One&display=swap">
+{% endblock %}
+{% block footer %}
+  <footer class="md-footer sp-footer">
+    {% if "navigation.footer" in features %}{% include "partials/footer.html" %}{% endif %}
+  </footer>
+{% endblock %}

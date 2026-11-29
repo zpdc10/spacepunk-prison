@@ -1,15 +1,17 @@
-# Exo-Rig
+---
+title: Exo-Rig
+art: items/module/servo_greaves.png
+kicker: Mining
+lede: A module rig for your body. It works everywhere: in the mines, on the water, on parkour courses and in a fight.
+---
 
-The **Exo-Rig** is a module rig for your body. It's **always on**, whatever you're doing: mining, fishing, running
-parkour or fighting in the Undercroft. It uses the same grid system as the drill's
-[Module Rig](drill.md#3-modules-and-the-module-rig): shaped modules, rotation, families, placement rules, hidden combos
-and Mk I to Mk V fusing.
-
-Open it with `/rig exo`, or the **Exo-Rig** tab in the rig menu.
+The Exo-Rig uses the same grid as the drill's [Module Rig](drill.md#modules-and-the-module-rig): shaped modules you
+rotate into place, families, placement rules, hidden combos, and fusing from Mk I to Mk V. Open it with `/rig exo`
+or the **Exo-Rig** tab in the rig menu.
 
 ## Frames
 
-Buy frames in order with the button on the right of the rig. A frame is kept forever, prestige included.
+Buy frames in order with the button on the right of the rig. You keep them through prestige.
 
 | Frame | Unlocks at | Cost | Grid |
 | --- | --- | --- | --- |
@@ -18,21 +20,20 @@ Buy frames in order with the button on the right of the rig. A frame is kept for
 | Combat Exo | Prestige 1 | 10 Shards | 3×3, 1 core cell |
 | Prototype Exo | Prestige 5 | 50 Shards | 4×3, 1 core cell |
 
-## What it changes
+Everyone knows the Servo Greaves schematic from the start, so an 8K Scrap Harness at grade 2 gets you +6% walk speed
+for very little. You'll feel it every time you cross the hub.
 
-Exo modules change your character's stats:
+## What exo modules change
 
-- **Speed**, **max health** (every +10% is +2 HP, one heart), **armor**, **knockback resistance**, **jump height**
-  and **fall damage** (lower is better).
-- **Ore sell price**.
-- **Gadget recharge time** (lower is better).
+Walk speed, max health (+10% is +2 HP, one heart), armor, knockback resistance, jump height, fall damage, ore sell
+price, and gadget recharge time.
 
 ## Gadgets
 
-Gadget modules give you an active ability. **Sneak + F** (swap hands) fires it, as long as you aren't holding a gun.
-A rig can only run **one** gadget.
+A gadget module gives you an ability. Fire it with <kbd>Sneak</kbd> + <kbd>F</kbd> (swap hands) while you're not
+holding a gun. One gadget per rig.
 
-| Gadget | What it does | Recharge |
+| Gadget | Does | Recharge |
 | --- | --- | --- |
 | Grapple Launcher | Dash forward | 8s |
 | Scanner Pulse | Players and mobs within 24 blocks glow for 6 seconds | 30s |
@@ -62,13 +63,13 @@ Mk I values:
 | Servo | Speed +3% | Jump +5%, fall damage −20% | |
 | Gadget | | | 1 per rig |
 
-Two hidden combos exist for the Exo-Rig. Experiment to find them.
+There are two hidden combos on the Exo-Rig. Same deal as the drill: find them yourself.
 
-## Where exo modules come from
+## Getting exo modules
 
 - **Daily parkour:** 12% on every reward roll.
-- **Contracts:** 6% for every contract you finish.
-- **Assembly Bench:** build any exo module whose schematic you know at your
-  [workshop](workshop.md#the-assembly-bench). Everyone starts knowing Servo Greaves.
+- **Contracts:** 6% per contract you finish.
+- **Assembly Bench:** build any exo module whose schematic you know in your
+  [workshop](workshop.md#the-assembly-bench). Everyone starts with Servo Greaves.
 
-Like every module, they fuse up to Mk V, can be traded, and are kept through prestige.
+They fuse up to Mk V, trade like any item, and survive prestige.

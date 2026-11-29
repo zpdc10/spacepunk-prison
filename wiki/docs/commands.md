@@ -1,10 +1,13 @@
-# All commands
-
-Every player command on the server. Aliases are in brackets.
+---
+title: Commands
+art: items/ui/info.png
+kicker: Start here
+lede: Every player command, grouped by system. Aliases in brackets. Use the search box if you know roughly what you want.
+---
 
 ## Station and travel
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/hub` (`/spawn`, `/station`) | Back to the station concourse |
 | `/warps` (`/shuttle`) | Open the Shuttle Board |
@@ -21,7 +24,7 @@ Every player command on the server. Aliases are in brackets.
 
 ## Drones, achievements and cosmetics
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/drone` (`/drones`) | The Drone Bay: buy, deploy, recall and upgrade drones |
 | `/drone hide`, `/drone recall` | Hide your drone (it keeps working), or put it away |
@@ -32,7 +35,7 @@ Every player command on the server. Aliases are in brackets.
 
 ## Mining and progression
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/mine [id or grade]` | Go to your best mine, or a specific one |
 | `/mines` | List the mines |
@@ -54,7 +57,7 @@ Every player command on the server. Aliases are in brackets.
 
 ## Quests and parkour
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/quests [story/tutorials/contracts/track]` (`/quest`, `/q`, `/questlog`) | Open your quest log |
 | `/contracts` (`/contract`) | Daily and weekly contracts |
@@ -67,7 +70,7 @@ Every player command on the server. Aliases are in brackets.
 
 ## Fishing
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/waters [pool]` (`/pools`) | Travel to the fishing pools |
 | `/fish` (`/fishing`) | Fish Market, bait, collections, leaderboards |
@@ -76,7 +79,7 @@ Every player command on the server. Aliases are in brackets.
 
 ## Workshop
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/workshop` (`/ws`, `/bay`, `/hullbay`) | Go to your hull bay |
 | `/ws menu` | Open the workshop menu |
@@ -85,7 +88,7 @@ Every player command on the server. Aliases are in brackets.
 
 ## Station events
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/events` (`/boosts`) | Live Station Broadcast, all broadcast types, active boosts, the Station Fund |
 | `/events fund <amount>` | Put Tokens in the Station Fund |
@@ -93,7 +96,7 @@ Every player command on the server. Aliases are in brackets.
 
 ## Trading and gangs
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/ah` (`/auction`, `/blackmarket`, `/bm`) | Browse the Black Market |
 | `/ah sell <price> [hours]` | List the held item at a fixed price |
@@ -115,7 +118,7 @@ Every player command on the server. Aliases are in brackets.
 
 ## Derelict Hulls (PvE)
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/combat` (`/hulls`) | Go to the Salvage Dock, or open the Hull Map there |
 | `/combat map` / `/combat stats` / `/combat qm` | Hull Map, Service Record, Quartermaster |
@@ -129,7 +132,7 @@ See [The Derelict Hulls](systems/combat.md).
 
 ## Undercroft and guns
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/undercroft` (`/uc`) | Go to the Guard Checkpoint |
 | `/undercroft leave` | Leave from the checkpoint |

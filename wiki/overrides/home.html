@@ -1,0 +1,26 @@
+{% extends "main.html" %}
+{% block tabs %}
+  {{ super() }}
+  <section class="sp-hero">
+    <div class="sp-hero__inner md-grid">
+      <div class="sp-hero__copy">
+        <div class="sp-hero__kicker">Derelict penal station &middot; Inmate handbook</div>
+        <h1 class="sp-hero__title">Spacepunk<br>Prison</h1>
+        <p class="sp-hero__lede">A Minecraft prison server on a dead space station. You mine ore, sell it, buy your way down
+          five rusted decks, and rebuild your drill until it chews through the reactor core.</p>
+        <div class="sp-hero__actions">
+          <a class="sp-btn sp-btn--primary" href="{{ 'getting-started/' | url }}">Your first hour</a>
+          <a class="sp-btn" href="{{ 'commands/' | url }}">Every command</a>
+        </div>
+        <div class="sp-hero__join"><span>Java Edition</span><span>No mods</span><span>Resource pack required</span></div>
+      </div>
+      <div class="sp-hero__decks" aria-hidden="true">
+        <div class="sp-deck" style="--tex:url('{{ 'img/blocks/weathered_cut_copper.png' | url }}')"><b>01</b>Scrapyard</div>
+        <div class="sp-deck" style="--tex:url('{{ 'img/blocks/polished_deepslate.png' | url }}')"><b>02</b>Reactor Ducts</div>
+        <div class="sp-deck" style="--tex:url('{{ 'img/blocks/packed_ice.png' | url }}')"><b>03</b>Cryo Vaults</div>
+        <div class="sp-deck" style="--tex:url('{{ 'img/blocks/cracked_polished_blackstone_bricks.png' | url }}')"><b>04</b>Hull Breach</div>
+        <div class="sp-deck" style="--tex:url('{{ 'img/blocks/basalt_side.png' | url }}')"><b>05</b>Core Foundry</div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

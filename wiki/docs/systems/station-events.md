@@ -1,21 +1,22 @@
-# Station Broadcasts and the Overseer
+---
+title: Broadcasts and the Overseer
+art: items/raredrop/reactor_log.png
+kicker: Station life
+lede: Server-wide boosts that turn up every couple of hours, a Token pot to buy more, and an election every 5 days.
+---
 
-Every so often the whole station gets a boost at once. There are three parts:
+- **Station Broadcasts** are timed boosts for everyone, like double ore for 20 minutes.
+- **The Station Fund** lets players pool <span class="cur tokens">Tokens</span> to buy one.
+- **The Overseer** is elected every 5 days, and the winner's perks apply to every player for the term.
 
-- **Station Broadcasts:** timed, server-wide events like *Motherlode Shift* (double ore for 20 minutes).
-- **The Station Fund:** everyone chips in <span class="cur tokens">✦ Tokens</span>; when the pot is full, a broadcast
-  starts for everyone.
-- **The Station Overseer:** an election every 5 days. The winner's perks apply to every player for their whole term.
-
-Open it all with `/events`. Vote with `/overseer`.
+`/events` shows what's running. `/overseer` is the ballot.
 
 ## Station Broadcasts
 
-A broadcast starts on its own every **100 to 160 minutes** (counted from the end of the last one). You get a chat
-warning **5 minutes** before, then a title, a chat message and a yellow boss bar counting down. The sidebar shows it
-too.
+One starts every **100 to 160 minutes**, counted from the end of the last. Chat warns you **5 minutes** ahead, then you
+get a title and a yellow boss bar counting down.
 
-| Broadcast | What it does | Length |
+| Broadcast | Does | Length |
 | --- | --- | --- |
 | **Motherlode Shift** | Double ore from mining (every break, drill enchants included) | 20 min |
 | **Market Frenzy** | Ore and workshop goods sell for 50% more | 20 min |
@@ -24,34 +25,31 @@ too.
 | **Feeding Frenzy** | Fishing: +30% bite speed, +15% double catch, +20% rare luck | 20 min |
 | **Grid Surge** | Workshop machines process twice as fast | 30 min |
 
-Motherlode Shift, Market Frenzy and Token Rush come up a bit more often than the others. Only one broadcast runs at a time.
+Motherlode Shift, Market Frenzy and Token Rush come up a bit more often. Only one runs at a time.
 
-!!! tip "Plan around them"
-    Save a full cargo hold for a Market Frenzy, or hop into a mine when a Motherlode Shift is announced. Boosts stack with
-    everything else (your drill, prestige, the Overseer), so a Market Frenzy under Broker Vale is a big payday.
+!!! tip "Sit on a full hold"
+    When the 5-minute warning says Market Frenzy, stop selling and fill up. Broadcasts stack with everything
+    else, so a Frenzy while Broker Vale is Overseer stacks +50% and +10% on top of your usual bonuses.
 
 ## The Station Fund
 
-Click the hopper in `/events` to put Tokens in the pot: **left-click 100**, **right-click 1,000**, **shift-click
-5,000**, or type `/events fund <amount>`. When the fund reaches **10,000 Tokens**, it buys a random broadcast for
-the whole station. If one is already running, the new one starts as soon as it ends. The top three backers are
-named in chat.
+Anyone can chip Tokens into a shared pot. Click the hopper in `/events`: left-click 100, right-click 1,000,
+shift-click 5,000, or type `/events fund <amount>`. At **10,000 Tokens** it buys a random broadcast for everyone (or
+queues it, if one's already running). The top three backers get named in chat.
 
-Tokens put in the fund are spent: you don't get them back.
+Tokens you put in are gone.
 
 ## The Station Overseer
 
-Every **5 days** the station elects an Overseer. Open `/overseer` (or `/vote`) to see the ballot: **4 candidates**,
-each with two perks. Click one to vote.
+Every **5 days** there's an election. `/overseer` (or `/vote`) shows **4 candidates**, each with two perks. Click one to
+vote. Your first vote each election pays **25 Tokens**, so vote even if you don't care who wins.
 
-- One vote per player. You need **Grade 2** (or any prestige) to vote.
-- You can change your vote until the election ends.
-- Your first vote in each election pays **25 Tokens**.
-- The candidate with the most votes wins. Ties (and an election with no votes) are drawn by lot.
-- The winner's perks apply to **everyone** for the next 5 days, while the next election runs.
+- You need grade 2 or any prestige. One vote each, and you can change it until the end.
+- Most votes wins. Ties, or no votes at all, get drawn by lot.
+- The winner's perks apply to **everyone** for the next 5 days.
 - The sitting Overseer can't run again straight away, so the perks rotate.
 
-On a brand new server the first election is shorter (2 days), and nobody holds the office until it ends.
+On a fresh server the first election only lasts 2 days, and nobody's in office until it ends.
 
 | Candidate | Perks |
 | --- | --- |
@@ -63,17 +61,16 @@ On a brand new server the first election is shorter (2 days), and nobody holds t
 | **Quartermaster Juno** (Station Quartermaster) | +15% Token finds · +10% rare drop odds |
 | **Agitator Sable** (Pirate Radio Host) | Station Broadcasts come 50% more often · and last 30% longer |
 
-The election menu also lists past Overseers and how many votes they won with.
+The menu also lists past Overseers and their vote counts.
 
 ## Commands
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/events` (`/event`, `/broadcasts`, `/boosts`) | What's live, every broadcast type, active boosts, the Station Fund |
 | `/events fund <amount>` | Put Tokens in the Station Fund |
 | `/overseer` (`/vote`, `/election`) | The current Overseer and the ballot |
 | `/overseer vote <candidate>` | Vote from chat |
 
-!!! note "Not the same as mine events"
-    Station Broadcasts are station-wide. Mines also have their own short events (a mine's *Ore Surge*, gas leaks,
-    cave-ins...) that only affect one mine; see [Mines and grades](mines.md). Both can stack.
+Don't confuse broadcasts with [mine events](mining-skill.md#mine-events) (Ore Surge, Gas Leak and so on), which
+only hit one mine. The two stack.

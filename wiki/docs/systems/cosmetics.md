@@ -1,18 +1,21 @@
-# Cosmetics
+---
+title: Cosmetics
+art: items/drill_skin/gilded_warden.png
+kicker: Station life
+lede: Titles, drill skins and trails. They change how you look and nothing else.
+---
 
-Cosmetics change how you look, never how strong you are. There are three kinds:
+- **Titles** go before your name in chat, like `[Rust Rat] Zandank » hi`. Your crew tag goes after the title.
+- **Drill skins** repaint the drill. Stats, lore and upgrades stay the same.
+- **Trails** are particles that follow you: at your feet while you walk, a ring, a helix or a halo.
 
-- **Titles** show before your name in chat, like `[Rust Rat] Zandank » hi`. Your crew tag shows after the title.
-- **Drill skins** repaint your drill. The frame's stats, lore and upgrades stay exactly the same.
-- **Trails** are particles that follow you: at your feet while you move, a ring, a helix or a halo over your head.
+`/cosmetics` (or `/wardrobe`) opens your wardrobe. Click anything you own to wear it, click again to take it off.
+Locked items tell you how to get them. There's also a switch to hide everyone else's trails if they bother you.
 
-`/cosmetics` (`/wardrobe`) opens your **wardrobe**: click anything you own to equip or unequip it. Things you
-don't own yet show how to get them. The wardrobe also has a switch to hide other players' trails.
+## The Boutique
 
-## The Cosmetics Boutique
-
-The Boutique corner in the Exchange (or `/boutique`) sells cosmetics for Tokens or Shards. Some need a grade
-(ignored after you prestige) or a prestige level to buy. Buying equips it straight away.
+The Boutique corner in the Exchange (or `/boutique`) sells for Tokens or Shards. Some items need a grade (ignored once
+you've prestiged) or a prestige level. Whatever you buy gets equipped straight away.
 
 | Titles | Price | Drill skins | Price | Trails | Price |
 | --- | --- | --- | --- | --- | --- |
@@ -28,8 +31,9 @@ The Boutique corner in the Exchange (or `/boutique`) sells cosmetics for Tokens 
 
 Everyone starts with the *Inmate* title.
 
-## Earned, not sold
+## Things you can't buy
 
-Some cosmetics only come from [achievements](achievements.md) (for example *Ore Hound*, *Tycoon*, the *Bloodrust*
-skin, the *Soul Halo* trail) and achievement point milestones (*Trusted*, *Warden's Halo*, *Station Legend*,
-*Gilded Warden*). Prestige milestones unlock their own titles and drill skins too; they show up in the same wardrobe.
+Some cosmetics only come from [achievements](achievements.md): *Ore Hound*, *Tycoon*, the *Bloodrust* skin, the
+*Soul Halo* trail. Achievement point milestones give *Trusted*, *Warden's Halo*, *Station Legend* and *Gilded Warden*.
+[Prestige milestones](perks.md#milestones) add their own titles and a skin every 10 levels. They all land in the same
+wardrobe.

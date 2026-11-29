@@ -1,55 +1,59 @@
-# Mines and grades
+---
+title: Mines and grades
+art: blocks/copper_ore.png
+kicker: Mining
+lede: 25 grades, 25 mines, five decks. Each grade costs Credits and opens a mine worth more per block.
+---
 
-Mining is the heart of the station. There are **25 clearance grades** across **five decks**, and every grade has its
-own mine. Each grade costs more than the last and opens a richer mine.
+## Getting around
 
-## Commands
-
-| Command | What it does |
+| Command | Does |
 | --- | --- |
-| `/mine` | Go to the best mine your grade unlocks |
-| `/mine <id or grade>` | Go to a specific mine you have unlocked, e.g. `/mine reactor-6` |
-| `/mines` | List every mine; click one you can use to travel there |
-| `/rankup` (`/ru`) | Buy your next grade |
-| `/grades` (`/ranks`) | List every grade and its cost |
+| `/mine` | Takes you to the best mine you've unlocked |
+| `/mine <id or grade>` | A specific mine, like `/mine reactor-6` or `/mine 4` |
+| `/mines` | Lists every mine. Click one you've unlocked to go there |
+| `/rankup` or `/ru` | Buys your next grade |
+| `/grades` or `/ranks` | Lists every grade and what it costs |
 
-The **Mine Lifts** in the station's north wing have a lift per deck and a "best mine" lift.
+Or walk: the **Mine Lifts** in the north wing have one lift per deck plus a "best mine" lift.
 
 ## The decks
 
-| Deck | Grades | Look |
+| Deck | Grades | What it looks like |
 | --- | --- | --- |
-| 1. Scrapyard | 1 to 5 | Rusted copper hull plates, amber lamps |
-| 2. Reactor Ducts | 6 to 10 | Dark plating, vents, toxic green lamps |
-| 3. Cryo Vaults | 11 to 15 | Pale panels, frost, cold blue lamps |
-| 4. Hull Breach | 16 to 20 | Cracked black bricks, pearl lamps |
-| 5. Core Foundry | 21 to 25 | Scorched basalt, furnace lamps |
+| <img class="px" src="../../img/blocks/weathered_cut_copper.png" alt=""> Scrapyard | 1 to 5 | Rusted copper hull plates, amber lamps |
+| <img class="px" src="../../img/blocks/polished_deepslate.png" alt=""> Reactor Ducts | 6 to 10 | Dark plating, vents, toxic green lamps |
+| <img class="px" src="../../img/blocks/packed_ice.png" alt=""> Cryo Vaults | 11 to 15 | Pale panels, frost, cold blue light |
+| <img class="px" src="../../img/blocks/cracked_polished_blackstone_bricks.png" alt=""> Hull Breach | 16 to 20 | Cracked black brick, pearl lamps |
+| <img class="px" src="../../img/blocks/basalt_side.png" alt=""> Core Foundry | 21 to 25 | Scorched basalt, furnace light |
 
-## How a mine works
+## Inside a mine
 
-- Every mine is an **enclosed room**: walls, a lit ceiling nine blocks above the rim walkway, and a landing pad where
-  you arrive.
-- Mines are **shared** with everyone who has that grade. **PvP is off** and there is **no fall damage** in the mines
-  world. You can only break blocks inside the pit.
-- A mine **resets** once 80% of its blocks are gone (20% left). Players in the room get a **1-minute countdown**,
-  then are moved out of the way while it refills.
-- **Ladders** run up every pit wall, three per wall, so you can always climb back to the walkway.
-- A boss bar shows the mine's name and how much ore is left while you're near it.
-- The north wall of each room has a doorway to that mine's daily [maintenance run](parkour.md).
+Every mine is a closed room with a pit in the middle, a walkway around the rim and a landing pad where you arrive.
+You can only break blocks in the pit.
 
-## Rank-up costs
+- Mines are **shared** with everyone at that grade. PvP is off and there's no fall damage.
+- When 80% of the pit is gone, everyone inside gets a **one-minute countdown**, then gets moved clear while it
+  refills.
+- Each pit wall has three ladders, so you can always climb out.
+- A boss bar shows the mine's name and how much is left while you're nearby.
+- The doorway in the north wall leads to that mine's daily [maintenance run](parkour.md).
 
-Cost to go from grade g to g+1 = **4,000 × 1.45^(g-1)** Credits, times **(1 + 0.5 × prestige)**. So every
-rank-up costs 50% more per prestige level: ×1.5 at Prestige 1, ×2 at P2, ×3.5 at P5.
+## What a rank-up costs
 
-The whole first run (24 rank-ups) costs about **66 million Credits**.
+From grade g to g+1: **4,000 × 1.45^(g−1)** Credits, times **1 + 0.5 × prestige**.
+
+So your second run costs 1.5× as much per grade, your third 2×, and Prestige 5 is 3.5×. All 24 rank-ups on a first run
+add up to about **66 million Credits**.
+
+Each mine pays about 21% more per block than the one before, but each rank-up costs 45% more. That gap is why every
+grade takes a little longer than the last.
 
 ## Every mine
 
-Rank-up costs are for prestige 0. "Avg value" is the average sell price of one block in Credits, before your sell
-multiplier.
+Costs are for Prestige 0. **Avg** is what one block sells for on average, before your sell bonus.
 
-| Grade | Mine | Deck | Rank-up to next (P0) | What's in it | Avg value/block |
+| Grade | Mine | Deck | Next grade | What's in it | Avg |
 |---|---|---|---|---|---|
 | 1 | Slag Heap | Scrapyard | 4K | Slag 52%, Carbon Slag 33%, Slag Rubble 15% | 2.0 |
 | 2 | Rust Pit | Scrapyard | 5.8K | Slag 48%, Carbon Slag 25%, Copper Scrap 14%, Slag Rubble 13% | 2.4 |
@@ -77,20 +81,15 @@ multiplier.
 | 24 | Forge Heart | Core Foundry | 20.58M | Foundry Slag 54%, Neutronium 23%, Cryo Core 12%, Verdant Core 11% | 160.2 |
 | 25 | Core Foundry | Core Foundry | Prestige | Foundry Slag 55%, Neutronium 26%, Cryo Core 13%, Dense Neutronium 7% | 194.2 |
 
-Each mine is worth about 21% more per block than the one before it, while rank-ups cost 45% more, so every grade
-takes a little longer than the last.
+## What your grade also decides
 
-## How it ties into progression
+- your [sell bonus](selling.md): +2% per grade
+- which [fishing pool](fishing.md) you can use
+- which [workshop machines](workshop.md) you can buy
+- where you are in the [story](quests.md)
+- at grade 21 and up, you can't deposit into a [gang bank](gangs.md)
+- grade 25 unlocks [prestige](prestige.md), and prestige opens the six [Black Sites](perks.md#black-sites), richer
+  and nastier prestige-only mines
 
-- Your grade sets which mine you can use, your [sell bonus](selling.md) (+2% per grade), which
-  [fishing pool](fishing.md) you can fish, which [workshop machines](workshop.md) you can buy, and which
-  [story chapter](quests.md) you're on.
-- Grade 25 unlocks [prestige](prestige.md).
-- Prestige opens six **Black Sites**: hazardous, richer prestige-only mines (see [Black Sites](perks.md#black-sites)).
-- From grade 21, you can't deposit into a [gang bank](gangs.md).
-
-## Mining level and mine events
-
-Every block you mine also earns Mining XP (level 1 to 50, never reset), fills an ore collection, and mines with
-players in them get random events: Ore Surges, Gas Leaks, Cave-Ins and Patrol Drones. See
-[Mining level, collections and events](mining-skill.md).
+Every block you mine also earns Mining XP, fills an ore collection, and can set off mine events like Ore Surges and
+Gas Leaks. That's all on [Mining level and events](mining-skill.md).

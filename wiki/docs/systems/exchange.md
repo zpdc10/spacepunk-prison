@@ -1,9 +1,14 @@
-# Commodity Exchange
+---
+title: Commodity Exchange
+art: items/workshop/goods/silicon_wafer.png
+kicker: Money and crews
+lede: A bulk market with buy and sell orders, like a stock exchange for ore, fish, goods and scrap parts.
+---
 
-The station's bulk market. Players post **buy orders** ("I'll pay 12 each for 500 Copper Ore") and **sell offers**
-("I'll sell 500 at 14"), and the exchange matches them automatically. Open it with `/exchange` (`/cx`).
+Post a buy order ("I'll pay 12 each for 500 Copper Scrap") or a sell offer ("500 at 14") and the exchange matches them
+for you, even when the other person is offline. Open it with `/exchange` or `/cx`.
 
-It's different from the other ways to trade:
+How it compares:
 
 | | Commodity Exchange | [Black Market](black-market.md) | [Direct trading](trading.md) |
 | --- | --- | --- | --- |
@@ -20,53 +25,45 @@ It's different from the other ways to trade:
 | **Workshop goods** | Every workshop good and component (standard quality) | Your Bay Locker |
 | **Scrap parts** | Every scrap part, as Fried, Working and Pristine | Your inventory |
 
-So ore you buy lands straight in your cargo hold, ready for your workshop's intake, and goods you sell are taken from
-your Bay Locker without carrying anything around.
+Bought ore lands straight in your cargo hold, where your workshop's intake can pull it. Goods you sell come straight out
+of your Bay Locker. You never carry anything.
 
 ## The board
 
-Pick a tab at the top. Each commodity shows:
-
-- **Buy now from:** the cheapest sell offer and how much is on offer.
-- **Sell now for:** the highest buy order and how much is wanted.
-- The last trade price, 24 hour volume, and how many you have.
-
-Click one to open its trade page.
+Pick a tab. Each commodity shows the cheapest sell offer (**buy now from**), the best buy order (**sell now for**),
+the last price, 24-hour volume, and how many you own. Click one for its page.
 
 ## Buying and selling now
 
-On a commodity's page, the green buttons **buy 1, 64 or 1,000 now** from the cheapest offers, and the red ones **sell
-1, 64 or all now** into the highest buy orders. Each button shows the exact cost or payout before you click. If there
-isn't enough on offer, you get what there is.
+Green buttons **buy 1, 64 or 1,000** from the cheapest offers. Red ones **sell 1, 64 or all** into the best buy
+orders. Each shows the exact total before you click. If there isn't enough on the book you get what's there.
 
 ## Placing orders
 
-Click **Place a buy order** or **Place a sell offer**, then type the amount and price each in chat, for example
-`500 12`. (`all 12` sells everything you have.) Or use the commands below.
+Click **Place a buy order** or **Place a sell offer** and type amount and price in chat, like `500 12` (`all 12` sells
+everything). Whatever matches fills right away; the rest **waits on the book**.
 
-- Anything that matches straight away fills right away. The rest **waits on the book** until someone takes it.
-- A trade always happens at the **waiting order's price**. If you offer to buy at 15 and someone is selling at 12, you
-  pay 12 and get the difference back.
-- A **buy order holds your Credits**, and a **sell offer holds your goods**, until they fill or you cancel.
-- Orders are matched best price first, then oldest first. Your own orders never trade with each other.
-- When one of your orders fills you get a chat message (or a summary next time you join, with any Credits you're owed).
-- Bought goods go straight to your storage. If it's full, they wait for you: click **Collect** or type
-  `/exchange collect` once you've made room.
+Trades happen at the **price of the order that was waiting**. Bid 15 when someone's selling at 12 and you pay 12, with
+the difference refunded.
+
+- A buy order holds your Credits and a sell offer holds your goods until it fills or you cancel.
+- Best price fills first, then oldest. Your own orders never match each other.
+- You get a chat message when an order fills, or a summary next time you log in.
+- If your storage is full, bought goods wait for you. Make room, then click **Collect** or type `/exchange collect`.
 
 ## Limits and fees
 
-- **Tax:** sellers pay **2%** of each sale. (Broker Vale, if elected Overseer, halves it.)
-- **Open orders:** 6, plus 1 per prestige, up to 21.
-- Orders **expire after 7 days**; held Credits or goods come back to you.
-- **Price cap:** at most 25 times a commodity's base value (the ore's station price, a fish's value, a good's value),
-  so nobody can "sell" one lump of ore for a fortune to move Credits around.
-- From **Grade 21** you can't buy on the exchange (same as the Black Market), because prestige wipes Credits. You
-  can still sell.
-- **You can't prestige** while you have open orders or uncollected goods: cancel them and collect first.
+- Sellers pay **2%** tax. Broker Vale halves it while Overseer.
+- 6 open orders, plus 1 per prestige, up to 21.
+- Orders expire after **7 days** and return whatever they were holding.
+- Prices are capped at 25× the commodity's base value, so nobody can move Credits by "selling" one lump of ore for a
+  fortune.
+- From **grade 21** you can sell but not buy, same as the Black Market.
+- You can't prestige with open orders or uncollected goods. Cancel and collect first.
 
 ## Commands
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/exchange` (`/cx`) | Open the board. `/exchange ore`, `fish`, `goods`, `parts` open a tab |
 | `/exchange <commodity>` | Open one commodity's page, e.g. `/exchange ore:copper_ore` |
@@ -82,6 +79,5 @@ Click **Place a buy order** or **Place a sell offer**, then type the amount and 
 
 Commodity names tab-complete: `ore:copper_ore`, `fish:rust_minnow`, `good:wiring_harness`, `part:circuit_board:working`.
 
-## Skill
-
-**Commerce skill:** tax you pay on sales (while online) trains Commerce, which lowers that tax and adds order slots. See [Skills](skills.md).
+Tax you pay on sales while online trains the **Commerce** [skill](skills.md), which lowers the tax and adds order
+slots.
