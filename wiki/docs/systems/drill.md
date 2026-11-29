@@ -162,6 +162,9 @@ Modules, schematics and scrap parts are kept through prestige and can be traded 
 - Heat gain depends on the deck: ×0.35 on the Scrapyard, ×0.6 Reactor Ducts, ×0.85 Cryo Vaults, ×1.0 Hull Breach,
   ×1.2 Core Foundry.
 - Capacity is **100**, plus the frame's bonus, +4 per Coolant System level, and modules like the Cryo Coolant Loop raise it further.
+- **Heat gauge:** with the drill in hand, the heat meter shows on the action bar and your **XP bar fills with heat**.
+  The XP level number shows heat in % (75 to 95 is the perfect vent window), and while the drill is stalled the bar
+  is full and the number counts down the seconds to restart. Your real XP is never touched.
 - **Overheat:** at full heat the drill **stalls for 3 seconds**, then drops to 40% heat.
 - **Cooling:** 12 heat per second once you stop mining for 1.5 seconds (0.6 per second while you keep mining), plus
   Coolant System bonuses.

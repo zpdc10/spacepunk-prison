@@ -51,12 +51,17 @@ public final class HeatManager {
         String flash;
         long flashUntil;
         boolean shownLastTick;
+        /** XP bar gauge: whether it is showing, and the last values sent (to skip duplicate packets). */
+        boolean xpShown;
+        float xpSent = -1;
+        int levelSent = -1;
     }
 
     private State state(Player p) { return states.computeIfAbsent(p.getUniqueId(), k -> new State()); }
 
     public void remove(Player p) {
-        states.remove(p.getUniqueId());
+        State s = states.remove(p.getUniqueId());
+        if (s != null && s.xpShown && p.isOnline()) restoreXp(p);
         clearModifiers(p);
     }
 
@@ -245,6 +250,54 @@ public final class HeatManager {
                 p.sendActionBar(Text.mm(""));
                 s.shownLastTick = false;
             }
+            xpBar(p, s, eff, now);
+        }
+    }
+
+    /**
+     * The vanilla XP bar as a second heat gauge while the drill is in hand: fill = heat share, level = heat % (or
+     * seconds left while stalled). Client-only packets ({@link Player#sendExperienceChange}); real XP is never touched
+     * (core keeps it at 0), and switching away from the drill sends the real values back.
+     */
+    private void xpBar(Player p, State s, DrillMath.Effective eff, long now) {
+        DrillConfig cfg = drills.cfg();
+        if (!cfg.xpBar || !drills.holdingOwnDrill(p)) {
+            if (s.xpShown) restoreXp(p, s);
+            return;
+        }
+        float bar;
+        int level;
+        if (s.stallUntil > now) {
+            bar = 0.999f;
+            level = (int) Math.ceil((s.stallUntil - now) / 1000.0);
+        } else {
+            double frac = Math.max(0, Math.min(1, s.heat / eff.heatCapacity));
+            // Stay just below 1.0 so a full gauge never reads as an empty bar.
+            bar = (float) Math.min(0.999, frac);
+            level = (int) Math.round(frac * 100);
+        }
+        if (!cfg.xpBarLevel) level = 0;
+        if (s.xpShown && bar == s.xpSent && level == s.levelSent) return;
+        p.sendExperienceChange(bar, level);
+        s.xpShown = true;
+        s.xpSent = bar;
+        s.levelSent = level;
+    }
+
+    private static void restoreXp(Player p, State s) {
+        restoreXp(p);
+        s.xpShown = false;
+        s.xpSent = -1;
+        s.levelSent = -1;
+    }
+
+    private static void restoreXp(Player p) { p.sendExperienceChange(p.getExp(), p.getLevel()); }
+
+    /** Sends real XP back to everyone showing the gauge (module disable / reload). */
+    public void resetXpBars() {
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            State s = states.get(p.getUniqueId());
+            if (s != null && s.xpShown) restoreXp(p, s);
         }
     }
 

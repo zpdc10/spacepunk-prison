@@ -61,6 +61,9 @@ public final class DrillConfig {
     public final Map<String, Double> gadgetCooldowns;
 
     public final Heat heat;
+    /** XP bar heat gauge (client-side display only): enabled, and whether the level number shows heat %. */
+    public final boolean xpBar;
+    public final boolean xpBarLevel;
     /** Special drills (special-drills.yml), set by the drill module after loading drill.yml. */
     public SpecialConfig specials = SpecialConfig.EMPTY;
 
@@ -296,6 +299,8 @@ public final class DrillConfig {
                 y.getDouble("heat.vent.perfect-min", 0.75),
                 y.getDouble("heat.vent.perfect-max", 0.95),
                 y.getDouble("heat.vent.perfect-multiplier", 2));
+        xpBar = y.getBoolean("heat.xp-bar.enabled", true);
+        xpBarLevel = y.getBoolean("heat.xp-bar.show-level", true);
     }
 
     public static DrillConfig load(YamlConfiguration yaml, Logger log) { return new DrillConfig(yaml, log); }

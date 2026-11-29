@@ -15,6 +15,14 @@ cargo bar, your **tracked quest** (click a quest in `/quests` to track it), and 
 - **Flash notices:** enchant procs, vents, heat warnings and other short messages, for 2 seconds.
 - Zones use it too: the parkour clock, gun ammo and reloads, workshop power and jams, and the fishing bite alert.
 
+## XP bar
+
+There is no vanilla XP on the station, so the XP bar is borrowed as a gauge:
+
+- **Drill heat** while you hold your drill: the bar fills as the drill heats up and the level number shows heat in %
+  (it counts down the seconds while the drill is stalled). Switch away from the drill and it empties.
+- **Line tension** while you reel in a fish (see [Fishing](fishing.md)).
+
 ## Cargo bar
 
 Your sidebar shows how full your cargo hold is as a bar. It turns yellow at 60% and red at 90%. When the hold is
