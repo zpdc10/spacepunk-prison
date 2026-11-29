@@ -55,6 +55,9 @@ final class RareConfig {
     double friedWeight, workingWeight, pristineWeight;
     /** Mining: blocks broken by enchants roll scrap at this share of the hand chance. */
     double scrapEnchantRate;
+    /** New players (below this grade, prestige 0) find scrap this much more often, and fewer of their finds are fried. */
+    int scrapEarlyBelowGrade;
+    double scrapEarlyChance, scrapEarlyFriedWeight;
     /** Drill module rarity (upper case) -> fragments needed to assemble one module. */
     final Map<String, Integer> fragmentsNeeded = new LinkedHashMap<>();
 
@@ -117,6 +120,9 @@ final class RareConfig {
         c.workingWeight = sc == null ? 14 : Math.max(0, sc.getDouble("states.working", 14));
         c.pristineWeight = sc == null ? 6 : Math.max(0, sc.getDouble("states.pristine", 6));
         c.scrapEnchantRate = sc == null ? 0.02 : sc.getDouble("enchant-rate", 0.02);
+        c.scrapEarlyBelowGrade = sc == null ? 0 : sc.getInt("early.below-grade", 0);
+        c.scrapEarlyChance = sc == null ? 1.0 : Math.max(1.0, sc.getDouble("early.chance", 1.0));
+        c.scrapEarlyFriedWeight = sc == null ? c.friedWeight : Math.max(0, sc.getDouble("early.fried", c.friedWeight));
         ConfigurationSection srcs = sc == null ? null : sc.getConfigurationSection("sources");
         if (srcs != null) {
             for (String id : srcs.getKeys(false)) {

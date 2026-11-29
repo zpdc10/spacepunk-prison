@@ -141,7 +141,7 @@ here in the same PR that needs them, and the pack falls back to a vanilla look u
 | `spacepunk:drill/industrial` | Drill, Industrial frame |
 | `spacepunk:drill/military` | Drill, Military frame |
 | `spacepunk:drill/prototype` | Drill, Prototype frame |
-| `spacepunk:module/<module_id>` | Drill modules: `magnet_coil`, `plasma_cutter`, `scavenger_rig`, `coolant_loop`, `overcharger`, `unknown` (fallback for modules without art yet) |
+| `spacepunk:module/<module_id>` | Every drill, rod, weapon and exo module has art at its id (drill.yml `modules:`, e.g. `magnet_coil`, `bent_servo`, `phase_cloak`), plus `unknown` (fallback for modules without art yet) |
 | `spacepunk:ui/<name>` | Menu icons and filler panes, see the list below |
 | `spacepunk:ui/heat_gauge` | Heat gauge, 9 stages: set `custom_model_data` floats `[heat 0.0-1.0]` |
 | `spacepunk:ui/enchant/<enchant_id>` | Drill bay enchant icons (`bore_speed`, `yield`, `token_siphon`, `shaped_charge`, `jackhammer`, `cutting_laser`, `overclock`, `salvage_sense`, `coolant`, plus `locked`) |
