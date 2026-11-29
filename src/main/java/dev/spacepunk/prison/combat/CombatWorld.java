@@ -47,7 +47,7 @@ import java.util.logging.Level;
  * non-persistent display entities spawned on enable; their chunks are kept loaded.
  */
 final class CombatWorld {
-    static final int LAYOUT_VERSION = 1;
+    static final int LAYOUT_VERSION = 2;
     static final int DOCK_HALF = 16, DOCK_HEIGHT = 8;
     static final int AIRLOCK_LEN = 7, ARENA_RADIUS = 18, ARENA_OFFSET = 120, ARENA_HEIGHT = 12;
     static final int CORRIDOR = 7, SMALL_HALF = 6, RAID_ROOMS = 3;
