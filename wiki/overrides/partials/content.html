@@ -1,0 +1,16 @@
+{#- Station wiki: pages with "art" front matter get a nameplate header (icon, deck label, title, one-line lede). -#}
+{% include "partials/tags.html" %}
+{% if page.meta and page.meta.art %}
+  <header class="sp-plate">
+    <div class="sp-plate__icon"><img src="{{ ('img/' ~ page.meta.art) | url }}" alt="" width="64" height="64"></div>
+    <div class="sp-plate__text">
+      {% if page.meta.kicker %}<div class="sp-plate__kicker">{{ page.meta.kicker }}</div>{% endif %}
+      <h1>{{ page.title }}</h1>
+      {% if page.meta.lede %}<p class="sp-plate__lede">{{ page.meta.lede }}</p>{% endif %}
+    </div>
+  </header>
+{% elif page.meta and page.meta.hide_title %}
+{% elif "<h1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true) }}</h1>
+{% endif %}
+{{ page.content }}

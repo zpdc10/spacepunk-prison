@@ -1,7 +1,12 @@
-# For admins
+---
+title: For admins
+art: items/ui/enchant.png
+kicker: Start here
+lede: Config files, admin commands, and setting up a fresh server.
+---
 
-Admin commands need the `spacepunk.admin` permission (ops have it). Every system's numbers live in its own config
-file in `plugins/SpacepunkPrison/` and reload without a restart.
+Admin commands need `spacepunk.admin` (ops have it). Every system's numbers are in its own config file in
+`plugins/SpacepunkPrison/`, and they reload without a restart.
 
 | System | Config file | Admin command |
 | --- | --- | --- |
@@ -45,5 +50,5 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 
 ## This wiki
 
-The wiki is built from the `wiki/` folder of the plugin repository with MkDocs Material. Update the page for a system
-in the same change that alters it, so the wiki always matches the configs.
+Built from the repo's `wiki/` folder with MkDocs Material. Change a system, change its page in the same PR. Item icons
+come from the resource pack via `tools/wiki/export_icons.py`; re-run it after changing pack art.

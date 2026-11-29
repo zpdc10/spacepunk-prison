@@ -1,23 +1,28 @@
-# The Undercroft
+---
+title: The Undercroft
+art: items/stim/overdrive.png
+kicker: Fighting
+lede: The sewers under the station, and the only place on the server with PvP. You mine hot ore, cook stims, and try to get out alive.
+---
 
-The Undercroft is the lawless lower hull and the **only place on the server where PvP is on**. It's where contraband
-comes from, and getting it out alive is the whole game. It's optional: nothing in the core loop needs it.
+None of the core loop needs it. It's here for people who want the risk: hot ore and stims sell for far more than
+anything legal, and gangs fight over the labs.
 
 ## Commands
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/undercroft` (`/uc`) | Go down to the Guard Checkpoint |
 | `/undercroft leave` | Leave (only from the checkpoint) |
 | `/fence` | Sell contraband (only outside the Undercroft) |
 | `/gunsmith` (`/guns`) | Buy guns and ammo |
 
-The station's **Guard Checkpoint** (off the Shuttle Bay) has the Undercroft gate terminal (warp `undercroft`).
+On the station, the gate terminal is at the **Guard Checkpoint** off the Shuttle Bay (warp `undercroft`).
 
 ## The rings
 
-You arrive at the **Guard Checkpoint**, which is safe. Walk east through the scanner arch into the sewers. Each ring is
-richer, deadlier and gated behind prestige.
+You arrive at the **Guard Checkpoint**, which is safe. Walk east through the scanner arch and you're in. Each ring is
+richer and nastier than the last, and the deeper two need prestige.
 
 | Ring | Needs | Hot ore | Drug lab |
 | --- | --- | --- | --- |
@@ -25,24 +30,22 @@ richer, deadlier and gated behind prestige.
 | 2. Smuggler's Run | Prestige 1 | Hot Crystal (70) | Rustworks: Rust, Overdrive, Coldsleep |
 | 3. The Sump | Prestige 3 | Hot Core Slag (160) | Sump Kitchen: Overdrive, Coldsleep, Static |
 
-## Finding your way through the sewers
+## Getting around
 
-The Undercroft is a maze of old sewer tunnels, not open rooms. Expect blind corners, long sightlines down the main
-drains and plenty of places to get ambushed.
+It's a maze of old sewer tunnels: blind corners, long sightlines down the main drains, lots of places to get jumped.
 
-- **The main sewer** is the wide, vaulted tunnel with a sludge channel down the middle and a copper curb on each side.
-  It always runs from one ring's blast door to the next, so following it never leads you into a dead end.
-- **Side tunnels** branch off it. Some loop back around for a flank; others end in a chamber.
-- **Maintenance ducts** are cramped, low copper crawlways: a fast way around a fight, and a bad place to meet a shotgun.
-- **Hanging signs** at junctions point back to the **checkpoint**, and along the main sewer they also point **deeper**.
-- **Blast doors** (yellow and black frames) are the only way between rings. The sign at each door names the ring
-  ahead and the prestige it needs.
-- The sludge is shallow: you can wade through it, but it slows you down. In **the Sump** the sludge sits on hot
-  magma and **burns**.
+- **The main sewer** is the wide vaulted tunnel with sludge down the middle and a copper curb either side. It always
+  runs from one ring's blast door to the next, so if you're lost, find it and follow it.
+- **Side tunnels** branch off. Some loop round for a flank, some end in a chamber.
+- **Maintenance ducts** are low copper crawlways. Quick way around a fight, terrible place to meet a shotgun.
+- **Hanging signs** at junctions point back to the checkpoint, and along the main sewer they also point deeper.
+- **Blast doors** (yellow and black frames) are the only way between rings. The sign says which ring is ahead and
+  what prestige it needs.
+- Sludge is shallow enough to wade but slows you down. In **the Sump** it sits on magma and **burns**.
 
 ### Chambers
 
-| Chamber | What's there |
+| Chamber | What it's like |
 | --- | --- |
 | **Drug labs** | One per ring, a big chamber around the brewing stand, with tanks and benches for cover |
 | **Cistern halls** | Tall halls where the drains meet in a pool. Ladders lead up to a catwalk around the walls |
@@ -53,19 +56,22 @@ drains and plenty of places to get ambushed.
 | **Junction rooms** | Small chambers where several tunnels meet |
 | **The Core** | The deepest chamber in the Sump: a reactor on an island in a burning pool |
 
-Hot ore veins are set into the tunnel walls, mostly in chambers, ducts and dead ends. Supply drops land on any tunnel
-floor in their ring, so the coordinates in the announcement are only half the battle.
+Hot ore veins are in the tunnel walls, mostly in chambers, ducts and dead ends. Supply drops can land on any tunnel
+floor in their ring, so knowing the coordinates is only half of it: you still have to find the way there.
 
-## The rules of the zone
+## Rules
+
+!!! danger "You can die here, and you drop everything"
+    Everything except your drill drops on death. You wake up back on the station. Only bring what you're willing to
+    lose.
 
 - **Grace:** leaving the checkpoint gives you **10 seconds** where you can't hurt or be hurt. New players (Prestige 0,
-  up to grade 5) get **30 seconds**.
-- **Combat tag:** hitting or being hit tags you for **15 seconds**. While tagged, most commands are blocked (only
-  messaging, `/gunsmith` and `/undercroft` work), the checkpoint won't let you in, and **logging out kills you**.
-- **Leaving:** the only way out is the checkpoint: its gate terminal, `/undercroft leave`, or any warp from the
-  checkpoint. Teleports from inside the rings are blocked.
-- **Death:** everything except your drill drops. You wake up back at the station.
-- No mobs spawn here, and natural regeneration is on.
+  grade 5 or lower) get **30**.
+- **Combat tag:** hitting or getting hit tags you for **15 seconds**. While tagged, most commands don't work (messages,
+  `/gunsmith` and `/undercroft` still do), the checkpoint won't let you in, and **logging out kills you**.
+- **The only way out is the checkpoint:** its gate terminal, `/undercroft leave`, or a warp from there. Teleporting
+  out of the rings is blocked.
+- No mobs, and natural regeneration is on.
 
 ## Contraband
 
@@ -77,13 +83,12 @@ floor in their ring, so the coordinates in the announcement are only half the ba
 | Bounty tags | Dropped by players you kill (not again for the same player within 30 minutes) | Credits at the fence, plus gang points |
 | Smuggled Tech Crate | Supply drops | Open outside the Undercroft for gun parts, rare guns, Tokens and drill modules |
 
-Fence prices and bribes grow with your grade (×1.21 per grade). Fence payouts are **server income**.
+Fence prices and bribes go up ×1.21 per grade. Fence money counts as income.
 
 ## Stims and drug labs
 
-Right-click a lab (brewing stand), choose a **batch size** on the bottom row (1x, 2x, 4x, 8x or Max), then click a
-recipe you have ingredients for. **Shift-click** a recipe to cook as many batches as your ingredients cover. Your
-batch size is remembered.
+Right-click a lab's brewing stand, pick a **batch size** on the bottom row (1×, 2×, 4×, 8× or Max), then click a recipe
+you have the ingredients for. Shift-click cooks as many batches as you can afford. Your batch size is remembered.
 
 | Lab | Most batches per cook |
 | --- | --- |
@@ -91,20 +96,19 @@ batch size is remembered.
 | Rustworks (Smuggler's Run) | 6 |
 | Sump Kitchen (The Sump) | 8 |
 
-The first batch takes the recipe's full cook time; **each extra batch adds only half of it**. Eight batches of Rust
-take 90 s instead of 160 s. You still need the ingredients for every batch, and a longer cook gives thieves longer to find it.
+The first batch takes the full cook time and **each extra batch adds half**, so eight batches of Rust take 90 seconds
+instead of 160. You still need ingredients for every batch. Deeper labs make one extra dose per batch for each ring
+down.
 
-**The still cooks on its own**, so you don't have to stand next to it. Start a cook, go do something else, and come
-back to collect. A sign floating above every lab shows everyone what's cooking, the batch, the time left, how many
-doses are ready for pickup, and whose cook it is. You can collect finished batches any time, even while the rest is
-still cooking. You can only have one cook going at once, and a lab can't start a new cook until its still is
-emptied. Everyone in the zone is told when someone starts cooking. Labs in deeper rings make one extra dose per batch per ring.
+**You don't have to stand there.** Start a cook and go do something else. A sign over the lab tells everyone what's
+cooking, how long is left, how many doses are ready and whose cook it is, and the whole zone gets told when a cook
+starts. You can pick up finished doses while the rest is still going. One cook per player, and a lab can't start a
+new one until its still is empty. Cooks survive server restarts.
 
-**Anything left in a still can be stolen.** Any other player (except your gangmates) can crack your still: they
-have to stay within 4 blocks of it for 8 seconds without taking any damage. You get a warning the moment they start,
-and the whole zone hears about it, so get back there, hit them, or collect first to stop them. If they finish, they
-take every dose that was waiting. A finished cook nobody collects for 10 minutes can be taken by anyone instantly.
-Cooks keep going through server restarts.
+**Anything sitting in a still can be stolen.** Anyone outside your gang can crack it by staying within 4 blocks for
+8 seconds without taking damage. You get warned the moment they start (so does the whole zone), so get back there and
+hit them, or collect first. If they finish, they take every waiting dose. A finished cook left for 10 minutes can be
+taken by anyone, instantly.
 
 | Stim | Recipe | Doses | Cook time | High | Comedown |
 | --- | --- | --- | --- | --- | --- |
@@ -113,46 +117,43 @@ Cooks keep going through server restarts.
 | Coldsleep | 2 Cryo Gel + 1 Rust Flakes | 2 | 30 s | Resistance and Regeneration for 90 s | Weakness and Slowness for 60 s |
 | Static | 1 Volt Salt + 1 Cryo Gel + 1 Sludge | 2 | 35 s | Gun damage ×1.2 and Strength for 90 s | Weakness and Glowing for 60 s |
 
-One stim at a time. Taking another during a comedown stacks the comedowns.
+One stim at a time. Taking another during a comedown stacks the comedowns, which is as bad as it sounds.
 
-If a [gang](gangs.md) controls the lab, 25% of the doses taken out of a still there (collected or stolen) goes to that gang (unless it's yours).
+If a [gang](gangs.md) holds the lab, it takes 25% of every dose pulled out of a still there, collected or stolen,
+unless it's your gang.
 
 ## Smuggling it out
 
-The fence only deals **outside**, so contraband has to pass the checkpoint scanner on the way out.
+The fence only buys **outside**, so everything has to get past the checkpoint scanner. Each contraband stack it can
+see has a **40% chance** of being taken.
 
-- Each unhidden contraband stack has a **40% chance** of being confiscated.
-- A **Smuggler's Lining** (25,000 Credits at grade 1 from the fence, or from supply drops) hides **3 stacks**.
-- Or **bribe the guard**: 3,000 Credits at grade 1, plus 30% of what you're carrying is worth.
+Two ways to beat it: a **Smuggler's Lining** hides **3 stacks** (25,000 Credits at grade 1 from the fence, or from
+supply drops), or **bribe the guard** for 3,000 plus 30% of what you're carrying. Pack fewer, bigger stacks.
 
 ## Supply drops
 
-Every **12 minutes** (when anyone is in the zone) a drop is announced to the whole server with coordinates. It lands
-30 seconds later as a chest and despawns after 4 minutes. Drops in deeper rings are rarer and have more loot: gun
-parts, ammo, stim ingredients, a Smuggler's Lining, Smuggled Tech Crates, and sometimes a Scrap SMG or Breach
-Shotgun.
+Every **12 minutes**, if anyone's in the zone, the whole server gets coordinates for a drop. It lands 30 seconds later
+as a chest and vanishes after 4 minutes. Expect company. Deeper rings get fewer drops with more in them: gun parts,
+ammo, stim ingredients, a Smuggler's Lining, Smuggled Tech Crates, sometimes a Scrap SMG or Breach Shotgun.
 
-**Smuggled Tech Crates** open outside the Undercroft for two rolls of: 4 to 10 gun parts, a Bolt Rifle, a Plasma
-Lance, 2,000 to 8,000 Tokens, or a Plasma Cutter, Coolant Loop or Overcharger module.
+**Smuggled Tech Crates** open outside for two rolls from: 4 to 10 gun parts, a Bolt Rifle, a Plasma Lance, 2,000 to
+8,000 Tokens, or a Plasma Cutter, Coolant Loop or Overcharger module.
 
 ## Scrap parts
 
-Downing a player has a 25% chance of a [scrap part](rare-drops.md#scrap-parts), and every smuggling run that gets
-contraband out has 60%. The Military Relay part, needed for the Overcharger and Singularity Core, only comes from here.
+Downing a player has a 25% chance of a [scrap part](rare-drops.md#scrap-parts), and a smuggling run that gets
+something out has 60%. Military Relays, which the Overcharger and Singularity Core need, only come from here.
 
 ## Bounties
 
-Each kill adds 250 Credits (at the killer's grade) to the killer's bounty. A bounty tag is worth 400 Credits at the
-victim's grade, plus the victim's bounty, and 1 gang leaderboard point at the fence.
+Every kill adds 250 Credits (at the killer's grade) to the killer's own bounty. The tag you drop is worth 400 at your
+grade plus your bounty, and 1 gang point, at the fence. The more you kill, the more you're worth.
 
-## How it ties into progression
+## Skills
 
-High risk, high reward: hot ore and stims sell for far more than ore, tech crates are a source of modules and
-Tokens, and gangs fight over the labs for hourly bank income. Stims are timed boosts with downsides, so players who
-skip PvP never fall far behind.
-- **Chemistry and Smuggling skills:** collecting your own cooks trains Chemistry (faster cooks, more doses, longer highs, shorter comedowns, harder-to-crack stills); getting contraband past the checkpoint trains Smuggling (lower scan odds, cheaper bribes, always-hidden stacks, better fence prices, faster still cracking). See [Skills](skills.md).
+Collecting your own cooks trains **Chemistry**, and getting contraband out trains **Smuggling**. Their perks make
+cooks faster and bigger, scans less likely and the fence more generous. See [Skills](skills.md).
 
 ## Weapons
 
-Bring [guns](guns.md) for range and [melee weapons](melee.md) (`/armory`) for close fights. Both drop when you
-die here.
+[Guns](guns.md) for range, [melee weapons](melee.md) from the `/armory` up close. Both drop when you die.

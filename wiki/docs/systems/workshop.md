@@ -1,23 +1,27 @@
-# Workshop (hull bays)
+---
+title: Workshop
+art: items/workshop/goods/cobalt_ingot.png
+kicker: Side work
+lede: Your own hull bay. Chain machines together to turn ore into goods worth up to 3× what raw ore sells for.
+---
 
-Every player gets a private **hull bay**: a salvaged section of hull where you place machines that turn mined ore into
-goods worth more than raw ore. The choice is always between selling ore now for quick Credits, or processing it for a
-bigger payout. You can also decorate your bay freely.
+Every player gets a private bay. The question it asks is always the same: sell ore now, or process it and sell it for
+more later? Bays, machines and everything in the locker survive prestige, so whatever you build is yours for good.
 
 ## Commands
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/workshop` (`/ws`, `/bay`, `/hullbay`) | Go to your bay (claims and builds it the first time) |
 | `/ws menu` | Open the workshop menu (or right-click the lodestone terminal in the north wall) |
 | `/ws open` / `/ws close` | Let visitors in, or make it private again |
 | `/ws crew add <player>` / `remove` | Let someone build and use machines in your bay |
 
-The station's Shuttle Bay has a **Workshop** airlock (warp `workshop`).
+There's also a **Workshop** airlock in the Shuttle Bay.
 
-## The processing loop
+## How a line works
 
-Ore flows from machine to machine. Each step multiplies the value.
+Ore moves from machine to machine, and each step multiplies its value.
 
 1. **Cargo Intake** pulls ore from your cargo hold (or your Bay Locker) and pushes it out the front.
 2. **Jaw Crusher** turns ore into grit (×1.15). 30% chance of Slag Dust, which goes to your locker.
@@ -28,13 +32,18 @@ Ore flows from machine to machine. Each step multiplies the value.
 7. **Depot Hatch** stores whatever reaches it in your **Bay Locker**, or a **Trade Chute** sells it automatically at
    90% of today's market price.
 
-Machines push **out of their front**, the way you faced when you placed them (rotate them in the machine's menu).
-The block in front can be another machine, or a **conveyor** line (restyled repeaters, up to 48 blocks) that ends at a
-machine.
+Machines push **out of their front**, which is the way you were facing when you placed them (you can rotate them in
+their menu). The front can touch the next machine directly, or feed a **conveyor** line (up to 48 blocks) that ends
+at one.
+
+!!! tip "Your first line"
+    Cargo Intake → Jaw Crusher → Depot Hatch, plus a Slag Burner anywhere in the bay for power. It burns fuel
+    straight from your locker, and the Crusher's Slag Dust lands there. That's 8,000 Credits of machines at
+    grade 1, and the same Slag Dust is what the starter modules at the Assembly Bench are made of.
 
 ## Machines
 
-The first of each kind costs the price below; every extra one of the same kind costs ×1.35 more.
+The first of each costs the price below. Each extra copy of the same machine costs 1.35× the last.
 
 | Machine | Job | Cost | Grade | Power/s | Heat/s |
 | --- | --- | --- | --- | --- | --- |
@@ -50,24 +59,26 @@ The first of each kind costs the price below; every extra one of the same kind c
 | Alloy Forge | Two refined goods to an alloy, uses 3 coolant/s | 400,000 | 11 | 10 | 5 |
 | Fabricator | Alloys and parts to components | 3,000,000 | 16 | 12 | 4 |
 
-Conveyors come in bundles of 16 for 800 Credits at the Machine Shop. The Decor Locker (second page) sells building
-blocks for decorating.
+Conveyors are 800 Credits for 16 at the Machine Shop. The Decor Locker on its second page sells building blocks, and
+you can decorate the bay however you like.
 
 ## Power, coolant and heat
 
-- **Power:** Slag Burners burn fuel from their input or straight from your locker, only as much as the bay needs.
-  Fuel burn times: Slag Dust 4 s, stone or cobblestone 2 s, Carbon Slag 20 s, Crushed Carbon 30 s, Fuel Cell 240 s.
-  **Short on power, every machine runs slower** (brownout).
-- **Coolant:** pumps share coolant with every washer and forge in the bay. Short on coolant, they slow down.
-- **Heat:** running machines heat up, **+35% for every running machine touching them**. Every machine sheds 3 heat
-  per second, and a touching Heat Sink sheds 4 more. At **100 heat a machine jams** until it cools to 25. An Arc
-  Furnace (6/s) overheats on its own without a sink.
+**Power.** Slag Burners burn fuel from their input or straight from your locker, and only as much as the bay needs.
+Slag Dust lasts 4 s, stone or cobble 2 s, Carbon Slag 20 s, Crushed Carbon 30 s, a Fuel Cell 240 s. If you're short on
+power, every machine slows down.
 
-Your bay's power, coolant and jams show on the action bar while you're inside.
+**Coolant.** Pumps feed every washer and forge in the bay. Short on coolant, those slow down.
+
+**Heat.** Running machines heat up, **35% faster for each running machine touching them**. Each sheds 3 heat a second
+on its own, and a touching Heat Sink takes 4 more. At **100 heat a machine jams** until it cools to 25. An Arc Furnace
+makes 6 a second, so it will jam on its own: give it a Heat Sink.
+
+While you're in the bay the action bar shows power, coolant and any jams.
 
 ## Marks and quality
 
-Upgrade any machine in its menu:
+Upgrade a machine from its menu:
 
 | Mark | Speed | Power | Heat | Refined chance | Pristine chance | Cost |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -75,17 +86,25 @@ Upgrade any machine in its menu:
 | Mk II | ×1.6 | ×1.2 | ×0.9 | 15% | | 6× base cost |
 | Mk III | ×2.5 | ×1.4 | ×0.8 | 30% | 6% | 30× base cost + 4 Wiring Harness + 2 Armor Plate |
 
-Smelt, alloy and fabricate steps roll **quality**: **Refined** goods sell for ×1.35 and **Pristine** for ×1.9. Better
-inputs raise the roll.
+Smelting, alloying and fabricating roll **quality**. **Refined** sells for 1.35×, **Pristine** for 1.9×, and better
+inputs make better rolls.
 
 ## What you can make
 
-**Ore families** (crush, wash, smelt): Slag (slag dust only), Carbon (Graphite Rod), Copper (Copper Ingot), Steel
-(Steel Ingot), Conduit (Conduit Filament), Brass (Brass Ingot), Cobalt (Cobalt Ingot), Cryo (Cryo Lens), Quartz
-(Silicon Wafer), Verdant (Verdant Crystal), Void (Void Essence) and Neutronium (Neutronium Ingot). Each ore crushes
-into enough units that crushing never loses value.
+Every ore belongs to a family, and crush → wash → smelt turns it into that family's refined good:
 
-**Alloy Forge recipes**
+| Family | Refined good | | Family | Refined good |
+| --- | --- | --- | --- | --- |
+| Carbon | Graphite Rod | | Cobalt | <img class="px" src="../../img/items/workshop/goods/cobalt_ingot.png" alt=""> Cobalt Ingot |
+| Copper | Copper Ingot | | Cryo | Cryo Lens |
+| Steel | Steel Ingot | | Quartz | <img class="px" src="../../img/items/workshop/goods/silicon_wafer.png" alt=""> Silicon Wafer |
+| Conduit | Conduit Filament | | Verdant | Verdant Crystal |
+| Brass | Brass Ingot | | Void | Void Essence |
+| Slag | Slag Dust only | | Neutronium | Neutronium Ingot |
+
+Ore crushes into enough units that crushing never loses value.
+
+### Alloy Forge
 
 | Alloy | Inputs |
 | --- | --- |
@@ -98,7 +117,7 @@ into enough units that crushing never loses value.
 | Void Lattice | 2 Void Essence + 1 Silicon Wafer |
 | Neutronium Composite | 1 Neutronium Ingot + 1 Hardened Steel |
 
-**Fabricator recipes**
+### Fabricator
 
 | Component | Inputs |
 | --- | --- |
@@ -114,31 +133,32 @@ into enough units that crushing never loses value.
 | Void Capacitor | 1 Void Lattice + 1 Circuit Board |
 | Reactor Core | 1 Neutronium Composite + 1 Void Capacitor + 1 Cryo Coil |
 
-**Example:** Copper Scrap sells for 6 as ore. As a Copper Ingot it's worth about 10.7. A full copper and steel to
-Wiring Harness chain is worth about **2.9× the raw ore**.
+**What it's worth:** Copper Scrap sells for 6 as ore and about 10.7 as a Copper Ingot. Take copper and steel all the
+way to Wiring Harness and you get about **2.9× the raw ore value**.
 
 ## The market
 
-The **Trade Terminal** market is shared by the whole server and changes every day (midnight UTC):
+Goods sell at the **Trade Terminal**. Prices are shared by everyone and reroll every day at midnight UTC:
 
-- **Daily demand:** each good's price is multiplied by ×0.7 to ×1.4, the same for everyone.
-- **Priority orders:** three goods a day pay **×1.5** extra.
-- **Saturation:** the more the whole server sells of a good today, the less it pays:
-  1 / (1 + Credits sold today / 3,000,000), never below 40%.
-- Your normal grade and prestige sell multiplier applies on top.
+- Each good gets a daily demand multiplier between 0.7× and 1.4×.
+- Three goods a day are **priority orders** and pay 1.5× on top.
+- The more the server sells of one good today, the less it pays: 1 / (1 + Credits sold today / 3,000,000), never
+  below 40%. If everyone's dumping Wiring Harnesses, make something else.
+- Your usual grade and prestige multiplier applies too.
 
-Workshop payouts are server income, like selling ore. A running full chain adds roughly 30% to 60% to a run's income.
+It counts as income, same as ore. A full chain running through a run adds roughly 30% to 60% to what you'd make
+from ore alone.
 
 ## The Assembly Bench
 
-Build [drill](drill.md#3-modules-and-the-module-rig), [rod](fishing.md#the-rod-rig), [weapon](guns.md#weapon-rigs) and
-[exo](exo-rig.md) modules from **schematics you know** (decode blueprint fragments in `/salvage`; everyone starts with
-the five scrap-grade starters below, plus Servo Actuator, Ore Sifter, Reel Servo, Extended Mag and Servo Greaves). Each build takes goods from your **Bay Locker**,
-working or pristine [scrap parts](rare-drops.md#scrap-parts) from your inventory, and Credits.
+Builds [drill](drill.md#modules-and-the-module-rig), [rod](fishing.md#the-rod-rig), [weapon](guns.md#weapon-rigs)
+and [exo](exo-rig.md) modules from **schematics you know**. You learn schematics by decoding blueprint fragments in
+`/salvage`. Each build takes goods from your **Bay Locker**, working or pristine [scrap parts](rare-drops.md#scrap-parts)
+from your inventory, and Credits.
 
-**Scrap-grade starters.** Five weak, one-cell modules made for your first hour: every player knows their schematics,
-and each costs **300 Credits, 32 Slag Dust** (your first Jaw Crusher makes it) and **one common part**. Build them,
-fit them, fuse two into a Mk II, and you've learned the whole system for a few hundred Credits.
+Everyone starts knowing Servo Actuator, Ore Sifter, Reel Servo, Extended Mag and Servo Greaves, plus five
+**scrap-grade starters**: weak one-cell modules that cost **300 Credits, 32 Slag Dust** and **one common part** each.
+Build a couple, fit them, fuse two into a Mk II, and you've learned the whole module system for pocket change.
 
 | Module | Rig | Effect | Downside | Scrap part |
 | --- | --- | --- | --- | --- |
@@ -150,7 +170,7 @@ fit them, fuse two into a Mk II, and you've learned the whole system for a few h
 
 Every new drill comes with a free Bent Servo.
 
-**Drill modules**
+### Drill modules
 
 | Module | Grade | Credits | Bay goods | Scrap parts |
 | --- | --- | --- | --- | --- |
@@ -170,7 +190,7 @@ Every new drill comes with a free Bent Servo.
 | Quantum Sorter | 23 | 200M | 1 Reactor Core, 4 Void Capacitor | 1 Quantum Core, 2 Encrypted Data Core, 4 Logic Chip |
 | Singularity Core | 24 | 300M | 2 Reactor Core, 4 Cryo Coil | 1 Quantum Core, 2 Military Relay, 3 Seismic Sensor |
 
-**Rod modules**
+### Rod modules
 
 | Module | Grade | Credits | Bay goods | Scrap parts |
 | --- | --- | --- | --- | --- |
@@ -183,7 +203,7 @@ Every new drill comes with a free Bent Servo.
 | Twin Reel | 16 | 12M | 6 Wiring Harness, 4 Armor Plate | 4 Servo Motor, 1 Gyro Stabilizer |
 | Leviathan Sonar | 23 | 200M | 1 Reactor Core, 2 Focusing Array | 1 Quantum Core, 3 Sonar Array, 1 Encrypted Data Core |
 
-**Weapon modules**
+### Weapon modules
 
 | Module | Grade | Credits | Bay goods | Scrap parts |
 | --- | --- | --- | --- | --- |
@@ -196,7 +216,7 @@ Every new drill comes with a free Bent Servo.
 | Hollow-Point Press | 16 | 12M | 6 Armor Plate, 8 Conductive Alloy | 2 Military Relay, 3 Servo Motor |
 | Smart Targeter | 23 | 200M | 1 Reactor Core, 6 Induction Coil | 1 Quantum Core, 2 Encrypted Data Core, 2 Logic Chip |
 
-**Exo modules**
+### Exo modules
 
 | Module | Grade | Credits | Bay goods | Scrap parts |
 | --- | --- | --- | --- | --- |
@@ -211,13 +231,14 @@ Every new drill comes with a free Bent Servo.
 | Stim Injector | 17 | 16M | 4 Induction Coil, 8 Circuit Alloy | 4 Power Cell, 1 Encrypted Data Core |
 | Phase Cloak | 24 | 300M | 2 Reactor Core, 4 Void Capacitor | 1 Quantum Core, 3 Military Relay, 3 Logic Chip |
 
-Signature parts tie modules to activities: a Scavenger Rig needs a Sonar Array from fishing, a Thermal Recycler a Gyro
-Stabilizer from parkour, a Token Condenser a Logic Chip from your own workshop.
+Some parts only come from one activity, which is why the good modules send you around the station: a Scavenger Rig
+needs a Sonar Array from fishing, a Thermal Recycler a Gyro Stabilizer from parkour, a Token Condenser Logic Chips
+from your own bay.
 
 ## The Refurbisher
 
-Repairs **fried** scrap parts into working ones, for Credits and Bay Locker goods depending on the part's tier. Each
-repair has a chance to come out **Pristine** instead. Upgrade the Refurbisher in the workshop menu for better odds.
+Fixes **fried** scrap parts for Credits and locker goods. Some repairs come out **Pristine**, and upgrading the
+Refurbisher in the workshop menu improves the odds.
 
 | Part tier | Repair cost |
 | --- | --- |
@@ -235,7 +256,7 @@ repair has a chance to come out **Pristine** instead. Upgrade the Refurbisher in
 
 ## Bay levels
 
-Expand your bay in the workshop menu. It grows around its centre, and your machines and builds stay put.
+Expand from the workshop menu. The bay grows out from its centre and nothing you've built moves.
 
 | Level | Size | Height | Machines | Locker | Cost | Grade |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -250,16 +271,15 @@ Conveyors don't count toward the machine limit.
 
 ## Online and offline
 
-- Your bay runs every second **while you're online**.
-- When you log back in, it **catches up on up to 4 hours** you were away, at **50% speed**.
-- While you're online and the bay is processing, it has a 5% chance each minute of a **scrap part** (Logic Chips
-  only come from here) and a 6% chance of a **Token find** (4 to 7, scaled
-  by grade and prestige, about 20 an hour at grade 1). Offline catch-up never pays Tokens.
+The bay runs **while you're online**. When you log back in it **catches up on up to 4 hours** you were away, at half
+speed.
 
-## How it ties into progression
+While you're online and it's working, each minute has a 5% chance of a **scrap part** (the only source of Logic Chips)
+and a 6% chance of a **Token find** (4 to 7, scaled; about 20 an hour at grade 1). Catch-up time doesn't pay Tokens.
 
-- Bays, machines and everything in your locker **survive prestige**, so a bay you build is yours for good.
-- The workshop builds every drill, rod, weapon and exo module (Assembly Bench) and repairs the scrap parts they need (Refurbisher).
-- Processed goods are worth trading on the [Black Market](black-market.md).
-- Processing counts for [contracts](quests.md) and [gang contracts](gangs.md) (goods processed).
-- **Engineering skill:** every item your machines finish trains Engineering (half during offline catch-up), and so do the Assembly Bench and Refurbisher. Its perks cool your machines, raise Refined chances, grow the locker and more. See [Skills](skills.md). Half of your Mining sell bonus also applies to workshop goods.
+## Also
+
+- Processed goods trade well on the [Black Market](black-market.md) and the [Commodity Exchange](exchange.md).
+- Processing counts for [contracts](quests.md) and [gang contracts](gangs.md).
+- Every finished item trains **Engineering** ([skills](skills.md)), half as much during catch-up. Half your Mining sell
+  bonus applies to goods too.

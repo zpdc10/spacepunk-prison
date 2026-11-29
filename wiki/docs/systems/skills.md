@@ -1,15 +1,17 @@
-# Skills and Station Rank
+---
+title: Skills and Station Rank
+art: items/ui/upgrade.png
+kicker: Mining
+lede: Ten skills, one per activity. Levels 1 to 50, a perk every 5 levels, and none of it resets on prestige.
+---
 
-Everything you do on the station trains a **skill**. There are ten of them, one for every activity, and they all work
-the same way: levels 1 to 50, a small bonus every level, and a **perk every 5 levels**. Skills are **never reset**:
-prestige wipes Credits and grades, not what you've learned.
-
-Open them all with `/skills` (`/skill`, `/sk`). Click a skill to see your level, XP, what your levels add up to right
-now, and every perk.
+Whatever you're doing, some skill is levelling. Each one gives a small bonus per level and a perk every 5 levels, and
+your **Station Rank** is the average of all ten. `/skills` opens the lot; click a skill for its XP, current bonuses
+and perk list.
 
 ## Commands
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/skills` | Every skill and your Station Rank |
 | `/skills <skill>` | One skill's page (e.g. `/skills chemistry`) |
@@ -17,7 +19,7 @@ now, and every perk.
 
 ## The ten skills
 
-| Skill | You earn XP by | Every level gives |
+| Skill | XP from | Each level gives |
 | --- | --- | --- |
 | **Mining** | Mining in the mine rooms and mine events ([details](mining-skill.md)) | +0.4% ore value, and +0.2% workshop goods value |
 | **Fishing** | Catching fish and fighting sea creatures ([details](fishing.md)) | +1% fish value, unlocks rod tiers |
@@ -30,14 +32,12 @@ now, and every perk.
 | **Salvage** | Rare drops, scrap parts and salvage caches from any activity | +0.5% scrap part odds |
 | **Commerce** | Paying fees and tax on the Black Market and the Commodity Exchange | Listing fees and exchange tax 0.3% lower |
 
-Mining, Fishing and Combat keep the levels and XP they always had (see their pages); they now also have their place
-in `/skills`, count toward Station Rank, and Fishing and Combat gained perks. Mining keeps its own nine perks in
-`/mining`. Because every workshop good is made from mined ore, **half of your Mining sell bonus also applies to
-workshop goods**.
+Mining, Fishing and Combat level the way their own pages describe; Mining's nine perks live in `/mining`. Since
+workshop goods start as ore, **half your Mining sell bonus also applies to them**.
 
 ### How fast skills level
 
-XP to go from level L to L+1 is `base × 1.13^(L-1)`. The base differs per skill to match how fast that activity pays.
+Level L to L+1 costs `base × 1.13^(L−1)` XP. The base is set per skill so slow activities don't fall behind.
 
 | Skill | Base | Level 10 | Level 20 | Level 30 | Level 50 (total XP) |
 | --- | --- | --- | --- | --- | --- |
@@ -49,14 +49,14 @@ XP to go from level L to L+1 is `base × 1.13^(L-1)`. The base differs per skill
 | Salvage | 50 | 770 | 3,540 | 12,930 | 153,000 |
 | Commerce | 40 | 620 | 2,830 | 10,340 | 122,000 |
 
-Every 10th level of any skill is announced to the whole station.
+Every 10th level in any skill gets announced to the station.
 
 ## Where the XP comes from
 
 ### Engineering
 
-Every item a machine in your bay finishes pays XP by how far along the chain it is. Refined results pay ×1.5 and
-Pristine ×3. Goods made while you were offline (the catch-up when you log in) pay half.
+Each item your bay finishes pays by how far along the chain it is. Refined results pay ×1.5, Pristine ×3. Goods made
+while you were offline pay half.
 
 | Step | XP per item |
 | --- | --- |
@@ -81,18 +81,18 @@ Pristine ×3. Goods made while you were offline (the catch-up when you log in) p
 
 ### Chemistry
 
-**4 XP per dose** you collect from **your own** still, +50% for every ring deeper than the outer bilge. Doses you
-steal from someone else's still don't count.
+**4 XP per dose** you collect from **your own** still, +50% for each ring past the outer bilge. Stolen doses
+don't count.
 
 ### Smuggling
 
-**5 XP per contraband item** that makes it out through the checkpoint, +50% when you walked through the scanner
-instead of bribing. Items the guards take still give 1 XP each.
+**5 XP per contraband item** you get out through the checkpoint, +50% if you walked the scanner instead of
+bribing. Items the guards take still give 1 XP each.
 
 ### Gunnery
 
-**2 XP per hit** on a monster or sea creature, **3** on a player in the rings, **+2 for a headshot**. A shotgun's
-pellets on one target count once.
+**2 XP per hit** on a monster or sea creature, **3** on a player in the rings, **+2 for a headshot**. A shotgun blast
+on one target counts as one hit.
 
 ### Salvage
 
@@ -109,14 +109,14 @@ Plus **15 XP per salvage cache** you crack.
 
 ### Commerce
 
-Commerce XP comes from the **fees and tax you pay**, so passing items back and forth between friends can't farm it for
-free. Paying a fee or tax equal to your next rank-up cost would give 500 XP (it scales down for smaller fees, up to
-300 XP per payment), plus 4 XP for each Black Market listing and each exchange sale. The exchange tax discount and XP
-apply to sales that happen while you're online.
+Commerce XP comes from the **fees and tax you pay**, so flipping items back and forth with a friend doesn't farm it.
+A fee equal to your next rank-up cost would be worth 500 XP; smaller fees pay proportionally less, capped at 300 XP a
+payment. You also get 4 XP per Black Market listing and per exchange sale. The tax discount and XP only apply to sales
+that happen while you're online.
 
 ## Perks
 
-Perks unlock at their level and stay unlocked. Perks with the same effect stack.
+Perks unlock at their level and stay. Perks with the same effect stack with each other.
 
 ### Fishing
 
@@ -148,7 +148,7 @@ Perks unlock at their level and stay unlocked. Perks with the same effect stack.
 | 45 | Exterminator | +6% damage to monsters and sea creatures |
 | 50 | Hull Legend | +10% boss damage and +5% monster loot |
 
-Combat perks only work against monsters (and sea creatures for the damage ones). Nothing here affects PvP.
+Combat perks only apply to monsters (and sea creatures, for the damage ones). None of them touch PvP.
 
 ### Engineering
 
@@ -229,8 +229,7 @@ A cook's speed and its protection against thieves are fixed when you start it.
 | 45 | Rock Steady | Another 15% less recoil |
 | 50 | Gunslinger | 10% less spread, +10% ammo saving, +15% magazine |
 
-Gunnery perks are handling only. No skill ever adds gun damage, so a high Gunnery level doesn't make you hit harder in
-PvP.
+Gunnery perks are handling only. No skill adds gun damage, so a high Gunnery level won't make you hit harder in PvP.
 
 ### Salvage
 
@@ -264,8 +263,9 @@ PvP.
 
 ## Station Rank
 
-Your **Station Rank** is the average level of all ten skills (rounded down). It's on the top of `/skills`. Since
-every skill counts, the fastest way up is to try everything. Rewards pay once, the moment you reach the rank:
+Your **Station Rank** is the average of all ten skill levels, rounded down, shown at the top of `/skills`. Because
+it's an average, getting a few levels in a skill you've ignored moves it faster than grinding one you've already
+pushed. Each reward pays once:
 
 | Rank | Reward |
 | --- | --- |
@@ -280,12 +280,10 @@ every skill counts, the fastest way up is to try everything. Rewards pay once, t
 | 45 | 3,500 Tokens* |
 | 50 | 5,000 Tokens*, title **[Station Legend]**, drill skin **Station Legend** |
 
-\* Tokens are scaled like every other Token find (your grade and prestige).
+\* Scaled by grade and prestige like every Token find. Titles and the skin go to your wardrobe (`/cosmetics`).
 
-Titles and the drill skin go to your wardrobe (`/cosmetics`).
+## Good to know
 
-## How it ties into progression
-
-- Skills never reset, so they're the long game next to prestige: every run you play feeds them.
-- Skill perks stack with the Shard perk tree (`/perks`), Rig modules, the Overseer and Station Broadcasts.
-- Skill levels and Station Rank can show up in quests, contracts and achievements.
+- Skills are the long game next to prestige: every run keeps feeding them.
+- Skill perks stack with the Shard [perk tree](perks.md), rig modules, the Overseer and Station Broadcasts.
+- Quests, contracts and achievements sometimes ask for a skill level or Station Rank.

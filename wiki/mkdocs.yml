@@ -1,42 +1,52 @@
-site_name: Spacepunk Prison Wiki
-site_description: How every system on the Spacepunk Prison Minecraft server works.
-repo_url: https://github.com/zpdc10/spacepunk-prison
-edit_uri: ""
-copyright: Spacepunk Prison (placeholder name). Numbers come straight from the server's config files.
+site_name: Spacepunk Prison
+site_description: The player wiki for Spacepunk Prison, a Minecraft prison server on a derelict penal space station.
+site_url: https://spacepunk.zandank.com/
+copyright: Numbers on this wiki are copied from the server's config files. If the game disagrees, the game wins.
 
 theme:
   name: material
+  custom_dir: overrides
+  favicon: img/items/drill/rusted.png
+  logo: img/items/drill/rusted.png
   palette:
     - scheme: slate
-      primary: deep orange
-      accent: amber
+      primary: custom
+      accent: custom
   font:
-    text: Inter
+    text: Barlow
     code: JetBrains Mono
-  icon:
-    logo: material/pickaxe
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.top
     - navigation.instant
+    - navigation.instant.progress
     - navigation.footer
+    - navigation.indexes
     - search.highlight
     - search.suggest
+    - search.share
     - content.code.copy
+    - content.tooltips
     - toc.follow
 
 extra_css:
   - stylesheets/station.css
 
 markdown_extensions:
+  - abbr
   - admonition
   - attr_list
+  - def_list
   - md_in_html
   - tables
   - toc:
-      permalink: true
+      permalink: "#"
+      title: On this page
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.keys
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.emoji:
@@ -47,45 +57,48 @@ plugins:
   - search
 
 nav:
-  - Home: index.md
-  - Getting started: getting-started.md
-  - Currencies: currencies.md
-  - Core loop:
+  - Start here:
+      - index.md
+      - First hour: getting-started.md
+      - Currencies: currencies.md
+      - Commands: commands.md
+      - Station rules: rules.md
+      - For admins: admin.md
+  - Mining:
       - Mines and grades: systems/mines.md
-      - Mining level, collections and events: systems/mining-skill.md
-      - Skills and Station Rank: systems/skills.md
       - Cargo and selling: systems/selling.md
-      - Prestige: systems/prestige.md
-      - Perk tree, milestones, Black Sites: systems/perks.md
       - The drill: systems/drill.md
-      - Special drills (Drill Forge): systems/special-drills.md
+      - Drill Forge: systems/special-drills.md
+      - Mining level and events: systems/mining-skill.md
+      - Skills and Station Rank: systems/skills.md
       - Exo-Rig: systems/exo-rig.md
-  - The station:
-      - Station hub and warps: systems/station.md
+  - Prestige:
+      - Prestige: systems/prestige.md
+      - Perk tree and Black Sites: systems/perks.md
+  - Side work:
+      - Fishing: systems/fishing.md
+      - Workshop: systems/workshop.md
+      - Salvage: systems/rare-drops.md
+      - Quests and contracts: systems/quests.md
+      - Maintenance runs: systems/parkour.md
+  - Station life:
+      - The hub: systems/station.md
       - Your HUD: systems/hud.md
-      - Companion drones: systems/drones.md
+      - Broadcasts and the Overseer: systems/station-events.md
+      - Drones: systems/drones.md
       - Achievements: systems/achievements.md
       - Cosmetics: systems/cosmetics.md
-  - Ways to earn:
-      - Rare drops (salvage): systems/rare-drops.md
-      - Quests and contracts: systems/quests.md
-      - Maintenance runs (parkour): systems/parkour.md
-      - Fishing: systems/fishing.md
-      - Workshop (hull bays): systems/workshop.md
-  - Station events:
-      - Broadcasts and the Overseer: systems/station-events.md
-  - Players and trade:
-      - The Black Market: systems/black-market.md
-      - Direct trading: systems/trading.md
+  - Money and crews:
+      - Black Market: systems/black-market.md
+      - Trading: systems/trading.md
       - Commodity Exchange: systems/exchange.md
-      - Gangs (crews): systems/gangs.md
-  - Combat:
-      - The Derelict Hulls (monsters, bosses, raids): systems/combat.md
+      - Gangs: systems/gangs.md
+  - Fighting:
+      - Derelict Hulls: systems/combat.md
       - Melee weapons: systems/melee.md
-  - High risk:
       - The Undercroft: systems/undercroft.md
       - Guns: systems/guns.md
-  - Reference:
-      - All commands: commands.md
-      - Rules of the station: rules.md
-      - For admins: admin.md
+
+validation:
+  links:
+    anchors: warn

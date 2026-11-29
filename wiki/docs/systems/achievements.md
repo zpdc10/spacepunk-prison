@@ -1,16 +1,17 @@
-# Achievements
+---
+title: Achievements
+art: items/raredrop/founders_rivet.png
+kicker: Station life
+lede: One-off goals for every part of the station. Each is worth points, most pay something, and a few unlock cosmetics.
+---
 
-Achievements are permanent goals across every part of the station: mining, clearance, money, fishing, the workshop,
-the Undercroft, crews and trade, odd jobs, drones and collecting. Each is worth **points**, many pay Tokens, Shards,
-Scales or drone XP, and some unlock cosmetics.
+Open them with `/ach` or at the Records Office terminal on the Crew Deck. Each category has progress bars. Hidden ones
+show as `???` until you get them.
 
-Open them with `/achievements` (`/ach`), or at the **Records Office** terminal on the Crew Deck. Each category shows
-your progress bars; hidden achievements show as `???` until you get them.
+Progress counts across your whole time on the server, through prestiges. Grade, prestige, fishing level and drone
+level achievements are checked when you join, so anything you'd already reached counts.
 
-Progress counts over your whole career, prestige included. Grade, prestige, fishing level and drone level
-achievements also count what you'd already done before achievements existed (they're checked when you join).
-
-## A few examples
+## Some of them
 
 | Achievement | Goal | Points | Reward |
 | --- | --- | --- | --- |
@@ -26,7 +27,7 @@ achievements also count what you'd already done before achievements existed (the
 | Fleet Commander | Get a drone to level 50 | 60 | Title *Drone Wrangler* |
 | Billionaire | Earn 1B Credits selling ore | 100 | 5,000 Tokens + title *Tycoon* |
 
-There are 55 achievements worth 2,125 points in all.
+55 achievements, 2,125 points in total.
 
 ## Point milestones
 
@@ -36,4 +37,4 @@ There are 55 achievements worth 2,125 points in all.
 | 500 | *Warden's Halo* trail |
 | 1,000 | Title *Station Legend* and the *Gilded Warden* drill skin |
 
-Unlocks worth 50 points or more are announced to everyone online.
+Anything worth 50 points or more gets announced to everyone online.

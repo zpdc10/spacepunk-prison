@@ -1,66 +1,71 @@
-# Getting started
+---
+title: Your first hour
+art: items/drill/rusted.png
+kicker: Start here
+lede: Join, take the resource pack, and get from grade 1 to grade 2 without reading anything else.
+---
 
 ## Joining
 
-1. Add the server and join with a normal Java Edition client. No mods are needed.
-2. Accept the **station texture pack** when asked. It is required: declining it kicks you with instructions. If the
-   prompt doesn't appear, select the server in your server list, click **Edit**, and set **Server Resource Packs**
-   to **Enabled**. `/resourcepack` (`/rp`) re-sends it.
-3. You arrive on the **station concourse**, the hub of everything. You respawn here too.
+Add the server and join with a normal Java Edition client. You don't need mods.
+
+The server sends a **resource pack** when you join. Accept it: the station's drills, ores, guns, fish and menus all
+come from it, and declining gets you kicked with instructions. If the prompt never shows up, go to your server list,
+select the server, click **Edit**, and set **Server Resource Packs** to **Enabled**. `/rp` re-sends the pack if it
+breaks mid-session.
+
+You spawn on the station concourse. That's also where you respawn.
+
+## Grade 1 to grade 2
+
+1. **You already have a drill.** Everyone gets one soulbound drill on first join. You can't drop it, stash it or
+   lose it, and it survives prestige.
+2. **Go to the mine.** Type `/mine`, or walk to the Mine Lifts in the north wing. At grade 1 that's the
+   **Slag Heap** on the Scrapyard deck.
+3. **Mine.** Ore goes into your [cargo hold](systems/selling.md), not your inventory. The bar on your sidebar shows
+   how full it is. The starting hold carries 500 blocks.
+4. **Sell.** `/sell` empties the hold for <span class="cur credits">Credits</span>. A full hold at grade 1 is worth
+   about 1,000.
+5. **Rank up.** Grade 2 costs 4,000 Credits, so that's four full holds. `/rankup` buys it and `/mine` now takes you
+   to the Rust Pit.
+6. **Upgrade the drill.** You'll find <span class="cur tokens">Tokens</span> while mining (the action bar flashes
+   when you do). Shift + right-click the drill to open the drill bay and put them into **Bore Speed** or **Yield**.
+
+The first rank-up takes about half an hour. A checklist at the top of your screen walks you through the same steps.
+
+!!! tip "Buy a cargo upgrade early"
+    The first hold upgrade costs 1,500 Credits and takes you from 500 to 750 blocks. Fewer trips to `/sell` means
+    more time mining. Open `/cargo` and click the upgrade button.
 
 ## The in-game guide
 
-You never need to leave the game to learn a system:
+You don't have to tab out to learn anything:
 
-- **`/guide`** (also `/help`, `/tutorial`) opens the **Station Guide**: one chapter per system, as a book with
-  clickable commands. Every chapter links back to its page on this wiki,
-  and **`/wiki`** (or `/wiki <chapter>`, like `/wiki drill`) puts a clickable link to it in chat.
-- **First-visit briefings.** The first time you reach a new place or system (the mines, your workshop bay, the
-  fishing waters, the Crew Deck, the Undercroft checkpoint, your first Token or salvage find...) you get a short title
-  and a chat briefing with a **[Read the guide]** button.
-- **Checklists.** Some chapters start a step-by-step checklist on a bar at the top of your screen: Getting Started on
-  your first join, your first production line in the workshop, your first catches when fishing, and more. Each step
-  tells you exactly what to do next.
-- **Info boards** float in each station wing, above every mine's landing pad, at the fishing hub and the Undercroft
-  checkpoint. Right-click the ⓘ for the chapter. Your own workshop bay has a "first line" board until you finish its
-  checklist.
-- `/guide bar` hides or shows the checklist bar, `/guide tips` turns briefings off or on, `/guide skip` drops the
-  current checklist and `/guide restart <chapter>` runs one again.
+- `/guide` (or `/help`) opens the Station Guide, a book per system with clickable commands.
+- `/wiki` puts a link to this site in chat. `/wiki fishing` links the fishing page, and so on for every chapter.
+- The first time you reach a new place (the mines, your workshop bay, the fishing waters, the Undercroft
+  checkpoint) you get a short briefing with a **[Read the guide]** button.
+- Info boards with a ⓘ float in each wing and above every mine's landing pad. Right-click one to open its chapter.
 
-## Your first hour
+If the popups get in the way: `/guide tips` turns briefings off, `/guide bar` hides the checklist bar, and
+`/guide skip` drops the current checklist. `/guide restart <chapter>` runs one again.
 
-1. **Get your drill.** Every player gets one soulbound drill on first join. It can't be dropped, stored or lost,
-   and you keep it forever, through prestige too.
-2. **Go mining.** Take the **Mine Lifts** (north wing) or type `/mine`. It sends you to the best mine your grade
-   unlocks. Grade 1 is the **Slag Heap** on the Scrapyard deck.
-3. **Fill your cargo hold.** Mined ore goes straight into your [cargo hold](systems/selling.md), not your
-   inventory. A bar on your sidebar shows how full it is.
-4. **Sell.** Type `/sell` or use a sell terminal in the Exchange (east wing). You get
-   <span class="cur credits">Credits</span>.
-5. **Rank up.** `/rankup` buys your next clearance grade. Grade 2 costs 4,000 Credits and opens the Rust Pit.
-6. **Upgrade your drill.** Shift + right-click the drill (or `/drill`) to open the drill bay. Spend
-   <span class="cur tokens">Tokens</span> on enchants like Bore Speed and Yield.
-7. **Follow the quests.** `/quests` opens your quest log. The story, "The Warden's Ledger", starts right away, and
-   tutorials start on their own as you unlock each system.
+## What to do once you have grade 2
 
-## Things to try early
+None of this is required, but each one pays from day one.
 
-| What | Why | Where |
+| Try | Why bother | How |
 | --- | --- | --- |
-| Daily maintenance run | A free reward roll in every mine, once a day | [Parkour](systems/parkour.md), `/parkour` |
-| Daily contracts | Credits, Tokens and points toward the monthly Contract Track | [Quests](systems/quests.md), `/contracts` |
-| Fishing | A second income, and the only source of Scales | [Fishing](systems/fishing.md), Shuttle Bay or `/waters` |
-| Your workshop | Process ore into goods worth more than raw ore | [Workshop](systems/workshop.md), `/ws` |
-| Salvage | Rare finds while you mine: caches, relics, blueprints | [Rare drops](systems/rare-drops.md), `/salvage` |
+| [Maintenance run](systems/parkour.md) | A free reward roll in every mine, once a day | `/parkour` or the door in each mine's north wall |
+| [Daily contracts](systems/quests.md) | Credits, Tokens and Contract Track points | `/contracts` |
+| [Fishing](systems/fishing.md) | Steady income, and the only source of Scales | Shuttle Bay or `/waters` |
+| [Workshop](systems/workshop.md) | Turn ore into goods that sell for more than raw ore | `/ws` |
+| [Salvage](systems/rare-drops.md) | Caches and relics drop while you mine | `/salvage` to see your finds |
 
-## How long it takes
+## How long a run takes
 
-The first run from grade 1 to grade 25 is tuned for about **70 hours of active play** (the target is 50 to 100).
-The first rank-up takes about half an hour, the last about 9 hours. Each grade takes roughly 12% longer than the one
-before. Workshop income, fishing and contracts make it faster.
+Grade 1 to grade 25 is tuned for about **70 hours** of play. Early grades go fast and each one after takes roughly 12%
+longer than the last, so the final rank-up is around 9 hours on its own. Fishing, the workshop and contracts all cut
+that down.
 
-## Where to go next
-
-- [Currencies](currencies.md): what Credits, Tokens, Shards and Scales are for.
-- [Mines and grades](systems/mines.md): every mine, what's in it and what it costs.
-- [The drill](systems/drill.md): how to build your drill.
+Next: [what each currency is for](currencies.md), then [the mines](systems/mines.md).

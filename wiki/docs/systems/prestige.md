@@ -1,65 +1,61 @@
-# Prestige
+---
+title: Prestige
+art: items/ui/prestige.png
+kicker: Prestige
+lede: At grade 25 you can drop back to grade 1 for Shards, a bigger sell bonus and bigger Token finds. Most people do it the moment they can.
+---
 
-Prestige is the long-term goal of every run. At **grade 25** you can reset to grade 1 in exchange for
-<span class="cur shards">Prestige Shards</span>, a permanent sell bonus and new unlocks.
+## How to prestige
 
-## Commands
+Type `/prestige` to see what you'll get, then `/prestige confirm` within 30 seconds.
 
-| Command | What it does |
+## What you lose and what you keep
+
+| Gone | Kept |
 | --- | --- |
-| `/prestige` | Shows what you'd get, then asks you to confirm |
-| `/prestige confirm` | Prestige (within 30 seconds of `/prestige`) |
+| Your grade (back to 1) | Your drill: frame, enchants, modules |
+| All your Credits | Tokens, Shards and Scales |
+| Whatever's in your cargo hold | Cargo upgrades and the Auto-Seller |
+| Credits you put in a gang bank this run | Your workshop bay, machines and locker |
+| | Fishing level, rod and collections; relic sets; quest progress |
 
-## What resets and what you keep
+!!! warning "Spend your Credits before you confirm"
+    Your wallet goes to zero. Buy the workshop machines, cargo upgrades, bait or guns you were saving for first.
+    A gang bank won't shelter them either, see [Gangs](gangs.md).
 
-| Resets | Kept |
-| --- | --- |
-| Your grade (back to 1) | Your drill: frame, enchants and modules |
-| Your Credits (wiped) | Tokens, Shards and Scales |
-| What's in your cargo hold | Cargo hold upgrades and the Auto-Seller |
-| Credits you parked in a gang bank this run | Your workshop bay, machines and locker |
-| | Fishing level, rod, collections; relic collections; quest progress |
+## What you get
 
-!!! warning "Spend your Credits first"
-    Prestige wipes your wallet. Buy what you need (workshop machines, cargo upgrades, bait, guns) before you
-    confirm. Parking Credits in a gang bank doesn't save them either: see [Gangs](gangs.md).
+Going to prestige P pays:
 
-## What each prestige gives
-
-Prestiging to level P pays:
-
-- **<span class="cur shards">10 + 2 × P Shards</span>**: 12 at P1, 14 at P2, 20 at P5, 30 at P10, 40 at P15, 50 at P20.
-- **+10% sell price, permanently**, per prestige level.
-- **+15% on every Token find, permanently**, per prestige level, compounding: ×1.15 at P1, ×2 at P5, ×4 at P10.
-- **Unlocks** at certain levels:
+- <span class="cur shards">10 + 2 × P Shards</span>. That's 12 at P1, 20 at P5, 30 at P10, 50 at P20.
+- **+10% sell price** for every prestige level, permanently.
+- **+15% on every Token find** for every level, compounding. ×1.15 at P1, about ×2 at P5, about ×4 at P10.
+- Unlocks:
 
 | Prestige | Unlocks |
 | --- | --- |
-| 1 | Gangs (found or join a crew); the Industrial drill frame; Smuggler's Run (Undercroft ring 2); the Plasma Lance |
-| 3 | The Sump (Undercroft ring 3) |
-| 5 | The Military drill frame |
-| 15 | The Prototype drill frame |
-| 3 | The first Black Site mine (Sealed Crusher Gut); more Black Sites at 10, 20, 35, 50 and 75 |
+| 1 | Gangs; the Industrial drill frame; Smuggler's Run (Undercroft ring 2); the Plasma Lance |
+| 3 | The Sump (Undercroft ring 3); the first Black Site, Sealed Crusher Gut |
+| 5 | Military drill frame |
+| 10, 20, 35, 50, 75 | One more Black Site each |
+| 15 | Prototype drill frame |
 | Every level | One more Black Market stall (3 + 1 per prestige, up to 14) |
-| Every 5 levels | A milestone: a title, bonus Shards and a permanent bonus; a drill skin every 10 |
+| Every 5 levels | A milestone: a title, bonus Shards, a permanent bonus, and a drill skin every 10 |
 
-- **Status:** your prestige shows in front of your name in the tab list, e.g. `[P3 G12]`.
+Your prestige shows in front of your name in the tab list, like `[P3 G12]`.
 
-!!! info "Prestige doesn't pay Tokens directly"
-    Tokens come from activities, mainly mining (see [Currencies](../currencies.md#tokens)). Prestige makes every
-    find bigger instead: mining earns about 62K Tokens over a Prestige 1 run, 185K at P5 and 480K at P10.
+Prestige doesn't hand out Tokens. Mining a whole run at Prestige 1 earns about 62K, at P5 about 185K and at P10 about
+480K, because every find is bigger. See [Currencies](../currencies.md#tokens).
 
 ## Spending Shards
 
-Shards buy permanent perks in the **Shard perk tree** (`/perks`): four branches for mining, fishing, the workshop and
-combat, with dozens of levels to buy. The **Head Start** perk even pays Credits at the start of every new run. Every 5
-prestiges you reach a **milestone** (`/milestones`). See [Perk tree, milestones and Black Sites](perks.md).
+Shards go into the **perk tree** (`/perks`): four branches for mining, fishing, the workshop and combat. One perk,
+**Head Start**, pays you Credits at the start of each new run, which takes the sting out of the reset. Every 5
+prestiges is a milestone (`/milestones`). Both are on [Perk tree and Black Sites](perks.md).
 
-## The next run is harder
+## The next run costs more
 
-Every rank-up costs **50% more per prestige level**: ×1.5 on your second run, ×2 on your third. Your bigger sell bonus,
-better drill and workshop make up much of the difference. Prestige goes up to level 100.
+Rank-ups cost **50% more per prestige level**: 1.5× on your second run, 2× on your third. Your sell bonus, better drill
+and workshop cover most of that. Prestige goes up to 100.
 
-## Story
-
-The last step of the story questline, "Clean Slate", asks for your first prestige and pays 500 Tokens and 10 Shards.
+The last story step, "Clean Slate", asks for your first prestige and pays 500 Tokens and 10 Shards.

@@ -1,17 +1,16 @@
-# Maintenance runs (daily parkour)
+---
+title: Maintenance runs
+art: items/raredrop/valve_wheel.png
+kicker: Side work
+lede: Every mine has a parkour course through the door in its north wall. Finish it once a day for a free reward roll.
+---
 
-Every mine has a **maintenance run**: a parkour course of catwalks, pipes and gantries in the void just north of the
-mine room, through a doorway in its north wall. Finish it for a **reward roll once a day per course**.
-
-On top of that, every mine has:
-
-- an **[expert run](#expert-runs)** floating high above the normal one, with its own better daily roll,
-- a **[weekly time trial](#weekly-time-trials)** on every run, with Token and Shard prizes every Monday,
-- **[hidden data cores](#hidden-data-cores)** tucked on side ledges, collectibles with milestone rewards.
+Each mine also has a harder **[expert run](#expert-runs)** above the normal one, a **[weekly time trial](#weekly-time-trials)**
+on every course, and **[data cores](#hidden-data-cores)** hidden on side ledges.
 
 ## Commands
 
-| Command | What it does |
+| Command | Does |
 | --- | --- |
 | `/parkour` (`/pk`, `/runs`) | Menu: today's status, best times, weekly place, data cores. Click to go, right-click for the expert run, shift-click for the weekly board |
 | `/parkour go <mine>` | Travel to a mine's run |
@@ -20,20 +19,19 @@ On top of that, every mine has:
 | `/parkour cp` | Back to your last checkpoint |
 | `/parkour leave` | Quit the run |
 
-Each run is also a warp, `parkour-<mine>` (for example `/warp parkour-cryo-11`). The Mine Lifts wing has a parkour
-board.
+Each run is also a warp, `parkour-<mine>` (like `/warp parkour-cryo-11`), and the Mine Lifts wing has a parkour board.
 
-## How a run works
+## Running one
 
-1. Step on the **iron plate** to start. The clock runs on your action bar.
-2. **Gold plates** are checkpoints. Falling puts you back on the last one.
-3. The last gold plate is the finish. Two seconds later you're sent back to the mine.
+Step on the **iron plate** to start; the clock runs on your action bar. **Gold plates** are checkpoints, and falling
+puts you back on the last one you touched. The final gold plate is the finish, and two seconds later you're back in
+the mine.
 
-- Runs grow from **14 jumps** in the first mine to **38** in the last (+1 per grade).
-- Checkpoints come every 5 to 7 jumps.
-- Every jump is possible on a vanilla client. A 3-block gap is a full sprint jump.
-- You can run a course as often as you like for a better time, but it only pays **one roll a day** (resets at
-  midnight server time). Personal bests and course records are kept.
+Runs go from **14 jumps** in the first mine to **38** in the last, one more per grade, with a checkpoint every 5 to 7
+jumps. Nothing needs mods or tricks: the longest gap is 3 blocks, which is a normal sprint jump.
+
+Run it as often as you like, but it only pays **one roll a day** per course (resets at midnight, server time). Your
+personal best and the course record are saved either way.
 
 ## Difficulty by deck
 
@@ -47,8 +45,8 @@ board.
 
 ## Daily reward roll
 
-One line is picked by weight. "Credits" are a share of **your next rank-up cost**, so the roll stays useful at any
-grade, and they count as server income.
+One line gets picked. Credits are a share of **your next rank-up cost**, so a run is worth the same effort at any
+grade.
 
 | Roll | Scrapyard | Reactor Ducts | Cryo Vaults | Hull Breach | Core Foundry |
 | --- | --- | --- | --- | --- | --- |
@@ -59,21 +57,19 @@ grade, and they count as server income.
 | Rare: Shards | | | | 3 Shards (1%) | 5 Shards (2%) |
 | Rare: module (1%) | Coolant Loop | Magnet Coil | Scavenger Rig | Plasma Cutter | Token Condenser |
 
-Every rewarded run also gives **2 [scrap parts](rare-drops.md#scrap-parts)**. The Gyro Stabilizer part only comes from
-parkour.
-
-Rare rolls are announced to the server.
+Every rewarded run also gives **2 [scrap parts](rare-drops.md#scrap-parts)** and has a 12% chance of an
+[Exo-Rig](exo-rig.md) module. Gyro Stabilizers only come from parkour. Rare rolls get announced.
 
 ## Expert runs
 
-Each mine has a second, harder course whose start pad floats **50 blocks above** the normal one. It unlocks once
-you've finished that mine's normal run. Get there with `/parkour expert <mine>` or right-click the mine in `/parkour`.
+A second course starts **50 blocks above** the normal one. Finish a mine's normal run once to unlock its expert run,
+then use `/parkour expert <mine>` or right-click the mine in `/parkour`.
 
-- **18 jumps** in the first mine up to **42** in the last, with checkpoints only every 8 to 10 jumps.
-- Mostly single blocks, slabs and trapdoors, more climbs and more diagonals than the normal run.
-  Foundry Crown (Core Foundry) uses full 3-block sprint gaps on every flat jump.
-- It has its **own daily reward roll** (about twice the normal one, with better rare odds), its own course record
-  and its own weekly board.
+Expert runs are 18 jumps in the first mine up to 42 in the last, with checkpoints only every 8 to 10. Expect single
+blocks, slabs, trapdoors, more climbing and more diagonals. Foundry Crown makes every flat jump a full 3-block sprint
+gap.
+
+The payoff is a **separate daily roll** worth about double, with better rare odds, plus its own record and weekly board.
 
 | Deck | Expert course | Checkpoint every | Diagonals |
 | --- | --- | --- | --- |
@@ -83,7 +79,7 @@ you've finished that mine's normal run. Get there with `/parkour expert <mine>` 
 | Hull Breach | Hull Exterior | 9 | 35% |
 | Core Foundry | Foundry Crown | 10 | 40% |
 
-Expert daily roll (one line picked by weight):
+Expert daily roll:
 
 | Roll | Scrapyard | Reactor Ducts | Cryo Vaults | Hull Breach | Core Foundry |
 | --- | --- | --- | --- | --- | --- |
@@ -96,12 +92,11 @@ Expert daily roll (one line picked by weight):
 
 ## Weekly time trials
 
-Every run, normal and expert, keeps a board of each player's **best time this week**. Any finish counts, not just
-your rewarded one, so you can keep shaving time all week. Your place shows when you finish, in the `/parkour` menu
-and on `/parkour top <mine>`.
+Every course, normal and expert, ranks everyone's **best time this week**. Any finish counts, not only your rewarded
+one, so keep shaving seconds all week. You see your place when you finish, in `/parkour`, and on `/parkour top <mine>`.
 
-The week runs **Monday 00:00 to Sunday** (server time). When it turns, the top places on every board are paid and the
-boards start fresh. If you're offline you get your prizes the next time you join.
+Weeks run Monday 00:00 to Sunday, server time. At the turn, the top places on every board get paid and the boards
+clear. Offline winners get paid when they next join.
 
 | Place | Prize (Scrapyard run) |
 | --- | --- |
@@ -110,21 +105,21 @@ boards start fresh. If you're offline you get your prizes the next time you join
 | 3rd | 100 Tokens |
 | 4th to 10th | 40 Tokens |
 
-- Tokens are multiplied by the deck: **x1** Scrapyard, **x1.6** Reactor Ducts, **x2.4** Cryo Vaults, **x3.4** Hull
-  Breach, **x4.5** Core Foundry. Expert boards pay **double** that. Shards are not multiplied.
-  First place on a Core Foundry expert board is 2,250 Tokens + 2 Shards.
-- A board only pays if at least **3 different players** set a time on it that week.
-- Rebuilding a course (staff only) wipes its board for that week.
+Tokens get a deck multiplier: ×1 Scrapyard, ×1.6 Reactor Ducts, ×2.4 Cryo Vaults, ×3.4 Hull Breach, ×4.5 Core
+Foundry, and expert boards double that. Shards don't scale. So first place on the Core Foundry expert board is
+2,250 Tokens and 2 Shards.
+
+A board only pays out if at least **3 different players** set a time that week. If staff rebuild a course, its board
+resets for the week.
 
 ## Hidden data cores
 
-Each normal run hides **3 data cores** and each expert run **2**: small heavy-core blocks on short side ledges one
-jump off the main line. Make the detour jump and walk into the core (or click it) to recover it. Each core is yours
-once, for good. Cores you haven't found give off faint **sparks** when you're within about 14 blocks.
+Normal runs hide **3 data cores** and expert runs **2**. They're small heavy-core blocks on side ledges, one jump off
+the main line. Jump over and walk into one (or click it) to grab it. Each core only counts once. Ones you haven't
+found give off faint **sparks** within about 14 blocks, so look around when you see them.
 
-- Each core pays **20-35 Tokens** x the deck multiplier above (x1.5 more on expert runs), plus a scrap part roll.
-- Recovering every core on one run pays a **75 Token** bonus.
-- Milestones count every core you've recovered across all runs (125 with all 25 mines built):
+A core pays **20 to 35 Tokens** times the deck multiplier (×1.5 more on expert runs) and a scrap part roll. Clearing
+every core on a run adds a **75 Token** bonus. Milestones count your total across all runs, 125 in all:
 
 | Cores | Reward |
 | --- | --- |
@@ -138,10 +133,6 @@ once, for good. Cores you haven't found give off faint **sparks** when you're wi
 
 The `/parkour` menu shows how many cores you've found on each run and your total.
 
-## How it ties into progression
-
-Five minutes a day per mine for Credits, Tokens and a shot at modules and Shards, twice if you can handle the expert
-run. The weekly boards reward getting genuinely fast, and the data cores reward exploring each course once.
-Finishing runs also counts toward [contracts](quests.md) and [gang contracts](gangs.md). Every reward roll also has a 12% chance at an
-[Exo-Rig](exo-rig.md) module.
-- **Agility skill:** every finish trains Agility (the daily reward run most), and so do data cores. Its perks make daily rewards bigger, can roll them twice, speed you up after a fall and on the hub, and help you find data cores. See [Skills](skills.md).
+Five minutes per mine per day, and the rolls scale with your grade, so it's one of the best returns on your time
+anywhere on the station. Finished runs also count toward [contracts](quests.md) and [gang contracts](gangs.md), and
+they train the Agility [skill](skills.md), whose perks make the daily rolls bigger.
