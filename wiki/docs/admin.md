@@ -14,7 +14,7 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 | Rare drops | `raredrops.yml` | `/salvage give/roll/reset/reload` |
 | Black Market | `auction.yml` | in `/ah` |
 | Trading | `trade.yml` | `/trade admin log [player] / cancel <player> / reload`. Every trade is also appended to `trades.log` with the items in full |
-| Station hub | `station.yml` | `/stationadmin` (`/sadmin`) `build / setspawn / setwarp ID [category] [name] / delwarp / warps / reload` |
+| Station hub | `station.yml` | `/stationadmin` (`/sadmin`) `build / setspawn / setwarp ID [category] [name] / delwarp / warps / merchant [arrive or leave] / boards [resetweek] / reload` |
 | HUD | `hud.yml` | `/hud reload` |
 | Quests | `quests.yml` | `/questadmin` (`/qadmin`) `npc / reset / complete / points / reroll / info / types / reload` |
 | Parkour | `parkour.yml` | `/parkouradmin` (`/pkadmin`) `generate [all/short/MINE] / clear all/MINE / week [info/settle/clear] / list / reload` |

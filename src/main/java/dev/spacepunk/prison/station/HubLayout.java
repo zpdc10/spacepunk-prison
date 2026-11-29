@@ -24,7 +24,7 @@ import static dev.spacepunk.prison.station.Palette.*;
  */
 final class HubLayout {
     /** Layout version; the module rebuilds the hub on start when the stored version is older. */
-    static final int VERSION = 2;
+    static final int VERSION = 3;
     static final int FLOOR = 64;
     static final double SPAWN_X = 0.5, SPAWN_Z = 9.5;
     static final float SPAWN_YAW = 180f;
@@ -35,9 +35,22 @@ final class HubLayout {
     /** A floating text display. */
     record Label(double x, double y, double z, String text, float scale) {}
 
+    /** A leaderboard hologram: board id from station.yml, shown above the pedestal at (x, z). */
+    record Board(String id, double x, double y, double z) {}
+
+    /** A position for something the module places at runtime (the merchant NPC, its status sign). */
+    record Spot(double x, double y, double z, float yaw) {}
+
+    /** Ambient effect emitter: kind is "steam", "sparks" or "core". */
+    record Emitter(String kind, double x, double y, double z) {}
+
     final Canvas canvas = new Canvas(-64, 52, -64, 64, 92, 66);
     final List<Terminal> terminals = new ArrayList<>();
     final List<Label> labels = new ArrayList<>();
+    final List<Board> boards = new ArrayList<>();
+    final List<Emitter> emitters = new ArrayList<>();
+    /** Where the traveling merchant stands, and where its live status text floats. */
+    Spot merchantNpc, merchantStatus;
     private final String stationName;
 
     private static final int F = FLOOR, FY = FLOOR - 1;
@@ -56,6 +69,9 @@ final class HubLayout {
         corridor(1, 0);
         corridor(-1, 0);
         corridor(0, 1);
+        // Detail passes run after the structure so they only touch finished floors and walls.
+        concourseDetail();
+        grime();
         return this;
     }
 
@@ -157,6 +173,181 @@ final class HubLayout {
     private void crates(int x, int z, int height) {
         for (int y = F; y < F + height; y++) canvas.set(x, y, z, CRATE);
         canvas.set(x + 1, F, z, CRATE);
+    }
+
+    // ------------------------------------------------------------------ detail (v3)
+
+    /** Leaderboard projectors, wall machines and ambient emitters on the concourse. */
+    private void concourseDetail() {
+        holoPedestal("earners", 10, -10);    // toward the Exchange
+        holoPedestal("miners", -10, -10);    // toward the Mine Lifts
+        holoPedestal("anglers", -10, 10);    // toward the fishing shuttle
+        holoPedestal("prestige", 10, 10);
+        // Vending machines and coolant tanks against the wall, between the corridors and the projectors
+        for (int i = 0; i < 8; i++) {
+            double a = Math.toRadians(22.5 + 45 * i);
+            int x = (int) Math.round(Math.cos(a) * 18), z = (int) Math.round(Math.sin(a) * 18);
+            // Second column along the wall's tangent, on its dominant axis
+            int tx = Math.abs(Math.sin(a)) > Math.abs(Math.cos(a)) ? 1 : 0, tz = 1 - tx;
+            if (Math.hypot(x + tx, z + tz) > R_IN) { tx = -tx; tz = -tz; }
+            if (i % 2 == 0) vending(x, z, tx, tz);
+            else tank(x, z);
+        }
+        // Steam out of the grate ring and corridor grates; the reactor throws off a glow
+        emitters.add(new Emitter("steam", 10.5, FLOOR, 0.5));
+        emitters.add(new Emitter("steam", 0.5, FLOOR, -9.5));
+        emitters.add(new Emitter("steam", -9.5, FLOOR, 0.5));
+        emitters.add(new Emitter("steam", 0.5, FLOOR, -24.5));
+        emitters.add(new Emitter("steam", 24.5, FLOOR, 0.5));
+        emitters.add(new Emitter("steam", -24.5, FLOOR, 0.5));
+        emitters.add(new Emitter("core", 0.5, 77.5, 0.5));
+    }
+
+    /**
+     * Leaderboard projector: a stepped hull plinth with a CRT console (right-click for the full board), antenna
+     * emitters on the corners and an end-rod beam; the module floats the live board above it.
+     */
+    private void holoPedestal(String board, int cx, int cz) {
+        Canvas c = canvas;
+        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
+            double r = Math.hypot(dx, dz);
+            if (r > 2.3) continue;
+            c.set(cx + dx, FY, cz + dz, r < 0.5 ? LIGHT : r < 1.5 ? HULL_TILE : TRIM);
+            if (r >= 1.5) c.set(cx + dx, F, cz + dz, Canvas.AIR);
+        }
+        c.set(cx, F, cz, HULL);
+        c.set(cx + 1, F, cz, stairs("west"));
+        c.set(cx - 1, F, cz, stairs("east"));
+        c.set(cx, F, cz + 1, stairs("north"));
+        c.set(cx, F, cz - 1, stairs("south"));
+        for (int[] d : new int[][]{{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) {
+            c.set(cx + d[0], F, cz + d[1], HULL);
+            c.set(cx + d[0], F + 1, cz + d[1], ANTENNA);
+        }
+        c.set(cx, F + 1, cz, CONSOLE);
+        c.set(cx, F + 2, cz, END_ROD);
+        terminals.add(new Terminal("leaderboards", cx, F, cz, "", ""));
+        boards.add(new Board(board, cx + 0.5, F + 3.2, cz + 0.5));
+    }
+
+    /** Two-wide vending machine: lit sign panel, a window full of junk, a grated dispenser slot. */
+    private void vending(int x, int z, int tx, int tz) {
+        Canvas c = canvas;
+        int x2 = x + tx, z2 = z + tz;
+        c.set(x, F, z, PLATE_DARK);
+        c.set(x2, F, z2, PLATE_DARK);
+        c.set(x, F + 1, z, TINTED);
+        c.set(x2, F + 1, z2, GRATE);
+        c.set(x, F + 2, z, BULB);
+        c.set(x2, F + 2, z2, HULL);
+        c.set(x, F + 3, z, SLAB);
+        c.set(x2, F + 3, z2, SLAB);
+    }
+
+    /** Coolant tank: glass column in hull bands, a pipe up into the wall, steam at the valve. */
+    private void tank(int x, int z) {
+        Canvas c = canvas;
+        c.set(x, F, z, HULL);
+        for (int y = F + 1; y <= F + 3; y++) c.set(x, y, z, COOLANT);
+        c.set(x, F + 2, z, HULL);
+        c.set(x, F + 4, z, HULL);
+        for (int y = F + 5; y < 90 && c.isAir(x, y, z); y++) c.set(x, y, z, PIPE_Y);
+        emitters.add(new Emitter("steam", x + 0.5, F + 4.6, z + 0.5));
+    }
+
+    /**
+     * The traveling merchant's stall on the west side of the Shuttle Bay: rug, counter with a console, tarp
+     * canopy on posts, stacked stock and hanging lanterns. The NPC and its status sign are placed by the module.
+     */
+    private void merchantStall() {
+        Canvas c = canvas;
+        int x0 = -18, x1 = -11, z0 = 38, z1 = 46;
+        // Worn rug behind the counter, rust-patched plating in front of it
+        for (int x = x0 + 1; x <= x1 - 2; x++) for (int z = z0 + 1; z <= z1 - 1; z++) {
+            int band = Math.floorMod(z - 42, 4);
+            c.set(x, F, z, x == x0 + 1 || x == x1 - 2 ? RUG_C : band == 0 ? RUG_B : RUG_A);
+        }
+        for (int z = z0; z <= z1; z++) c.set(x1 + 1, FY, z, (z & 1) == 0 ? RUST : PLATE_DARK);
+        // Counter along x = -12, open at the ends
+        for (int z = z0 + 1; z <= z1 - 1; z++) {
+            c.set(x1 - 1, F, z, z == 42 ? CONSOLE : CRATE_SIDE);
+            c.set(x1 - 1, F + 1, z, Canvas.AIR);
+        }
+        c.set(x1 - 1, F + 1, 42, BUTTON);
+        c.set(x1 - 1, F + 1, 39, LANTERN_STAND);
+        c.set(x1 - 1, F + 1, 40, POT);
+        c.set(x1 - 1, F + 1, 44, CANDLES);
+        c.set(x1 - 1, F + 1, 45, BREWER);
+        terminals.add(new Terminal("merchant", x1 - 1, F, 42, "", ""));
+        // Posts and canopy
+        for (int[] p : new int[][]{{x0, z0}, {x0, z1}, {x1, z0}, {x1, z1}})
+            for (int y = F; y <= F + 3; y++) c.set(p[0], y, p[1], PIPE_Y);
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++)
+            c.set(x, F + 4, z, Math.floorMod(z - z0, 2) == 0 ? TARP_A : TARP_B);
+        for (int z = z0; z <= z1; z++) c.set(x1 + 1, F + 4, z, FRINGE);
+        c.set(-14, F + 3, 40, LANTERN);
+        c.set(-14, F + 3, 44, LANTERN);
+        // Stock against the bay wall: barrels and crates of uneven height, scrap tools
+        int[] heights = {2, 3, 1, 2, 3, 2, 1};
+        for (int i = 0; i < heights.length; i++) {
+            int z = z0 + 1 + i;
+            for (int y = F; y < F + heights[i]; y++) c.set(x0, y, z, ((y + z) & 1) == 0 ? CRATE : CRATE_SIDE);
+        }
+        c.set(x0 + 1, F, z0 + 1, ANVIL);
+        c.set(x0 + 1, F, z1 - 1, GRINDSTONE);
+        c.set(x0 + 1, F, 42, CRATE);
+        c.set(x0 + 1, F + 1, 42, LANTERN_STAND);
+        merchantNpc = new Spot(x1 - 2.5, F + 0.07, 42.5, -90f);
+        merchantStatus = new Spot(x1 + 1.6, F + 3.1, 42.5, 90f);
+        labels.add(new Label(x1 + 1.6, F + 5.3, 42.5, "<#e0b354><bold>THE RUSTBUCKET</bold>\n<gray>traveling merchant", 1.3f));
+        emitters.add(new Emitter("sparks", x0 + 1.5, F + 1.1, z0 + 1.5));
+    }
+
+    /** Reserved corner of the Exchange for the cosmetics shop: a lit display case and its terminal. */
+    private void boutique() {
+        Canvas c = canvas;
+        for (int x = 52; x <= 54; x++) for (int z = 12; z <= 14; z++) {
+            boolean back = x == 54 || z == 14;
+            c.set(x, FY, z, back ? TRIM : HULL_TILE);
+            if (back) {
+                c.set(x, F, z, BRICK);
+                c.set(x, F + 1, z, x == 54 && z == 14 ? VIOLET : PINK_LIGHT);
+                c.set(x, F + 2, z, PLATE_DARK);
+            }
+        }
+        terminal("cosmetics", 52, 12, "<#ff8fd8><bold>Boutique", "titles · trails · drone skins");
+    }
+
+    /**
+     * Grime pass: scattered and clustered stains on plain floor tiles, and rust streaks running down copper walls.
+     * Deterministic, so every rebuild looks the same.
+     */
+    private void grime() {
+        Canvas c = canvas;
+        for (int x = c.minX; x <= c.maxX(); x++) for (int z = c.minZ; z <= c.maxZ(); z++) {
+            BlockData f = c.get(x, FY, z);
+            if (f == FLOOR_A || f == FLOOR_B) {
+                boolean patch = hash(x >> 1, z >> 1, 7) % 100 < 8 && hash(x, z, 3) % 100 < 75;
+                boolean speck = hash(x, z, 11) % 100 < 4;
+                if (patch || speck) {
+                    int k = hash(x, z, 5) % 3;
+                    c.set(x, FY, z, k == 0 ? GRIME_A : k == 1 ? GRIME_B : RUST);
+                }
+            }
+            int h = hash(x, z, 17);
+            if (h % 100 < 7) {
+                int start = F + 2 + (h >> 8) % 4, len = 2 + (h >> 12) % 3;
+                for (int y = start; y > start - len && y > F; y--) if (c.get(x, y, z) == PLATE) c.set(x, y, z, PLATE_DARK);
+            }
+        }
+    }
+
+    private static int hash(int x, int z, int salt) {
+        int h = x * 73856093 ^ z * 19349663 ^ salt * 83492791;
+        h ^= h >>> 13;
+        h *= 0x5bd1e995;
+        h ^= h >>> 15;
+        return h & 0x7fffffff;
     }
 
     // ------------------------------------------------------------------ corridors
@@ -284,6 +475,9 @@ final class HubLayout {
         crates(-13, -33, 2);
         crates(12, -53, 3);
         crates(-13, -48, 1);
+        // A busted ceiling light that still spits sparks
+        canvas.set(-8, F + 9, -44, DEAD_LAMP);
+        emitters.add(new Emitter("sparks", -7.5, F + 8.4, -43.5));
     }
 
     private void exchange() {
@@ -313,6 +507,7 @@ final class HubLayout {
             canvas.set(33, F + 1, z, TINTED);
         }
         labels.add(new Label(33.5, F + 2.6, -0.5, "<gray>relic case", 0.7f));
+        boutique();
     }
 
     private void crewDeck() {
@@ -338,6 +533,7 @@ final class HubLayout {
         for (int x = -46; x <= -42; x += 4) canvas.set(x, F + 8, 0, LANTERN);
         labels.add(new Label(-42.5, F + 5.2, -13.4, "<#ff5a3c><bold>CREW OFFICE", 1.6f));
         labels.add(new Label(-53.4, F + 5.2, -1.5, "<#8fd3ff><bold>JOB BOARD", 1.6f));
+        holoPedestal("crews", -34, 7);
     }
 
     private void shuttleBay() {
@@ -365,6 +561,9 @@ final class HubLayout {
         crates(-17, 33, 3);
         crates(15, 58, 2);
         crates(-17, 59, 1);
+        merchantStall();
+        emitters.add(new Emitter("steam", -7.5, F + 0.2, 47.5));
+        emitters.add(new Emitter("steam", 8.5, F + 0.2, 47.5));
     }
 
     /** Small landed shuttle: ellipsoid hull, cockpit glass, wings and engines. Pure decoration. */

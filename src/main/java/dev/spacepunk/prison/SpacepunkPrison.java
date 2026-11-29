@@ -130,6 +130,14 @@ public final class SpacepunkPrison extends JavaPlugin {
         commands.add(new PendingCommand(label, description, List.copyOf(aliases), command));
     }
 
+    /** True if a module registered this command label or alias through {@link #addCommand}. */
+    public boolean hasCommand(String label) {
+        for (PendingCommand c : commands) {
+            if (c.label.equalsIgnoreCase(label) || c.aliases.stream().anyMatch(a -> a.equalsIgnoreCase(label))) return true;
+        }
+        return false;
+    }
+
     public List<FeatureModule> modules() { return List.copyOf(modules); }
 
     private record PendingCommand(String label, String description, Collection<String> aliases, BasicCommand command) {}

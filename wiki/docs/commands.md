@@ -9,6 +9,8 @@ Every player command on the server. Aliases are in brackets.
 | `/hub` (`/spawn`, `/station`) | Back to the station concourse |
 | `/warps` (`/shuttle`) | Open the Shuttle Board |
 | `/warp <id>` | Travel to a warp |
+| `/top` (`/lb`, `/leaderboard`) | Station leaderboards and your rank |
+| `/merchant` (`/trader`) | Is the traveling merchant docked, and for how long |
 | `/guide [chapter]` (`/help`, `/tutorial`) | The Station Guide: every system explained in game |
 | `/guide bar`, `/guide tips` | Hide or show the checklist bar, turn first-visit briefings off or on |
 | `/guide skip`, `/guide restart <chapter>` | Drop the current checklist, or run a chapter's checklist again |
