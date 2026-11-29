@@ -81,3 +81,7 @@ Click **Place a buy order** or **Place a sell offer**, then type the amount and 
 | `/exchange collect` | Move waiting goods into your storage |
 
 Commodity names tab-complete: `ore:copper_ore`, `fish:rust_minnow`, `good:wiring_harness`, `part:circuit_board:working`.
+
+## Skill
+
+**Commerce skill:** tax you pay on sales (while online) trains Commerce, which lowers that tax and adds order slots. See [Skills](skills.md).

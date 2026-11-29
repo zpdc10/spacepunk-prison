@@ -144,3 +144,4 @@ Five minutes a day per mine for Credits, Tokens and a shot at modules and Shards
 run. The weekly boards reward getting genuinely fast, and the data cores reward exploring each course once.
 Finishing runs also counts toward [contracts](quests.md) and [gang contracts](gangs.md). Every reward roll also has a 12% chance at an
 [Exo-Rig](exo-rig.md) module.
+- **Agility skill:** every finish trains Agility (the daily reward run most), and so do data cores. Its perks make daily rewards bigger, can roll them twice, speed you up after a fall and on the hub, and help you find data cores. See [Skills](skills.md).

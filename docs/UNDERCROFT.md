@@ -122,3 +122,7 @@ writes them into the world. Each ring is an X band (ring lookup stays "by X") cu
 - Biome per ring (`rings[].biome`) tints the sludge and adds ambience. `world.layout-seed` changes the maze.
 - Old `undercroft.yml` files (no `layout-version: 2`) get their ring bands, lab positions and biomes moved to the
   new defaults on load; everything else is kept.
+
+## Skills (docs/SKILLS.md)
+
+Chemistry: a still stores the cook's `chemistry.cook_speed` and `chemistry.guard` when it starts (`speed`, `guard`, `carry` in the store); collecting your own still adds `chemistry.doses` and reports `Skills.activity(p, CHEMISTRY, "dose", doses, "ring:<n>")`. Stims read `chemistry.high` and `chemistry.comedown`. Smuggling: the checkpoint reads `smuggling.detect`, `smuggling.bribe` and `smuggling.hide`; the fence reads `smuggling.fence`; cracking a still takes `steal-seconds x guard x (1 + smuggling.crack)`. Smuggling XP comes from `ContrabandSmuggledEvent`.

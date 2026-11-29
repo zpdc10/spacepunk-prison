@@ -153,7 +153,9 @@ final class Bounties {
         BountyTier t = tier(tierN);
         if (d == null || t == null) return;
         int before = module.manager().bountyLevel(d, family);
-        d.bountyXp.merge(family, t.bountyXp(), Long::sum);
+        // Bounty Hunter / Bounty Veteran (Combat skill perks) earn more Bounty XP.
+        long bxp = Math.round(t.bountyXp() * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.BOUNTY_XP));
+        d.bountyXp.merge(family, bxp, Long::sum);
         int after = module.manager().bountyLevel(d, family);
         d.bounty = null;
         d.bountiesDone++;
@@ -172,7 +174,7 @@ final class Bounties {
         FamilyDef fam = family(family);
         Text.send(p, "<#ffb43a>Bounty complete: " + f.def.name() + " <gray>down in " + f.seconds() + "s. "
                 + module.manager().credits(credits) + " <dark_gray>·</dark_gray> " + module.manager().tokens(tokens)
-                + " <dark_gray>·</dark_gray> <#ffb43a>+" + t.bountyXp() + " " + fam.name() + " bounty XP" + loot);
+                + " <dark_gray>·</dark_gray> <#ffb43a>+" + bxp + " " + fam.name() + " bounty XP" + loot);
         if (after > before) {
             p.showTitle(Title.title(Text.mm(fam.color() + fam.name().toUpperCase() + " BOUNTY " + after),
                     Text.mm("<gray>+" + Math.round(module.cfg().bountyDamagePerLevel * 100) + "% damage to " + fam.name()),

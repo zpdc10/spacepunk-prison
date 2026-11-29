@@ -302,7 +302,9 @@ public final class CombatModule implements FeatureModule, CombatService {
         p.setHealth(Math.max(1, Monsters.maxHealth(p)));
         p.setFireTicks(0);
         p.setFallDistance(0);
-        p.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, cfg.knockoutSlowness * 20, 1, false, true));
+        // Field Medic / Quick Recovery (Combat skill perks) shorten the knockout slowness.
+        int slow = (int) Math.round(cfg.knockoutSlowness * 20 * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.KNOCKOUT));
+        if (slow > 0) p.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, slow, 1, false, true));
         p.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 30, 0, false, false));
         if (to != null) p.teleportAsync(to);
         Text.send(p, cfg.knockoutMessage);

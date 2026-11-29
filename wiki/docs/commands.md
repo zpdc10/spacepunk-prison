@@ -36,6 +36,7 @@ Every player command on the server. Aliases are in brackets.
 | `/mine [id or grade]` | Go to your best mine, or a specific one |
 | `/mines` | List the mines |
 | `/mining [collections\|events]` (`/mininglevel`, `/ores`) | Mining level, perks, ore collections and mine events |
+| `/skills [skill\|rank]` (`/skill`, `/sk`) | All ten skills, their perks, and Station Rank rewards |
 | `/rankup` (`/ru`) | Buy your next grade |
 | `/grades` (`/ranks`) | List grades and costs |
 | `/prestige`, `/prestige confirm` | Prestige at grade 25 |

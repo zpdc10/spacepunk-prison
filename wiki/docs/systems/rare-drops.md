@@ -126,3 +126,4 @@ All six sets together add +30% to your sell price, forever. Spare relics are wor
 Caches top up Credits and Tokens, blueprints and scrap parts are the path to drill modules, and relic sets are one of the
 biggest permanent sell bonuses in the game. Separate from salvage, rare **drill parts** also turn up while mining
 (and in most other activities); they build [special drills](special-drills.md) at the Drill Forge. Finding a rare drop also counts for [tutorials and contracts](quests.md).
+- **Salvage skill:** every rare drop, scrap part and cache you crack trains Salvage. Its perks raise rare drop and scrap odds, fill caches fuller and sometimes double relics. See [Skills](skills.md).

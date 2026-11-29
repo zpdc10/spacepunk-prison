@@ -1,0 +1,279 @@
+# Skills module: one 1-50 skill for every activity, the /skills menu and Station Rank.
+# /skillsadmin reload applies changes. Every number is tunable here. See docs/SKILLS.md.
+#
+# Every skill is kept through prestige. XP to go from level L to L+1 = xp-base x xp-growth^(L-1).
+# Mining, Fishing and Combat levels (and their XP) belong to their own modules (mining.yml, fishing.yml, combat.yml);
+# here they only get per-level bonuses and perks (owner: ...). Mining's own perks stay in /mining.
+#
+# per-level: stats added for every level above 1 (level 50 = 49x). perks: unlock at a level, stats add up.
+# Stat names are api/Perks stats (see docs/SKILLS.md for the list and what reads each one). Fractions:
+# 0.10 = +10%, -0.10 = 10% less. "Flat" stats (core sense blocks, recovery seconds, hidden stacks, listing slots,
+# order slots, harpoon damage, offline hours) are plain numbers.
+config-version: 1
+
+max-level: 50
+xp-growth: 1.13
+# Every Nth level of any skill is announced to the whole station.
+broadcast-every: 10
+# Worlds where Agility's hub speed applies.
+hub-worlds: [station]
+
+skills:
+  mining:
+    owner: mining
+    name: Mining
+    color: "#c8743a"
+    icon: IRON_PICKAXE
+    summary: "Mine anything in the mine rooms. Mine events pay big XP."
+    level-text: "Mined ore sells for +0.4% per level (see /mining)"
+    # Half of the Mining sell bonus also applies to workshop goods (they're all made from mined ore).
+    per-level:
+      workshop.value: 0.002
+    perks: {}
+
+  fishing:
+    owner: fishing
+    name: Fishing
+    color: "#4fa8ff"
+    icon: FISHING_ROD
+    summary: "Catch fish, junk and treasure; fight sea creatures."
+    level-text: "Fish sell for +1% per level and unlock rod tiers (see /fish)"
+    per-level: {}
+    perks:
+      quick_bite:   { level: 5,  name: Quick Bite,    description: "+8% bite speed",                     stats: { fishing.bite-speed: 0.08 } }
+      strong_line:  { level: 10, name: Strong Line,   description: "+10% line strength in the reel-in",   stats: { fishing.strength: 0.10 } }
+      treasure_nose: { level: 15, name: Treasure Nose, description: "+25% treasure odds",                 stats: { fishing.treasure: 0.25 } }
+      steady_reel:  { level: 20, name: Steady Reel,   description: "+3% catch zone in the reel-in",       stats: { fishing.zone: 0.03 } }
+      twin_catch:   { level: 25, name: Twin Catch,    description: "+4% double catch chance",             stats: { fishing.double-catch: 0.04 } }
+      deep_reader:  { level: 30, name: Deep Reader,   description: "+10% rare fish odds",                 stats: { fishing.rare-luck: 0.10 } }
+      gutter:       { level: 35, name: Gutter,        description: "+15% Scales from gutting fish",       stats: { fishing.scales: 0.15 } }
+      monster_bait: { level: 40, name: Monster Bait,  description: "+30% sea creature odds",              stats: { fishing.creature: 0.30 } }
+      harpooner:    { level: 45, name: Harpooner,     description: "+2 damage to sea creatures",          stats: { fishing.harpoon: 2 } }
+      old_salt:     { level: 50, name: Old Salt,      description: "+10% fish value and +5% rare fish odds", stats: { fishing.value: 0.10, fishing.rare-luck: 0.05 } }
+
+  combat:
+    owner: combat
+    name: Combat
+    color: "#ff5a3c"
+    icon: IRON_SWORD
+    summary: "Kill monsters, bosses and bounties in the Derelict Hulls (PvE only)."
+    level-text: "+2% damage to monsters and -0.5% damage from them per level (see /combat stats)"
+    per-level: {}
+    perks:
+      field_medic:     { level: 5,  name: Field Medic,     description: "Knockouts slow you 30% shorter",   stats: { combat.knockout: -0.30 } }
+      scavenger:       { level: 10, name: Scavenger,       description: "+5% monster loot",                 stats: { combat.pve_loot: 0.05 } }
+      bounty_hunter:   { level: 15, name: Bounty Hunter,   description: "+15% Bounty XP",                   stats: { combat.bounty_xp: 0.15 } }
+      heavy_hitter:    { level: 20, name: Heavy Hitter,    description: "+4% damage to monsters and sea creatures", stats: { combat.pve_damage: 0.04 } }
+      giant_killer:    { level: 25, name: Giant Killer,    description: "+6% damage to bosses",             stats: { combat.boss_damage: 0.06 } }
+      quick_recovery:  { level: 30, name: Quick Recovery,  description: "Knockouts slow you another 30% shorter", stats: { combat.knockout: -0.30 } }
+      picker:          { level: 35, name: Picker,          description: "+8% monster loot",                 stats: { combat.pve_loot: 0.08 } }
+      bounty_veteran:  { level: 40, name: Bounty Veteran,  description: "+25% Bounty XP",                   stats: { combat.bounty_xp: 0.25 } }
+      exterminator:    { level: 45, name: Exterminator,    description: "+6% damage to monsters and sea creatures", stats: { combat.pve_damage: 0.06 } }
+      hull_legend:     { level: 50, name: Hull Legend,     description: "+10% boss damage and +5% monster loot", stats: { combat.boss_damage: 0.10, combat.pve_loot: 0.05 } }
+
+  engineering:
+    name: Engineering
+    color: "#e0a030"
+    icon: PISTON
+    summary: "Your hull bay's machines finishing goods, plus the Assembly Bench and Refurbisher."
+    level-text: "Workshop goods sell for +0.4% per level"
+    xp-base: 100
+    xp:
+      # Per item a machine finishes, by stage. Refined and Pristine results multiply it.
+      crushed: 0.1
+      washed: 0.15
+      refined: 0.3
+      alloy: 0.8
+      component: 2.0
+      quality-refined: 1.5
+      quality-pristine: 3.0
+      # Goods made during offline catch-up (shown when you log in) pay this share.
+      offline: 0.5
+      assembly: 60       # per drill module assembled at the Assembly Bench
+      refurbish: 8       # per scrap part repaired at the Refurbisher
+    per-level:
+      workshop.value: 0.004
+    perks:
+      heat_discipline:  { level: 5,  name: Heat Discipline,  description: "Machines build 10% less heat",          stats: { workshop.heat: -0.10 } }
+      quality_control:  { level: 10, name: Quality Control,  description: "+3% Refined chance (+1% Pristine)",     stats: { workshop.quality: 0.03 } }
+      locker_organizer: { level: 15, name: Locker Organizer, description: "+15% Bay Locker space",                 stats: { workshop.locker: 0.15 } }
+      night_foreman:    { level: 20, name: Night Foreman,    description: "+5 points of offline catch-up efficiency", stats: { workshop.offline: 0.05 } }
+      overclocker:      { level: 25, name: Overclocker,      description: "The whole bay runs 5% faster",          stats: { workshop.speed: 0.05 } }
+      cool_running:     { level: 30, name: Cool Running,     description: "Machines build another 10% less heat",  stats: { workshop.heat: -0.10 } }
+      master_inspector: { level: 35, name: Master Inspector, description: "+4% Refined chance (+1.3% Pristine)",   stats: { workshop.quality: 0.04 } }
+      long_shift:       { level: 40, name: Long Shift,       description: "+1 hour of offline catch-up",           stats: { workshop.offline_hours: 1 } }
+      bulk_buyer:       { level: 45, name: Bulk Buyer,       description: "Machines cost 8% less",                 stats: { workshop.discount: -0.08 } }
+      chief_engineer:   { level: 50, name: Chief Engineer,   description: "3% chance a craft makes a second batch, +5% goods value", stats: { workshop.double_craft: 0.03, workshop.value: 0.05 } }
+
+  agility:
+    name: Agility
+    color: "#e0c040"
+    icon: FEATHER
+    summary: "Maintenance runs (parkour): daily runs, practice runs, expert runs and data cores."
+    level-text: "Daily parkour rewards are +1% bigger per level"
+    xp-base: 30
+    xp:
+      daily-run: 150       # a finish that gets the daily reward roll
+      practice-run: 15     # any other finish
+      expert: 2.0          # expert runs multiply both
+      per-deck: 0.25       # +25% per deck above deck 1
+      data-core: 250
+      personal-best: 25
+      record: 100
+    per-level:
+      parkour.reward: 0.01
+    perks:
+      light_feet:     { level: 5,  name: Light Feet,     description: "Walk 5% faster on the station hub",          stats: { agility.hub_speed: 0.05 } }
+      core_sense:     { level: 10, name: Core Sense,     description: "Data core sparks show from 10 blocks further", stats: { parkour.core_sense: 10 } }
+      second_wind:    { level: 15, name: Second Wind,    description: "3 seconds of Speed II after a fall",         stats: { parkour.recovery: 3 } }
+      lucky_break:    { level: 20, name: Lucky Break,    description: "10% chance the daily reward rolls twice",    stats: { parkour.double_roll: 0.10 } }
+      fleet_foot:     { level: 25, name: Fleet Foot,     description: "Walk another 5% faster on the hub",          stats: { agility.hub_speed: 0.05 } }
+      long_reach:     { level: 30, name: Long Reach,     description: "Core sense +6 blocks, and grab cores from further", stats: { parkour.core_sense: 6 } }
+      payday_runner:  { level: 35, name: Payday Runner,  description: "Daily rewards +15% bigger",                  stats: { parkour.reward: 0.15 } }
+      lucky_break_2:  { level: 40, name: Lucky Break II, description: "Another 10% chance to roll twice",          stats: { parkour.double_roll: 0.10 } }
+      second_wind_2:  { level: 45, name: Second Wind II, description: "2 more seconds of Speed after a fall",       stats: { parkour.recovery: 2 } }
+      freerunner:     { level: 50, name: Freerunner,     description: "Another 10% to roll twice, and 10% more hub speed", stats: { parkour.double_roll: 0.10, agility.hub_speed: 0.10 } }
+
+  chemistry:
+    name: Chemistry
+    color: "#c070ff"
+    icon: BREWING_STAND
+    summary: "Cooking stims in the Undercroft labs (doses you collect from your own still)."
+    level-text: "Stills cook 0.5% faster per level"
+    xp-base: 60
+    xp:
+      per-dose: 4
+      per-ring: 0.5        # +50% per ring deeper than the outer bilge
+    per-level:
+      chemistry.cook_speed: 0.005
+    perks:
+      clean_glassware: { level: 5,  name: Clean Glassware, description: "+10% doses when you collect your own cook", stats: { chemistry.doses: 0.10 } }
+      steady_hands:    { level: 10, name: Steady Hands,    description: "Stim highs last 15% longer",            stats: { chemistry.high: 0.15 } }
+      tolerance:       { level: 15, name: Tolerance,       description: "Comedowns are 20% shorter",             stats: { chemistry.comedown: -0.20 } }
+      booby_trap:      { level: 20, name: Booby Trap,      description: "Thieves need 30% longer to crack your still", stats: { chemistry.guard: 0.30 } }
+      pressure_cooker: { level: 25, name: Pressure Cooker, description: "Stills cook 10% faster",                stats: { chemistry.cook_speed: 0.10 } }
+      pure_batch:      { level: 30, name: Pure Batch,      description: "Another +10% doses",                    stats: { chemistry.doses: 0.10 } }
+      long_high:       { level: 35, name: Long High,       description: "Highs last another 15% longer",         stats: { chemistry.high: 0.15 } }
+      iron_stomach:    { level: 40, name: Iron Stomach,    description: "Comedowns another 20% shorter",         stats: { chemistry.comedown: -0.20 } }
+      tripwire:        { level: 45, name: Tripwire,        description: "Thieves need another 30% longer",       stats: { chemistry.guard: 0.30 } }
+      master_cook:     { level: 50, name: Master Cook,     description: "+15% doses and 10% faster cooks",       stats: { chemistry.doses: 0.15, chemistry.cook_speed: 0.10 } }
+
+  smuggling:
+    name: Smuggling
+    color: "#9aa0a6"
+    icon: BUNDLE
+    summary: "Getting contraband out through the Undercroft checkpoint."
+    level-text: "The fence pays +0.5% per level"
+    xp-base: 50
+    xp:
+      per-item: 5          # per contraband item that makes it out
+      unbribed: 0.5        # +50% when you walked through the scanner instead of bribing
+      confiscated: 1       # per item the guards took (you still learn something)
+    per-level:
+      smuggling.fence: 0.005
+    perks:
+      poker_face:    { level: 5,  name: Poker Face,    description: "Scanner finds stacks 10% less often",    stats: { smuggling.detect: -0.10 } }
+      greased_palms: { level: 10, name: Greased Palms, description: "Bribes cost 15% less",                   stats: { smuggling.bribe: -0.15 } }
+      false_bottom:  { level: 15, name: False Bottom,  description: "1 contraband stack is always hidden",    stats: { smuggling.hide: 1 } }
+      light_fingers: { level: 20, name: Light Fingers, description: "Crack other people's stills 20% faster", stats: { smuggling.crack: -0.20 } }
+      cold_nerve:    { level: 25, name: Cold Nerve,    description: "Scanner finds stacks another 10% less",  stats: { smuggling.detect: -0.10 } }
+      fences_friend: { level: 30, name: "Fence's Friend", description: "The fence pays 10% more",             stats: { smuggling.fence: 0.10 } }
+      double_lining: { level: 35, name: Double Lining, description: "1 more stack always hidden",             stats: { smuggling.hide: 1 } }
+      old_friends:   { level: 40, name: Old Friends,   description: "Bribes cost another 15% less",           stats: { smuggling.bribe: -0.15 } }
+      ghost:         { level: 45, name: Ghost,         description: "Scanner finds stacks another 15% less",  stats: { smuggling.detect: -0.15 } }
+      kingpin:       { level: 50, name: Kingpin,       description: "1 more hidden stack, fence +15%, crack stills 20% faster", stats: { smuggling.hide: 1, smuggling.fence: 0.15, smuggling.crack: -0.20 } }
+
+  gunnery:
+    name: Gunnery
+    color: "#d0d4d8"
+    icon: CROSSBOW
+    summary: "Gun hits on anything: hull monsters, sea creatures, players in the rings."
+    level-text: "Reloads are 0.4% faster per level (handling only, never damage)"
+    xp-base: 80
+    xp:
+      hit: 2
+      player-hit: 3
+      headshot: 2          # extra on a headshot
+      # A shooter earns XP from the same target at most this often (shotgun pellets, farming a friend).
+      target-cooldown-ms: 250
+    per-level:
+      combat.reload: -0.004
+    perks:
+      steady_aim:     { level: 5,  name: Steady Aim,     description: "10% less spread",                     stats: { guns.spread: -0.10 } }
+      extended_mags:  { level: 10, name: Extended Mags,  description: "+10% magazine size",                  stats: { guns.magazine: 0.10 } }
+      recoil_control: { level: 15, name: Recoil Control, description: "15% less recoil",                     stats: { guns.recoil: -0.15 } }
+      conservation:   { level: 20, name: Conservation,   description: "5% chance a shot uses no ammo",       stats: { guns.ammo_save: 0.05 } }
+      speed_loader:   { level: 25, name: Speed Loader,   description: "Reloads 8% faster",                   stats: { combat.reload: -0.08 } }
+      marksmans_eye:  { level: 30, name: "Marksman's Eye", description: "Another 10% less spread",           stats: { guns.spread: -0.10 } }
+      drum_mags:      { level: 35, name: Drum Mags,      description: "Another +15% magazine size",          stats: { guns.magazine: 0.15 } }
+      scrounger:      { level: 40, name: Scrounger,      description: "Another 5% chance to save ammo",      stats: { guns.ammo_save: 0.05 } }
+      rock_steady:    { level: 45, name: Rock Steady,    description: "Another 15% less recoil",             stats: { guns.recoil: -0.15 } }
+      gunslinger:     { level: 50, name: Gunslinger,     description: "10% less spread, +10% ammo saving, +15% magazine", stats: { guns.spread: -0.10, guns.ammo_save: 0.10, guns.magazine: 0.15 } }
+
+  salvage:
+    name: Salvage
+    color: "#7fd6a0"
+    icon: CHEST
+    summary: "Rare drops, scrap parts and salvage caches from every activity."
+    level-text: "Scrap part odds +0.5% per level"
+    xp-base: 50
+    xp:
+      cache: 15            # per salvage cache cracked
+      # Per rare drop / scrap part found, by rarity tier id.
+      rare-drop: { common: 20, uncommon: 50, rare: 150, epic: 500, legendary: 2000, mythic: 8000 }
+      scrap: { common: 8, uncommon: 20, rare: 60, epic: 200, legendary: 800, mythic: 3000 }
+    per-level:
+      salvage.scrap: 0.005
+    perks:
+      keen_eye:        { level: 5,  name: Keen Eye,        description: "+5% rare drop odds while mining",      stats: { mining.rare_find: 0.05 } }
+      cache_cracker:   { level: 10, name: Cache Cracker,   description: "+10% Credits and Tokens in caches",    stats: { salvage.cache: 0.10 } }
+      scrap_magnet:    { level: 15, name: Scrap Magnet,    description: "+10% scrap part odds",                 stats: { salvage.scrap: 0.10 } }
+      relic_hunter:    { level: 20, name: Relic Hunter,    description: "5% chance a relic comes as two",       stats: { salvage.relic_double: 0.05 } }
+      sharp_eye:       { level: 25, name: Sharp Eye,       description: "Another +5% rare drop odds",           stats: { mining.rare_find: 0.05 } }
+      safecracker:     { level: 30, name: Safecracker,     description: "Another +15% in caches",               stats: { salvage.cache: 0.15 } }
+      junk_whisperer:  { level: 35, name: Junk Whisperer,  description: "Another +10% scrap part odds",         stats: { salvage.scrap: 0.10 } }
+      relic_hunter_2:  { level: 40, name: Relic Hunter II, description: "Another 5% chance for a double relic", stats: { salvage.relic_double: 0.05 } }
+      eagle_eye:       { level: 45, name: Eagle Eye,       description: "Another +10% rare drop odds",          stats: { mining.rare_find: 0.10 } }
+      master_salvager: { level: 50, name: Master Salvager, description: "+25% in caches and +15% scrap part odds", stats: { salvage.cache: 0.25, salvage.scrap: 0.15 } }
+
+  commerce:
+    name: Commerce
+    color: "#ffd23f"
+    icon: GOLD_INGOT
+    summary: "Selling on the Black Market and the Commodity Exchange (XP comes from the fees and tax you pay)."
+    level-text: "Black Market fees and exchange tax 0.3% lower per level"
+    xp-base: 40
+    xp:
+      per-sale: 4          # per listing posted / exchange sale filled
+      # XP for paying a fee or tax equal to your next rank-up cost (scales linearly), at most fee-cap per payment.
+      fee: 500
+      fee-cap: 300
+    per-level:
+      commerce.auction_fee: -0.003
+      commerce.exchange_tax: -0.003
+    perks:
+      market_stall: { level: 5,  name: Market Stall, description: "+1 Black Market listing slot",  stats: { commerce.auction_listings: 1 } }
+      haggler:      { level: 10, name: Haggler,      description: "Listing fees 5% lower",         stats: { commerce.auction_fee: -0.05 } }
+      order_book:   { level: 15, name: Order Book,   description: "+2 open exchange orders",       stats: { commerce.exchange_orders: 2 } }
+      tax_lawyer:   { level: 20, name: Tax Lawyer,   description: "Exchange tax 5% lower",         stats: { commerce.exchange_tax: -0.05 } }
+      second_stall: { level: 25, name: Second Stall, description: "+1 more listing slot",          stats: { commerce.auction_listings: 1 } }
+      haggler_2:    { level: 30, name: Haggler II,   description: "Listing fees another 5% lower", stats: { commerce.auction_fee: -0.05 } }
+      big_book:     { level: 35, name: Big Book,     description: "+3 more open exchange orders",  stats: { commerce.exchange_orders: 3 } }
+      tax_shelter:  { level: 40, name: Tax Shelter,  description: "Exchange tax another 10% lower", stats: { commerce.exchange_tax: -0.10 } }
+      third_stall:  { level: 45, name: Third Stall,  description: "+2 more listing slots",         stats: { commerce.auction_listings: 2 } }
+      tycoon:       { level: 50, name: Tycoon,       description: "Fees 10% lower, tax 10% lower, +3 orders", stats: { commerce.auction_fee: -0.10, commerce.exchange_tax: -0.10, commerce.exchange_orders: 3 } }
+
+# Station Rank = the average level of every skill above (rounded down). Milestones pay once, for good.
+# tokens are scaled like other Token finds (grade and prestige). title: a chat title cosmetic. skin: a drill skin.
+station-rank:
+  milestones:
+    5:  { tokens: 100 }
+    10: { tokens: 250,  title: "<#8fd3ff>[Deckhand]" }
+    15: { tokens: 400 }
+    20: { tokens: 600,  title: "<#9cf27a>[Station Regular]" }
+    25: { tokens: 900 }
+    30: { tokens: 1300, title: "<#e0a030>[Old Hand]" }
+    35: { tokens: 1800 }
+    40: { tokens: 2500, title: "<#ff5a3c>[Lifer]" }
+    45: { tokens: 3500 }
+    50: { tokens: 5000, title: "<gradient:#ffd23f:#c070ff>[Station Legend]</gradient>", skin: { name: "<gradient:#ffd23f:#c070ff>Station Legend", model: "drill_skin/station_legend" } }

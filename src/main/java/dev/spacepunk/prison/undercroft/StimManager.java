@@ -47,7 +47,8 @@ final class StimManager {
         }
         d.stim = stimId;
         d.comedown = false;
-        d.remaining = s.duration();
+        // Steady Hands / Long High (Chemistry perks) stretch the high.
+        d.remaining = Math.max(1, (int) Math.round(s.duration() * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.CHEM_HIGH)));
         d.carry = carry;
         startPhase(p, d);
         uc.save(p);
@@ -72,7 +73,8 @@ final class StimManager {
             if (!d.comedown) {
                 clearPhase(p, d);
                 d.comedown = true;
-                d.remaining = s.comedownDuration() + d.carry;
+                // Tolerance / Iron Stomach (Chemistry perks) shorten the comedown.
+                d.remaining = (int) Math.round(s.comedownDuration() * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.CHEM_COMEDOWN)) + d.carry;
                 d.carry = 0;
                 if (d.remaining > 0) {
                     startPhase(p, d);

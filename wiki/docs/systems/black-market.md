@@ -53,3 +53,4 @@ Any sale of **1,000,000 Credits** or more is announced to the whole server.
 - Auction money is **player money**, not server income: it doesn't count toward gang points or "earn Credits" quest
   goals, so you can't launder Credits around a prestige.
 - Selling your first item completes the "The Exchange" tutorial.
+- **Commerce skill:** listing fees train Commerce, which lowers your fees and adds listing slots. See [Skills](skills.md).

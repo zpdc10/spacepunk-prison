@@ -91,4 +91,10 @@ public final class ObjectiveTypes {
     public static final String BOUNTY_COMPLETE = "bounty_complete";
     /** Derelict Run clears. Targets: tier id, "rank:<S|A|B|C>". */
     public static final String RAID_CLEAR = "raid_clear";
+
+    // ---- skills module
+    /** A skill level reached (amount 1 per level gained). Targets: "skill:&lt;id&gt;", "level:&lt;n&gt;". */
+    public static final String SKILL_LEVEL = "skill_level";
+    /** Station Rank gained (average skill level; amount 1 per rank). Targets: "rank:&lt;n&gt;". */
+    public static final String STATION_RANK = "station_rank";
 }

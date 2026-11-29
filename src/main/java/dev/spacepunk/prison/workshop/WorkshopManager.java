@@ -173,10 +173,13 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         int steps = (int) Math.min(5000, Math.ceil(seconds / 5.0));
         double dt = seconds / steps;
         long start = System.nanoTime();
+        bay.catchingUp = true;
         try {
             for (int i = 0; i < steps; i++) sim.tick(bay, dt);
         } catch (Exception e) {
             plugin.getLogger().log(Level.WARNING, "Workshop catch-up failed for " + player.getName(), e);
+        } finally {
+            bay.catchingUp = false;
         }
         payPending(bay);
         bay.data.lastTick = System.currentTimeMillis();
@@ -222,7 +225,16 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         return idx < 0 ? null : plots.at(idx);
     }
 
-    long lockerCapacityOf(Plot p) { return cfg().level(p.level).locker(); }
+    /** Bay level locker size times the owner's Locker Organizer perk (Engineering skill). */
+    long lockerCapacityOf(Plot p) {
+        long base = cfg().level(p.level).locker();
+        if (p.owner == null) return base;
+        try {
+            return Math.round(base * dev.spacepunk.prison.api.Perks.multiplier(UUID.fromString(p.owner), dev.spacepunk.prison.api.Perks.WORKSHOP_LOCKER));
+        } catch (IllegalArgumentException e) {
+            return base;
+        }
+    }
 
     // ---- Simulator hooks ----
 
@@ -244,8 +256,27 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         Player owner = Bukkit.getPlayer(bay.owner);
         if (owner != null) {
             Objectives.report(owner, ObjectiveTypes.PROCESS_ITEM, n, key);
+            engineeringXp(owner, bay, key, n);
             tokenFind(owner, bay);
         }
+    }
+
+    /** Engineering XP for goods a machine finished: priced in skills.yml by stage and quality, half during catch-up. */
+    private void engineeringXp(Player owner, Bay bay, String key, long n) {
+        WorkshopConfig.Good good = cfg().goods.get(BayData.base(key));
+        if (good == null) return;
+        String stage = good.stage().name().toLowerCase(java.util.Locale.ROOT);
+        String q = "quality:" + BayData.quality(key);
+        if (bay.catchingUp) dev.spacepunk.prison.api.Skills.activity(owner, dev.spacepunk.prison.api.Skills.ENGINEERING, "craft", n, stage, q, "offline");
+        else dev.spacepunk.prison.api.Skills.activity(owner, dev.spacepunk.prison.api.Skills.ENGINEERING, "craft", n, stage, q);
+    }
+
+    @Override public double heatMultiplier(Bay bay) {
+        return dev.spacepunk.prison.api.Perks.multiplier(bay.owner, dev.spacepunk.prison.api.Perks.WORKSHOP_HEAT);
+    }
+
+    @Override public double qualityBonus(Bay bay) {
+        return Math.max(0, dev.spacepunk.prison.api.Perks.value(bay.owner, dev.spacepunk.prison.api.Perks.WORKSHOP_QUALITY));
     }
 
     /** Uncommon Token find while the owner is online and their bay is processing (never during offline catch-up). */
@@ -860,6 +891,7 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         if (scrap != null) scrap.give(p, module);
         else for (ItemStack left : p.getInventory().addItem(module).values()) p.getWorld().dropItemNaturally(p.getLocation(), left);
         d.modulesBuilt++;
+        dev.spacepunk.prison.api.Skills.activity(p, dev.spacepunk.prison.api.Skills.ENGINEERING, "assembly", 1);
         p.playSound(p.getLocation(), Sound.BLOCK_SMITHING_TABLE_USE, 1f, 0.8f);
         p.playSound(p.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 0.6f, 1.6f);
         Text.send(p, "<green>Assembled " + name + "<green>. Fit it with <white>/rig</white><green>.");
@@ -914,6 +946,7 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
             return 0;
         }
         d.refurbished += n;
+        dev.spacepunk.prison.api.Skills.activity(p, dev.spacepunk.prison.api.Skills.ENGINEERING, "refurbish", n);
         save(p.getUniqueId());
         p.playSound(p.getLocation(), Sound.BLOCK_GRINDSTONE_USE, 0.8f, 1.2f);
         if (pristine > 0) p.playSound(p.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.5f);

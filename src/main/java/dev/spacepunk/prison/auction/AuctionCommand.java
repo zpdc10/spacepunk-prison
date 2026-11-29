@@ -91,7 +91,7 @@ final class AuctionCommand implements BasicCommand {
             }
         }
         EconomyService eco = Services.get(EconomyService.class);
-        long fee = c.listingFee(Math.max(price, 0), hours);
+        long fee = ah.listingFee(p.getUniqueId(), Math.max(price, 0), hours);
         String described = AuctionManager.describe(p.getInventory().getItemInMainHand());
         switch (ah.list(p, auction, price, hours)) {
             case OK -> {

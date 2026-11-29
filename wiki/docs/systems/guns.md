@@ -90,3 +90,4 @@ everyone starts knowing the Extended Mag. They fuse to Mk V, trade and survive p
 
 Guns are bought with Credits and parts, so they're a Credits sink. The Static stim adds ×1.2 gun damage. Gangmates
 can't shoot each other.
+- **Gunnery skill:** every hit trains Gunnery. Its perks are handling only (spread, recoil, magazine size, reload, ammo saving), never damage. See [Skills](skills.md).

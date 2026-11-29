@@ -1,5 +1,5 @@
 """
-Drill skins (cosmetics module) and companion drone sprites (drones module).
+Drill skins (cosmetics module, plus the skills module's Station Rank skin) and companion drone sprites (drones module).
 Called from generate.py main(). Drill skins reuse generate.drill() with their own palettes and are written as
 spacepunk:drill_skin/<id>; drones are 16x16 sprites written as spacepunk:drone/<id>. Original art.
 """
@@ -78,6 +78,8 @@ def skins(g):
         "bloodrust": (dict(body=(G.RED_L, G.RED, G.RED_D), bit=(G.GUN_L, G.GUN, G.GUN_D), accent=G.RUST_D, extra="rust"), 1),
         "voidglass": (dict(body=(G.VIOLET_L, G.VIOLET, G.VOID), bit=(G.VIOLET_L, G.VIOLET, G.VOID_D), accent=G.VIOLET_L, extra="glow"), 8),
         "gilded_warden": (dict(body=(G.MAGMA_L, G.BRASS_L, G.BRASS), bit=(G.WHITE, G.BRASS_L, G.BRASS), accent=G.WHITE, extra="glow"), 8),
+        # Station Rank 50 (skills module): gold body, violet bit, glowing.
+        "station_legend": (dict(body=(G.BRASS_L, G.BRASS, G.BRASS_D), bit=(G.VIOLET_L, G.VIOLET, G.VOID), accent=G.WHITE, extra="glow"), 8),
     }
     out = g.SP / "textures" / "item" / "drill_skin"
     for skin_id, (palette, frames) in skins.items():

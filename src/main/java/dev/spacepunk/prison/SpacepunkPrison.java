@@ -51,6 +51,8 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.prestige.PrestigeModule",
             "dev.spacepunk.prison.drones.DronesModule",
             "dev.spacepunk.prison.achievements.AchievementsModule",
+            // Reads mining, fishing and combat levels; other modules feed it through api/Skills and read api/Perks.
+            "dev.spacepunk.prison.skills.SkillsModule",
             // Server-wide boosts (broadcasts, Overseer) and the commodity exchange read other modules' services.
             "dev.spacepunk.prison.events.EventsModule",
             "dev.spacepunk.prison.exchange.ExchangeModule",

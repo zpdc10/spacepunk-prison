@@ -53,6 +53,7 @@ nav:
   - Core loop:
       - Mines and grades: systems/mines.md
       - Mining level, collections and events: systems/mining-skill.md
+      - Skills and Station Rank: systems/skills.md
       - Cargo and selling: systems/selling.md
       - Prestige: systems/prestige.md
       - Perk tree, milestones, Black Sites: systems/perks.md

@@ -64,3 +64,7 @@ bests and course records. Commands `/parkour` (`/pk`, `/runs`; `go`, `expert`, `
   Unfound cores spark for players within 14 blocks (`hints`). Pays `tokens` x deck multiplier (x
   `expert-multiplier` on expert runs), a scrap roll, `course-bonus` for all cores on a run and `milestones` on
   total count (reason `parkour:core` / `parkour:cores`).
+
+## Skills (docs/SKILLS.md)
+
+Reports Agility XP on every finish (`Skills.activity(p, AGILITY, "run", 1, deck/daily/expert/pb/record tags)`). Reads `parkour.reward` (daily roll Credits/Tokens), `parkour.double_roll` (second roll), `parkour.core_sense` (hint radius +N, grab radius +N/8) and `parkour.recovery` (Speed II seconds after a fall).

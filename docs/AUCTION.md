@@ -26,3 +26,7 @@ Credits owed to an offline seller wait in the store and are paid when their prof
   (listens to `PrestigeAttemptEvent`).
 - Can't list soulbound items (drill, rod, or a container holding one; checked through `DrillService`) or materials
   in `blocked-materials`.
+
+## Skills (docs/SKILLS.md)
+
+`AuctionManager#listingFee` applies `commerce.auction_fee`; `maxListings` adds `commerce.auction_listings`. Listing reports Commerce XP (`"fee"` with the fee paid, plus `"sale"`).

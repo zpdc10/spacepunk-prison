@@ -28,7 +28,9 @@ final class Fence {
 
     private double sellMult(Player p) {
         return Services.find(ProgressionService.class).map(s -> s.sellMultiplier(p.getUniqueId())).orElse(1.0)
-                * uc.stims.sellMultiplier(p);
+                * uc.stims.sellMultiplier(p)
+                // Smuggling skill: the fence pays more per level and with Fence's Friend / Kingpin.
+                * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.SMUGGLE_FENCE);
     }
 
     private long total(Player p, Kind kind) {

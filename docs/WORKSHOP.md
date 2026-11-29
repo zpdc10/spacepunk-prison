@@ -93,3 +93,7 @@ Bays tick every second while the owner is online. On login a bay catches up on u
 `/wsadmin reload | give <player> <machine> [mark] [amount] | conveyors <player> [n] | goods <player> <good> <n> | tp <player>`.
 If machine models face backwards in game, flip `display.yaw-offset` (0 or 180) and `/wsadmin reload`
 (existing displays update when rotated or re-placed).
+
+## Skills (docs/SKILLS.md)
+
+Reports Engineering XP per finished craft (`Skills.activity(owner, ENGINEERING, "craft", n, <stage>, "quality:<q>"[, "offline"])`, `Bay#catchingUp` marks login catch-up), assembly and refurbish. Reads `workshop.heat` (Simulator hook `heatMultiplier`), `workshop.quality` (hook `qualityBonus`: added to Refined, a third to Pristine) and `workshop.locker` (`lockerCapacityOf`).
