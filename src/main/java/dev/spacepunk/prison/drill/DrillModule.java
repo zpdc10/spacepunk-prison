@@ -34,6 +34,7 @@ public final class DrillModule implements FeatureModule {
         DrillItems items = new DrillItems(plugin, cfg);
         drills = new DrillManager(plugin.getLogger(), items, cfg);
         heat = new HeatManager(drills);
+        drills.heatManager(heat);
         menu = new DrillMenu(drills, heat);
         rig = new RigMenu(drills, menu);
         menu.rigMenu(rig);

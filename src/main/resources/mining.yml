@@ -1,0 +1,141 @@
+# Mining module: the Mining skill (level 1-50 + perks), ore collections and random mine events.
+# /miningadmin reload applies changes. Every number is tunable here.
+
+# ---------------------------------------------------------------------------------------------------------
+# Mining level. XP to go from level L to L+1 = xp-base x xp-growth^(L-1). Kept through prestige.
+# Pace (about 3,000 hand blocks an hour plus area enchants): level 10 in ~45 min, 20 in ~3 h, 30 in ~10 h,
+# 40 in ~35 h, 50 in ~100+ h. See docs/MINING.md.
+level:
+  max: 50
+  xp-base: 200
+  xp-growth: 1.13
+  xp-hand-block: 1.0       # per block broken by hand
+  xp-area-block: 0.2       # per block broken by an enchant or module (Shaped Charge, Jackhammer...)
+  xp-grade-growth: 1.04    # XP per block x this^(mine grade - 1)
+  sell-bonus-per-level: 0.004   # mined ore sells for +0.4% per level above 1 (+19.6% at 50)
+  broadcast-every: 10      # announce every 10th level server-wide
+
+# Perks unlock at a Mining level and stay unlocked. Ids are fixed (the code reads them); names, levels and
+# numbers are yours to change.
+perks:
+  prospector:
+    level: 5
+    name: Prospector
+    description: "Hand-mined blocks sometimes give double ore."
+    chance: 0.02             # 2% at level 5...
+    chance-per-level: 0.001  # ...+0.1% per level after that (6.5% at 50)
+  respirator:
+    level: 10
+    name: Respirator
+    description: "Gas leaks no longer heat your drill, and sealing a valve pays 50% more."
+    reward-bonus: 0.5
+  token_nose:
+    level: 15
+    name: Token Nose
+    description: "Sniff out extra Token finds while mining by hand."
+    chance: 0.002            # per hand block, on top of the drill's own Token finds
+    min: 2
+    max: 4
+  seismic_sense:
+    level: 20
+    name: Seismic Sense
+    description: "Cave-ins can't daze you, and buried crates pay 50% more."
+    reward-bonus: 0.5
+  drone_hunter:
+    level: 25
+    name: Drone Hunter
+    description: "Your hits on patrol drones count double, and scrapped drones pay 50% more."
+    damage: 2
+    reward-bonus: 0.5
+  surge_rider:
+    level: 30
+    name: Surge Rider
+    description: "Ore surges give you +100% ore instead of +50%."
+    yield-bonus: 1.0
+  vein_instinct:
+    level: 35
+    name: Vein Instinct
+    description: "Prospector procs give triple ore instead of double."
+  geologist:
+    level: 40
+    name: Geologist
+    description: "Ore collections fill 25% faster."
+    collection-bonus: 0.25
+  foreman:
+    level: 50
+    name: Foreman
+    description: "Mined ore sells for another 5%. The whole station hears about it."
+    sell-bonus: 0.05
+
+# ---------------------------------------------------------------------------------------------------------
+# Ore collections: one per sellable block found in any mine. Blocks are counted as broken (before Yield).
+# Each tier pays Mining XP and Tokens (x the usual Token scale for your grade and prestige) and adds a
+# permanent sell bonus for that ore.
+collections:
+  tiers: [250, 2500, 10000, 50000, 200000, 1000000]
+  xp: [150, 750, 3000, 12000, 40000, 120000]
+  tokens: [5, 15, 40, 100, 250, 600]
+  sell-bonus-per-tier: 0.02   # +2% for that ore per tier (+12% at tier 6)
+
+# ---------------------------------------------------------------------------------------------------------
+# Mine events. Every check-seconds each mine with players in it rolls chance-per-check (if its cooldown is
+# over), then picks an event by weight. One event per mine at a time. Mines stay PvP-off: nothing here can
+# hurt a player, the hazards cost drill heat and time instead.
+events:
+  enabled: true
+  check-seconds: 60
+  chance-per-check: 0.15      # about one event every 7 minutes in a busy mine
+  cooldown-seconds: 300       # quiet time in a mine after an event ends
+  participation-xp: 100       # Mining XP for everyone who mined or helped during an event
+
+  ore_surge:
+    weight: 30
+    name: Ore Surge
+    color: "<#ffd23f>"
+    duration: 90
+    blocks-fraction: 0.012    # share of the pit turned into the mine's richest ore (~300 blocks in a 33x24x33 pit)
+    max-blocks: 600
+    yield-bonus: 0.5          # +50% ore from this mine while it lasts
+    xp-bonus: 1.0             # +100% Mining XP from this mine while it lasts
+
+  gas_leak:
+    weight: 25
+    name: Gas Leak
+    color: "<#9cf27a>"
+    duration: 120
+    valves: 3                 # ruptured valves on the walkway
+    turns: 4                  # right-clicks to seal one valve (anyone can help)
+    heat-per-block: 0.004     # extra drill heat per hand-mined block while the gas is out (0.4% of the gauge)
+    seal-tokens: [3, 6]       # per valve you helped seal
+    seal-xp: 150
+    clean-air-seconds: 60     # all valves sealed in time: the mine gets clean air
+    clean-air-yield: 0.25     # +25% ore during clean air
+
+  cave_in:
+    weight: 25
+    name: Cave-In
+    color: "<#c8743a>"
+    warning: 5                # seconds of rumbling before the ceiling drops
+    radius: 5                 # rubble column radius; it refills the most dug-out part of the pit with fresh ore
+    daze-seconds: 3           # caught under it: lifted to the top and slowed (no damage)
+    crate-seconds: 90         # a buried supply crate sits on the rubble; everyone can open it once
+    crate-tokens: [4, 8]
+    crate-xp: 200
+    crate-scrap-trials: 2
+
+  patrol_drone:
+    weight: 20
+    name: Patrol Drone
+    color: "<#ff5a3c>"
+    duration: 150             # it leaves if nobody scraps it in time
+    health: 30
+    health-per-player: 15     # per extra player in the mine
+    jam-every: 6              # seconds between jamming pulses at a random nearby player
+    jam-range: 16
+    jam-heat: 0.15            # 15% of the drill heat gauge
+    min-hits: 3               # hits needed to share the loot
+    tokens: [6, 12]
+    xp: 400
+    scrap-trials: 3
+    scrap-chance: 3.0         # x the normal mining scrap chance per trial
+    top-bonus: 1.0            # the player with the most hits gets +100% Tokens

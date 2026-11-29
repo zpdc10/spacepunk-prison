@@ -26,8 +26,8 @@ broadcasts:
   sidebar: true
   titles: true
   types:
-    ore_surge:
-      name: "<#e0a050>Ore Surge"
+    motherlode:
+      name: "<#e0a050>Motherlode Shift"
       description: "A seam shift cracked every deck open. Double ore from mining."
       minutes: 20
       weight: 3
@@ -61,8 +61,8 @@ broadcasts:
       weight: 2
       icon: COD
       boosts: { fishing.bite-speed: 0.30, fishing.double-catch: 0.15, fishing.rare-luck: 0.20 }
-    overclock_shift:
-      name: "<#ff8c42>Overclock Shift"
+    grid_surge:
+      name: "<#ff8c42>Grid Surge"
       description: "The grid is running hot. Workshop machines process twice as fast."
       minutes: 30
       weight: 2

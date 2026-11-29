@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Server-wide boosts: temporary or term-long bonuses that apply to everyone, such as a Station Broadcast
- * ("Ore Surge: x2 ore") or the elected Station Overseer's perks. The events module sets them; the systems they touch
+ * ("Motherlode Shift: x2 ore") or the elected Station Overseer's perks. The events module sets them; the systems they touch
  * read them. Every source (an event, the Overseer) sets its own stat map, and the sources stack.
  *
  * Two kinds of stat:

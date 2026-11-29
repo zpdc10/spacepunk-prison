@@ -31,6 +31,10 @@ final class GangStore {
         Map<String, String> territories = new HashMap<>();
         /** Start (epoch ms) of the week the weekly points and contracts belong to. */
         long weekStart;
+        /** Declared, running and recently finished gang wars. */
+        java.util.List<War> wars = new java.util.ArrayList<>();
+        /** Next free hideout plot index. */
+        int nextHideoutPlot;
     }
 
     private final Plugin plugin;
@@ -54,6 +58,7 @@ final class GangStore {
             if (r == null) return new Root();
             if (r.gangs == null) r.gangs = new LinkedHashMap<>();
             if (r.territories == null) r.territories = new HashMap<>();
+            if (r.wars == null) r.wars = new java.util.ArrayList<>();
             for (Gang g : r.gangs.values()) fix(g);
             return r;
         } catch (Exception e) {
@@ -73,6 +78,9 @@ final class GangStore {
         if (g.contracts == null) g.contracts = new java.util.ArrayList<>();
         if (g.motd == null) g.motd = "";
         if (g.color == null) g.color = "#c8743a";
+        if (g.stash == null) g.stash = new java.util.ArrayList<>();
+        if (g.boosterEnds == null) g.boosterEnds = new HashMap<>();
+        if (g.boosterReady == null) g.boosterReady = new HashMap<>();
         for (Gang.Member m : g.members.values()) if (m.rank == null) m.rank = Rank.RECRUIT;
     }
 

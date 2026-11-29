@@ -11,7 +11,7 @@ import java.io.File;
 import java.util.List;
 
 /**
- * Server-wide events: Station Broadcasts (timed boosts like Ore Surge, x2 ore), the Station Fund (players pool Tokens
+ * Server-wide events: Station Broadcasts (timed boosts like Motherlode Shift, x2 ore), the Station Fund (players pool Tokens
  * to call a broadcast) and the Station Overseer election (the winner's perks apply to everyone for a term).
  * Boosts are published through {@link dev.spacepunk.prison.api.Boosts}.
  */

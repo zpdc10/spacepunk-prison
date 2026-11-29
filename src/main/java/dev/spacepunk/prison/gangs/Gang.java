@@ -39,6 +39,18 @@ final class Gang implements GangService.GangInfo {
 
     List<Contract> contracts = new ArrayList<>();
 
+    /** Hideout plot index in the hideout world; null until the Crew Hideout is bought. */
+    Integer hideoutPlot;
+    /** Hideout level the room was last built at (rebuilds when it differs from the upgrade). */
+    int hideoutBuilt;
+    /** Stash Locker slots, Base64 Paper item bytes (null/empty = empty slot). */
+    List<String> stash = new ArrayList<>();
+    /** booster id -> epoch ms it ends. */
+    Map<String, Long> boosterEnds = new HashMap<>();
+    /** booster id -> epoch ms it can be started again. */
+    Map<String, Long> boosterReady = new HashMap<>();
+    int warsWon, warsLost, warsDrawn;
+
     static final class Member {
         String name;
         Rank rank = Rank.RECRUIT;
@@ -102,6 +114,12 @@ final class Gang implements GangService.GangInfo {
     }
 
     int upgrade(String id) { return upgrades.getOrDefault(id, 0); }
+
+    /** True while the booster is running (and perks are not suspended). */
+    boolean boosted(String boosterId) {
+        Long end = boosterEnds.get(boosterId);
+        return end != null && end > System.currentTimeMillis() && !perksSuspended;
+    }
 
     long parkedTotal() {
         long t = 0;

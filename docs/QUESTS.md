@@ -50,3 +50,4 @@ Gang contracts can count finished quests and contracts through the gang objectiv
 - `/parkour` (menu: status, best times, click to go), `/parkour leave`, `/parkour cp`, `/parkour go MINE`.
   Each run is also a station warp `parkour-<mine>`.
 - `/parkouradmin clear all|MINE` removes courses and restores the rim.
+- Expert runs, weekly time trials and hidden data cores: see `docs/PARKOUR.md`.

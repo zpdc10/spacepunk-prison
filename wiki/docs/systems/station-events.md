@@ -2,7 +2,7 @@
 
 Every so often the whole station gets a boost at once. There are three parts:
 
-- **Station Broadcasts:** timed, server-wide events like *Ore Surge* (double ore for 20 minutes).
+- **Station Broadcasts:** timed, server-wide events like *Motherlode Shift* (double ore for 20 minutes).
 - **The Station Fund:** everyone chips in <span class="cur tokens">✦ Tokens</span>; when the pot is full, a broadcast
   starts for everyone.
 - **The Station Overseer:** an election every 5 days. The winner's perks apply to every player for their whole term.
@@ -17,17 +17,17 @@ too.
 
 | Broadcast | What it does | Length |
 | --- | --- | --- |
-| **Ore Surge** | Double ore from mining (every break, drill enchants included) | 20 min |
+| **Motherlode Shift** | Double ore from mining (every break, drill enchants included) | 20 min |
 | **Market Frenzy** | Ore and workshop goods sell for 50% more | 20 min |
 | **Token Rush** | Double Token finds everywhere (mining, fishing, workshop) | 20 min |
 | **Salvage Storm** | Double rare drop odds and double scrap part finds | 20 min |
 | **Feeding Frenzy** | Fishing: +30% bite speed, +15% double catch, +20% rare luck | 20 min |
-| **Overclock Shift** | Workshop machines process twice as fast | 30 min |
+| **Grid Surge** | Workshop machines process twice as fast | 30 min |
 
-Ore Surge, Market Frenzy and Token Rush come up a bit more often than the others. Only one broadcast runs at a time.
+Motherlode Shift, Market Frenzy and Token Rush come up a bit more often than the others. Only one broadcast runs at a time.
 
 !!! tip "Plan around them"
-    Save a full cargo hold for a Market Frenzy, or hop into a mine when an Ore Surge is announced. Boosts stack with
+    Save a full cargo hold for a Market Frenzy, or hop into a mine when a Motherlode Shift is announced. Boosts stack with
     everything else (your drill, prestige, the Overseer), so a Market Frenzy under Broker Vale is a big payday.
 
 ## The Station Fund
@@ -73,3 +73,7 @@ The election menu also lists past Overseers and how many votes they won with.
 | `/events fund <amount>` | Put Tokens in the Station Fund |
 | `/overseer` (`/vote`, `/election`) | The current Overseer and the ballot |
 | `/overseer vote <candidate>` | Vote from chat |
+
+!!! note "Not the same as mine events"
+    Station Broadcasts are station-wide. Mines also have their own short events (a mine's *Ore Surge*, gas leaks,
+    cave-ins...) that only affect one mine; see [Mines and grades](mines.md). Both can stack.

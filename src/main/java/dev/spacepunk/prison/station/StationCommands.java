@@ -17,7 +17,7 @@ import java.util.stream.Stream;
 /** /hub, /warp ID, /warps, /stationadmin. */
 final class StationCommands {
     private static final String ADMIN = "spacepunk.admin";
-    private static final List<String> SUBS = List.of("build", "setspawn", "setwarp", "delwarp", "warps", "reload");
+    private static final List<String> SUBS = List.of("build", "setspawn", "setwarp", "delwarp", "warps", "merchant", "boards", "reload");
     private static final List<String> PUBLIC = List.of(WarpService.PLANETSIDE, WarpService.DANGER,
             WarpService.PARKOUR, WarpService.STATION);
 
@@ -57,6 +57,29 @@ final class StationCommands {
             @Override public void execute(@NotNull CommandSourceStack src, String @NotNull [] args) {
                 if (!(src.getSender() instanceof Player p)) { Text.send(src.getSender(), "<red>Players only."); return; }
                 openBoard(p);
+            }
+        };
+    }
+
+    BasicCommand top() {
+        return new BasicCommand() {
+            @Override public void execute(@NotNull CommandSourceStack src, String @NotNull [] args) {
+                if (!(src.getSender() instanceof Player p)) { Text.send(src.getSender(), "<red>Players only."); return; }
+                module.leaderboards().open(p);
+            }
+        };
+    }
+
+    /** Where the merchant is and when it moves; the shop itself only opens at the stall. */
+    BasicCommand merchant() {
+        return new BasicCommand() {
+            @Override public void execute(@NotNull CommandSourceStack src, String @NotNull [] args) {
+                var st = module.merchant().state();
+                String left = TravelingMerchant.shortDuration(st.changesAt() - System.currentTimeMillis());
+                Text.send(src.getSender(), !module.merchant().enabled() ? "<gray>The merchant's berth is closed."
+                        : st.docked() ? "<#e0b354>The Rustbucket is docked</#e0b354> <gray>in the Shuttle Bay (west side) for another <white>"
+                        + left + "<gray>. <white>/hub</white>, then head south."
+                        : "<gray>The Rustbucket is away. It docks in the Shuttle Bay in <white>" + left + "<gray>.");
             }
         };
     }
@@ -107,6 +130,31 @@ final class StationCommands {
                         }
                         Text.send(s, sb.toString());
                     }
+                    case "merchant" -> {
+                        String act = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
+                        switch (act) {
+                            case "arrive" -> { module.merchant().force(true); Text.send(s, "<green>The merchant docks now with fresh stock."); }
+                            case "leave" -> { module.merchant().force(false); Text.send(s, "<green>The merchant casts off until the next scheduled visit."); }
+                            default -> {
+                                var st = module.merchant().state();
+                                Text.send(s, "<gray>Merchant: " + (st.docked() ? "<green>docked" : "<red>away") + " <gray>(visit "
+                                        + st.visit() + ", changes in " + TravelingMerchant.shortDuration(st.changesAt() - System.currentTimeMillis())
+                                        + ")\n<gray>Stock: <white>" + String.join(", ", module.merchant().stock(st.visit()).stream()
+                                        .map(TravelingMerchant.Offer::id).toList())
+                                        + "\n<gray>/stationadmin merchant <white>arrive</white> | <white>leave</white>");
+                            }
+                        }
+                    }
+                    case "boards" -> {
+                        if (args.length > 1 && args[1].equalsIgnoreCase("resetweek")) {
+                            module.leaderboards().resetWeek();
+                            module.leaderboards().tick();
+                            Text.send(s, "<green>This week's earner and miner scores were reset.");
+                        } else {
+                            module.leaderboards().tick();
+                            Text.send(s, "<green>Leaderboards refreshed. <gray>/stationadmin boards resetweek <dark_gray>zeroes this week's scores.");
+                        }
+                    }
                     case "reload" -> {
                         module.reload();
                         Text.send(s, "<green>Station config reloaded.");
@@ -115,13 +163,19 @@ final class StationCommands {
                             <gray>/stationadmin <white>build</white> <dark_gray>- (re)build the hub from code
                             <gray>/stationadmin <white>setspawn</white> <dark_gray>- move the hub spawn to you
                             <gray>/stationadmin <white>setwarp ID [category] [name]</white> <dark_gray>- add a warp here
-                            <gray>/stationadmin <white>delwarp ID</white> | <white>warps</white> | <white>reload</white>""");
+                            <gray>/stationadmin <white>delwarp ID</white> | <white>warps</white> | <white>reload</white>
+                            <gray>/stationadmin <white>merchant [arrive|leave]</white> <dark_gray>- schedule, stock, force a visit
+                            <gray>/stationadmin <white>boards [resetweek]</white> <dark_gray>- refresh the leaderboards""");
                 }
             }
 
             @Override public @NotNull Collection<String> suggest(@NotNull CommandSourceStack src, String @NotNull [] args) {
                 String prefix = args.length == 0 ? "" : args[args.length - 1].toLowerCase(Locale.ROOT);
                 if (args.length <= 1) return SUBS.stream().filter(x -> x.startsWith(prefix)).toList();
+                if (args.length == 2 && args[0].equalsIgnoreCase("merchant"))
+                    return Stream.of("arrive", "leave").filter(x -> x.startsWith(prefix)).toList();
+                if (args.length == 2 && args[0].equalsIgnoreCase("boards"))
+                    return Stream.of("resetweek").filter(x -> x.startsWith(prefix)).toList();
                 if (args.length == 2 && args[0].equalsIgnoreCase("delwarp"))
                     return module.adminWarpIds().stream().filter(x -> x.startsWith(prefix)).toList();
                 if (args.length == 3 && args[0].equalsIgnoreCase("setwarp"))

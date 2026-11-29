@@ -53,6 +53,8 @@ final class GangManager implements GangService {
     private final Map<String, Double> pointRemainder = new HashMap<>();
     private final Map<String, String> objectives = new LinkedHashMap<>();
     private final Map<UUID, Long> disbandConfirm = new HashMap<>();
+    private HideoutManager hideouts;
+    private WarManager wars;
 
     GangManager(Supplier<GangsConfig> cfg, GangStore store) {
         this.cfg = cfg;
@@ -68,13 +70,30 @@ final class GangManager implements GangService {
         registerContractObjective("credits_earned", "Credits earned");
         registerContractObjective("rankups", "Grades bought");
         registerContractObjective("prestiges", "Prestiges");
+        registerContractObjective("rival_kills", "Rival crew members killed");
     }
 
     GangsConfig cfg() { return cfg.get(); }
 
-    void save() { store.saveIfDirty(root); }
+    void hideouts(HideoutManager h) { this.hideouts = h; }
 
-    void shutdown() { store.shutdown(root); }
+    void wars(WarManager w) { this.wars = w; }
+
+    WarManager wars() { return wars; }
+
+    HideoutManager hideouts() { return hideouts; }
+
+    List<War> warData() { return root.wars; }
+
+    void save() {
+        if (hideouts != null) hideouts.flush();
+        store.saveIfDirty(root);
+    }
+
+    void shutdown() {
+        if (hideouts != null) hideouts.shutdown();
+        store.shutdown(root);
+    }
 
     private void dirty() { store.markDirty(); }
 
@@ -131,6 +150,7 @@ final class GangManager implements GangService {
         pushLab(territoryId, gangId == null ? null : gangs.get(gangId));
         Gang oldGang = old == null ? null : gangs.get(old);
         Gang newGang = gangId == null ? null : gangs.get(gangId);
+        if (wars != null && gangId != null) wars.onCapture(gangId);
         if (newGang != null) {
             broadcastAll("<dark_red>☠ <gray>[" + newGang.coloredTag() + "<gray>] <white>" + newGang.name
                     + "</white> seized the <#c8743a>" + name + "</#c8743a>"
@@ -281,6 +301,7 @@ final class GangManager implements GangService {
         g.members.remove(id.toString());
         memberIndex.remove(id);
         chatToggled.remove(id);
+        if (hideouts != null) hideouts.evict(id, g);
         Gang.Parked pk = g.parked.get(id.toString());
         if (pk != null) {
             if (pk.amount <= 0) g.parked.remove(id.toString());
@@ -427,6 +448,8 @@ final class GangManager implements GangService {
 
     void disbandNow(Gang g, String by) {
         broadcast(g, "<red>" + g.name + " was disbanded by " + by + ".");
+        if (wars != null) wars.onDisband(g);
+        if (hideouts != null) hideouts.onDisband(g);
         for (UUID m : g.members()) {
             memberIndex.remove(m);
             chatToggled.remove(m);
@@ -702,6 +725,8 @@ final class GangManager implements GangService {
         int next = lvl + 1;
         int need = d.minLevelFor(next);
         if (g.level() < need) { Text.send(p, "<red>" + d.name() + " " + next + " needs gang level " + need + "."); return; }
+        String missing = missingRequirement(g, d);
+        if (missing != null) { Text.send(p, "<red>" + d.name() + " needs " + missing + " first."); return; }
         long cost = d.cost(next);
         if (!spend(g, cost)) {
             Text.send(p, "<red>" + d.name() + " " + next + " costs " + eco().format(Currency.CREDITS, cost) + "<red> from the bank.");
@@ -711,9 +736,108 @@ final class GangManager implements GangService {
         g.log(p.getName(), "upgrade " + d.id() + " " + next, -cost, cfg().logSize);
         if (d.id().equals("dispatch")) topUpContracts(g);
         dirty();
+        if (hideouts != null) {
+            if (d.id().equals("hideout")) hideouts.build(g);
+            else if (d.id().equals("stash")) { hideouts.stashResized(g); hideouts.refresh(g); }
+            else if (d.id().equals("rig") || d.id().equals("war_room")) hideouts.refresh(g);
+        }
         broadcast(g, "<green>" + p.getName() + " bought <white>" + d.name() + " " + next + "</white> for " + eco().format(Currency.CREDITS, cost) + "<green>.");
         p.playSound(p.getLocation(), Sound.BLOCK_SMITHING_TABLE_USE, 0.8f, 1f);
     }
+
+    /** Name of an upgrade (with level) this one still needs, or null when every requirement is owned. */
+    String missingRequirement(Gang g, GangsConfig.UpgradeDef d) {
+        for (Map.Entry<String, Integer> r : d.requires().entrySet()) {
+            if (g.upgrade(r.getKey()) >= r.getValue()) continue;
+            GangsConfig.UpgradeDef rd = cfg().upgrades.get(r.getKey());
+            return (rd == null ? r.getKey() : rd.name()) + " " + r.getValue();
+        }
+        return null;
+    }
+
+    // =====================================================================================
+    // Boosters
+    // =====================================================================================
+
+    void startBooster(Player p, String boosterId) {
+        Gang g = requireGang(p);
+        if (g == null || !hasRank(p, g, cfg().rankBoost, "start boosters")) return;
+        GangsConfig.BoosterDef b = cfg().boosters.get(boosterId.toLowerCase(Locale.ROOT));
+        if (b == null) { Text.send(p, "<red>Boosters: <white>" + String.join(", ", cfg().boosters.keySet())); return; }
+        int rig = g.upgrade("rig");
+        if (rig < b.rigLevel()) { Text.send(p, "<red>" + b.name() + " needs Booster Rig " + b.rigLevel() + "."); return; }
+        if (g.perksSuspended) { Text.send(p, "<red>Crew perks are offline until upkeep is paid."); return; }
+        long now = System.currentTimeMillis();
+        if (g.boosted(b.id())) { Text.send(p, "<gray>" + b.name() + " is already running."); return; }
+        long ready = g.boosterReady.getOrDefault(b.id(), 0L);
+        if (ready > now) {
+            long left = ready - now;
+            Text.send(p, "<red>The rig is still cooling: " + b.name() + " is ready in " + (left / HOUR) + "h " + (left / 60_000L % 60) + "m.");
+            return;
+        }
+        if (!spendBank(g, b.cost(), p.getName(), "booster " + b.id())) {
+            Text.send(p, "<red>" + b.name() + " costs " + eco().format(Currency.CREDITS, b.cost()) + "<red> from the bank.");
+            return;
+        }
+        g.boosterEnds.put(b.id(), now + b.minutes() * 60_000L);
+        g.boosterReady.put(b.id(), now + b.cooldownHours() * HOUR);
+        dirty();
+        broadcast(g, "<light_purple>⚗ " + p.getName() + " fired up <white>" + b.name() + "</white>: " + boosterEffect(b)
+                + " for the whole crew, " + b.minutes() + " minutes.");
+        for (UUID m : g.members()) {
+            Player op = Bukkit.getPlayer(m);
+            if (op != null) op.playSound(op.getLocation(), Sound.BLOCK_BREWING_STAND_BREW, 0.8f, 0.8f);
+        }
+    }
+
+    static String boosterEffect(GangsConfig.BoosterDef b) {
+        String pct = "+" + Math.round(b.value() * 100) + "%";
+        return switch (b.effect()) {
+            case "sell" -> pct + " ore sell price";
+            case "tokens" -> pct + " Token finds";
+            case "points" -> pct + " gang points";
+            default -> pct;
+        };
+    }
+
+    /** Sum of running booster values with this effect. */
+    double boost(Gang g, String effect) {
+        double v = 0;
+        for (GangsConfig.BoosterDef b : cfg().boosters.values()) if (b.effect().equals(effect) && g.boosted(b.id())) v += b.value();
+        return v;
+    }
+
+    // =====================================================================================
+    // Bank helpers for wars and boosters
+    // =====================================================================================
+
+    /** Takes Credits from the bank for the gang (stakes, boosters): unparked first, then parked pro rata. */
+    boolean spendBank(Gang g, long amount, String who, String what) {
+        if (!spend(g, amount)) return false;
+        g.log(who, what, -amount, cfg().logSize);
+        dirty();
+        return true;
+    }
+
+    /** Pays Credits into the bank (war winnings and refunds). Not capped: it's the gang's own money coming back. */
+    void creditBank(Gang g, long amount, String what) {
+        if (amount <= 0) return;
+        g.bank += amount;
+        g.log("Station", what, amount, cfg().logSize);
+        dirty();
+    }
+
+    int allocateHideoutPlot() {
+        Set<Integer> used = new java.util.HashSet<>();
+        for (Gang g : gangs.values()) if (g.hideoutPlot != null) used.add(g.hideoutPlot);
+        int n = Math.max(0, root.nextHideoutPlot);
+        while (used.contains(n)) n++;
+        root.nextHideoutPlot = n + 1;
+        dirty();
+        return n;
+    }
+
+    void hideoutRefresh(Gang g) { if (hideouts != null) hideouts.refresh(g); }
 
     // =====================================================================================
     // Points and contracts
@@ -730,6 +854,10 @@ final class GangManager implements GangService {
     }
 
     private void addPointsRaw(Gang g, UUID player, long points) {
+        if (player != null) {
+            double b = boost(g, "points");
+            if (b > 0) points = Math.round(points * (1 + b));
+        }
         int before = g.level();
         g.points += points;
         g.weeklyPoints += points;
@@ -750,9 +878,11 @@ final class GangManager implements GangService {
             dirty();
             if (ct.progress >= ct.target) {
                 ct.done = true;
-                addPointsRaw(g, null, ct.points);
-                long paid = depositFromServer(g.id, ct.credits, "contract " + ct.name);
-                broadcast(g, "<gold>✔ Contract complete: <white>" + ct.name + "</white>. <gray>+" + Numbers.shortFormat(ct.points)
+                double broker = 1 + cfg().perk(g, "broker");
+                long pts = Math.round(ct.points * broker);
+                addPointsRaw(g, null, pts);
+                long paid = depositFromServer(g.id, Math.round(ct.credits * broker), "contract " + ct.name);
+                broadcast(g, "<gold>✔ Contract complete: <white>" + ct.name + "</white>. <gray>+" + Numbers.shortFormat(pts)
                         + " points" + (paid > 0 ? ", +" + eco().format(Currency.CREDITS, paid) + "<gray> to the bank" : "") + ".");
                 for (UUID m : g.members()) {
                     Player op = Bukkit.getPlayer(m);
@@ -875,7 +1005,7 @@ final class GangManager implements GangService {
         return g;
     }
 
-    private boolean hasRank(Player p, Gang g, Rank need, String what) {
+    boolean hasRank(Player p, Gang g, Rank need, String what) {
         Rank r = g.rank(p.getUniqueId());
         if (r != null && r.atLeast(need)) return true;
         Text.send(p, "<red>You need to be " + need.display + " or higher to " + what + ".");

@@ -1,14 +1,18 @@
 # The Undercroft: the lawless lower hull and the only PvP zone. Its own void world, built by
-# "/undercroft admin generate" (or automatically the first time). The layout runs east (+X) from the guard
-# checkpoint through rings that get richer, deadlier and gated behind prestige.
-# /undercroft admin reload re-reads this file (regenerate to apply layout changes).
+# "/undercroft admin generate" (or automatically the first time, and again whenever a plugin update changes the
+# layout). It's a winding sewer network running east (+X) from the guard checkpoint through rings that get
+# richer, deadlier and gated behind prestige. Each ring is an X band of twisting tunnels, side ducts and chambers;
+# rings only connect through narrow blast doors. /undercroft admin reload re-reads this file (regenerate to apply
+# layout changes).
+layout-version: 2
 
 world:
   name: undercroft
   auto-generate: true       # build the layout the first time the module starts
   floor-y: 64
   half-width: 36            # the zone spans z = -half-width .. +half-width
-  ceiling-height: 13
+  ceiling-height: 13        # tallest chambers; tunnels are 4-6 high
+  layout-seed: 376063       # change and regenerate for a different sewer maze
   difficulty: EASY          # natural regen on; mobs never spawn here
 
 # Where players go when they leave or die. Uses the station hub when the station module provides one,
@@ -33,12 +37,14 @@ checkpoint:
   x-min: -16
   x-max: 0                  # the first ring starts here
 
-# Rings in order, each from the previous ring's x-max (or the checkpoint) to its own x-max.
-# hot-ore: what its veins drop. ore-block: the vein block. prestige: needed to enter.
+# Rings in order, each from the previous ring's x-max (or the checkpoint) to its own x-max. Bands are cut into
+# 10-block cells for the maze, so keep widths multiples of 10.
+# hot-ore: what its veins drop. ore-block: the vein block (set into tunnel walls). prestige: needed to enter.
+# biome: sets the sludge colour and ambience (mangrove_swamp = murky brown-green, basalt_deltas = falling ash).
 rings:
   - id: outer
     name: "<#c8743a>Outer Bilge"
-    x-max: 64
+    x-max: 100
     prestige: 0
     hot-ore: hot_scrap
     ore-block: NETHER_GOLD_ORE
@@ -46,10 +52,11 @@ rings:
     vein-size: 5
     cover: 26
     light: OCHRE_FROGLIGHT
+    biome: mangrove_swamp
     ingredients: { rust_flakes: 0.12, sludge: 0.10, volt_salt: 0.03, cryo_gel: 0.03 }
   - id: run
     name: "<#9fd65a>Smuggler's Run"
-    x-max: 120
+    x-max: 180
     prestige: 1
     hot-ore: hot_crystal
     ore-block: NETHER_QUARTZ_ORE
@@ -57,10 +64,11 @@ rings:
     vein-size: 6
     cover: 22
     light: VERDANT_FROGLIGHT
+    biome: swamp
     ingredients: { volt_salt: 0.12, cryo_gel: 0.10, sludge: 0.08, rust_flakes: 0.05 }
   - id: sump
     name: "<#ff6040>The Sump"
-    x-max: 160
+    x-max: 240
     prestige: 3
     hot-ore: hot_core
     ore-block: GILDED_BLACKSTONE
@@ -68,6 +76,7 @@ rings:
     vein-size: 7
     cover: 16
     light: SHROOMLIGHT
+    biome: basalt_deltas
     ingredients: { volt_salt: 0.15, cryo_gel: 0.15, sludge: 0.15, rust_flakes: 0.15 }
 
 hot-ore:
@@ -123,16 +132,17 @@ stims:
     fence-value: 260
 
 # Drug labs. Cook here: you must stay within cook-radius until the batch is done, or it's ruined.
-# x/z are positions in the world; the lab block sits on the floor. recipes: what this lab can cook.
+# x/z are positions in the world; the lab block sits on the floor, and the sewer builds a lab chamber around it.
+# recipes: what this lab can cook.
 labs:
   lab-block: BREWING_STAND
   cook-radius: 6
   controller-cut: 0.25      # share of every batch owed to whoever controls the lab (gangs)
   announce-cooking: true    # tell everyone in the Undercroft a batch is cooking
   sites:
-    bilge_still:  { name: "<#c8743a>Bilge Still",  x: 32,  z: 22,  recipes: [rust, overdrive] }
-    rustworks:    { name: "<#9fd65a>Rustworks",    x: 92,  z: -20, recipes: [rust, overdrive, coldsleep] }
-    sump_kitchen: { name: "<#ff6040>Sump Kitchen", x: 140, z: 0,   recipes: [overdrive, coldsleep, static] }
+    bilge_still:  { name: "<#c8743a>Bilge Still",  x: 55,  z: 20,  recipes: [rust, overdrive] }
+    rustworks:    { name: "<#9fd65a>Rustworks",    x: 145, z: -20, recipes: [rust, overdrive, coldsleep] }
+    sump_kitchen: { name: "<#ff6040>Sump Kitchen", x: 205, z: 0,   recipes: [overdrive, coldsleep, static] }
 
 # Recipe ingredients, doses per batch and cook time. Deeper labs (ring 2+) add bonus-doses per ring past the first.
 recipes:

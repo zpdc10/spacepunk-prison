@@ -47,3 +47,165 @@ terminals:
   fishing: "warp:fishing|board:planetside"
   workshop: "warp:workshop|command:workshop"
   undercroft: "warp:undercroft"
+  leaderboards: "menu:leaderboards"   # the projector consoles under each hologram
+  merchant: "menu:merchant"           # the Rustbucket stall counter in the Shuttle Bay
+  # Exchange boutique corner, reserved for the cosmetics shop: stays "not in service" until /cosmetics exists.
+  cosmetics: "command:cosmetics"
+
+# Live leaderboard holograms over the projectors (four on the concourse, crews in the Crew Deck) and /top.
+leaderboards:
+  enabled: true
+  size: 10                # rows per hologram
+  scale: 0.85
+  week-zone: UTC          # weekly boards (earners, miners, crews) reset Monday 00:00 in this zone
+  forget-after-days: 60   # drop players unseen this long who never scored
+
+# Ambient effects: steam from vents and tanks, sparks, reactor glow (only drawn near players).
+ambient:
+  enabled: true
+
+# The traveling merchant ("The Rustbucket"): docks at the stall on the west side of the Shuttle Bay for
+# stay-minutes, leaves for away-minutes, and brings a new random set of offers (weighted, from pool) every visit.
+# One offer per visit is the deal (deal-discount off). stock = how many each player can buy per visit.
+# Prices: cost.amount, or cost.rankup-percent = that % of the buyer's next grade cost (min = floor), so prices
+# follow progression; max-grade-reference stands in for the rank-up cost at Grade 25.
+# give lines: tokens:N | shards:N | credits:N | part:PART:STATE:N (scrap part; fried/working/pristine)
+#             good:spacepunk:ID:N (workshop good) | console:COMMAND ({player} = buyer)
+merchant:
+  enabled: true
+  name: "<#e0b354>Juno Vex"
+  title: "Traveling Merchant"
+  greeting: "Fresh off the freight lanes. Don't ask where."
+  stay-minutes: 180
+  away-minutes: 60
+  epoch-ms: 0
+  seed: 1
+  offers-per-visit: 6
+  deal-discount: 0.3
+  max-grade-reference: 25000000
+  announce: true
+  pool:
+    sealed_crate:
+      name: "<#7fd65a>Sealed Supply Crate"
+      icon: BRICK
+      lore: ["<gray>Requisition seal still intact.", "<gray>Credits and Tokens inside."]
+      cost: { currency: CREDITS, rankup-percent: 4, min: 1500 }
+      stock: 2
+      weight: 10
+      give: ["console:salvage admin give {player} sealed_crate 1"]
+    armored_strongbox:
+      name: "<#8fd3ff>Armored Strongbox"
+      icon: NETHER_BRICK
+      lore: ["<gray>Guard payroll, never delivered."]
+      cost: { currency: CREDITS, rankup-percent: 10, min: 5000 }
+      stock: 1
+      weight: 6
+      give: ["console:salvage admin give {player} armored_strongbox 1"]
+    vault_core:
+      name: "<#b07cff>Warden's Vault Core"
+      icon: HEART_OF_THE_SEA
+      lore: ["<gray>Pressurised. Heavy. Worth it."]
+      cost: { currency: CREDITS, rankup-percent: 30, min: 20000 }
+      stock: 1
+      weight: 2
+      min-grade: 10
+      give: ["console:salvage admin give {player} vault_core 1"]
+    token_bundle:
+      name: "<aqua>Token Bundle"
+      icon: PRISMARINE_CRYSTALS
+      lore: ["<gray>40 Tokens, no questions asked."]
+      cost: { currency: CREDITS, rankup-percent: 12, min: 4000 }
+      stock: 1
+      weight: 6
+      give: ["tokens:40"]
+    common_blueprint:
+      name: "<#7fd65a>Common Module Blueprint"
+      icon: PAPER
+      lore: ["<gray>One fragment toward a drill module."]
+      cost: { currency: TOKENS, amount: 35 }
+      stock: 1
+      weight: 5
+      give: ["console:salvage admin give {player} fragment_common 1"]
+    rare_blueprint:
+      name: "<#8fd3ff>Rare Module Blueprint"
+      icon: MAP
+      lore: ["<gray>One fragment toward a better module."]
+      cost: { currency: TOKENS, amount: 110 }
+      stock: 1
+      weight: 2
+      min-grade: 8
+      give: ["console:salvage admin give {player} fragment_rare 1"]
+    servo_motors:
+      name: "<white>Working Servo Motors <gray>x2"
+      icon: PISTON
+      lore: ["<gray>Salvaged, tested, mostly working."]
+      cost: { currency: CREDITS, rankup-percent: 6, min: 2000 }
+      stock: 2
+      weight: 6
+      give: ["part:servo_motor:working:2"]
+    pristine_board:
+      name: "<#e0b354>Pristine Circuit Board"
+      icon: GREEN_CARPET
+      lore: ["<gray>Factory-sealed. Fuses modules to Mk IV+."]
+      cost: { currency: TOKENS, amount: 60 }
+      stock: 1
+      weight: 4
+      give: ["part:circuit_board:pristine:1"]
+    power_cells:
+      name: "<white>Working Power Cells <gray>x2"
+      icon: COPPER_BULB
+      lore: ["<gray>Still holds a charge."]
+      cost: { currency: CREDITS, rankup-percent: 6, min: 2000 }
+      stock: 2
+      weight: 5
+      give: ["part:power_cell:working:2"]
+    quantum_core:
+      name: "<#b07cff>Working Quantum Core"
+      icon: END_CRYSTAL
+      lore: ["<gray>You didn't get this from me."]
+      cost: { currency: SHARDS, amount: 3 }
+      stock: 1
+      weight: 1
+      min-prestige: 1
+      give: ["part:quantum_core:working:1"]
+    glow_worms:
+      name: "<#8fd3ff>Glow Worms <gray>x32"
+      icon: GLOW_BERRIES
+      lore: ["<gray>Bait. Rare fish come to look."]
+      cost: { currency: CREDITS, rankup-percent: 3, min: 600 }
+      stock: 2
+      weight: 7
+      give: ["console:fishadmin give {player} bait glow_worms 32"]
+    deep_hook:
+      name: "<#8fd3ff>Deep Hook <gray>lure"
+      icon: TRIPWIRE_HOOK
+      lore: ["<gray>Sinks past the small stuff (+rare luck)."]
+      cost: { currency: TOKENS, amount: 50 }
+      stock: 1
+      weight: 4
+      give: ["console:fishadmin give {player} lure deep_hook"]
+    twin_hook:
+      name: "<#b07cff>Twin Hook <gray>lure"
+      icon: TRIPWIRE_HOOK
+      lore: ["<gray>Two barbs, twice the trouble (double catches)."]
+      cost: { currency: TOKENS, amount: 140 }
+      stock: 1
+      weight: 2
+      give: ["console:fishadmin give {player} lure twin_hook"]
+    wiring_harnesses:
+      name: "<white>Wiring Harness <gray>x8"
+      icon: STRING
+      lore: ["<gray>Workshop component, ready to sell or build with."]
+      cost: { currency: CREDITS, rankup-percent: 5, min: 1500 }
+      stock: 1
+      weight: 4
+      give: ["good:spacepunk:wiring_harness:8"]
+    shard_sliver:
+      name: "<light_purple>Prestige Shard"
+      icon: AMETHYST_SHARD
+      lore: ["<gray>One Shard. The price is steep for a reason."]
+      cost: { currency: TOKENS, amount: 400 }
+      stock: 1
+      weight: 1
+      min-prestige: 1
+      give: ["shards:1"]

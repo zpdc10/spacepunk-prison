@@ -10,7 +10,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
-/** Pressure plates on the courses, profile load/unload, and cancelling runs on teleport-away. */
+/** Pressure plates and data cores on the courses, profile load/unload, and cancelling runs on teleport-away. */
 final class ParkourListener implements Listener {
     private final ParkourManager parkour;
 
@@ -29,6 +29,19 @@ final class ParkourListener implements Listener {
         if (b == null) return;
         ParkourManager.Hit hit = parkour.hitAt(b);
         if (hit == null) return;
+        parkour.stepOn(e.getPlayer(), hit);
+    }
+
+    /** Clicking a hidden data core (either button) recovers it. */
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onCore(PlayerInteractEvent e) {
+        if (e.getAction() != Action.RIGHT_CLICK_BLOCK && e.getAction() != Action.LEFT_CLICK_BLOCK) return;
+        if (e.getHand() == org.bukkit.inventory.EquipmentSlot.OFF_HAND) return;
+        Block b = e.getClickedBlock();
+        if (b == null) return;
+        ParkourManager.Hit hit = parkour.hitAt(b);
+        if (hit == null || hit.role() != ParkourManager.Role.CORE) return;
+        e.setCancelled(true);
         parkour.stepOn(e.getPlayer(), hit);
     }
 

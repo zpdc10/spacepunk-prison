@@ -37,8 +37,10 @@ public final class ObjectiveTypes {
     public static final String DELIVER_CARGO = "deliver_cargo";
     /** Minutes played. */
     public static final String PLAY_MINUTES = "play_minutes";
-    /** Daily parkour courses finished (reported by the parkour module). Targets: "mine:&lt;id&gt;", "deck:&lt;1-5&gt;". */
+    /** Daily parkour courses finished with a reward roll (reported by the parkour module). Targets: "mine:&lt;id&gt;", "deck:&lt;1-5&gt;", and "expert" on expert runs. */
     public static final String PARKOUR_COMPLETE = "parkour_complete";
+    /** Hidden data cores recovered on parkour courses (reported by the parkour module). Targets: "mine:&lt;id&gt;", "deck:&lt;1-5&gt;". */
+    public static final String PARKOUR_CORE = "parkour_core";
     /** Contracts completed (reported by the quests module). Targets: "daily", "weekly". */
     public static final String CONTRACT_COMPLETE = "contract_complete";
 
@@ -69,4 +71,16 @@ public final class ObjectiveTypes {
     public static final String SMUGGLE = "smuggle";
     /** Guns: shots hit or kills with guns. Targets: "gun:&lt;id&gt;". */
     public static final String GUN_KILL = "gun_kill";
+    /** Mining: took part in a mine event (surge, gas leak, cave-in, drone). Targets: "event:&lt;id&gt;", "mine:&lt;id&gt;". */
+    public static final String MINE_EVENT = "mine_event";
+    /** Mining: Mining level reached (amount 1 per level gained). Targets: "level:&lt;n&gt;". */
+    public static final String MINING_LEVEL = "mining_level";
+
+    // ---- drones, achievements, cosmetics
+    /** Absolute: progress is the deployed drone's level (reported on level-up). Targets: "drone:&lt;id&gt;". */
+    public static final String DRONE_LEVEL = "drone_level";
+    /** Achievements unlocked. Targets: "achievement:&lt;id&gt;", "category:&lt;id&gt;". */
+    public static final String ACHIEVEMENT_UNLOCK = "achievement_unlock";
+    /** Cosmetics unlocked (bought or granted). Targets: "cosmetic:&lt;id&gt;", "kind:&lt;title|drill_skin|trail&gt;". */
+    public static final String COSMETIC_UNLOCK = "cosmetic_unlock";
 }
