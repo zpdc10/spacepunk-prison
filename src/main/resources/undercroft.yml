@@ -131,19 +131,24 @@ stims:
     comedown: { effects: { weakness: 1, glowing: 1 } }
     fence-value: 260
 
-# Drug labs. Cook here: you must stay within cook-radius until the cook is done. Walking away ruins only the batch in
-# the pot: finished batches are bottled and handed over, and ingredients for batches not started yet come back.
+# Drug labs. A cook runs on its own: start it and leave. Finished batches wait in the still (a floating sign above it
+# shows everyone the drug, batch, time left, doses ready and the cook) until someone takes them. The cook collects
+# instantly; anyone else (not the cook's gangmates) can steal them by staying within steal-radius for steal-seconds
+# without taking damage. The cook is warned and the zone hears about it. A finished cook left unclaimed for
+# open-after-minutes can be taken at once. A lab can't start a new cook until its still is empty.
 # x/z are positions in the world; the lab block sits on the floor, and the sewer builds a lab chamber around it.
 # recipes: what this lab can cook.
 labs:
   lab-block: BREWING_STAND
-  cook-radius: 6
+  steal-radius: 4           # a thief must stay this close to the still
+  steal-seconds: 8          # how long a steal takes; any damage interrupts it
+  open-after-minutes: 10    # a finished cook left this long can be taken by anyone at once
   controller-cut: 0.25      # share of every batch owed to whoever controls the lab (gangs)
   announce-cooking: true    # tell everyone in the Undercroft a batch is cooking
   # Big batches: queue several batches of one recipe in a single cook. Most batches per cook, by ring (1, 2, 3).
   max-batches: [4, 6, 8]
   # Each batch after the first adds this share of the recipe's cook time (0.5 = 8 Rust batches take 20 + 7x10 = 90s,
-  # not 160s). Ingredients and doses scale 1:1, so the only gain is time; the longer cook is longer PvP exposure.
+  # not 160s). Ingredients and doses scale 1:1, so the only gain is time; a longer cook gives thieves longer to find it.
   extra-batch-time: 0.5
   batch-sizes: [1, 2, 4, 8] # buttons on the lab's batch selector (a "Max" button is always added)
   sites:

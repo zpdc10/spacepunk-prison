@@ -111,6 +111,7 @@ final class UndercroftListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         Player p = e.getPlayer();
+        labs.join(p);
         uc.plugin().getServer().getScheduler().runTaskLater(uc.plugin(), () -> {
             if (!p.isOnline() || !uc.world.buried(p.getLocation())) return;
             p.teleport(uc.world.checkpointSpawn(p.getWorld()));
@@ -128,6 +129,12 @@ final class UndercroftListener implements Listener {
         }
         uc.unload(p);
         lastNotice.remove(p.getUniqueId());
+    }
+
+    /** Taking any damage interrupts a still steal. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onHurt(org.bukkit.event.entity.EntityDamageEvent e) {
+        if (e.getEntity() instanceof Player p) labs.hurt(p);
     }
 
     // ---- PvP ----
@@ -195,7 +202,6 @@ final class UndercroftListener implements Listener {
         Player victim = e.getEntity();
         if (!in(victim.getLocation())) return;
         diedHere.add(victim.getUniqueId());
-        labs.died(victim, e.getDrops());
         int ring = Math.max(1, uc.world.ringAt(victim.getLocation()));
         PlayerData vd = uc.data(victim);
         Player killer = victim.getKiller();

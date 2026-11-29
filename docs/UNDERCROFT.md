@@ -37,17 +37,25 @@ The fence only deals **outside** the Undercroft, so goods must be smuggled out. 
 Each ring has a drug lab (brewing stand). Right-click it, pick a **batch size** on the selector row (1x, 2x, 4x,
 8x or Max; `labs.batch-sizes`), then click a recipe. Up to `labs.max-batches` batches per cook (4 / 6 / 8 by ring).
 Each batch after the first adds only `labs.extra-batch-time` (50%) of the recipe's time, so 8 Rust batches take
-20 + 7x10 = 90s. Ingredients and doses scale 1:1, so big batches save time, not materials; the longer cook is
-longer PvP exposure and holds the lab longer. Click cooks the selected size (or as many as your ingredients cover);
-**shift-click** cooks everything you can afford. The pick is remembered per player until restart. Recipe lore shows
-how many batches you can afford, the doses and the total time; the boss bar shows batch N/M and seconds left.
+20 + 7x10 = 90s. Ingredients and doses scale 1:1, so big batches save time, not materials. Click cooks the selected
+size (or as many as your ingredients cover); **shift-click** cooks everything you can afford.
 
-Stay within 6 blocks until it's cooked. Walking away ruins only the **batch in the pot**: finished batches are
-bottled and handed over, and the ingredients for unstarted batches come back. Dying drops both with your gear
-(`LabManager#died` adds them to the death drops). Logging out settles the cook first (so a combat-logger drops
-them). A plugin shutdown refunds the pot too. Everyone in the zone is told someone is cooking. Deeper labs make
-more doses. Each cook (all its batches) fires one `StimCookedEvent`, so the controller's cut is taken from the
-whole cook instead of being rounded down per batch.
+**The still cooks on its own.** The cook can leave (even log out); finished batches are bottled into the still and
+wait there. One cook per player at a time, and a lab can't start a new cook until its still is empty. A floating
+`TextDisplay` above each lab (non-persistent, respawned by `LabManager#tick` while the chunk is loaded) shows
+everyone the drug, batch N/M, seconds left, doses ready for pickup, the cook and any steal underway. No boss bar.
+
+- **Collect:** the cook right-clicks the still and takes every finished batch instantly, even mid-cook (the rest
+  keeps cooking).
+- **Steal:** anyone else, except the cook's gangmates (`GangService#sameGang`), can click Steal: stay within
+  `labs.steal-radius` (4) for `labs.steal-seconds` (8s). Any damage, walking off or dying stops it, and one thief per
+  still at a time. The cook gets a warning (with a bell) when the steal starts, and the zone is told. The cook
+  collecting first cancels the steal. A finished steal takes every bottled dose; the cook is told who did it.
+- **Unclaimed:** `labs.open-after-minutes` (10) after the last batch finishes, anyone can take it at once.
+- Stills are saved in `undercroft-data.yml` (`stills.<lab>`: owner, recipe, batches, elapsed, taken, done-at), every
+  30s and on every change, and resume after a restart. The cook is reminded on join if a batch is waiting.
+- Every hand-over (collect, steal, take) fires one `StimCookedEvent` with the receiver as `cook()`, so the
+  controller's cut is taken from what changes hands. Everyone in the zone is told when someone starts cooking.
 
 | Stim | High | Comedown |
 | --- | --- | --- |
