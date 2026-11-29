@@ -32,6 +32,7 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.station.StationModule",
             "dev.spacepunk.prison.progression.ProgressionModule",
             "dev.spacepunk.prison.drill.DrillModule",
+            "dev.spacepunk.prison.mining.MiningModule",
             "dev.spacepunk.prison.gangs.GangsModule",
             "dev.spacepunk.prison.hud.HudModule",
             "dev.spacepunk.prison.fishing.FishingModule",

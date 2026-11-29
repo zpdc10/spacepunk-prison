@@ -89,4 +89,10 @@ public interface DrillService {
 
     /** Opens a module rig menu: "drill", "rod", "exo" or "gun:<gun id>". */
     void openRig(org.bukkit.entity.Player player, String rigKey);
+
+    /**
+     * Adds drill heat as a share of the player's heat capacity (0.05 = 5% of a full gauge), for hazards such as a gas
+     * leak or a patrol drone's jamming pulse. Does nothing while the drill is stalled. Can overheat the drill.
+     */
+    default void addHeat(org.bukkit.entity.Player player, double fractionOfCapacity) {}
 }
