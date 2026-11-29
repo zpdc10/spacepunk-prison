@@ -13,6 +13,12 @@ drill on first join. It can't be dropped, stored, put in a frame or lost on deat
 
 The Exchange (east wing) also has a **Drill** terminal.
 
+!!! tip "Special drills"
+    Rare **drill parts** drop from every activity. Build them into whole new drills (Scrapjaw, Magma Bore, Cryo
+    Auger, Tidebreaker, Void Lance, Warden's Breaker) at the **Drill Forge** (`/forge`, or the button in the drill
+    bay). They keep everything below and add their own traits, a signature effect and hidden quirks. See
+    [Special drills](special-drills.md).
+
 ## Four ways it grows
 
 ### 1. Frames: the ceiling

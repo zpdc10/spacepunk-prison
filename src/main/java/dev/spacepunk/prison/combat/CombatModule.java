@@ -8,6 +8,7 @@ import dev.spacepunk.prison.api.ObjectiveTypes;
 import dev.spacepunk.prison.api.Objectives;
 import dev.spacepunk.prison.api.ProfileService;
 import dev.spacepunk.prison.api.ScrapDrops;
+import dev.spacepunk.prison.api.DrillService;
 import dev.spacepunk.prison.api.Services;
 import dev.spacepunk.prison.api.TokenDrops;
 import dev.spacepunk.prison.api.WarpService;
@@ -366,6 +367,12 @@ public final class CombatModule implements FeatureModule, CombatService {
         Bukkit.getPluginManager().callEvent(new MonsterKilledEvent(p, m.id, m.family, m.elite() ? "elite" : "mob", m.zone));
     }
 
+    /** Rolls a rare drill part (drill module, source "boss") at the given chance x monster loot perks. */
+    void drillPart(Player p, double chance) {
+        if (chance <= 0 || ThreadLocalRandom.current().nextDouble() >= chance * manager.lootMult(p.getUniqueId())) return;
+        Services.find(DrillService.class).ifPresent(ds -> ds.rollDrillPart(p, "boss"));
+    }
+
     private void zoneBossRewards(Bosses.Fight f) {
         ZoneDef z = cfg.zones.get(f.zoneId);
         BossDef def = f.def;
@@ -388,6 +395,7 @@ public final class CombatModule implements FeatureModule, CombatService {
             double chance = Math.max(0.5, Math.min(2.0, e.getValue() * n)) * manager.lootMult(p.getUniqueId());
             List<Reward> loot = new ArrayList<>(manager.roll(p, def.loot(), chance, 0, scale));
             if (top) loot.addAll(manager.roll(p, def.loot(), chance, 0, scale));
+            drillPart(p, cfg.partZoneBoss * Math.min(1.0, chance) * (top ? 1.5 : 1.0));
             StringBuilder sb = new StringBuilder();
             for (Reward rw : loot) {
                 rw.grant(manager, p);

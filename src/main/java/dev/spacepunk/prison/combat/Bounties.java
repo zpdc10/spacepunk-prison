@@ -168,6 +168,7 @@ final class Bounties {
             r.grant(module.manager(), p);
             loot.append(" <dark_gray>·</dark_gray> <white>").append(r.label());
         }
+        module.drillPart(p, module.cfg().partBounty * tierN / 3.0);
         FamilyDef fam = family(family);
         Text.send(p, "<#ffb43a>Bounty complete: " + f.def.name() + " <gray>down in " + f.seconds() + "s. "
                 + module.manager().credits(credits) + " <dark_gray>·</dark_gray> " + module.manager().tokens(tokens)

@@ -1195,6 +1195,9 @@ def main():
     # Derelict Hulls salvage, chips, badges and melee weapons (combat module); art lives in combat_art.py.
     import combat_art
     combat_art.combat(sys.modules[__name__])
+    # Special drills and drill parts (drill module, special-drills.yml); art in special_drills_art.py.
+    import special_drills_art
+    special_drills_art.special_drills(sys.modules[__name__])
     pack_meta()
     print(f"wrote {len(written)} files under {ROOT}")
 

@@ -122,6 +122,8 @@ loot. Loot chances scale with your share (from x0.5 up to x2 for carrying the fi
 rolls twice**. Loot includes the boss's core, the next section's Override Chip, scrap parts, gun parts, drill
 module schematics, drill modules and (from the later bosses) guns.
 
+Zone bosses are also the best source of **rare drill parts** for special drills: every contributor has up to a 35% chance at one (the top damage dealer x1.5). Raid clears (50%+) and Bounty targets (4% at Tier I up to 20% at Tier V) can drop them too.
+
 | Boss | Health | Force-summon (at the section's grade) |
 | --- | --- | --- |
 | Foreman Unit KR-7 | 900 | 6K |

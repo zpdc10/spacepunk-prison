@@ -32,6 +32,8 @@ back to their bounds.
   real HP and incoming damage is divided by `Monster#hpScale`.
 - Loot: `CombatManager#roll` (chance lines) / `rollOne` (weighted vault rolls), kinds item, ammo, parts, gun, module,
   schematic, scrap (raredrops source `combat`), tokens, credits. Chances x `Perks.PVE_LOOT`.
+- Drill parts: `CombatModule#drillPart` calls `DrillService.rollDrillPart(p, "boss")` on zone boss kills, raid
+  clears and bounty wins, at the `drill-parts` chances in combat.yml.
 - Money: kills, bosses, bounties and raids pay `income:combat`; fees use `combat:*` reasons.
 - Events: `MonsterKilledEvent` (kind mob/elite/boss/bounty/raid_boss), `RaidCompletedEvent`.
 - Objectives: `kill_monster`, `kill_boss`, `bounty_complete`, `raid_clear`. Gang contracts: `monsters_slain`,

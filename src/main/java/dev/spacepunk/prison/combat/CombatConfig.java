@@ -34,6 +34,7 @@ final class CombatConfig {
     final String knockoutMessage;
     final int baseMobs, perPlayer, maxMobs, perCycle, minPlayerDistance, leashPadding;
     final double eliteChance, chipChance;
+    final double partZoneBoss, partRaidClear, partBounty;
 
     final Map<String, FamilyDef> families = new LinkedHashMap<>();
     final Map<String, MobDef> mobs = new LinkedHashMap<>();
@@ -154,6 +155,11 @@ final class CombatConfig {
         eliteChance = s.getDouble("elite-chance", 0.04);
         chipChance = s.getDouble("chip-chance", 0.008);
         leashPadding = s.getInt("leash-padding", 2);
+
+        ConfigurationSection dp = sec(y, "drill-parts");
+        partZoneBoss = dp.getDouble("zone-boss", 0.35);
+        partRaidClear = dp.getDouble("raid-clear", 0.5);
+        partBounty = dp.getDouble("bounty-target", 0.12);
 
         ConfigurationSection fam = sec(y, "families");
         for (String id : fam.getKeys(false)) {

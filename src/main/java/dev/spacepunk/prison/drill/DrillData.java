@@ -32,6 +32,31 @@ public final class DrillData {
     public long modulesFused;
     public long overheats;
     public long perfectVents;
+    /** Special drills built at the Drill Forge (special-drills.yml). */
+    public List<Special> hangar = new ArrayList<>();
+    /** uid of the installed special drill, or null for the stock drill. */
+    public String installed;
+    /** Drill parts the player has ever held (the forge shows their names). */
+    public Set<String> partsSeen = new LinkedHashSet<>();
+    /** Quirk and flaw ids the player has ever discovered, as "design:quirk" (and "quirk" for shared ones). */
+    public Set<String> quirksSeen = new LinkedHashSet<>();
+    public long partsFound;
+    public long specialsBuilt;
+
+    /** One built special drill. */
+    public static final class Special {
+        public String uid;
+        public String design;
+        /** Rolled hidden quirk and flaw ids. */
+        public List<String> quirks = new ArrayList<>();
+        /** Which of those the player has discovered. */
+        public Set<String> revealed = new LinkedHashSet<>();
+        /** Hand-mined blocks with this drill installed. */
+        public long blocks;
+        public long builtAt;
+
+        public Special() {}
+    }
 
     /** One module on the rig: pivot cell (x, y), quarter turns clockwise, mark. */
     public static final class Placed {
@@ -69,6 +94,15 @@ public final class DrillData {
         if (schematics == null) schematics = new LinkedHashSet<>();
         if (combos == null) combos = new LinkedHashSet<>();
         if (expansion < 0) expansion = 0;
+        if (hangar == null) hangar = new ArrayList<>();
+        hangar.removeIf(x -> x == null || x.uid == null || x.design == null);
+        for (Special x : hangar) {
+            if (x.quirks == null) x.quirks = new ArrayList<>();
+            if (x.revealed == null) x.revealed = new LinkedHashSet<>();
+        }
+        if (installed != null && special(installed) == null) installed = null;
+        if (partsSeen == null) partsSeen = new LinkedHashSet<>();
+        if (quirksSeen == null) quirksSeen = new LinkedHashSet<>();
         return this;
     }
 
@@ -77,6 +111,15 @@ public final class DrillData {
     public void level(Enchant e, int lvl) {
         if (lvl <= 0) levels.remove(e.id()); else levels.put(e.id(), lvl);
     }
+
+    public Special special(String uid) {
+        if (uid == null) return null;
+        for (Special x : hangar) if (uid.equals(x.uid)) return x;
+        return null;
+    }
+
+    /** The installed special drill, or null. */
+    public Special installedSpecial() { return special(installed); }
 
     public boolean hasModule(String moduleId) {
         for (Placed p : rig) if (p.id.equals(moduleId)) return true;

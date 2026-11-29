@@ -55,6 +55,12 @@ spawning:
   chip-chance: 0.008      # each kill can drop the zone's Override Chip (elites x10)
   leash-padding: 2
 
+# Rare drill parts (drill module, special-drills.yml source "boss"). Chance per player, x monster-loot perks.
+drill-parts:
+  zone-boss: 0.35         # per contributor (x their loot share up to x1; top damage x1.5)
+  raid-clear: 0.5         # per player per clear (x1.5 Standard, x1.67 Hardened, x1.83 Nightmare from vault rolls)
+  bounty-target: 0.12     # x tier/3 (Tier I 4%, Tier V 20%)
+
 # Threat families for Bounties. Each family levels separately (Bounty Level 1-9).
 families:
   security: { name: "Rogue Security", color: "<#6fb7ff>", icon: OBSERVER }

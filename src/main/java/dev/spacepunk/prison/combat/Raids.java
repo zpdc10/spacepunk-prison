@@ -489,6 +489,7 @@ final class Raids {
                     + "</white> · " + module.manager().credits(credits) + " · " + module.manager().tokens(tokens)
                     + ". <gray>Open the <white>Salvage Vault</white> for your loot.");
             Objectives.report(p, ObjectiveTypes.RAID_CLEAR, 1, r.tier.id(), "rank:" + rank);
+            module.drillPart(p, module.cfg().partRaidClear * (1 + 0.5 * r.tier.vaultRolls() / 3.0));
             module.gangProgress(p, "raids_cleared", 1);
         }
         module.records().raid(r.tier.id(), team.stream().map(Player::getName).toList(), secs);

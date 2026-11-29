@@ -61,6 +61,8 @@ public final class DrillConfig {
     public final Map<String, Double> gadgetCooldowns;
 
     public final Heat heat;
+    /** Special drills (special-drills.yml), set by the drill module after loading drill.yml. */
+    public SpecialConfig specials = SpecialConfig.EMPTY;
 
     private DrillConfig(YamlConfiguration y, Logger log) {
         itemMaterial = material(y.getString("item.material"), Material.NETHERITE_PICKAXE, log);
