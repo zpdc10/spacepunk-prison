@@ -1,0 +1,90 @@
+# Companion drones: a small drone that follows you, levels up from what you do while it is deployed, and gives a
+# bonus for its type. One drone deployed at a time. Buy chassis at the Drone Bay terminal (Crew Deck) or /drone.
+# /drone reload (admin) applies changes.
+
+use-item-models: true
+
+# XP needed for the next level = base-xp x growth^(level - 1).
+levels:
+  base-xp: 150
+  growth: 1.06
+
+# Marks raise the level cap. Upgrading needs the drone at its current cap. Shards make this a prestige sink.
+marks:
+  - cap: 25
+  - cap: 50
+    shards: 25
+    tokens: 3000
+  - cap: 75
+    shards: 60
+    tokens: 10000
+  - cap: 100
+    shards: 120
+    tokens: 30000
+
+# XP per unit of each quest objective type, earned by the deployed drone (see api/ObjectiveTypes).
+xp:
+  mine_blocks: 0.2
+  catch_fish: 20
+  process_item: 0.5
+  contract_complete: 150
+  parkour_complete: 100
+  rare_drop: 30
+  scrap_find: 5
+  undercroft_win: 60
+  smuggle: 40
+  play_minutes: 2
+
+# Token gain reasons the Siphon drone tops up (activity finds only, never transfers or rewards).
+siphon-reasons: ["drill:mining", "fishing:token-find", "workshop:token-find"]
+
+follow:
+  # Seconds between position updates are interpolated client-side, so this stays smooth.
+  update-ticks: 2
+  scale: 0.55
+
+drones:
+  prospector:
+    name: "<#e0b354>Prospector Drone"
+    description: "Assays your ore before it's sold."
+    stat: sell
+    per-level: 0.002        # +0.2% sell price per level (+20% at 100)
+    favored: mine_blocks    # 1.5x XP from this objective
+    tokens: 0               # the first drone is free from Grade 2
+    min-grade: 2
+  siphon:
+    name: "<#5aa8ff>Siphon Drone"
+    description: "Skims extra Tokens from every find."
+    stat: tokens
+    per-level: 0.004        # +0.4% Token finds per level (+40% at 100)
+    favored: mine_blocks
+    tokens: 800
+    min-grade: 4
+  scavenger:
+    name: "<#9c8a6e>Scavenger Drone"
+    description: "Sifts the rubble for scrap parts."
+    stat: scrap
+    per-level: 0.006        # extra scrap roll per hand-mined block at 0.6% x level of the normal chance
+    favored: scrap_find
+    tokens: 1500
+    min-grade: 6
+  trawler:
+    name: "<#3cd2dc>Trawler Drone"
+    description: "Guts your catch for Scales."
+    stat: scales
+    per-level: 0.004        # 0.4% per level per fish caught to find 1-3 Scales (40% at 100)
+    favored: catch_fish
+    tokens: 600
+    min-grade: 3
+  borer:
+    name: "<#ff7a5a>Borer Drone"
+    description: "Lasers ore out of the wall next to you."
+    stat: bore
+    per-level: 0.07         # seconds shaved off the zap interval per level
+    base-interval: 10       # seconds between zaps at level 0 (3s at level 100)
+    min-interval: 3
+    radius: 4
+    favored: mine_blocks
+    tokens: 4000
+    shards: 10
+    min-grade: 10

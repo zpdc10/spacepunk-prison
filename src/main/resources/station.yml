@@ -43,14 +43,17 @@ terminals:
   quests: "command:quests"
   contracts: "command:contracts"
   gang: "command:gang"
+  achievements: "command:achievements"
+  drones: "command:drone"
+  wardrobe: "command:cosmetics"
   shuttle-board: "board:planetside,danger"
   fishing: "warp:fishing|board:planetside"
   workshop: "warp:workshop|command:workshop"
   undercroft: "warp:undercroft"
   leaderboards: "menu:leaderboards"   # the projector consoles under each hologram
   merchant: "menu:merchant"           # the Rustbucket stall counter in the Shuttle Bay
-  # Exchange boutique corner, reserved for the cosmetics shop: stays "not in service" until /cosmetics exists.
-  cosmetics: "command:cosmetics"
+  # Exchange boutique corner: the Cosmetics Boutique.
+  cosmetics: "command:boutique"
 
 # Live leaderboard holograms over the projectors (four on the concourse, crews in the Crew Deck) and /top.
 leaderboards:

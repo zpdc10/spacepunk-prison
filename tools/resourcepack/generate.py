@@ -1198,6 +1198,9 @@ def main():
     # Special drills and drill parts (drill module, special-drills.yml); art in special_drills_art.py.
     import special_drills_art
     special_drills_art.special_drills(sys.modules[__name__])
+    # Drill skins (cosmetics module) and companion drones (drones module); art lives in cosmetics_art.py.
+    import cosmetics_art
+    cosmetics_art.cosmetics(sys.modules[__name__])
     pack_meta()
     print(f"wrote {len(written)} files under {ROOT}")
 

@@ -62,6 +62,9 @@ nav:
   - The station:
       - Station hub and warps: systems/station.md
       - Your HUD: systems/hud.md
+      - Companion drones: systems/drones.md
+      - Achievements: systems/achievements.md
+      - Cosmetics: systems/cosmetics.md
   - Ways to earn:
       - Rare drops (salvage): systems/rare-drops.md
       - Quests and contracts: systems/quests.md

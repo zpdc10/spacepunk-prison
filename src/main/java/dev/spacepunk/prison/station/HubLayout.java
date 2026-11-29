@@ -24,7 +24,7 @@ import static dev.spacepunk.prison.station.Palette.*;
  */
 final class HubLayout {
     /** Layout version; the module rebuilds the hub on start when the stored version is older. */
-    static final int VERSION = 3;
+    static final int VERSION = 4;
     static final int FLOOR = 64;
     static final double SPAWN_X = 0.5, SPAWN_Z = 9.5;
     static final float SPAWN_YAW = 180f;
@@ -533,6 +533,10 @@ final class HubLayout {
         for (int x = -46; x <= -42; x += 4) canvas.set(x, F + 8, 0, LANTERN);
         labels.add(new Label(-42.5, F + 5.2, -13.4, "<#ff5a3c><bold>CREW OFFICE", 1.6f));
         labels.add(new Label(-53.4, F + 5.2, -1.5, "<#8fd3ff><bold>JOB BOARD", 1.6f));
+        // Records Office (achievements), Drone Bay and Wardrobe (the Boutique is in the Exchange).
+        terminal("achievements", -53, 7, "<#e0b354><bold>Records Office", "achievements · points");
+        terminal("drones", -35, -6, "<#3cd2dc><bold>Drone Bay", "companion drones");
+        terminal("wardrobe", -48, -12, "<#e0b354><bold>Wardrobe", "equip what you own");
         holoPedestal("crews", -34, 7);
     }
 

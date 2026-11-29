@@ -16,8 +16,8 @@ More: [exterior](img/station-hub-exterior.png), [floor plan](img/station-hub-pla
 | --- | --- | --- |
 | Concourse | domed ring r≈20 around the reactor core at 0,0 | signs to each wing; leaderboard projectors at (±10, ±10) → `leaderboards` |
 | Mine Lifts (north) | x -14..14, z -54..-31 | `lift-scrapyard..lift-foundry` → `/mine <first mine of deck>`, `lift-best` → `/mine`, `mine-directory` → `/mines`, `parkour` → `/parkour` |
-| Exchange (east) | x 31..54, z -14..14 | `sell`, `cargo`, `drill`, `rankup`, `grades`, `auction` → `/ah`, `auction-claims` → `/ah claims`, `salvage` → `/salvage`, `cosmetics` (Boutique corner at 52,12; runs `/cosmetics` once that command exists, "not in service" until then) |
-| Crew Deck (west) | x -54..-31, z -14..14 | `quests`, `contracts`, `gang`; bar and lounge, room for quest NPCs; the crews projector at (-34, 7) |
+| Exchange (east) | x 31..54, z -14..14 | `sell`, `cargo`, `drill`, `rankup`, `grades`, `auction` → `/ah`, `auction-claims` → `/ah claims`, `salvage` → `/salvage`, `cosmetics` (Boutique corner at 52,12; runs `/boutique`) |
+| Crew Deck (west) | x -54..-31, z -14..14 | `quests`, `contracts`, `gang`, `achievements` → `/achievements`, `drones` → `/drone`, `wardrobe` → `/cosmetics`; bar and lounge, room for quest NPCs; the crews projector at (-34, 7) |
 | Shuttle Bay (south) | x -18..18, z 31..60 | `shuttle-board` → board of `planetside` + `danger` warps, `fishing` → warp `fishing`, `workshop` → warp `workshop` (falls back to `/workshop`); the Rustbucket stall (x -18..-11, z 38..46) with `merchant` on its counter |
 | Guard Checkpoint | x 20..30, z 44..58 (off the bay) | `undercroft` → warp `undercroft` |
 
