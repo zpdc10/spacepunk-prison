@@ -72,7 +72,7 @@ final class GangsConfig {
     final long capturePoints, creditsPerDose, killPoints;
 
     record UpgradeDef(String id, String name, Material icon, String description, int maxLevel, long baseCost,
-                      double growth, double value, List<Integer> minGangLevel) {
+                      double growth, double value, List<Integer> minGangLevel, Map<String, Integer> requires) {
         long cost(int level) { return Math.round(baseCost * Math.pow(growth, level - 1)); }
 
         int minLevelFor(int level) {
