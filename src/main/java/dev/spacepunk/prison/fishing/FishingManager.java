@@ -188,7 +188,7 @@ final class FishingManager implements FishingService {
         // Deep Waters perks (Shard perk tree): stats named "fishing.<effect>". Value is read in valueEffect().
         for (String effect : PERK_EFFECTS) e.add(effect, dev.spacepunk.prison.api.Perks.value(id, dev.spacepunk.prison.api.Perks.FISHING_PREFIX + effect));
         // Server-wide boosts (Station Broadcasts, the Station Overseer's perks).
-        for (Map.Entry<String, Double> b : dev.spacepunk.prison.api.Boosts.fishingBonuses().entrySet()) e.add(b.getKey(), b.getValue());
+        for (Map.Entry<String, Double> boost : dev.spacepunk.prison.api.Boosts.fishingBonuses().entrySet()) e.add(boost.getKey(), boost.getValue());
         return e;
     }
 
