@@ -21,7 +21,7 @@ final class GangsConfig {
     final int baseMaxMembers;
     final Map<String, String> colors = new LinkedHashMap<>();
 
-    final Rank rankInvite, rankKick, rankWithdraw, rankUpgrade, rankMotd;
+    final Rank rankInvite, rankKick, rankWithdraw, rankUpgrade, rankMotd, rankBoost, rankWar, rankStash;
 
     final String chatFormat;
     final boolean friendlyFire;
@@ -52,6 +52,21 @@ final class GangsConfig {
     final List<String> incomeReasons;
     final Map<String, String> territories = new LinkedHashMap<>();
 
+    final String hideoutWorld;
+    final int hideoutFloorY, hideoutSpacing, hideoutGridWidth;
+    final List<Integer> hideoutHalf = new ArrayList<>(), hideoutHeight = new ArrayList<>();
+
+    final Map<String, BoosterDef> boosters = new LinkedHashMap<>();
+
+    final boolean warsEnabled;
+    final List<WarWindow> warWindows = new ArrayList<>();
+    final int warDurationMinutes, warNoticeMinutes, warMaxIncoming, warWarnMinutes;
+    final long warMinStake;
+    final List<Long> warMaxStake = new ArrayList<>();
+    final List<Integer> warsPerWindow = new ArrayList<>();
+    final double warTax;
+    final long warKillScore, warCaptureScore, warHoldScore, warWinPoints, warLosePoints;
+
     final int captureRadius, captureSeconds, labPayoutMinutes;
     final List<Long> labIncome = new ArrayList<>();
     final long capturePoints, creditsPerDose, killPoints;
@@ -63,6 +78,16 @@ final class GangsConfig {
         int minLevelFor(int level) {
             if (minGangLevel.isEmpty()) return 1;
             return minGangLevel.get(Math.min(level, minGangLevel.size()) - 1);
+        }
+    }
+
+    record BoosterDef(String id, String name, Material icon, String effect, double value, int minutes,
+                      int cooldownHours, long cost, int rigLevel) {}
+
+    record WarWindow(java.time.DayOfWeek day, java.time.LocalTime time) {
+        String label() {
+            String d = day.name().charAt(0) + day.name().substring(1, 3).toLowerCase(Locale.ROOT);
+            return d + " " + time;
         }
     }
 
@@ -89,6 +114,9 @@ final class GangsConfig {
         rankWithdraw = Rank.parse(y.getString("ranks.withdraw"), Rank.OFFICER);
         rankUpgrade = Rank.parse(y.getString("ranks.upgrade"), Rank.OFFICER);
         rankMotd = Rank.parse(y.getString("ranks.motd"), Rank.OFFICER);
+        rankBoost = Rank.parse(y.getString("ranks.boost"), Rank.OFFICER);
+        rankWar = Rank.parse(y.getString("ranks.war"), Rank.OFFICER);
+        rankStash = Rank.parse(y.getString("ranks.stash"), Rank.MEMBER);
 
         chatFormat = y.getString("chat.format", "<dark_gray>[<color>{tag}</color>]</dark_gray> <white>{player}</white>: {message}");
         friendlyFire = y.getBoolean("chat.friendly-fire", false);
@@ -125,9 +153,12 @@ final class GangsConfig {
                 }
                 List<Integer> min = new ArrayList<>();
                 for (Object o : u.getList("min-gang-level", List.of())) if (o instanceof Number n) min.add(n.intValue());
+                Map<String, Integer> req = new LinkedHashMap<>();
+                ConfigurationSection rs = u.getConfigurationSection("requires");
+                if (rs != null) for (String k : rs.getKeys(false)) req.put(k, rs.getInt(k, 1));
                 upgrades.put(id, new UpgradeDef(id, u.getString("name", id), icon, u.getString("description", ""),
                         Math.max(0, u.getInt("max-level", 1)), u.getLong("base-cost", 100000), u.getDouble("growth", 2.0),
-                        u.getDouble("value", 1), min));
+                        u.getDouble("value", 1), min, Map.copyOf(req)));
             }
         }
 
@@ -164,6 +195,59 @@ final class GangsConfig {
         creditsPerDose = y.getLong("turf.credits-per-dose", 12000);
         killPoints = y.getLong("turf.kill-points", 15);
 
+        hideoutWorld = y.getString("hideout.world", "gang_hideouts");
+        hideoutFloorY = y.getInt("hideout.floor-y", 64);
+        hideoutSpacing = Math.max(48, y.getInt("hideout.spacing", 96));
+        hideoutGridWidth = Math.max(1, y.getInt("hideout.grid-width", 32));
+        for (Object o : y.getList("hideout.half", List.of(7, 10, 13))) if (o instanceof Number n) hideoutHalf.add(Math.max(5, Math.min(20, n.intValue())));
+        for (Object o : y.getList("hideout.height", List.of(6, 7, 8))) if (o instanceof Number n) hideoutHeight.add(Math.max(4, Math.min(16, n.intValue())));
+        if (hideoutHalf.isEmpty()) hideoutHalf.add(7);
+        if (hideoutHeight.isEmpty()) hideoutHeight.add(6);
+
+        ConfigurationSection bs = y.getConfigurationSection("boosters");
+        if (bs != null) {
+            for (String id : bs.getKeys(false)) {
+                ConfigurationSection b = bs.getConfigurationSection(id);
+                if (b == null) continue;
+                Material icon = Material.matchMaterial(b.getString("icon", "POTION"));
+                if (icon == null) icon = Material.POTION;
+                String effect = b.getString("effect", "sell").toLowerCase(Locale.ROOT);
+                if (!List.of("sell", "tokens", "points").contains(effect)) {
+                    log.warning("gangs.yml: booster " + id + " has unknown effect '" + effect + "'");
+                    continue;
+                }
+                boosters.put(id, new BoosterDef(id, b.getString("name", id), icon, effect, b.getDouble("value", 0.1),
+                        Math.max(1, b.getInt("minutes", 60)), Math.max(0, b.getInt("cooldown-hours", 8)),
+                        Math.max(0, b.getLong("cost", 1_000_000)), Math.max(1, b.getInt("rig-level", 1))));
+            }
+        }
+
+        warsEnabled = y.getBoolean("wars.enabled", true);
+        for (String w : y.getStringList("wars.windows")) {
+            try {
+                String[] parts = w.trim().split("\\s+");
+                warWindows.add(new WarWindow(java.time.DayOfWeek.valueOf(parts[0].toUpperCase(Locale.ROOT)),
+                        java.time.LocalTime.parse(parts.length > 1 ? parts[1] : "20:00")));
+            } catch (Exception e) {
+                log.warning("gangs.yml: bad war window '" + w + "' (use e.g. \"SATURDAY 20:00\")");
+            }
+        }
+        warDurationMinutes = Math.max(5, y.getInt("wars.duration-minutes", 45));
+        warNoticeMinutes = Math.max(0, y.getInt("wars.min-notice-minutes", 60));
+        warMaxIncoming = Math.max(1, y.getInt("wars.max-incoming", 2));
+        warWarnMinutes = Math.max(0, y.getInt("wars.warn-minutes", 10));
+        warMinStake = Math.max(0, y.getLong("wars.min-stake", 250_000));
+        for (Object o : y.getList("wars.max-stake", List.of(2_000_000))) if (o instanceof Number n) warMaxStake.add(n.longValue());
+        for (Object o : y.getList("wars.wars-per-window", List.of(1))) if (o instanceof Number n) warsPerWindow.add(Math.max(1, n.intValue()));
+        if (warMaxStake.isEmpty()) warMaxStake.add(2_000_000L);
+        if (warsPerWindow.isEmpty()) warsPerWindow.add(1);
+        warTax = Math.max(0, Math.min(1, y.getDouble("wars.tax", 0.10)));
+        warKillScore = y.getLong("wars.kill-score", 10);
+        warCaptureScore = y.getLong("wars.capture-score", 40);
+        warHoldScore = y.getLong("wars.hold-score", 2);
+        warWinPoints = y.getLong("wars.win-points", 4000);
+        warLosePoints = y.getLong("wars.lose-points", 800);
+
         ConfigurationSection ts = y.getConfigurationSection("territories");
         if (ts != null) for (String k : ts.getKeys(false)) territories.put(k, ts.getString(k, k));
     }
@@ -196,6 +280,39 @@ final class GangsConfig {
         UpgradeDef d = upgrades.get("fence");
         return d == null || g.perksSuspended ? 0 : d.value() * g.upgrade("fence");
     }
+
+    /** Passive perk value of an upgrade (value x level), 0 while perks are suspended. */
+    double perk(Gang g, String upgradeId) {
+        UpgradeDef d = upgrades.get(upgradeId);
+        return d == null || g.perksSuspended ? 0 : d.value() * g.upgrade(upgradeId);
+    }
+
+    int maxLevel(String upgradeId) {
+        UpgradeDef d = upgrades.get(upgradeId);
+        return d == null ? 0 : d.maxLevel();
+    }
+
+    int minGangLevel(String upgradeId) {
+        UpgradeDef d = upgrades.get(upgradeId);
+        return d == null ? 1 : d.minLevelFor(1);
+    }
+
+    int hideoutHalf(int level) { return pick(hideoutHalf, level); }
+
+    int hideoutHeight(int level) { return pick(hideoutHeight, level); }
+
+    int stashRows(Gang g) {
+        UpgradeDef d = upgrades.get("stash");
+        return d == null ? 0 : Math.min(6, (int) Math.round(d.value() * g.upgrade("stash")));
+    }
+
+    long warMaxStake(int warRoom) { return pickL(warMaxStake, warRoom); }
+
+    int warsPerWindow(int warRoom) { return pick(warsPerWindow, warRoom); }
+
+    private static int pick(List<Integer> list, int level) { return list.get(Math.max(0, Math.min(list.size(), level) - 1)); }
+
+    private static long pickL(List<Long> list, int level) { return list.get(Math.max(0, Math.min(list.size(), level) - 1)); }
 
     int contractSlots(Gang g) {
         UpgradeDef d = upgrades.get("dispatch");
