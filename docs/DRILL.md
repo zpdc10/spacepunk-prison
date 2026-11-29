@@ -11,14 +11,18 @@ and it is kept through prestige. All numbers live in `drill.yml` (`/drill admin 
 ## Four ways it grows
 
 1. **Frames** (Rusted → Salvaged @ grade 10 → Industrial @ P1 → Military @ P5 → Prototype @ P15). Each frame
-   raises every enchant's level cap, base speed and heat limit, and adds a module socket (0 to 4). Salvaged
+   raises every enchant's level cap, base speed and heat limit, and sets the Module Rig grid size. Salvaged
    costs Credits; later frames cost Prestige Shards. A frame is kept forever.
 2. **Token enchants**: Bore Speed, Yield, Token Siphon, Shaped Charge, Jackhammer, Cutting Laser, Overclock,
    Salvage Sense, plus the Coolant System. Cost grows exponentially per level. Left-click +1, right-click +10,
    shift-click max. Jackhammer, Cutting Laser and Salvage Sense are locked on the Rusted frame.
-3. **Modules**: rare items found while mining (Salvage Sense raises the odds) or given by admins. Slot them in
-   the drill bay. Each has an upside and a downside: Magnet Coil, Plasma Cutter, Scavenger Rig, Cryo Coolant Loop,
-   Token Condenser, Seismic Dampener, Overcharger.
+3. **Modules and the Module Rig** (`ModuleRig`, `RigMenu`, `/rig`): shaped modules (dot, bar, L, T, zig-zag,
+   square) fitted on a grid that grows with the frame (Rusted none, Salvaged 2x2, Industrial 3x3, Military 4x3 with
+   a core cell, Prototype 5x4 with two). Each module has an upside and a downside, a family with set bonuses, and
+   placement rules (edge, touch or avoid a family); hidden adjacency combos exist. Fuse two of the same mark up to
+   Mk V using scrap parts. Schematics come from blueprint fragments (`/salvage`) and modules are built at the
+   workshop Assembly Bench. The same rig system covers the fishing rod (Rod Rig), guns (Weapon Rigs) and the
+   Exo-Rig armor with gadgets (`GadgetListener`), all stored in `DrillData`.
 4. **Heat**: hand mining and heavy enchants heat the drill (gently on the first decks, harder deeper down).
    At the limit it stalls for a few seconds. Vent with Q any time above 30% for a speed burst; venting between
    75% and 95% is a perfect vent with double the burst. Coolant upgrades raise the limit and cool faster.
