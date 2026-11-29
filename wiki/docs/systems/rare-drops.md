@@ -68,6 +68,7 @@ Salvaged electronics and machine parts. They come from **every activity**, not j
 Assembly Bench needs to build modules and what fusing needs for Mk III to Mk V.
 
 **Condition.** Every part is found in one of three states: **Fried** (80%), **Working** (14%) or **Pristine** (6%).
+New players (first run, below Grade 6) find scrap **2.5× as often**, and only about 40% of their finds are fried.
 Fried parts must be repaired at the workshop [Refurbisher](workshop.md#the-refurbisher) before use. Pristine parts
 count as working and are needed to fuse modules to Mk IV and Mk V.
 

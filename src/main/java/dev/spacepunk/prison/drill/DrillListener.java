@@ -66,6 +66,17 @@ public final class DrillListener implements Listener {
         if (fresh) {
             Text.send(p, "<gray>Station issue: one <#8a6a55>Rusted Drill</#8a6a55>. It's bound to you. Don't lose it (you can't).");
             Text.send(p, "<gray>Shift + right-click it to open the drill bay. Press <white>Q</white> to vent heat.");
+            int starters = 0;
+            for (String id : drills.cfg().starterModules) {
+                DrillConfig.ModuleDef m = drills.cfg().module(id);
+                if (m == null) continue;
+                drills.give(p, drills.items().module(m, 1));
+                starters++;
+            }
+            if (starters > 0) {
+                Text.send(p, "<gray>You also got " + (starters == 1 ? "a scrap module" : starters + " scrap modules")
+                        + ". Fit " + (starters == 1 ? "it" : "them") + " on your drill's rig with <white>/rig</white>.");
+            }
         } else if (given) {
             Text.send(p, "<gray>Your drill was returned to your inventory.");
         }

@@ -379,6 +379,9 @@ scrap:
   states: { fried: 80, working: 14, pristine: 6 }
   # Mining: blocks broken by enchants roll at this share of the hand chance.
   enchant-rate: 0.02
+  # New players (first run, below this grade): scrap turns up this many times as often, and the fried weight above
+  # is swapped for this one, so the first parts are easier to use.
+  early: { below-grade: 6, chance: 2.5, fried: 40 }
   # chance = per trial: per hand-broken block, per fish, per kill, per run... max-per-event caps one roll.
   # Scavenger Rig, Quantum Sorter and the Salvage family bonus raise every source.
   sources:

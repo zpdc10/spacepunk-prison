@@ -366,16 +366,42 @@ offline:
 # components = goods from the Bay Locker, parts = scrap parts (raredrops.yml parts:, working or pristine) from the
 # inventory, credits = Credits. grade = minimum grade.
 assembly:
+  # ---- Scrap grade starters: a few hundred Credits, slag from your first Jaw Crusher, one common part ----
+  bent_servo:
+    grade: 1
+    credits: 300
+    components: { slag_dust: 32 }
+    parts: { copper_wiring: 1 }
+  scrap_sieve:
+    grade: 1
+    credits: 300
+    components: { slag_dust: 32 }
+    parts: { circuit_board: 1 }
+  tin_bobber:
+    grade: 1
+    credits: 300
+    components: { slag_dust: 32 }
+    parts: { copper_wiring: 1 }
+  taped_grip:
+    grade: 1
+    credits: 300
+    components: { slag_dust: 32 }
+    parts: { copper_wiring: 1 }
+  padded_vest:
+    grade: 1
+    credits: 300
+    components: { slag_dust: 32 }
+    parts: { circuit_board: 1 }
   servo_actuator:
     grade: 1
-    credits: 8000
-    components: { crushed_steel: 64 }
-    parts: { servo_motor: 2, copper_wiring: 2 }
+    credits: 2000
+    components: { crushed_steel: 24 }
+    parts: { servo_motor: 1, copper_wiring: 1 }
   ore_sifter:
     grade: 1
-    credits: 8000
-    components: { crushed_copper: 64 }
-    parts: { circuit_board: 2, copper_wiring: 1 }
+    credits: 2000
+    components: { crushed_copper: 24 }
+    parts: { circuit_board: 1, copper_wiring: 1 }
   coolant_loop:
     grade: 4
     credits: 40000
@@ -444,9 +470,9 @@ assembly:
   # ---- Rod modules (Rod Rig) ----
   reel_servo:
     grade: 1
-    credits: 8000
-    components: { crushed_steel: 48 }
-    parts: { servo_motor: 2 }
+    credits: 2000
+    components: { crushed_steel: 24 }
+    parts: { servo_motor: 1 }
   sonar_pinger:
     grade: 3
     credits: 25000
@@ -485,8 +511,8 @@ assembly:
   # ---- Weapon modules (Weapon Rigs) ----
   extended_mag:
     grade: 1
-    credits: 8000
-    components: { crushed_steel: 48 }
+    credits: 2000
+    components: { crushed_steel: 24 }
     parts: { copper_wiring: 2 }
   recoil_damper:
     grade: 3
@@ -525,14 +551,14 @@ assembly:
     parts: { quantum_core: 1, data_core: 2, logic_chip: 2 }
   # ---- Exo modules (Exo-Rig) ----
   servo_greaves:
-    grade: 5
-    credits: 40000
-    components: { crushed_steel: 64 }
-    parts: { servo_motor: 2 }
+    grade: 2
+    credits: 4000
+    components: { crushed_steel: 32 }
+    parts: { servo_motor: 1 }
   ceramic_plate:
-    grade: 5
-    credits: 40000
-    components: { steel_concentrate: 48 }
+    grade: 3
+    credits: 8000
+    components: { crushed_steel: 48 }
     parts: { copper_wiring: 2 }
   shock_absorbers:
     grade: 8
@@ -585,8 +611,8 @@ refurbisher:
     - { name: "Mk III", pristine: 0.18, credits: 4000000, grade: 14, components: { conductive_alloy: 24, hardened_steel: 16 } }
   # Cost to repair one fried part, by the part's tier (raredrops.yml tiers). components come from the Bay Locker.
   costs:
-    common: { credits: 1000, components: { slag_dust: 16 } }
-    uncommon: { credits: 5000, components: { crushed_copper: 16 } }
+    common: { credits: 150, components: { slag_dust: 8 } }
+    uncommon: { credits: 1500, components: { crushed_copper: 12 } }
     rare: { credits: 30000, components: { copper_concentrate: 12 } }
     epic: { credits: 200000, components: { steel_ingot: 12 } }
     legendary: { credits: 2000000, components: { conductive_alloy: 8 } }
