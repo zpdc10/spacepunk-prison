@@ -185,7 +185,8 @@ final class SalvageMenu implements Listener {
 
     private ItemStack oddsIcon(Player p) {
         RareConfig cfg = rare.cfg();
-        double mul = Services.find(DrillService.class).map(s -> s.rareDropMultiplier(p.getUniqueId())).orElse(1.0);
+        double mul = Services.find(DrillService.class).map(s -> s.rareDropMultiplier(p.getUniqueId())).orElse(1.0)
+                * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.RARE_FIND);
         double total = cfg.tiers.values().stream().mapToDouble(t -> Math.max(0, t.weight())).sum();
         List<String> lore = new ArrayList<>();
         double per = cfg.baseChance * mul;

@@ -53,7 +53,7 @@ final class MineCommands {
                 Mine m = target.get();
                 if (!m.placed()) { Text.send(p, "<red>" + m.displayName() + " has not been built yet."); return; }
                 if (!mgr().canAccess(p, m)) {
-                    Text.send(p, "<red>" + m.displayName() + " needs <white>Grade " + m.requiredGrade() + "</white>.");
+                    Text.send(p, "<red>" + m.displayName() + " needs " + MineManager.requirement(m) + "<red>.");
                     return;
                 }
                 p.teleportAsync(m.spawn());
@@ -87,7 +87,8 @@ final class MineCommands {
             boolean open = !(to instanceof Player p) || mgr().hasGrade(p, m);
             boolean canTravel = !(to instanceof Player p2) || mgr().canAccess(p2, m);
             String status = !m.placed() ? "<dark_gray>not built" : open ? "<green>open" : "<red>locked";
-            String line = "<gray>G" + m.requiredGrade() + " <white>" + m.displayName() + " <dark_gray>- " + status
+            String req = (m.requiredPrestige() > 0 ? "<light_purple>P" + m.requiredPrestige() + " " : "") + "<gray>G" + m.requiredGrade();
+            String line = req + " <white>" + m.displayName() + " <dark_gray>- " + status
                     + (m.placed() ? " <dark_gray>- <gray>" + Math.round(m.fillRatio() * 100) + "% ore" : "");
             if (canTravel && m.placed()) line = "<click:run_command:'/mine " + m.id() + "'><hover:show_text:'<gray>/mine " + m.id() + "'>" + line + "</hover></click>";
             sb.append("\n  ").append(line);
@@ -243,7 +244,7 @@ final class MineCommands {
         if (mgr().byId(id).isPresent()) throw new UsageException("A mine called " + id + " already exists; use define to move it.");
         final int grade = parseGrade(gradeArg);
         Mine template = copyFrom != null ? find(copyFrom)
-                : mgr().mines().stream().filter(m -> m.requiredGrade() <= grade).reduce((a, b) -> b)
+                : mgr().mines().stream().filter(m -> m.requiredPrestige() == 0 && m.requiredGrade() <= grade).reduce((a, b) -> b)
                 .orElseGet(() -> mgr().mines().stream().findFirst().orElse(null));
         Region r = selection(p, null);
         MinesConfig.MineDef def = new MinesConfig.MineDef(id, id, template == null ? "" : template.def().deck(),

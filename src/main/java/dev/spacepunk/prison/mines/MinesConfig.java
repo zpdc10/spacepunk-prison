@@ -20,7 +20,12 @@ public final class MinesConfig {
                        Material wall, Material rim, Material light) {}
 
     /** One mine as designed in config (placement lives in mines-data.yml). */
-    public record MineDef(String id, String name, String deck, int grade, BlockMix mix, boolean custom) {}
+    public record MineDef(String id, String name, String deck, int grade, BlockMix mix, boolean custom,
+                          int prestige, int hazard, double heat) {
+        public MineDef(String id, String name, String deck, int grade, BlockMix mix, boolean custom) {
+            this(id, name, deck, grade, mix, custom, 0, 0, 1.0);
+        }
+    }
 
     public record Settings(
             String world, boolean createWorld, int originX, int baseY, int originZ, int spacing, int rimWidth,
@@ -96,7 +101,8 @@ public final class MinesConfig {
             MineDef def = parseMine(id, custom.getConfigurationSection(id), true, log);
             if (def != null) list.add(def);
         }
-        list.sort((a, b) -> Integer.compare(a.grade(), b.grade()));
+        // Normal mines in grade order first, then prestige-only Black Sites (by prestige, then grade).
+        list.sort(java.util.Comparator.comparingInt(MineDef::prestige).thenComparingInt(MineDef::grade));
         Map<String, MineDef> mines = new LinkedHashMap<>();
         for (MineDef d : list) {
             if (mines.containsKey(d.id())) log.warning("[mines] duplicate mine id " + d.id() + ", keeping the first");
@@ -119,7 +125,9 @@ public final class MinesConfig {
         }
         if (weights.isEmpty()) log.warning("[mines] " + id + " has no valid blocks; using stone");
         return new MineDef(id.toLowerCase(Locale.ROOT), m.getString("name", id), m.getString("deck", ""),
-                Math.max(1, m.getInt("grade", 1)), new BlockMix(weights), custom);
+                Math.max(1, m.getInt("grade", 1)), new BlockMix(weights), custom,
+                Math.max(0, m.getInt("prestige", 0)), Math.clamp(m.getInt("hazard", 0), 0, 5),
+                Math.max(0.1, m.getDouble("heat", 1.0)));
     }
 
     private static Material material(String name, Material fallback, Logger log) {

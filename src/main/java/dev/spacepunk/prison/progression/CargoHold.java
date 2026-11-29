@@ -27,7 +27,7 @@ final class CargoHold {
 
     CargoStore store() { return store; }
 
-    long capacity(CargoStore.Data d) { return progression.cfg().capacity(d.level); }
+    long capacity(UUID id, CargoStore.Data d) { return progression.capacity(id, d.level); }
 
     /** Mining income. Auto-sells if enabled, otherwise stores what fits and warns when full. */
     void deposit(Player player, Map<Material, Long> ores) {
@@ -46,7 +46,7 @@ final class CargoHold {
             progression.sellItems(player, sellable, c.autoSellRate, "auto-sell");
             return;
         }
-        long cap = capacity(d);
+        long cap = capacity(id, d);
         boolean overflow = false;
         for (Map.Entry<String, Long> e : sellable.entrySet()) {
             if (store.add(id, d, e.getKey(), e.getValue(), cap) < e.getValue()) overflow = true;

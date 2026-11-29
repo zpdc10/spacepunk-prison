@@ -61,7 +61,7 @@ final class MineListener implements Listener {
             return;
         }
         if (!manager.canAccess(p, mine)) {
-            deny(p, "<red>You need <white>Grade " + mine.requiredGrade() + "</white> to mine in " + mine.displayName() + ".");
+            deny(p, "<red>You need " + MineManager.requirement(mine) + "<red> to mine in " + mine.displayName() + ".");
             return;
         }
         manager.breakBlocks(p, List.of(block), MineService.BreakCause.HAND);

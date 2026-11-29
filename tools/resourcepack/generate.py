@@ -1189,6 +1189,9 @@ def main():
     # Module rig cells, new drill modules and scrap parts (drill + raredrops modules); art lives in scrap_art.py.
     import scrap_art
     scrap_art.scrap(sys.modules[__name__])
+    # Prestige milestone drill skins (prestige module, worn through the cosmetics wardrobe); art in prestige_art.py.
+    import prestige_art
+    prestige_art.prestige(sys.modules[__name__])
     pack_meta()
     print(f"wrote {len(written)} files under {ROOT}")
 
