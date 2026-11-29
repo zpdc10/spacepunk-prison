@@ -71,6 +71,8 @@ nav:
       - The Black Market: systems/black-market.md
       - Direct trading: systems/trading.md
       - Gangs (crews): systems/gangs.md
+  - Combat:
+      - The Derelict Hulls (monsters, bosses, raids): systems/combat.md
   - High risk:
       - The Undercroft: systems/undercroft.md
       - Guns: systems/guns.md

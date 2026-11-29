@@ -87,6 +87,20 @@ Every player command on the server. Aliases are in brackets.
 | `/gc <message>` (`/crewchat`) | Crew chat |
 | `/gang chat` | Toggle crew chat mode |
 
+## Derelict Hulls (PvE)
+
+| Command | What it does |
+| --- | --- |
+| `/combat` (`/hulls`) | Go to the Salvage Dock, or open the Hull Map there |
+| `/combat map` / `/combat stats` / `/combat qm` | Hull Map, Service Record, Quartermaster |
+| `/bounty` | Bounty Board, or your open bounty's progress |
+| `/bounty summon` / `/bounty cancel` | Flush out a ready target / drop the contract |
+| `/raid` | Raid Airlock |
+| `/raid invite <player>` / `/raid accept` / `/raid leave` | Raid party |
+| `/raid start <tier>` / `/raid vault` | Start a Derelict Run / open your vault loot |
+
+See [The Derelict Hulls](systems/combat.md).
+
 ## Undercroft and guns
 
 | Command | What it does |

@@ -43,6 +43,7 @@ Design doc (source of truth for gameplay): https://claude.ai/artifact/AJtY7m7ZK2
 | `workshop/` + `workshop.yml` | workshop | `WorkshopService`, private hull bays (own void world, plot grid), machines, power/heat/coolant, conveyors, Bay Locker, daily goods market, Assembly Bench, `/ws` `/wsadmin`, warp `workshop`. See `docs/WORKSHOP.md` |
 | `prestige/` + `prestige.yml` | prestige | Shard perk tree (`api/Perks` stat lookups every module reads), milestones every 5 prestiges (titles/skins via `CosmeticsService`, bonus Shards, permanent stats), Head Start, Black Site hazards, `/perks` `/milestones` `/blacksites` `/perkadmin`. See `docs/PRESTIGE.md` |
 | `station/` + `station.yml` | station | Hub world + layout, `WarpService` (warps, hub spawn), terminals, leaderboard holograms + `/top`, the traveling merchant + `/merchant`, ambient effects, `/hub` `/warp` `/warps` `/stationadmin`. See `docs/STATION.md` |
+| `combat/` + `combat.yml` | combat | `CombatService` (`pveZone`, `isMonster`, `combatLevel`, `bountyLevel`), fires `MonsterKilledEvent` / `RaidCompletedEvent`; the Derelict Hulls world (`derelict_hulls`): Salvage Dock, infested hull sections with airlocks, boss arenas with Override Consoles, raid instance slots; monsters (virtual HP above 1000), knockouts instead of deaths, zone bosses with abilities/phases and contribution loot, Bounties with per-family Bounty Levels, the Derelict Run raid (parties, waves, lives, ranks, vault), Combat Rating, Quartermaster (melee weapons, Hull Plating, chips, Med-Patches), `/combat` `/bounty` `/raid` `/combatadmin`, warps `derelict` + `derelict-<zone>`. Guns fire in the hulls via `pveZone`. See `docs/COMBAT.md` |
 | `guide/` + `guide.yml` (read from the jar; an optional server `guide.yml` overrides keys) | guide | In-game onboarding: `/guide` (`/help`) chapters as books, first-visit briefings, boss bar checklists, info boards (station wings, mine pads, fishing hub, Undercroft checkpoint, each workshop bay), `/guideadmin`. Follows players through `ObjectiveProgressEvent`, warps, worlds, menus and commands; never calls into other packages. See `docs/GUIDE.md` |
 
 Changing anything in `api/` (new method, new event) affects everyone: keep it additive, and mention it
@@ -51,7 +52,7 @@ in your PR description. If you need something from another module, add an interf
 
 Modules are discovered by class name in `SpacepunkPrison.MODULE_CLASSES`
 (`dev.spacepunk.prison.<id>.<Name>Module`, implementing `core.FeatureModule` with a no-arg constructor).
-Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, undercroft, guns, workshop, parkour, prestige, guide. Missing classes are skipped, so each module can
+Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, undercroft, guns, workshop, parkour, combat, prestige, guide. Missing classes are skipped, so each module can
 land independently.
 
 ## Event flow when a player mines
@@ -169,6 +170,8 @@ here in the same PR that needs them, and the pack falls back to a vanilla look u
 | `spacepunk:workshop/goods/copper_ingot`, `spacepunk:workshop/goods/wiring_harness` (and one per good in `workshop.yml`) | Workshop goods and components, drawn by `tools/resourcepack/workshop_art.py` |
 | `spacepunk:workshop/ui/bay`, `spacepunk:workshop/ui/locker`, `spacepunk:workshop/ui/market`, `spacepunk:workshop/ui/shop` (plus assembly, machines, expand, access, input, output, rotate, toggle_on, toggle_off, source, filter, pickup, decor) | Workshop menu icons |
 | `spacepunk:raredrop/<drop_id>` | Rare drop items from `raredrops.yml` (art in `tools/resourcepack/raredrops_art.py`): `scrap_cache`, `sealed_crate`, `armored_strongbox`, `vault_core`, `fragment_common`, `fragment_rare`, `fragment_epic`, `fragment_legendary`, relics `inmate_tag` ... `warden_key` |
+| `spacepunk:combat/<item_id>` | Combat items from `combat.yml` (art in `tools/resourcepack/combat_art.py`): `scrap_servo`, `optic_lens`, `vermin_hide`, `rot_gland`, `volatile_gel`, `null_crystal`, `foreman_core`, `matriarch_heart`, `sigma_reactor`, `brood_egg`, `hauler_engine`, `derelict_keycard`, `archive_shard`, `bounty_badge_security`, `bounty_badge_vermin`, `bounty_badge_reactor`, `chip_spine`, `chip_coolant`, `chip_reactor`, `chip_hive`, `chip_archive`, `med_patch` |
+| `spacepunk:combat/weapon/<id>` | Melee weapons: `pipe_wrench`, `shock_baton`, `arc_cleaver`, `void_edge` |
 
 UI icons available as `spacepunk:ui/<name>`: `panel` (default filler), `panel_rust`, `panel_hazard`, `divider`,
 `blank` (invisible), `back`, `previous`, `next`, `close`, `cancel`, `confirm`, `upgrade`, `add`, `info`, `sell`,

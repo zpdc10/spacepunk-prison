@@ -23,6 +23,7 @@ file in `plugins/SpacepunkPrison/` and reload without a restart.
 | Workshop | `workshop.yml` | `/wsadmin reload / give / conveyors / goods / tp` |
 | Gangs | `gangs.yml` | `/gang admin reload / disband / setbank / addpoints / weeklyreset / territory` |
 | Undercroft | `undercroft.yml` | `/undercroft admin generate / regrow / reload / tp / drop [ring] / give / lab` |
+| Derelict Hulls (combat) | `combat.yml` | `/combatadmin reload / rebuild / clear / spawn <mob> [elite] / boss <zone> / give <player> <id> [n] / xp <player> <n> / tp / endraids` |
 | Guns | `guns.yml` | `/gun admin give/ammo/parts <player> ... / reload` |
 | Resource pack | `resourcepack.yml` | `/resourcepack reload` |
 | In-game guide | `guide.yml` (ships in the jar; a server copy only overrides keys) | `/guideadmin board add CHAPTER / board remove / board list / reset PLAYER [CHAPTER] / show PLAYER CHAPTER / reload` |
