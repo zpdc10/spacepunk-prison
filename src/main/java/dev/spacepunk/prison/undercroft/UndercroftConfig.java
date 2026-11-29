@@ -68,6 +68,12 @@ public final class UndercroftConfig {
     public final Map<String, LabSite> labs = new LinkedHashMap<>();
     public final Map<String, Recipe> recipes = new LinkedHashMap<>();
     public final int bonusDoses;
+    /** Most batches one cook can queue, by ring (index 0 = ring 1); the last entry covers deeper rings. */
+    public final List<Integer> maxBatches;
+    /** Each batch after the first adds this share of the recipe's cook time. */
+    public final double extraBatchTime;
+    /** Batch sizes offered on the lab's selector (plus "Max"). */
+    public final List<Integer> batchSizes;
     // bounty
     public final long tagValue, bountyPerKill, pointsPerTag;
     public final int repeatCooldownMinutes;
@@ -168,6 +174,13 @@ public final class UndercroftConfig {
             recipes.put(id, new Recipe(id, ing, Math.max(1, s.getInt("doses", 2)), Math.max(1, s.getInt("seconds", 20))));
         }
         bonusDoses = y.getInt("bonus-doses", 1);
+        List<Integer> mb = new ArrayList<>();
+        for (int v : y.getIntegerList("labs.max-batches")) mb.add(Math.max(1, v));
+        maxBatches = mb.isEmpty() ? List.of(4, 6, 8) : List.copyOf(mb);
+        extraBatchTime = Math.max(0.05, y.getDouble("labs.extra-batch-time", 0.5));
+        List<Integer> bs = new ArrayList<>();
+        for (int v : y.getIntegerList("labs.batch-sizes")) if (v >= 1 && !bs.contains(v)) bs.add(v);
+        batchSizes = bs.isEmpty() ? List.of(1, 2, 4, 8) : List.copyOf(bs.subList(0, Math.min(6, bs.size())));
 
         tagValue = y.getLong("bounty.tag-value", 400);
         bountyPerKill = y.getLong("bounty.bounty-per-kill", 250);

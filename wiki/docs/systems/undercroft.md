@@ -81,9 +81,24 @@ Fence prices and bribes grow with your grade (×1.21 per grade). Fence payouts a
 
 ## Stims and drug labs
 
-Right-click a lab (brewing stand), pick a recipe you have ingredients for, and **stay within 6 blocks** until it's
-cooked (a boss bar shows progress). Walk away or die and the batch is ruined. Everyone in the zone is told someone is
-cooking. Labs in deeper rings make one extra dose per ring.
+Right-click a lab (brewing stand), choose a **batch size** on the bottom row (1x, 2x, 4x, 8x or Max), then click a
+recipe you have ingredients for. **Shift-click** a recipe to cook as many batches as your ingredients cover. Your
+batch size is remembered.
+
+| Lab | Most batches per cook |
+| --- | --- |
+| Bilge Still (Outer Bilge) | 4 |
+| Rustworks (Smuggler's Run) | 6 |
+| Sump Kitchen (The Sump) | 8 |
+
+The first batch takes the recipe's full cook time; **each extra batch adds only half of it**. Eight batches of Rust
+take 90 s instead of 160 s. You still need the ingredients for every batch, and a longer cook means longer
+standing still in a PvP zone.
+
+**Stay within 6 blocks** until it's done (the boss bar shows the batch and seconds left). If you walk away, only the
+batch in the pot is ruined: batches already finished are bottled and handed to you, and the ingredients for
+batches that hadn't started come back. If you die, those finished stims and spare ingredients drop with the rest of
+your gear. Everyone in the zone is told someone is cooking. Labs in deeper rings make one extra dose per batch per ring.
 
 | Stim | Recipe | Doses | Cook time | High | Comedown |
 | --- | --- | --- | --- | --- | --- |
@@ -94,7 +109,7 @@ cooking. Labs in deeper rings make one extra dose per ring.
 
 One stim at a time. Taking another during a comedown stacks the comedowns.
 
-If a [gang](gangs.md) controls the lab, 25% of every batch you cook there goes to that gang (unless it's yours).
+If a [gang](gangs.md) controls the lab, 25% of every cook (all its batches together) you make there goes to that gang (unless it's yours).
 
 ## Smuggling it out
 

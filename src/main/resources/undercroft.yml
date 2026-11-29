@@ -131,7 +131,8 @@ stims:
     comedown: { effects: { weakness: 1, glowing: 1 } }
     fence-value: 260
 
-# Drug labs. Cook here: you must stay within cook-radius until the batch is done, or it's ruined.
+# Drug labs. Cook here: you must stay within cook-radius until the cook is done. Walking away ruins only the batch in
+# the pot: finished batches are bottled and handed over, and ingredients for batches not started yet come back.
 # x/z are positions in the world; the lab block sits on the floor, and the sewer builds a lab chamber around it.
 # recipes: what this lab can cook.
 labs:
@@ -139,6 +140,12 @@ labs:
   cook-radius: 6
   controller-cut: 0.25      # share of every batch owed to whoever controls the lab (gangs)
   announce-cooking: true    # tell everyone in the Undercroft a batch is cooking
+  # Big batches: queue several batches of one recipe in a single cook. Most batches per cook, by ring (1, 2, 3).
+  max-batches: [4, 6, 8]
+  # Each batch after the first adds this share of the recipe's cook time (0.5 = 8 Rust batches take 20 + 7x10 = 90s,
+  # not 160s). Ingredients and doses scale 1:1, so the only gain is time; the longer cook is longer PvP exposure.
+  extra-batch-time: 0.5
+  batch-sizes: [1, 2, 4, 8] # buttons on the lab's batch selector (a "Max" button is always added)
   sites:
     bilge_still:  { name: "<#c8743a>Bilge Still",  x: 55,  z: 20,  recipes: [rust, overdrive] }
     rustworks:    { name: "<#9fd65a>Rustworks",    x: 145, z: -20, recipes: [rust, overdrive, coldsleep] }

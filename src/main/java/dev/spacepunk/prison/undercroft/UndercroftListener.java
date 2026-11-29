@@ -121,6 +121,7 @@ final class UndercroftListener implements Listener {
     @EventHandler(priority = EventPriority.LOW)
     public void onQuit(PlayerQuitEvent e) {
         Player p = e.getPlayer();
+        labs.quit(p);
         if (uc.cfg().killOnLogout && uc.tagLeft(p.getUniqueId()) > 0 && uc.pvpAllowed(p.getLocation()) && !p.isDead()) {
             uc.broadcastZone("<red>" + p.getName() + " <gray>logged out mid-fight and was left for the rats.");
             p.setHealth(0);
@@ -194,6 +195,7 @@ final class UndercroftListener implements Listener {
         Player victim = e.getEntity();
         if (!in(victim.getLocation())) return;
         diedHere.add(victim.getUniqueId());
+        labs.died(victim, e.getDrops());
         int ring = Math.max(1, uc.world.ringAt(victim.getLocation()));
         PlayerData vd = uc.data(victim);
         Player killer = victim.getKiller();
