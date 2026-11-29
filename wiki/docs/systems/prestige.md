@@ -39,13 +39,21 @@ Prestiging to level P pays:
 | 3 | The Sump (Undercroft ring 3) |
 | 5 | The Military drill frame |
 | 15 | The Prototype drill frame |
+| 3 | The first Black Site mine (Sealed Crusher Gut); more Black Sites at 10, 20, 35, 50 and 75 |
 | Every level | One more Black Market stall (3 + 1 per prestige, up to 14) |
+| Every 5 levels | A milestone: a title, bonus Shards and a permanent bonus; a drill skin every 10 |
 
 - **Status:** your prestige shows in front of your name in the tab list, e.g. `[P3 G12]`.
 
 !!! info "Prestige doesn't pay Tokens directly"
     Tokens come from activities, mainly mining (see [Currencies](../currencies.md#tokens)). Prestige makes every
     find bigger instead: mining earns about 62K Tokens over a Prestige 1 run, 185K at P5 and 480K at P10.
+
+## Spending Shards
+
+Shards buy permanent perks in the **Shard perk tree** (`/perks`): four branches for mining, fishing, the workshop and
+combat, with dozens of levels to buy. The **Head Start** perk even pays Credits at the start of every new run. Every 5
+prestiges you reach a **milestone** (`/milestones`). See [Perk tree, milestones and Black Sites](perks.md).
 
 ## The next run is harder
 

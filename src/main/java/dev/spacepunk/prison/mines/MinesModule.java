@@ -54,6 +54,7 @@ public final class MinesModule implements FeatureModule {
         // One tick later so every world is fully loaded: bring generated mines up to the current layout, then refill.
         plugin.getServer().getScheduler().runTask(plugin, () -> {
             upgradeLayout();
+            placeNewMines();
             if (manager.config().settings().refillOnStartup()) manager.refillAll();
         });
         long placed = manager.mines().stream().filter(Mine::placed).count();
@@ -93,17 +94,66 @@ public final class MinesModule implements FeatureModule {
     private void migrateConfig(File cfgFile) {
         org.bukkit.configuration.file.YamlConfiguration y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(cfgFile);
         int version = y.getInt("config-version", 1);
-        if (version >= 2) return;
-        y.set("refill.mined-fraction", 0.80);
-        y.set("refill.warn-seconds", 60);
-        y.set("refill.interval-seconds", 0);
-        y.set("config-version", 2);
+        if (version >= 3) return;
+        List<String> notes = new ArrayList<>();
+        if (version < 2) {
+            y.set("refill.mined-fraction", 0.80);
+            y.set("refill.warn-seconds", 60);
+            y.set("refill.interval-seconds", 0);
+            notes.add("reset at 80% mined, 60s warning, no timed resets");
+        }
+        // v3: prestige-only Black Site mines. Copy the blacksite deck and every prestige mine from the jar's defaults.
+        try (java.io.InputStream in = plugin.getResource("mines.yml")) {
+            if (in != null) {
+                org.bukkit.configuration.file.YamlConfiguration def = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(
+                        new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+                if (!y.isConfigurationSection("decks.blacksite") && def.isConfigurationSection("decks.blacksite")) {
+                    y.set("decks.blacksite", def.getConfigurationSection("decks.blacksite"));
+                }
+                org.bukkit.configuration.ConfigurationSection ms = def.getConfigurationSection("mines");
+                int added = 0;
+                if (ms != null) for (String id : ms.getKeys(false)) {
+                    if (ms.getInt(id + ".prestige", 0) <= 0 || y.isConfigurationSection("mines." + id)) continue;
+                    y.set("mines." + id, ms.getConfigurationSection(id));
+                    added++;
+                }
+                if (!y.isSet("layout.auto-place-new")) y.set("layout.auto-place-new", true);
+                notes.add(added + " Black Site mines added");
+            }
+        } catch (java.io.IOException e) {
+            plugin.getLogger().log(Level.WARNING, "[mines] could not read default mines.yml", e);
+        }
+        y.set("config-version", 3);
         try {
             y.save(cfgFile);
-            plugin.getLogger().info("[mines] Updated mines.yml to config v2: reset at 80% mined, 60s warning, no timed resets");
+            plugin.getLogger().info("[mines] Updated mines.yml to config v3: " + String.join("; ", notes));
         } catch (java.io.IOException e) {
             plugin.getLogger().log(Level.WARNING, "[mines] could not update mines.yml", e);
         }
+    }
+
+    /**
+     * Builds configured mines that were never placed (new mines added to mines.yml, like the Black Sites) with the
+     * auto layout, once at least one auto-layout mine exists. A fresh server still waits for /mineadmin generate.
+     */
+    private void placeNewMines() {
+        if (!org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(), "mines.yml"))
+                .getBoolean("layout.auto-place-new", true)) return;
+        World world = plugin.getServer().getWorld(manager.config().settings().world());
+        if (world == null) return;
+        boolean layoutInUse = false;
+        for (Mine m : manager.mines()) {
+            if (m.placed() && !m.def().custom() && MineLayout.regionFor(manager.config(), m, world).equals(m.region())) {
+                layoutInUse = true;
+                break;
+            }
+        }
+        if (!layoutInUse) return;
+        List<Mine> missing = manager.mines().stream().filter(m -> !m.placed() && !m.def().custom()).toList();
+        if (missing.isEmpty()) return;
+        List<Mine> built = generate(missing);
+        plugin.getLogger().info("[mines] Built " + built.size() + " new mines: "
+                + built.stream().map(Mine::id).collect(java.util.stream.Collectors.joining(", ")));
     }
 
     MineManager manager() { return manager; }

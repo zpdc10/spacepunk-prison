@@ -290,11 +290,14 @@ public final class GunManager implements GunService {
         unscope(p);
         s.reloadSlot = slot;
         long now = p.getWorld().getGameTime();
+        // Quick Hands perk (Shard perk tree) shortens reloads.
+        long ticks = Math.max(1, Math.round(g.reloadTicks()
+                * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.RELOAD)));
         s.reloadStart = now;
-        s.reloadEnd = now + g.reloadTicks();
+        s.reloadEnd = now + ticks;
         p.getWorld().playSound(Sound.sound(Key.key("item.crossbow.loading_start"), Sound.Source.PLAYER, 0.8f, 0.8f),
                 p.getX(), p.getY(), p.getZ());
-        s.reload = plugin.getServer().getScheduler().runTaskLater(plugin, () -> finishReload(p, g, slot), g.reloadTicks());
+        s.reload = plugin.getServer().getScheduler().runTaskLater(plugin, () -> finishReload(p, g, slot), ticks);
         return true;
     }
 

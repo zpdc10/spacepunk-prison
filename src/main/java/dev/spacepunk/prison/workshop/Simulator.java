@@ -41,6 +41,9 @@ final class Simulator {
 
         /** Called when machines finish goods (for stats and other modules). */
         void crafted(Bay bay, String key, long n);
+
+        /** Chance (0..1) that a finished craft doubles its output (Shard perks). */
+        default double doubleCraftChance(Bay bay) { return 0; }
     }
 
     private final Supplier<WorkshopConfig> cfg;
@@ -306,6 +309,9 @@ final class Simulator {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         long amount = (long) Math.floor(r.outputAmount());
         if (rng.nextDouble() < r.outputAmount() - amount) amount++;
+        // Perfect Batch perk: sometimes a craft makes a second batch for free.
+        double doubleChance = hooks.doubleCraftChance(bay);
+        if (doubleChance > 0 && rng.nextDouble() < doubleChance) amount *= 2;
         int quality = 0;
         if (def.quality()) {
             double pristine = t.pristine() + 0.15 * avgQ;

@@ -97,7 +97,8 @@ final class RareDropsManager {
     void roll(Player p, int blocks, boolean hand, int deck) {
         RareData d = data.get(p.getUniqueId());
         if (d == null || blocks <= 0) return;
-        double mul = Services.find(DrillService.class).map(s -> s.rareDropMultiplier(p.getUniqueId())).orElse(1.0);
+        double mul = Services.find(DrillService.class).map(s -> s.rareDropMultiplier(p.getUniqueId())).orElse(1.0)
+                * dev.spacepunk.prison.api.Perks.multiplier(p.getUniqueId(), dev.spacepunk.prison.api.Perks.RARE_FIND);
         double chance = cfg.baseChance * mul * (hand ? 1.0 : cfg.enchantRate);
         if (chance <= 0) return;
         int hits = successes(blocks, Math.min(1.0, chance), cfg.maxPerEvent);

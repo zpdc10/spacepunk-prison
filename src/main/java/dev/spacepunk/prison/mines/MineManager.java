@@ -154,15 +154,22 @@ public final class MineManager implements MineService {
         return p.hasPermission(BYPASS_PERMISSION) || hasGrade(p, m);
     }
 
-    /** Grade check only, ignoring the admin bypass. Used to pick a player's own mine. */
+    /** Grade (and, for Black Sites, prestige) check only, ignoring the admin bypass. Used to pick a player's own mine. */
     public boolean hasGrade(Player p, Mine m) {
         Optional<ProgressionService> prog = Services.find(ProgressionService.class);
         if (prog.isEmpty()) return true;
         try {
-            return prog.get().grade(p.getUniqueId()) >= m.requiredGrade();
+            return prog.get().grade(p.getUniqueId()) >= m.requiredGrade()
+                    && prog.get().prestige(p.getUniqueId()) >= m.requiredPrestige();
         } catch (RuntimeException e) {
             return false; // profile still loading
         }
+    }
+
+    /** What a mine needs, as MiniMessage: "Grade 6" or "Prestige 10 and Grade 6". */
+    public static String requirement(Mine m) {
+        String g = "<white>Grade " + m.requiredGrade() + "</white>";
+        return m.requiredPrestige() > 0 ? "<light_purple>Prestige " + m.requiredPrestige() + "</light_purple> and " + g : g;
     }
 
     /**
@@ -172,6 +179,7 @@ public final class MineManager implements MineService {
     public Optional<Mine> bestFor(Player p) {
         Mine best = null;
         for (Mine m : mines.values()) {
+            if (m.requiredPrestige() > 0) continue; // Black Sites are opt-in: /mine <id> or the mines list
             if (m.placed() && hasGrade(p, m) && (best == null || m.requiredGrade() >= best.requiredGrade())) best = m;
         }
         return Optional.ofNullable(best);

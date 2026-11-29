@@ -31,3 +31,6 @@ Numbers and pacing model: `docs/progression-balance.md`.
   Prestige never pays Tokens; Token finds scale with prestige through `api/TokenDrops` instead.
 - "Earned this run" counts only server income: Credits whose reason starts with `sell:` or `income:`
   (`prestige.rewards.income-reasons`). Player-to-player money must use another reason.
+- Cargo capacity is multiplied by the `mining.cargo` perk (`ProgressionManager#capacity(uuid, level)`); Shards from
+  prestige are spent in the prestige module's perk tree (`docs/PRESTIGE.md`), which also pays Head Start Credits on
+  `GradeChangeEvent`.

@@ -87,7 +87,12 @@ final class ProgressionManager implements ProgressionService {
 
     @Override public long cargoCapacity(UUID player) {
         CargoStore.Data d = cargo.get(player);
-        return d == null ? 0 : cfg().capacity(d.level);
+        return d == null ? 0 : capacity(player, d.level);
+    }
+
+    /** Cargo capacity at a level, with the Expanded Hold perk (Shard perk tree). */
+    long capacity(UUID player, int level) {
+        return Math.round(cfg().capacity(level) * dev.spacepunk.prison.api.Perks.multiplier(player, dev.spacepunk.prison.api.Perks.CARGO));
     }
 
     // ---- Cargo hold API ----
@@ -104,13 +109,13 @@ final class ProgressionManager implements ProgressionService {
 
     @Override public long cargoSpace(UUID player) {
         CargoStore.Data d = cargo.get(player);
-        return d == null ? 0 : Math.max(0, cfg().capacity(d.level) - d.used);
+        return d == null ? 0 : Math.max(0, capacity(player, d.level) - d.used);
     }
 
     @Override public long cargoDeposit(UUID player, String itemId, long amount) {
         CargoStore.Data d = cargo.get(player);
         if (d == null || amount <= 0) return 0;
-        return cargo.add(player, d, itemId.toLowerCase(Locale.ROOT), amount, cfg().capacity(d.level));
+        return cargo.add(player, d, itemId.toLowerCase(Locale.ROOT), amount, capacity(player, d.level));
     }
 
     @Override public long cargoWithdraw(UUID player, String itemId, long amount) {

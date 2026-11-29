@@ -2,7 +2,7 @@
 # commands, so this file stays hand-editable. All tuning lives here; /mineadmin reload applies changes.
 
 # Bumped when defaults change; older files on a server are migrated on start (see MinesModule).
-config-version: 2
+config-version: 3
 
 world:
   # World used by /mineadmin generate. Created as an empty void world if missing.
@@ -23,6 +23,7 @@ layout:
   enclosed: true      # build each mine as a closed room: walls and a lit ceiling over the pit and walkway
   room-height: 9      # blocks from the walkway up to the ceiling
   ladders-per-wall: 3 # ladders set into each pit wall, floor to walkway, so nobody gets stuck at the bottom
+  auto-place-new: true # on start, build any configured mine that isn't placed yet (once the auto layout is in use)
 
 refill:
   mined-fraction: 0.80      # reset once 80% of a mine's blocks are gone (20% left)
@@ -78,6 +79,14 @@ decks:
     color: "<#ff5a3c>"
     size: [41, 32, 41]
     wall: POLISHED_BASALT
+    rim: POLISHED_BLACKSTONE
+    light: SHROOMLIGHT
+  # Prestige-only Black Site mines: smaller, sealed rooms behind hazard plating.
+  blacksite:
+    name: Black Sites
+    color: "<#d4304a>"
+    size: [31, 26, 31]
+    wall: CRACKED_DEEPSLATE_TILES
     rim: POLISHED_BLACKSTONE
     light: SHROOMLIGHT
 
@@ -311,3 +320,95 @@ mines:
       ANCIENT_DEBRIS: 258
       DIAMOND_BLOCK: 126
       NETHERITE_BLOCK: 67
+
+  # ---- Black Sites: prestige-only mines (deck blacksite, built as their own row). ----
+  # Sealed, condemned sections of each deck. Open from the deck's first grade once you reach the prestige level, so
+  # every run after a prestige starts faster. Richer ore (about 1.25-1.9x the deck's best mine) but hazardous:
+  # hazard 1-5 (darkness pulses, Mining Fatigue, slowness; prestige.yml black-sites:) and hotter drills (heat).
+  # The Rebreather perk ignores hazard levels. Not picked by plain /mine: use /mine <id> or /mines.
+  blacksite-scrapyard:
+    name: Sealed Crusher Gut
+    deck: blacksite
+    grade: 1
+    prestige: 3
+    hazard: 1
+    heat: 1.25
+    # average block value about 7 Credits (scrapyard deck)
+    blocks:
+      ANDESITE: 300
+      COPPER_ORE: 280
+      IRON_ORE: 300
+      RAW_COPPER_BLOCK: 120
+  blacksite-reactor:
+    name: Meltdown Vault
+    deck: blacksite
+    grade: 6
+    prestige: 10
+    hazard: 2
+    heat: 1.35
+    # average block value about 16 Credits (reactor deck)
+    blocks:
+      DEEPSLATE: 260
+      DEEPSLATE_IRON_ORE: 150
+      REDSTONE_ORE: 200
+      RAW_IRON_BLOCK: 190
+      DEEPSLATE_GOLD_ORE: 130
+      RAW_GOLD_BLOCK: 70
+  blacksite-cryo:
+    name: Flash-Frozen Morgue
+    deck: blacksite
+    grade: 11
+    prestige: 20
+    hazard: 3
+    heat: 1.45
+    # average block value about 37 Credits (cryo deck)
+    blocks:
+      BLUE_ICE: 200
+      LAPIS_ORE: 180
+      AMETHYST_BLOCK: 200
+      LAPIS_BLOCK: 160
+      DIAMOND_ORE: 160
+      DEEPSLATE_DIAMOND_ORE: 110
+  blacksite-hull:
+    name: Vacuum Breach Seven
+    deck: blacksite
+    grade: 16
+    prestige: 35
+    hazard: 4
+    heat: 1.55
+    # average block value about 105 Credits (hull deck)
+    blocks:
+      BLACKSTONE: 120
+      OBSIDIAN: 240
+      QUARTZ_BLOCK: 200
+      EMERALD_ORE: 180
+      DEEPSLATE_EMERALD_ORE: 110
+      CRYING_OBSIDIAN: 90
+      EMERALD_BLOCK: 70
+  blacksite-foundry:
+    name: Reactor Heart
+    deck: blacksite
+    grade: 21
+    prestige: 50
+    hazard: 5
+    heat: 1.7
+    # average block value about 246 Credits (foundry deck)
+    blocks:
+      SMOOTH_BASALT: 250
+      NETHER_GOLD_ORE: 220
+      ANCIENT_DEBRIS: 260
+      DIAMOND_BLOCK: 170
+      NETHERITE_BLOCK: 100
+  blacksite-singularity:
+    name: The Singularity Pit
+    deck: blacksite
+    grade: 25
+    prestige: 75
+    hazard: 5
+    heat: 2.0
+    # average block value about 368 Credits (end of the line)
+    blocks:
+      SMOOTH_BASALT: 150
+      ANCIENT_DEBRIS: 330
+      DIAMOND_BLOCK: 320
+      NETHERITE_BLOCK: 200

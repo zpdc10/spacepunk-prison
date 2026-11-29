@@ -210,7 +210,7 @@ final class ProgressionCommands {
                     Text.send(s, "<white>" + target.getName() + "</white><gray>: " + progression.gradeLabel(prof.grade())
                             + "<gray>, prestige " + prof.prestige()
                             + ", sell x" + String.format("%.2f", progression.sellMultiplier(target.getUniqueId()))
-                            + (d == null ? "" : ", cargo L" + d.level + " " + Numbers.shortFormat(d.used) + "/" + Numbers.shortFormat(cargo.capacity(d))
+                            + (d == null ? "" : ", cargo L" + d.level + " " + Numbers.shortFormat(d.used) + "/" + Numbers.shortFormat(cargo.capacity(target.getUniqueId(), d))
                             + ", auto-sell " + (d.autoSellUnlocked ? (d.autoSell ? "on" : "off") : "locked")
                             + ", earned this run " + Numbers.shortFormat(d.runEarnings)));
                     return;
@@ -263,7 +263,7 @@ final class ProgressionCommands {
         CargoStore.Data d = cargo.store().get(p.getUniqueId());
         switch (r) {
             case OK -> Text.send(p, "<green>Cargo hold expanded</green> <gray>to level " + d.level + " ("
-                    + Numbers.shortFormat(cargo.capacity(d)) + " capacity).");
+                    + Numbers.shortFormat(cargo.capacity(p.getUniqueId(), d)) + " capacity).");
             case MAXED -> Text.send(p, "<gray>Your cargo hold is fully upgraded.");
             case TOO_POOR -> Text.send(p, "<red>Not enough Credits.</red> <gray>The next expansion costs "
                     + economy.format(Currency.CREDITS, progression.cfg().cargoUpgradeCost(d.level)) + "<gray>.");

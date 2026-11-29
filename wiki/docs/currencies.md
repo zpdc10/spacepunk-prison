@@ -99,6 +99,7 @@ Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.
 - **Rare parkour rolls:** 3 Shards on Hull Breach runs, 5 on Core Foundry runs; expert runs 2 (Cryo Vaults), 5 (Hull
   Breach) and 8 (Core Foundry).
 - **Parkour weekly time trials** (1st place 2 Shards, 2nd 1) and **data core milestones** (1 to 8 Shards).
+- **Prestige milestones:** every 5 prestiges, 3 × the prestige level (15 at P5, 150 at P50, 300 at P100).
 
 **What you spend them on**
 
@@ -110,6 +111,7 @@ Laser, Overclock, Salvage Sense, Coolant System). See [The drill](systems/drill.
 | Workshop bay level 3 | 10 | 5M Credits, grade 12 |
 | Workshop bay level 4 | 40 | 60M Credits, grade 18 |
 | Workshop bay level 5 | 120 | 400M Credits, grade 22 |
+| [Shard perk tree](systems/perks.md) perks | 6 to 759 per level (about 17,000 for everything) | Prestige 1 to 25 per perk |
 
 ## Scales
 

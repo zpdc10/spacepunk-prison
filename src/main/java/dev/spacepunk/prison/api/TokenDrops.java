@@ -26,11 +26,11 @@ public final class TokenDrops {
         return Math.pow(gradeGrowth, Math.max(0, grade - 1)) * Math.pow(prestigeGrowth, Math.max(0, prestige));
     }
 
-    /** Multiplier for a drop to this player, using their current grade and prestige. */
+    /** Multiplier for a drop to this player: their current grade and prestige, times their Token find perks. */
     public static double scale(UUID player) {
         return Services.find(ProgressionService.class)
                 .map(s -> scale(s.grade(player), s.prestige(player)))
-                .orElse(1.0);
+                .orElse(1.0) * Perks.multiplier(player, Perks.TOKEN_FIND);
     }
 
     /** A random amount in [min, max] times the player's scale, at least 1. */

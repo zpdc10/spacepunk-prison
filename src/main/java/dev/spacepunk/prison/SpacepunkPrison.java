@@ -45,6 +45,8 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.guns.GunsModule",
             "dev.spacepunk.prison.workshop.WorkshopModule",
             "dev.spacepunk.prison.parkour.ParkourModule",
+            // After every system its perks touch; reads cosmetics (registered earlier) for milestone titles and skins.
+            "dev.spacepunk.prison.prestige.PrestigeModule",
             "dev.spacepunk.prison.drones.DronesModule",
             "dev.spacepunk.prison.achievements.AchievementsModule",
             // Last: the in-game guide only reads other modules' services and events.
