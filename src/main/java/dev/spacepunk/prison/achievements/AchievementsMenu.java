@@ -123,6 +123,10 @@ final class AchievementsMenu implements Listener {
         return "<#e0b354>" + "|".repeat(n) + "<dark_gray>" + "|".repeat(20 - n);
     }
 
+    private ItemStack icon(Material mat, String model, String name, List<String> lore) {
+        return icon(mat, model, name, lore, false);
+    }
+
     private ItemStack icon(Material mat, String model, String name, List<String> lore, boolean glint) {
         ItemStack it = new ItemStack(mat);
         ItemMeta meta = it.getItemMeta();
