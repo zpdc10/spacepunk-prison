@@ -604,7 +604,7 @@ final class ParkourManager {
         s.cores.add(index);
         ParkourConfig cfg = cfg();
         int deck = ParkourConfig.deckOf(c.grade);
-        double mult = cfg.coreMultiplier(deck) * (c.expert ? 1.5 : 1.0);
+        double mult = cfg.coreMultiplier(deck) * (c.expert ? cfg.coreExpertMultiplier : 1.0);
         long tokens = cfg.coreTokensMax <= cfg.coreTokensMin ? cfg.coreTokensMin
                 : ThreadLocalRandom.current().nextLong(cfg.coreTokensMin, cfg.coreTokensMax + 1);
         tokens = Math.round(tokens * mult);

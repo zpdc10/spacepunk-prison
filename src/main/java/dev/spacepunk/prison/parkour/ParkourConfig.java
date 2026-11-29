@@ -70,6 +70,7 @@ final class ParkourConfig {
     final long coreTokensMin, coreTokensMax;
     final List<Double> coreDeckMultiplier = new ArrayList<>();
     final Prize courseBonus;
+    final double coreExpertMultiplier;
     final List<Milestone> milestones = new ArrayList<>();
 
     private ParkourConfig(YamlConfiguration y, Logger log) {
@@ -147,6 +148,7 @@ final class ParkourConfig {
         coreTokensMin = ct.isEmpty() ? 0 : ct.get(0);
         coreTokensMax = ct.size() < 2 ? coreTokensMin : Math.max(coreTokensMin, ct.get(1));
         coreDeckMultiplier.addAll(co.getDoubleList("deck-multiplier"));
+        coreExpertMultiplier = co.getDouble("expert-multiplier", 1.5);
         ConfigurationSection cb = co.getConfigurationSection("course-bonus");
         courseBonus = cb == null ? new Prize(0, 0) : new Prize(cb.getLong("tokens", 0), cb.getLong("shards", 0));
         for (Map<?, ?> raw : co.getMapList("milestones")) {

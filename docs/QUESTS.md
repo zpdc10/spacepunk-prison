@@ -50,15 +50,4 @@ Gang contracts can count finished quests and contracts through the gang objectiv
 - `/parkour` (menu: status, best times, click to go), `/parkour leave`, `/parkour cp`, `/parkour go MINE`.
   Each run is also a station warp `parkour-<mine>`.
 - `/parkouradmin clear all|MINE` removes courses and restores the rim.
-- Expert runs: `generate` also builds `<mine>-expert` (start pad `expert.lift` = 50 blocks above the normal one, no
-  catwalk, own tiers/jumps/rewards under `expert:`). Unlocked by one normal completion. Own record, stats key, daily
-  roll; `PARKOUR_COMPLETE` gets the extra target `expert`. Not a warp: `/parkour expert MINE` or right-click in the menu.
-- Weekly time trials (`parkour/WeeklyBoard`, `parkour-weekly.json`): best time per player per course id this ISO week
-  (parkour timezone). Checked every 60 s and at startup; settling pays `weekly.prizes` (Tokens x deck multiplier x
-  expert multiplier, Shards flat) to boards with `min-entrants`+ runners, owed prizes pay on join. Rebuilding a course
-  drops its board. `/parkouradmin week info|settle|clear`.
-- Data cores (`collectibles:`): `CourseGenerator#placeCores` puts a 2-block side ledge one 2-3 gap jump off a random
-  non-checkpoint platform (2 blocks of clearance, not on the next jump's heading) with `HEAVY_CORE` on its far end.
-  Positions in `Course#cores`, found indices in the player's parkour stats (`cores`). Walk within 1.7 blocks or click
-  within 2.6. Pays Tokens (reason `parkour:core`), a scrap roll, a per-course bonus and total milestones; reports
-  `ObjectiveTypes.PARKOUR_CORE`.
+- Expert runs, weekly time trials and hidden data cores: see `docs/PARKOUR.md`.

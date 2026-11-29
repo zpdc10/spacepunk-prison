@@ -284,8 +284,9 @@ collectibles:
   hints: true
   per-course: 3
   per-expert-course: 2
-  tokens: [20, 35]     # per core, x the deck multiplier below, x1.5 on expert runs
+  tokens: [20, 35]     # per core, x the deck multiplier below, x expert-multiplier on expert runs
   deck-multiplier: [1.0, 1.6, 2.4, 3.4, 4.5]
+  expert-multiplier: 1.5
   course-bonus: {tokens: 75}   # for recovering every core on one run
   # Totals across every run. With 25 mines that is 75 normal + 50 expert = 125 cores.
   milestones:
