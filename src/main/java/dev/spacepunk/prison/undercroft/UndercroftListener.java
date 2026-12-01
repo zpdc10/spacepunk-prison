@@ -267,9 +267,9 @@ final class UndercroftListener implements Listener {
         if (a == b || p.hasPermission(BYPASS)) return;
         if (b > a) {
             Ring r = uc.cfg().ring(b);
-            if (r != null && uc.prestige(p) < r.prestige()) {
+            if (locked(p, r)) {
                 e.setTo(from);
-                notice(p, "<red>" + Text.MM.stripTags(r.name()) + " needs Prestige " + r.prestige() + ". The regulars down there would eat you.");
+                notice(p, lockedMessage(r));
                 return;
             }
             if (a == 0) {
@@ -286,6 +286,43 @@ final class UndercroftListener implements Listener {
         } else if (b == 0) {
             Text.send(p, "<gray>You're back at the " + uc.cfg().checkpointName + ". Use the <white>gate terminal</white> or <white>/undercroft leave</white> to get out.");
             uc.endGrace(p.getUniqueId());
+        }
+    }
+
+    /** A ring this player's prestige doesn't clear (bypass players clear everything). */
+    private boolean locked(Player p, Ring r) {
+        return r != null && uc.prestige(p) < r.prestige() && !p.hasPermission(BYPASS);
+    }
+
+    private static String lockedMessage(Ring r) {
+        return "<red>" + Text.MM.stripTags(r.name()) + " needs Prestige " + r.prestige() + ". The regulars down there would eat you.";
+    }
+
+    /** Teleports (commands, warps, pearls, other plugins) can't drop anyone into a ring they haven't unlocked. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onTeleportIntoRing(PlayerTeleportEvent e) {
+        Location to = e.getTo();
+        if (to == null || !in(to)) return;
+        Ring r = uc.cfg().ring(uc.world.ringAt(to));
+        if (!locked(e.getPlayer(), r)) return;
+        e.setCancelled(true);
+        notice(e.getPlayer(), lockedMessage(r));
+    }
+
+    /**
+     * Once a second: anyone standing in a ring they haven't unlocked (got there riding something, logged in there,
+     * or the config raised a ring's requirement) is walked back to the checkpoint.
+     */
+    void enforceRings() {
+        org.bukkit.World w = uc.world.world();
+        if (w == null) return;
+        for (Player p : w.getPlayers()) {
+            if (p.isDead()) continue;
+            Ring r = uc.cfg().ring(uc.world.ringAt(p.getLocation()));
+            if (!locked(p, r)) continue;
+            if (p.isInsideVehicle()) p.leaveVehicle();
+            p.teleport(uc.world.checkpointSpawn(w));
+            Text.send(p, lockedMessage(r) + " <gray>The guards hauled you back to the " + uc.cfg().checkpointName + ".");
         }
     }
 

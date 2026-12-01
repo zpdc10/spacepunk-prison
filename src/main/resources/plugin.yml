@@ -10,3 +10,11 @@ permissions:
   spacepunk.resourcepack.bypass:
     description: Not kicked for declining the resource pack (staff testing)
     default: false
+  # Progression-gate bypasses are opt-in (grant them with a permissions plugin). Undeclared permissions default to
+  # op in Bukkit, which let an opped owner walk straight past every Undercroft ring and mine gate.
+  spacepunk.undercroft.bypass:
+    description: Skip Undercroft ring prestige gates, combat tags and the checkpoint scanner (staff testing)
+    default: false
+  spacepunk.mines.bypass:
+    description: Enter any mine and parkour course regardless of grade (staff testing)
+    default: false

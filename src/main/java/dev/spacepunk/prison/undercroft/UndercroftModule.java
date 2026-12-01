@@ -98,6 +98,7 @@ public final class UndercroftModule implements FeatureModule {
         for (Player p : plugin.getServer().getOnlinePlayers()) manager.stims.tick(p);
         labs.tick();
         drops.tick();
+        listener.enforceRings();
     }
 
     @Override

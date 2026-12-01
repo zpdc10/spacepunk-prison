@@ -9,7 +9,9 @@ it. Everything is tunable in `undercroft.yml` and `guns.yml`.
   **Guard Checkpoint**, which is safe.
 - Walk east through the scanner arch into the sewers of **Ring 1, the Outer Bilge** (PvP on). The rings are a maze
   of tunnels, ducts and chambers; the wide main sewer with the sludge channel always leads to the next blast door. Deeper rings need prestige:
-  **Smuggler's Run** (Prestige 1), **The Sump** (Prestige 3).
+  **Smuggler's Run** (Prestige 1), **The Sump** (Prestige 3). Ring gates are enforced three ways: walking through a
+  door (`onMove`), any teleport whose destination is a locked ring (`onTeleportIntoRing`), and a once-a-second sweep
+  (`enforceRings`, from the module tick) that sends anyone standing in a locked ring back to the checkpoint.
 - Leaving the checkpoint gives you a few seconds of **grace** (longer for new players): you can't hurt or be hurt.
 - Hitting or being hit **combat tags** you for 15s: commands are locked, the checkpoint won't let you in, and
   logging out kills you.
@@ -98,7 +100,9 @@ drops. Guns only fire in PvP zones and drop on death like any other gear.
 
 `/undercroft admin generate | regrow | reload | tp | drop [ring] | give <player> <item> [n] | lab <lab> <id|none> [name]`,
 `/gun admin give|ammo|parts <player> ... | reload`. Permissions: `spacepunk.undercroft.build` (edit the zone),
-`spacepunk.undercroft.bypass` (skip rings, tags and the checkpoint).
+`spacepunk.undercroft.bypass` (skip rings, tags and the checkpoint). Bypass is declared `default: false` in
+`plugin.yml`: an undeclared permission defaults to op in Bukkit, which silently let opped players past every ring.
+Grant it with a permissions plugin for staff testing (same for `spacepunk.mines.bypass`).
 The layout is built automatically the first time the module starts, and rebuilt automatically when a plugin
 update bumps `SewerLayout.VERSION` (the store records the version it was built with). Players found inside rock on
 join are moved to the checkpoint.

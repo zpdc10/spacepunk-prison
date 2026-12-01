@@ -71,6 +71,8 @@ tunnel floor in its ring. Chat gives the coordinates, and you still have to find
 - **Combat tag.** When you hit a player or a player hits you, you're tagged for **15 seconds**. While you're tagged,
   most commands don't work, the checkpoint won't let you in, and **logging out kills you**. Messages, `/gunsmith` and
   `/undercroft` still work.
+- **Ring locks.** A blast door won't open for you until you have the ring's prestige. Teleports into a locked ring
+  are blocked too, and anyone found inside one is sent back to the checkpoint.
 - **Exit.** You can only leave from the checkpoint, with its gate terminal, `/undercroft leave` or a warp. The game
   blocks teleports out of the rings.
 - No mobs spawn, and natural regeneration is on.
