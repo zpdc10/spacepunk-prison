@@ -58,7 +58,6 @@ final class SkillsMenu implements Listener {
             Map.entry("parkour.reward", "daily parkour rewards"),
             Map.entry("parkour.double_roll", "chance to roll the daily reward twice"),
             Map.entry("parkour.core_sense", "blocks of data core sense"),
-            Map.entry("parkour.recovery", "seconds of Speed after a fall"),
             Map.entry("agility.hub_speed", "walking speed on the hub"),
             Map.entry("chemistry.cook_speed", "cook speed"),
             Map.entry("chemistry.doses", "doses from your own cooks"),
@@ -101,7 +100,7 @@ final class SkillsMenu implements Listener {
 
     /** Stats that are plain numbers, not percentages. */
     private static final java.util.Set<String> FLAT = java.util.Set.of("workshop.offline_hours", "parkour.core_sense",
-            "parkour.recovery", "smuggling.hide", "commerce.auction_listings", "commerce.exchange_orders", "fishing.harpoon");
+            "smuggling.hide", "commerce.auction_listings", "commerce.exchange_orders", "fishing.harpoon");
 
     private final SkillsManager skills;
 

@@ -67,4 +67,4 @@ bests and course records. Commands `/parkour` (`/pk`, `/runs`; `go`, `expert`, `
 
 ## Skills (docs/SKILLS.md)
 
-Reports Agility XP on every finish (`Skills.activity(p, AGILITY, "run", 1, deck/daily/expert/pb/record tags)`). Reads `parkour.reward` (daily roll Credits/Tokens), `parkour.double_roll` (second roll), `parkour.core_sense` (hint radius +N, grab radius +N/8) and `parkour.recovery` (Speed II seconds after a fall).
+Reports Agility XP on every finish (`Skills.activity(p, AGILITY, "run", 1, deck/daily/expert/pb/record tags)`). Reads `parkour.reward` (daily roll Credits/Tokens), `parkour.double_roll` (second roll), `parkour.core_sense` (hint radius +N, grab radius +N/8). Falling gives no movement buff: a fall only zeroes velocity and fall distance and teleports to the last checkpoint.

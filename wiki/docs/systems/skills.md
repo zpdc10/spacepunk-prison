@@ -172,13 +172,13 @@ Combat perks only apply to monsters. The damage perks also apply to sea creature
 | --- | --- | --- |
 | 5 | Light Feet | Walk 5% faster on the station hub |
 | 10 | Core Sense | Data core sparks show from 10 blocks further |
-| 15 | Second Wind | 3 seconds of Speed II after a fall |
+| 15 | Steady Pace | Daily rewards +10% bigger |
 | 20 | Lucky Break | 10% chance the daily reward rolls twice |
 | 25 | Fleet Foot | Walk another 5% faster on the hub |
 | 30 | Long Reach | Core sense +6 blocks, and grab cores from further |
 | 35 | Payday Runner | Daily rewards +15% bigger |
 | 40 | Lucky Break II | Another 10% chance to roll twice |
-| 45 | Second Wind II | 2 more seconds of Speed after a fall |
+| 45 | Deep Scan | Core sense +6 blocks, and grab cores from further |
 | 50 | Freerunner | Another 10% to roll twice, and 10% more hub speed |
 
 The hub speed perk works anywhere in the station hub world.

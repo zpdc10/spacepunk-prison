@@ -31,7 +31,7 @@ Fishing/Combat skill perks unlocked by those modules' level-ups and pays Station
   every source's. The skills module is source `skills`, so **every existing Perks stat a module reads also takes skill
   perks** (fishing effects, workshop speed/value/offline/discount/double craft, combat damage/loot, reload, rare find...).
 - New Perks stats (read by the module named): `workshop.heat`, `workshop.quality`, `workshop.locker` (workshop);
-  `parkour.reward`, `parkour.double_roll`, `parkour.core_sense`, `parkour.recovery` (parkour); `agility.hub_speed`
+  `parkour.reward`, `parkour.double_roll`, `parkour.core_sense` (parkour); `agility.hub_speed`
   (skills applies it as a MOVEMENT_SPEED modifier in `hub-worlds`); `chemistry.cook_speed`, `chemistry.doses`,
   `chemistry.high`, `chemistry.comedown`, `chemistry.guard`, `smuggling.detect`, `smuggling.bribe`, `smuggling.hide`,
   `smuggling.fence`, `smuggling.crack` (undercroft); `guns.spread`, `guns.recoil`, `guns.magazine`, `guns.ammo_save`

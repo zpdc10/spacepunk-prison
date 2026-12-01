@@ -91,7 +91,7 @@ public final class Perks {
     public static final String PARKOUR_DOUBLE = "parkour.double_roll";
     /** Flat: extra blocks of range for data core sparks, and a third of it for the grab range. Read by parkour. */
     public static final String PARKOUR_CORE_SENSE = "parkour.core_sense";
-    /** Flat: seconds of Speed II after falling on a parkour course. Read by parkour. */
+    /** Unused since falls stopped giving Speed (kept so the API stays additive). Nothing grants or reads it. */
     public static final String PARKOUR_RECOVERY = "parkour.recovery";
     /** +% walking speed in the station hub. Applied by the skills module. */
     public static final String HUB_SPEED = "agility.hub_speed";
