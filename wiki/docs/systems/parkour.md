@@ -26,7 +26,7 @@ board.
 ## How a run works
 
 Step on the **iron plate** to start. The action bar shows your time. **Gold plates** are checkpoints. If you fall, you
-go back to the last checkpoint you touched. The last gold plate is the finish. Two seconds after you finish, the game
+go back to the last checkpoint you touched, standing still, with no speed boost. The last gold plate is the finish. Two seconds after you finish, the game
 sends you back to the mine.
 
 The run in the first mine has **14 jumps**. Each grade adds one, so the run in the last mine has **38**. A checkpoint

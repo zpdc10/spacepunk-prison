@@ -125,13 +125,13 @@ skills:
     perks:
       light_feet:     { level: 5,  name: Light Feet,     description: "Walk 5% faster on the station hub",          stats: { agility.hub_speed: 0.05 } }
       core_sense:     { level: 10, name: Core Sense,     description: "Data core sparks show from 10 blocks further", stats: { parkour.core_sense: 10 } }
-      second_wind:    { level: 15, name: Second Wind,    description: "3 seconds of Speed II after a fall",         stats: { parkour.recovery: 3 } }
+      steady_pace:    { level: 15, name: Steady Pace,    description: "Daily rewards +10% bigger",                  stats: { parkour.reward: 0.10 } }
       lucky_break:    { level: 20, name: Lucky Break,    description: "10% chance the daily reward rolls twice",    stats: { parkour.double_roll: 0.10 } }
       fleet_foot:     { level: 25, name: Fleet Foot,     description: "Walk another 5% faster on the hub",          stats: { agility.hub_speed: 0.05 } }
       long_reach:     { level: 30, name: Long Reach,     description: "Core sense +6 blocks, and grab cores from further", stats: { parkour.core_sense: 6 } }
       payday_runner:  { level: 35, name: Payday Runner,  description: "Daily rewards +15% bigger",                  stats: { parkour.reward: 0.15 } }
       lucky_break_2:  { level: 40, name: Lucky Break II, description: "Another 10% chance to roll twice",          stats: { parkour.double_roll: 0.10 } }
-      second_wind_2:  { level: 45, name: Second Wind II, description: "2 more seconds of Speed after a fall",       stats: { parkour.recovery: 2 } }
+      deep_scan:      { level: 45, name: Deep Scan,      description: "Core sense +6 blocks, and grab cores from further", stats: { parkour.core_sense: 6 } }
       freerunner:     { level: 50, name: Freerunner,     description: "Another 10% to roll twice, and 10% more hub speed", stats: { parkour.double_roll: 0.10, agility.hub_speed: 0.10 } }
 
   chemistry:

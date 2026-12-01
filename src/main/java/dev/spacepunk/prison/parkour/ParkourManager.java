@@ -798,10 +798,6 @@ final class ParkourManager {
         p.setVelocity(new Vector(0, 0, 0));
         p.teleportAsync(s.at(w));
         p.playSound(p.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 0.4f, 1.6f);
-        // Second Wind (Agility perk): a short burst of speed to win back the lost time.
-        double wind = dev.spacepunk.prison.api.Perks.value(p.getUniqueId(), dev.spacepunk.prison.api.Perks.PARKOUR_RECOVERY);
-        if (wind > 0) p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.SPEED,
-                (int) Math.round(wind * 20), 1, false, false, true));
     }
 
     void endRun(Player p, String message) {
