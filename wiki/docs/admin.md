@@ -39,6 +39,7 @@ file in `plugins/SpacepunkPrison/`. You can reload a config without restarting t
 | Cosmetics | `cosmetics.yml` | `/cosmetics give <player> <id> / take <player> <id> / list / reload` |
 | Resource pack | `resourcepack.yml` | `/resourcepack reload` |
 | Voting | `votes.yml` (offline votes and the Uplink Surge in `votes.json`) | `/voteadmin test PLAYER [SERVICE] / uplink / status / reload` |
+| Discord alerts | `discord.yml` (inmate count in `discord.json`) | `/discordadmin status / test / reload` |
 | In-game guide | `guide.yml`. The jar has the full file, and a server copy only overrides the keys it sets | `/guideadmin board add CHAPTER / board remove / board list / reset PLAYER [CHAPTER] / show PLAYER CHAPTER / reload` |
 
 ## Fresh server setup
@@ -50,6 +51,17 @@ file in `plugins/SpacepunkPrison/`. You can reload a config without restarting t
 3. Run `/parkouradmin generate all` to build each mine's maintenance run, expert run and data cores. Run it again
    after an update that adds parkour features. It keeps records and clears that week's time-trial boards.
 4. The quest characters place themselves on the Crew Deck.
+
+## Discord alerts
+
+The server posts to a Discord channel when a player joins for the first time. The post shows the player's name and
+head, their inmate number and the number of players online.
+
+1. In Discord, open the channel settings, then Integrations, then Webhooks, and create a webhook. Copy its URL.
+2. Put the URL in `webhook-url` in `plugins/SpacepunkPrison/discord.yml`, or set the environment variable
+   `SPACEPUNK_DISCORD_WEBHOOK` on the server container. The URL is a password: keep it out of the repo and out of
+   screenshots.
+3. Run `/discordadmin reload`, then `/discordadmin test` to send a test post.
 
 ## Vote sites
 

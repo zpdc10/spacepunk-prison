@@ -60,6 +60,8 @@ public final class SpacepunkPrison extends JavaPlugin {
             "dev.spacepunk.prison.exchange.ExchangeModule",
             // Vote rewards (NuVotifier): pays through other modules' services and sets the "vote" boost source.
             "dev.spacepunk.prison.votes.VotesModule",
+            // Discord webhook alerts (first joins). Reads nothing from other modules.
+            "dev.spacepunk.prison.discord.DiscordModule",
             // Last: the in-game guide only reads other modules' services and events.
             "dev.spacepunk.prison.guide.GuideModule"
     );
