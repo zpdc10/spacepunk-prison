@@ -38,6 +38,7 @@ file in `plugins/SpacepunkPrison/`. You can reload a config without restarting t
 | Achievements | `achievements.yml` | `/achievements reload / grant <player> <id> / revoke <player> <id>` |
 | Cosmetics | `cosmetics.yml` | `/cosmetics give <player> <id> / take <player> <id> / list / reload` |
 | Resource pack | `resourcepack.yml` | `/resourcepack reload` |
+| Voting | `votes.yml` (offline votes and the Uplink Surge in `votes.json`) | `/voteadmin test PLAYER [SERVICE] / uplink / status / reload` |
 | In-game guide | `guide.yml`. The jar has the full file, and a server copy only overrides the keys it sets | `/guideadmin board add CHAPTER / board remove / board list / reset PLAYER [CHAPTER] / show PLAYER CHAPTER / reload` |
 
 ## Fresh server setup
@@ -49,6 +50,16 @@ file in `plugins/SpacepunkPrison/`. You can reload a config without restarting t
 3. Run `/parkouradmin generate all` to build each mine's maintenance run, expert run and data cores. Run it again
    after an update that adds parkour features. It keeps records and clears that week's time-trial boards.
 4. The quest characters place themselves on the Crew Deck.
+
+## Vote sites
+
+Votes come in through the NuVotifier plugin on TCP port **8192**. The router must forward public TCP 8192 to the
+server. To list the server on a vote site:
+
+1. Enter the server's public address and Votifier port 8192.
+2. Paste the public key from `plugins/Votifier/rsa/public.key`.
+3. Add the site's vote link and its service name to `sites:` in `votes.yml`, then run `/voteadmin reload`.
+4. Use the site's "test vote" button. `/voteadmin status` and the server log show whether it arrived.
 
 ## This wiki
 

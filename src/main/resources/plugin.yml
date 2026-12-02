@@ -3,7 +3,7 @@ version: '${version}'
 main: dev.spacepunk.prison.SpacepunkPrison
 api-version: '26.3'
 description: Spacepunk prison core gameplay
-softdepend: [FastAsyncWorldEdit, WorldEdit, LuckPerms]
+softdepend: [FastAsyncWorldEdit, WorldEdit, LuckPerms, Votifier]
 permissions:
   spacepunk.admin:
     default: op

@@ -85,6 +85,7 @@ nav:
       - The hub: systems/station.md
       - Your HUD: systems/hud.md
       - Broadcasts and the Overseer: systems/station-events.md
+      - Voting: systems/voting.md
       - Drones: systems/drones.md
       - Achievements: systems/achievements.md
       - Cosmetics: systems/cosmetics.md
