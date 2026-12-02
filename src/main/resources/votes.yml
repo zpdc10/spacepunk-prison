@@ -12,6 +12,9 @@ sites:
   - name: "MinecraftServers.org"
     url: "https://minecraftservers.org/vote/696957"
     service: "MinecraftServers.org"
+  - name: "Minecraft Server List"
+    url: "https://minecraft-server-list.com/server/525486/#vote"
+    service: "minecraft-server-list.com"
 
 # Remind players who have not voted today, this many seconds after they join. 0 turns the reminder off.
 join-reminder-seconds: 8
