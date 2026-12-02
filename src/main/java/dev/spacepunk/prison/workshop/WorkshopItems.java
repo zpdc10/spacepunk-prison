@@ -25,6 +25,7 @@ final class WorkshopItems {
     private final NamespacedKey tierKey;
     private final NamespacedKey conveyorKey;
     private final NamespacedKey goodKey;
+    private final NamespacedKey beltKey;
 
     WorkshopItems(Plugin plugin, Supplier<WorkshopConfig> cfg, Function<String, String> rawName) {
         this.cfg = cfg;
@@ -33,6 +34,7 @@ final class WorkshopItems {
         this.tierKey = new NamespacedKey(plugin, "ws_tier");
         this.conveyorKey = new NamespacedKey(plugin, "ws_conveyor");
         this.goodKey = new NamespacedKey(plugin, "ws_good");
+        this.beltKey = new NamespacedKey(plugin, "ws_belt");
     }
 
     static NamespacedKey model(String path) { return new NamespacedKey("spacepunk", path); }
@@ -150,6 +152,54 @@ final class WorkshopItems {
         return item != null && item.getType() == Material.REPEATER && item.hasItemMeta()
                 && item.getItemMeta().getPersistentDataContainer().has(conveyorKey, PersistentDataType.BYTE);
     }
+
+    /** A belt part item: splitter, merger or filter. Null or "conveyor" gives plain conveyors. */
+    ItemStack belt(String type, int amount) {
+        WorkshopConfig.BeltPart part = type == null ? null : cfg.get().beltParts.get(type);
+        if (part == null) return conveyor(amount);
+        ItemStack it = new ItemStack(Material.REPEATER, Math.max(1, amount));
+        it.editMeta(meta -> {
+            meta.setItemModel(model("workshop/" + part.id()));
+            meta.displayName(Text.item("<#c8743a>" + part.name()));
+            List<String> lore = new ArrayList<>(beltLore(part.id()));
+            lore.add("");
+            lore.add("<gray>Place it in a conveyor line: its front points the way you face.");
+            lore.add("<gray>Right-click it to set it up.");
+            lore.add("<dark_gray>Sneak + right-click a placed one to pick it up.");
+            meta.lore(Text.lore(lore));
+            meta.addItemFlags(ItemFlag.values());
+            meta.getPersistentDataContainer().set(beltKey, PersistentDataType.STRING, part.id());
+        });
+        return it;
+    }
+
+    /** What a belt part does, for item lore and menus. */
+    static List<String> beltLore(String type) {
+        return switch (type) {
+            case Belts.SPLITTER -> List.of(
+                    "<gray>Shares items between its <white>front</white>, <white>left</white> and <white>right</white>.",
+                    "<gray>Even: one to each in turn. Overflow: front first,",
+                    "<gray>then left, then right get what the front can't take.");
+            case Belts.MERGER -> List.of(
+                    "<gray>Joins lines coming in from its <white>back</white> and <white>sides</white>",
+                    "<gray>into one line out of its <white>front</white>.",
+                    "<gray>Set a priority side to let that line go first.");
+            case Belts.FILTER -> List.of(
+                    "<gray>Items that match its rules go out the <white>front</white>.",
+                    "<gray>Everything else goes out the <white>left</white> and <white>right</white>.",
+                    "<gray>Rules: an item, a stage (any ingot...) or a quality.");
+            default -> List.of("<gray>Carries items between machines.");
+        };
+    }
+
+    /** Belt type of a belt part item (splitter, merger, filter), or null (plain conveyors included). */
+    String beltType(ItemStack item) {
+        if (item == null || item.getType() != Material.REPEATER || !item.hasItemMeta()) return null;
+        return item.getItemMeta().getPersistentDataContainer().get(beltKey, PersistentDataType.STRING);
+    }
+
+    /** True for conveyors and belt parts. */
+    boolean isBelt(ItemStack item) { return isConveyor(item) || beltType(item) != null; }
 
     // ---- goods ----
 

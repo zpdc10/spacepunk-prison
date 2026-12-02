@@ -28,6 +28,26 @@ Conveyors and machine fronts have **no rate limit**: every simulation step a mac
 next machine has room for (its input buffer), so a line runs at the speed of its slowest machine, never its belts.
 Input/output buffers scale with the step length (`max(1, dt)`) so 5-second offline catch-up steps aren't capped
 by buffer size either. (The old `logistics.transfer` cap of 4 items/s × tier speed was removed.)
+
+**Belt parts** (`Belts.java`) sit in a conveyor line and don't use machine slots. In the world they are repeaters
+marked by delay (1 conveyor, 2 Belt Splitter, 3 Belt Merger, 4 Sorting Filter; players can't change it because
+repeater clicks are cancelled), stored in `BayData.conveyors` (flow) plus `BayData.nodes` (settings). Right-click opens
+the part's menu (rotate, mode, rules), sneak + right-click picks it up.
+- **Splitter**: sends items out its front, left and right (never back where they came from). Even mode shares units
+  in turn (`NodeData.rr` carries the odd unit) and moves a full branch's share to the others; overflow mode fills the
+  front, then left, then right.
+- **Merger**: a belt cell that takes items from its back and sides. Every step the push order rotates
+  (`Bay.pushTurn`), so merged lines share fairly. A priority side (back/left/right) pushes first (`Belts#rank`).
+- **Filter**: up to `logistics.filter-slots` rules (item id, `stage:<stage>`, `quality:refined|pristine`). Matches go
+  out the front, the rest out the sides (or inverted). Items with no output on their side wait in the machine that
+  made them, and its status says nothing on the belts has room for them.
+- A node side is an output only if a machine or belt there isn't pointing back into the node. Routing is a tree walk
+  with a path set (no loops) and `logistics.route-budget` belt cells per delivery.
+- Cargo Intakes now pull into their own output and push like every other machine, so the push order (and Merger
+  priority) applies to intakes too. Pulls are capped by what the belts ahead can take.
+- Shop costs (`logistics.parts`): Splitter and Merger 1,000 Credits + 8 Slag Dust (grade 1), Filter 3,000 Credits +
+  8 Crushed Copper (grade 2), goods taken from the Bay Locker. Shift-click buys 8.
+
 A processor with a full output reports the cause (`Simulator#blockedStatus`): no link, target off, Bay Locker full
 (with used/capacity), market not buying, or target full.
 
@@ -90,13 +110,13 @@ Bays tick every second while the owner is online. On login a bay catches up on u
 
 ## Data
 
-- Per player: `moduleData("workshop")` (machines, buffers, locker, conveyors, purchases).
+- Per player: `moduleData("workshop")` (machines, buffers, locker, conveyors, belt part settings, purchases).
 - Global: `plugins/SpacepunkPrison/workshop/plots.json` (owner, size, open, crew) and `market.json`
   (today's sales). The bay blocks and machine displays live in the `workshop` world.
 
 ## Admin
 
-`/wsadmin reload | give <player> <machine> [mark] [amount] | conveyors <player> [n] | goods <player> <good> <n> | tp <player>`.
+`/wsadmin reload | give <player> <machine> [mark] [amount] | conveyors <player> [n] [conveyor|splitter|merger|filter] | goods <player> <good> <n> | tp <player>`.
 If machine models face backwards in game, flip `display.yaw-offset` (0 or 180) and `/wsadmin reload`
 (existing displays update when rotated or re-placed).
 

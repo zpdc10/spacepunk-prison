@@ -102,7 +102,7 @@ final class WorkshopCommands {
             @Override public void execute(@NotNull CommandSourceStack src, String @NotNull [] args) {
                 CommandSender s = src.getSender();
                 if (args.length == 0) {
-                    Text.send(s, "<gray>/wsadmin reload | give <player> <machine> [mark] [amount] | conveyors <player> [amount] | goods <player> <good> <amount> | tp <player>");
+                    Text.send(s, "<gray>/wsadmin reload | give <player> <machine> [mark] [amount] | conveyors <player> [amount] [conveyor|splitter|merger|filter] | goods <player> <good> <amount> | tp <player>");
                     return;
                 }
                 switch (args[0].toLowerCase(Locale.ROOT)) {
@@ -125,11 +125,12 @@ final class WorkshopCommands {
                     case "conveyors" -> {
                         Player t = args.length > 1 ? Bukkit.getPlayerExact(args[1]) : null;
                         if (t == null) {
-                            Text.send(s, "<red>/wsadmin conveyors <online player> [amount]");
+                            Text.send(s, "<red>/wsadmin conveyors <online player> [amount] [conveyor|splitter|merger|filter]");
                             return;
                         }
                         int n = args.length > 2 ? parse(args[2], 16) : 16;
-                        WorkshopManager.give(t, ws.items.conveyor(Math.min(64, n)));
+                        String type = args.length > 3 ? args[3].toLowerCase(Locale.ROOT) : null;
+                        WorkshopManager.give(t, ws.items.belt(type, Math.min(64, n)));
                     }
                     case "goods" -> {
                         Player t = args.length > 3 ? Bukkit.getPlayerExact(args[1]) : null;
@@ -166,6 +167,7 @@ final class WorkshopCommands {
                     for (String id : ws.cfg().goods.keySet()) ids.add(id.substring(WorkshopConfig.NS.length()));
                     return ids;
                 }
+                if (args.length == 4 && args[0].equalsIgnoreCase("conveyors")) return List.of("conveyor", "splitter", "merger", "filter");
                 return List.of();
             }
 

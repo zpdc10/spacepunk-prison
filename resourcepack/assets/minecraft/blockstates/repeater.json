@@ -1,18 +1,63 @@
 {
   "variants": {
-    "facing=south": {
+    "delay=1,facing=south": {
       "model": "spacepunk:block/workshop/conveyor"
     },
-    "facing=west": {
+    "delay=1,facing=west": {
       "model": "spacepunk:block/workshop/conveyor",
       "y": 90
     },
-    "facing=north": {
+    "delay=1,facing=north": {
       "model": "spacepunk:block/workshop/conveyor",
       "y": 180
     },
-    "facing=east": {
+    "delay=1,facing=east": {
       "model": "spacepunk:block/workshop/conveyor",
+      "y": 270
+    },
+    "delay=2,facing=south": {
+      "model": "spacepunk:block/workshop/splitter"
+    },
+    "delay=2,facing=west": {
+      "model": "spacepunk:block/workshop/splitter",
+      "y": 90
+    },
+    "delay=2,facing=north": {
+      "model": "spacepunk:block/workshop/splitter",
+      "y": 180
+    },
+    "delay=2,facing=east": {
+      "model": "spacepunk:block/workshop/splitter",
+      "y": 270
+    },
+    "delay=3,facing=south": {
+      "model": "spacepunk:block/workshop/merger"
+    },
+    "delay=3,facing=west": {
+      "model": "spacepunk:block/workshop/merger",
+      "y": 90
+    },
+    "delay=3,facing=north": {
+      "model": "spacepunk:block/workshop/merger",
+      "y": 180
+    },
+    "delay=3,facing=east": {
+      "model": "spacepunk:block/workshop/merger",
+      "y": 270
+    },
+    "delay=4,facing=south": {
+      "model": "spacepunk:block/workshop/filter"
+    },
+    "delay=4,facing=west": {
+      "model": "spacepunk:block/workshop/filter",
+      "y": 90
+    },
+    "delay=4,facing=north": {
+      "model": "spacepunk:block/workshop/filter",
+      "y": 180
+    },
+    "delay=4,facing=east": {
+      "model": "spacepunk:block/workshop/filter",
       "y": 270
     }
   }

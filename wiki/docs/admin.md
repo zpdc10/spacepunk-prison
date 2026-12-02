@@ -28,7 +28,7 @@ file in `plugins/SpacepunkPrison/`. You can reload a config without restarting t
 | Quests | `quests.yml` | `/questadmin` (`/qadmin`) `npc / reset / complete / points / reroll / info / types / reload` |
 | Parkour | `parkour.yml` | `/parkouradmin` (`/pkadmin`) `generate [all/short/MINE] / clear all/MINE / week [info/settle/clear] / list / reload` |
 | Fishing | `fishing.yml` | `/fishadmin build / reload / resetweek / give <player> fish/lure/bait/scales/xp/rod ...` |
-| Workshop | `workshop.yml` | `/wsadmin reload / give / conveyors / goods / tp` |
+| Workshop | `workshop.yml` | `/wsadmin reload / give / conveyors [amount] [conveyor/splitter/merger/filter] / goods / tp` |
 | Gangs | `gangs.yml` | `/gang admin reload / disband / setbank / addpoints / weeklyreset / territory` |
 | Undercroft | `undercroft.yml` | `/undercroft admin generate / regrow / reload / tp / drop [ring] / give / lab` |
 | Derelict Hulls (combat) | `combat.yml` | `/combatadmin reload / rebuild / clear / spawn <mob> [elite] / boss <zone> / give <player> <id> [n] / xp <player> <n> / tp / endraids` |

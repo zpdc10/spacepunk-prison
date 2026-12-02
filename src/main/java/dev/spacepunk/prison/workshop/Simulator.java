@@ -9,11 +9,12 @@ import dev.spacepunk.prison.workshop.WorkshopConfig.Tier;
 import org.bukkit.block.BlockFace;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
@@ -77,6 +78,7 @@ final class Simulator {
         Map<MachineData, Recipe> chosen = new LinkedHashMap<>();
         List<MachineData> generators = new ArrayList<>();
         List<MachineData> pumps = new ArrayList<>();
+        Map<MachineData, Pull> pulls = new HashMap<>();
         double demand = 0, coolDemand = 0;
         int alerts = 0;
 
@@ -117,9 +119,13 @@ final class Simulator {
                     coolDemand += def.coolant();
                 }
                 case SOURCE -> {
-                    MachineData target = frontTarget(bay, m);
-                    if (target == null) {
+                    if (belts(bay, m).endpoints().isEmpty()) {
                         m.status = "<red>No output link";
+                        alerts++;
+                        continue;
+                    }
+                    if (m.outputTotal() >= outCap) {
+                        m.status = blockedStatus(bay, c, m);
                         alerts++;
                         continue;
                     }
@@ -220,7 +226,7 @@ final class Simulator {
                     WorkshopConfig.Good g = c.goods.get(chosen.get(m).output());
                     m.status = "<green>Making " + (g == null ? chosen.get(m).output() : g.name()) + suffix;
                 }
-                case SOURCE -> pull(bay, c, m, def, t, dt * eff, suffix);
+                case SOURCE -> pulls.put(m, new Pull(def, t, dt * eff, suffix));
                 case CHUTE -> {
                     for (Map.Entry<String, Long> e : new ArrayList<>(m.input.entrySet())) {
                         hooks.chuteSale(bay, e.getKey(), e.getValue());
@@ -261,17 +267,25 @@ final class Simulator {
             }
         }
 
-        // Push finished goods forward. Conveyors have no rate limit: each step a machine hands over everything the
-        // next machine has room for, so a belt is never what slows a line down (the slowest machine is).
-        for (MachineData m : d.machines) {
+        // Intakes pull and every machine pushes its finished goods forward through the belts. Belts have no rate
+        // limit: each step a machine hands over everything the machines at the far end have room for, so a belt is
+        // never what slows a line down (the slowest machine is). The first machine to push rotates every step so
+        // merged lines share fairly; lines entering a Merger through its priority side go before the rest.
+        List<MachineData> order = new ArrayList<>(d.machines);
+        if (!order.isEmpty()) Collections.rotate(order, -Math.floorMod(bay.pushTurn++, order.size()));
+        if (hasPriorityMerger(d)) {
+            Map<MachineData, Integer> ranks = new HashMap<>();
+            for (MachineData m : order) ranks.put(m, belts(bay, m).rank());
+            order.sort(Comparator.comparingInt(ranks::get));
+        }
+        for (MachineData m : order) {
+            Pull pl = pulls.get(m);
+            if (pl != null) pull(bay, c, m, pl, outCap);
             if (m.output.isEmpty()) continue;
-            MachineData target = frontTarget(bay, m);
-            if (target == null) continue;
+            Belts belts = belts(bay, m);
             for (Map.Entry<String, Long> e : new ArrayList<>(m.output.entrySet())) {
-                long n = Math.min(e.getValue(), accepts(bay, c, target, e.getKey()));
-                if (n <= 0) continue;
-                BayData.take(m.output, e.getKey(), n);
-                deliver(bay, target, e.getKey(), n);
+                long n = belts.send(e.getKey(), e.getValue());
+                if (n > 0) BayData.take(m.output, e.getKey(), n);
             }
         }
 
@@ -352,26 +366,33 @@ final class Simulator {
 
     // ---- sources and fuel ----
 
-    private void pull(Bay bay, WorkshopConfig c, MachineData m, MachineDef def, Tier t, double seconds, String suffix) {
-        MachineData target = frontTarget(bay, m);
-        if (target == null) return;
+    private record Pull(MachineDef def, Tier tier, double seconds, String suffix) {}
+
+    /**
+     * An intake takes items from the cargo hold or Bay Locker into its own output, as many as the belts ahead can
+     * take, and the push that follows sends them on. Anything the belts couldn't take after all waits there.
+     */
+    private void pull(Bay bay, WorkshopConfig c, MachineData m, Pull pl, long outCap) {
+        double rate = pl.def().speed() * pl.tier().speed();
         Map<String, Long> from = "locker".equals(m.source) ? bay.data.locker : hooks.cargo(bay.owner);
-        m.progress = Math.min(m.progress + def.speed() * t.speed() * seconds, Math.max(1, def.speed() * t.speed() * 10));
-        long budget = (long) Math.floor(m.progress);
+        m.progress = Math.min(m.progress + rate * pl.seconds(), Math.max(1, rate * 10));
+        long budget = Math.min((long) Math.floor(m.progress), outCap - m.outputTotal());
         if (budget <= 0) {
-            m.status = "<green>Pulling" + suffix;
+            m.status = "<green>Pulling" + pl.suffix();
             return;
         }
+        Belts belts = belts(bay, m);
         long moved = 0;
         for (Map.Entry<String, Long> e : new ArrayList<>(from.entrySet())) {
             if (budget <= 0) break;
             String key = e.getKey();
             if (!"any".equals(m.filter) && !BayData.base(key).equals(m.filter)) continue;
-            long n = Math.min(Math.min(budget, e.getValue()), accepts(bay, c, target, key));
+            long room = belts.room(key) - m.output.getOrDefault(key, 0L);
+            long n = Math.min(Math.min(budget, e.getValue()), room);
             if (n <= 0) continue;
             long got = "locker".equals(m.source) ? BayData.take(bay.data.locker, key, n) : hooks.cargoWithdraw(bay.owner, key, n);
             if (got <= 0) continue;
-            deliver(bay, target, key, got);
+            BayData.add(m.output, key, got);
             budget -= got;
             moved += got;
         }
@@ -379,9 +400,9 @@ final class Simulator {
         if (moved == 0) {
             m.progress = Math.min(m.progress, 1);
             m.running = false;
-            m.status = "<gray>Nothing to pull" + ("any".equals(m.filter) ? " that the next machine takes" : "");
+            m.status = "<gray>Nothing to pull" + ("any".equals(m.filter) ? " that the belts ahead take" : "");
         } else {
-            m.status = "<green>Pulling" + suffix;
+            m.status = "<green>Pulling" + pl.suffix();
         }
     }
 
@@ -441,28 +462,45 @@ final class Simulator {
 
     // ---- logistics ----
 
-    /** The machine this one pushes into: the block in front, following conveyor lines. Null if none. */
-    MachineData frontTarget(Bay bay, MachineData m) {
+    /** Belt routing from this machine's front. */
+    Belts belts(Bay bay, MachineData m) {
         WorkshopConfig c = cfg.get();
-        BlockFace dir = BayWorld.face(m.facing);
-        int x = m.x + dir.getModX(), y = m.y, z = m.z + dir.getModZ();
-        Set<String> seen = new HashSet<>();
-        for (int i = 0; i <= c.maxConveyor; i++) {
-            MachineData t = bay.machineAt(x, y, z);
-            if (t != null) return t == m ? null : t;
-            String flow = bay.conveyorAt(x, y, z);
-            if (flow == null || !seen.add(BayData.pos(x, y, z))) return null;
-            BlockFace f = BayWorld.face(flow);
-            x += f.getModX();
-            z += f.getModZ();
+        return new Belts(bay, c, m, new Belts.Ends() {
+            @Override public long accepts(MachineData target, String key) { return Simulator.this.accepts(bay, c, target, key); }
+
+            @Override public void deliver(MachineData target, String key, long n) { Simulator.this.deliver(bay, target, key, n); }
+        });
+    }
+
+    /** Every machine this one can push into, through any belts. Empty if nothing is connected. */
+    List<MachineData> endpoints(Bay bay, MachineData m) { return belts(bay, m).endpoints(); }
+
+    private static boolean hasPriorityMerger(BayData d) {
+        for (BayData.NodeData n : d.nodes.values()) {
+            if (Belts.MERGER.equals(n.type) && !"none".equals(n.priority)) return true;
         }
-        return null;
+        return false;
     }
 
     /** Why a full machine can't empty: names the real cause so a full locker isn't mistaken for a slow belt. */
     private String blockedStatus(Bay bay, WorkshopConfig c, MachineData m) {
-        MachineData target = frontTarget(bay, m);
-        if (target == null) return "<red>No output link";
+        List<MachineData> ends = endpoints(bay, m);
+        if (ends.isEmpty()) return "<red>No output link";
+        if (ends.size() > 1) {
+            boolean depot = false;
+            for (MachineData t : ends) {
+                MachineDef td = c.machine(t.type);
+                if (td != null && td.role() == Role.DEPOT) depot = true;
+            }
+            if (depot && hooks.lockerCapacity(bay) - bay.data.lockerUsed() <= 0) {
+                return "<red>Bay Locker full (" + bay.data.lockerUsed() + "/" + hooks.lockerCapacity(bay) + "): sell or upgrade the bay";
+            }
+            String stuck = m.output.isEmpty() ? null : m.output.keySet().iterator().next();
+            WorkshopConfig.Good g = stuck == null ? null : c.goods.get(BayData.base(stuck));
+            String what = stuck == null ? "this" : g != null ? g.name() : BayData.base(stuck);
+            return "<yellow>Output blocked: nothing on the belts has room for " + what;
+        }
+        MachineData target = ends.get(0);
         MachineDef td = c.machine(target.type);
         String name = td == null ? "next machine" : td.name();
         if (!target.enabled) return "<yellow>Output blocked: " + name + " is switched off";

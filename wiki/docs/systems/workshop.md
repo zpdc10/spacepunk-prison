@@ -47,6 +47,44 @@ things, so sell from the locker or upgrade the bay), the next machine is switche
     Burner anywhere in the bay for power. The burner takes fuel from your locker, and the Crusher puts its Slag Dust
     there. These machines cost 8,000 Credits at grade 1. The starter modules at the Assembly Bench also use Slag Dust.
 
+## Splitters, mergers and filters
+
+Three belt parts let one machine feed several, several machines feed one, and items sort themselves. Place them in a
+conveyor line like a conveyor. Their front points the way you face. They don't count toward the machine limit and
+they have no speed limit, so they never slow a line down.
+
+| Part | Does | Cost each | Grade |
+| --- | --- | --- | --- |
+| Belt Splitter | Sends items out of its front, left and right sides | 1,000 Credits + 8 Slag Dust | 1 |
+| Belt Merger | Joins lines that come in from its back and sides into one line out of its front | 1,000 Credits + 8 Slag Dust | 1 |
+| Sorting Filter | Sends items that match its rules out of its front and everything else out of its sides | 3,000 Credits + 8 Crushed Copper | 2 |
+
+Buy them in the Machine Shop. The goods come from your Bay Locker. Shift-click to buy 8.
+
+Right-click a placed part to set it up. The menu shows each side, what feeds in and which machines each output
+reaches. Sneak and right-click a part to pick it up.
+
+- **Splitter modes.** In **Even** mode each output gets items in turn. If one output is full, its share goes to the
+  others. In **Overflow** mode the front takes everything it can, and the left and right sides only get what the
+  front has no room for. Use Overflow to send extra ore to a Depot Hatch when your Crusher is busy.
+- **Merger priority.** With no priority, the lines take turns. Set the back, left or right side as the priority, and
+  that line goes first whenever the line ahead can't take everything.
+- **Filter rules.** A filter holds up to 9 rules. A rule can be one item, a whole stage such as "any refined good" or
+  "any raw ore", or a quality: Refined or better, or Pristine. Add a rule from the list in the menu, or click a goods
+  item in your inventory. **Invert** sends matching items out of the sides and everything else out of the front.
+  An item with no output on its side stays in the machine that made it, and that machine's status says so.
+
+A side of a splitter or filter only counts as an output if a machine or a conveyor is there and it doesn't point back
+into the part.
+
+!!! tip "Two examples"
+    Sort mixed ore: Cargo Intake, Jaw Crusher, then a Sorting Filter with the rule Crushed Copper. Put a Sludge
+    Washer in front of the filter and a Depot Hatch on its side. Copper grit goes on to be washed and the rest goes
+    to your locker.
+
+    Sell only the best: put a Sorting Filter after an Arc Furnace with the rule Pristine. Pristine goods go to a Depot
+    Hatch and everything else goes to a Trade Chute.
+
 ## Machines
 
 The first of each machine costs the price in the table. Each extra copy of the same machine costs 1.35 times the one before.
@@ -65,7 +103,7 @@ The first of each machine costs the price in the table. Each extra copy of the s
 | Alloy Forge | Two refined goods to an alloy, uses 3 coolant/s | 400,000 | 11 | 10 | 5 |
 | Fabricator | Alloys and parts to components | 3,000,000 | 16 | 12 | 4 |
 
-The Machine Shop sells 16 conveyors for 800 Credits. The Decor Locker on the shop's second page sells building blocks
+The Machine Shop sells 16 conveyors for 800 Credits, and the belt parts above. The Decor Locker on the shop's second page sells building blocks
 for decorating your bay.
 
 ## Power, coolant and heat
@@ -286,7 +324,7 @@ Expand your bay in the workshop menu. The bay grows outward from its center, and
 | 4 | 35×35 | 10 | 34 | 75,000 | 60M Credits + <span class="cur shards">40 Shards</span> | 18 |
 | 5 | 45×45 | 12 | 48 | 200,000 | 400M Credits + <span class="cur shards">120 Shards</span> | 22 |
 
-Conveyors don't count toward the machine limit.
+Conveyors, splitters, mergers and filters don't count toward the machine limit.
 
 ## Online and offline
 

@@ -193,6 +193,19 @@ logistics:
   # Conveyors (sold in bundles at the Machine Shop).
   conveyor-bundle: 16
   conveyor-price: 800
+  # Belt parts (Machine Shop, one per click, 8 with shift-click). They sit in a conveyor line, don't use machine
+  # slots and have no rate limit either. price = Credits each, components = goods taken from the Bay Locker each,
+  # grade = minimum grade to buy. Splitter: shares items between its front, left and right (or fills the front
+  # first). Merger: joins lines from its back and sides; one side can go first. Filter: matching items go out the
+  # front, everything else out the sides.
+  parts:
+    splitter: { name: "Belt Splitter", price: 1000, grade: 1, components: { slag_dust: 8 } }
+    merger: { name: "Belt Merger", price: 1000, grade: 1, components: { slag_dust: 8 } }
+    filter: { name: "Sorting Filter", price: 3000, grade: 2, components: { crushed_copper: 8 } }
+  # Rules one Sorting Filter holds (item, stage or quality).
+  filter-slots: 9
+  # Belt cells followed per delivery through splitter webs; keeps a tangled bay cheap to simulate.
+  route-budget: 512
 
 # Burn time in seconds per unit in a Slag Burner.
 fuels:

@@ -541,6 +541,16 @@ chapters:
 
         Click a machine to rotate, switch off or upgrade it. <em>Sneak + right-click</em> a machine or conveyor to pick it up.
       - |
+        <h>SPLIT, MERGE, SORT</h>
+
+        Belt parts go in a conveyor line. Machine Shop.
+
+        <em>Splitter</em> front, left and right
+        <em>Merger</em> joins lines into one
+        <em>Filter</em> matches go front, the rest to the sides
+
+        Right-click one to set it up.
+      - |
         <h>THE CHAIN</h>
 
         1. Intake

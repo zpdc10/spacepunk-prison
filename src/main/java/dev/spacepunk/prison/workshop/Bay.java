@@ -26,6 +26,8 @@ final class Bay {
     long reportSold;
     /** Last Token find roll (millis), so processing rolls at most once per tokens.roll-seconds. */
     long lastTokenRoll;
+    /** Rotates which machine pushes first each step, so lines that merge share the belt fairly. Memory only. */
+    int pushTurn;
 
     Bay(UUID owner, Plot plot, BayData data) {
         this.owner = owner;
@@ -42,6 +44,8 @@ final class Bay {
     MachineData machineAt(int x, int y, int z) { return byPos.get(BayData.pos(x, y, z)); }
 
     String conveyorAt(int x, int y, int z) { return data.conveyors.get(BayData.pos(x, y, z)); }
+
+    BayData.NodeData nodeAt(int x, int y, int z) { return data.nodes.get(BayData.pos(x, y, z)); }
 
     int machineCount() { return data.machines.size(); }
 }
