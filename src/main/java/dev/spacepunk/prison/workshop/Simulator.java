@@ -102,7 +102,7 @@ final class Simulator {
                 case PUMP -> pumps.add(m);
                 case PROCESSOR -> {
                     if (m.outputTotal() >= outCap) {
-                        m.status = frontTarget(bay, m) == null ? "<red>No output link" : "<yellow>Output blocked";
+                        m.status = blockedStatus(bay, c, m);
                         alerts++;
                         continue;
                     }
@@ -457,6 +457,20 @@ final class Simulator {
             z += f.getModZ();
         }
         return null;
+    }
+
+    /** Why a full machine can't empty: names the real cause so a full locker isn't mistaken for a slow belt. */
+    private String blockedStatus(Bay bay, WorkshopConfig c, MachineData m) {
+        MachineData target = frontTarget(bay, m);
+        if (target == null) return "<red>No output link";
+        MachineDef td = c.machine(target.type);
+        String name = td == null ? "next machine" : td.name();
+        if (!target.enabled) return "<yellow>Output blocked: " + name + " is switched off";
+        if (td != null && td.role() == Role.DEPOT) {
+            return "<red>Bay Locker full (" + bay.data.lockerUsed() + "/" + hooks.lockerCapacity(bay) + "): sell or upgrade the bay";
+        }
+        if (td != null && td.role() == Role.CHUTE) return "<yellow>Output blocked: the market isn't buying this";
+        return "<yellow>Output blocked: " + name + " is full or can't use this";
     }
 
     private long inputCap(WorkshopConfig c) { return (long) Math.ceil(c.inputBuffer * bufferScale); }
