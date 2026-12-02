@@ -8,10 +8,10 @@ timezone: America/New_York
 # Listing sites shown by /vote and the join reminder. "service" must match the service name the site sends with
 # each vote (check the server log line "Vote received from <service>" after a test vote). Leave empty until the
 # server is listed somewhere.
-sites: []
-#  - name: "Minecraft-MP"
-#    url: "https://minecraft-mp.com/server/000000/vote/"
-#    service: "Minecraft-MP.com"
+sites:
+  - name: "MinecraftServers.org"
+    url: "https://minecraftservers.org/vote/696957"
+    service: "MinecraftServers.org"
 
 # Remind players who have not voted today, this many seconds after they join. 0 turns the reminder off.
 join-reminder-seconds: 8
