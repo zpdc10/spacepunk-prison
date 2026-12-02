@@ -52,6 +52,7 @@ Design doc (source of truth for gameplay): https://claude.ai/artifact/AJtY7m7ZK2
 | `achievements/` + `achievements.yml` | achievements | `AchievementService`, fires `AchievementUnlockEvent`; config-driven goals counted from `ObjectiveProgressEvent` or stats, points, point milestones (cosmetics), `/achievements`. See `docs/ACHIEVEMENTS.md` |
 | `skills/` + `skills.yml` | skills | One 1-50 skill per activity (Engineering, Agility, Chemistry, Smuggling, Gunnery, Salvage, Commerce owned here; Mining, Fishing, Combat read from their modules) with per-level bonuses and perks, Station Rank (average level) milestones (Tokens, titles, drill skin), `/skills` `/skillsadmin`. Implements `api/Skills` (activities report XP) and is a `Perks` source (`skills`), so skill perks reach other modules as Perks stats. See `docs/SKILLS.md` |
 | `votes/` + `votes.yml` | votes | Vote rewards from listing sites through NuVotifier (hooked by reflection, optional): per-vote Credits/Tokens/scrap, offline votes in `votes.json`, daily streaks, streak and total milestones (titles via `CosmeticsService`), the Uplink Surge (`api/Boosts` source `vote`), objective `vote`, `/vote` `/voteadmin`. See `docs/VOTES.md` |
+| `discord/` + `discord.yml` | discord | Discord webhook alerts: an embed when a player joins for the first time, sent off the main thread, inmate count in `discord.json`. Webhook URL only in the server copy of `discord.yml` or env `SPACEPUNK_DISCORD_WEBHOOK`, never in the repo. `/discordadmin`. See `docs/DISCORD.md` |
 | `guide/` + `guide.yml` (read from the jar; an optional server `guide.yml` overrides keys) | guide | In-game onboarding: `/guide` (`/help`) chapters as books, first-visit briefings, boss bar checklists, info boards (station wings, mine pads, fishing hub, Undercroft checkpoint, each workshop bay), `/guideadmin`. Follows players through `ObjectiveProgressEvent`, warps, worlds, menus and commands; never calls into other packages. See `docs/GUIDE.md` |
 
 Changing anything in `api/` (new method, new event) affects everyone: keep it additive, and mention it
@@ -60,7 +61,7 @@ in your PR description. If you need something from another module, add an interf
 
 Modules are discovered by class name in `SpacepunkPrison.MODULE_CLASSES`
 (`dev.spacepunk.prison.<id>.<Name>Module`, implementing `core.FeatureModule` with a no-arg constructor).
-Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, trade, undercroft, guns, melee, workshop, parkour, combat, prestige, drones, achievements, skills, events, exchange, votes, guide. Missing classes are skipped, so each module can
+Load order: resourcepack, quests, cosmetics, mines, station, progression, drill, mining, gangs, hud, fishing, raredrops, auction, trade, undercroft, guns, melee, workshop, parkour, combat, prestige, drones, achievements, skills, events, exchange, votes, discord, guide. Missing classes are skipped, so each module can
 land independently.
 
 ## Event flow when a player mines

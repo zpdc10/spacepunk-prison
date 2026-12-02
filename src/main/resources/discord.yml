@@ -1,0 +1,26 @@
+# Discord alerts ("Station Intake"). Posts to a Discord webhook when a player joins the server for the first time.
+# See docs/DISCORD.md.
+
+# The webhook URL is a secret. Never commit it. Set it in the server copy of this file
+# (plugins/SpacepunkPrison/discord.yml) or in the environment variable SPACEPUNK_DISCORD_WEBHOOK, which wins when set.
+# With no URL the module loads and posts nothing.
+webhook-url: ""
+
+first-join:
+  enabled: true
+  # Name and avatar the webhook posts under. An empty avatar-url keeps the avatar set in Discord.
+  username: "Station Intake"
+  avatar-url: ""
+  # Embed side color, hex.
+  color: "#7fd1c7"
+  title: "New inmate processed"
+  # Placeholders: {player} (name), {number} (inmate number), {online} (players online).
+  description: "**{player}** has been processed into the station. Welcome to the cell blocks."
+  # Player head image. {uuid} and {player} are filled in.
+  head-url: "https://mc-heads.net/avatar/{uuid}/128"
+  footer: "Spacepunk Prison · intake log"
+  # Adds "Inmate no." and "Online now" fields.
+  show-fields: true
+
+# Seconds before a webhook request is abandoned.
+timeout-seconds: 10
