@@ -186,7 +186,7 @@ final class WorkshopConfig {
         conveyorPrice = y.getLong("logistics.conveyor-price", 800);
         filterSlots = Math.max(1, Math.min(9, y.getInt("logistics.filter-slots", 9)));
         routeBudget = Math.max(16, y.getInt("logistics.route-budget", 512));
-        Map<String, BeltPart> bp = new LinkedHashMap<>();
+        Map<String, BeltPart> belt = new LinkedHashMap<>();
         for (String id : Belts.PARTS) {
             ConfigurationSection s = y.getConfigurationSection("logistics.parts." + id);
             String defName = switch (id) {
@@ -195,14 +195,14 @@ final class WorkshopConfig {
                 default -> "Sorting Filter";
             };
             if (s == null) {
-                bp.put(id, new BeltPart(id, defName, 1000, 1, Map.of(), ""));
+                belt.put(id, new BeltPart(id, defName, 1000, 1, Map.of(), ""));
                 continue;
             }
-            bp.put(id, new BeltPart(id, s.getString("name", defName), Math.max(0, s.getLong("price", 1000)),
+            belt.put(id, new BeltPart(id, s.getString("name", defName), Math.max(0, s.getLong("price", 1000)),
                     Math.max(1, s.getInt("grade", 1)), goods(s.getConfigurationSection("components") == null ? null
                             : s.getConfigurationSection("components").getValues(false)), s.getString("lore", "")));
         }
-        beltParts = Collections.unmodifiableMap(bp);
+        beltParts = Collections.unmodifiableMap(belt);
 
         Map<String, Double> fu = new LinkedHashMap<>();
         ConfigurationSection fs = y.getConfigurationSection("fuels");
