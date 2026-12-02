@@ -5,6 +5,7 @@ Called from generate.py main() with the generate module, so it shares the palett
 Writes:
 - spacepunk:workshop/machine/<id>   3D block models (cube, front face = north) for every machine
 - spacepunk:workshop/conveyor       conveyor item; the repeater block is restyled as an animated belt
+- spacepunk:workshop/splitter, merger, filter   belt part items; the repeater's delay (2, 3, 4) picks the block model
 - spacepunk:workshop/goods/<id>     16x16 sprites for every good in src/main/resources/workshop.yml
 - spacepunk:workshop/ui/<name>      menu icons
 All art is procedural and original.
@@ -80,6 +81,7 @@ def workshop(g):
     goods(g)
     machines(g)
     conveyor(g)
+    belt_parts(g)
     ui(g)
 
 
@@ -567,11 +569,6 @@ def conveyor(g):
             },
         }],
     })
-    # Vanilla repeater facing=south uses y=0 and sends its signal north: our belt arrows point north too.
-    rot = {"south": 0, "west": 90, "north": 180, "east": 270}
-    g.write_json(g.MC / "blockstates" / "repeater.json", {
-        "variants": {f"facing={f}": {"model": b, "y": y} if y else {"model": b} for f, y in rot.items()}
-    })
     # Item sprite: a short belt section seen from above at an angle.
     c = g.Canvas(seed=9720)
     for y in range(5, 12):
@@ -585,6 +582,115 @@ def conveyor(g):
         c.set(x, 12, g.GUN_D)
         c.set(x, 13, g.GUN_D)
     finish(g, c, "workshop/conveyor")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Belt parts: the belt with a raised hub on top. The plugin marks each type with the repeater's delay
+# (1 conveyor, 2 splitter, 3 merger, 4 filter), which players can't change, so one blockstate covers all four.
+# ---------------------------------------------------------------------------------------------------------------
+
+BELT_PARTS = {
+    # id: (delay, accent)
+    "splitter": (2, "HAZ"),
+    "merger": (3, "CYAN"),
+    "filter": (4, "GREEN"),
+}
+
+
+def hub_glyph(g, c, part, accent, ox=4, oy=4):
+    """8x8 glyph drawn at (ox, oy); north (up) is the belt's front."""
+    c.rect(ox, oy, ox + 7, oy + 7, g.GUN_D)
+    for i in range(8):
+        c.set(ox + i, oy, g.GUN_L)
+        c.set(ox, oy + i, g.GUN_L)
+        c.set(ox + i, oy + 7, g.OIL)
+        c.set(ox + 7, oy + i, g.OIL)
+    cx, cy = ox + 3, oy + 3
+    patterns = {
+        # A trident: one line in from the back, out the front, left and right.
+        "splitter": ("#.##.#", "#.##.#", "######", "..##..", "..##..", "..##.."),
+        # Upside down: back, left and right join into one arrow out the front.
+        "merger": ("..##..", ".####.", "..##..", "######", "#.##.#", "#.##.#"),
+    }
+    if part in patterns:
+        for dy, row in enumerate(patterns[part]):
+            for dx, ch in enumerate(row):
+                if ch == "#":
+                    c.set(ox + 1 + dx, oy + 1 + dy, accent)
+    else:
+        # A sieve: grille bars with a lamp, the front lit.
+        for y in range(oy + 2, oy + 7, 2):
+            for x in range(ox + 1, ox + 7):
+                c.set(x, y, g.STEEL)
+        c.rect(cx, oy + 1, cx + 1, oy + 1, accent)
+        c.set(cx, cy, accent)
+        c.set(cx + 1, cy, accent)
+
+
+def belt_parts(g):
+    tex = g.SP / "textures" / "block" / "workshop"
+    belt = "spacepunk:block/workshop/conveyor"
+    for i, (part, (delay, accent_name)) in enumerate(BELT_PARTS.items()):
+        accent = getattr(g, accent_name)
+        top = g.Canvas(seed=9740 + i)
+        top.fill(g.SOOT)
+        hub_glyph(g, top, part, accent)
+        top.save(tex / f"{part}_hub_top.png")
+        side = casing(g, 9750 + i)
+        for x in range(16):
+            for y in (9, 10):
+                side.set(x, y, accent if (x // 2) % 2 == 0 else g.OIL)
+        side.save(tex / f"{part}_hub_side.png")
+        h = f"spacepunk:block/workshop/{part}_hub"
+        g.write_json(g.SP / "models" / "block" / "workshop" / f"{part}.json", {
+            "parent": "minecraft:block/block",
+            "textures": {"particle": f"{belt}_side", "top": f"{belt}_top", "side": f"{belt}_side",
+                         "hub_top": f"{h}_top", "hub_side": f"{h}_side"},
+            "elements": [
+                {
+                    "from": [0, 0, 0], "to": [16, 3, 16],
+                    "faces": {
+                        "down": {"uv": [0, 0, 16, 16], "texture": "#side", "cullface": "down"},
+                        "up": {"uv": [0, 0, 16, 16], "texture": "#top"},
+                        "north": {"uv": [0, 13, 16, 16], "texture": "#side"},
+                        "south": {"uv": [0, 13, 16, 16], "texture": "#side"},
+                        "west": {"uv": [0, 13, 16, 16], "texture": "#side"},
+                        "east": {"uv": [0, 13, 16, 16], "texture": "#side"},
+                    },
+                },
+                {
+                    "from": [4, 3, 4], "to": [12, 7, 12],
+                    "faces": {
+                        "up": {"uv": [4, 4, 12, 12], "texture": "#hub_top"},
+                        "north": {"uv": [4, 8, 12, 12], "texture": "#hub_side"},
+                        "south": {"uv": [4, 8, 12, 12], "texture": "#hub_side"},
+                        "west": {"uv": [4, 8, 12, 12], "texture": "#hub_side"},
+                        "east": {"uv": [4, 8, 12, 12], "texture": "#hub_side"},
+                    },
+                },
+            ],
+        })
+        # Item sprite: a belt section under the hub glyph.
+        c = g.Canvas(seed=9760 + i)
+        for y in range(9, 15):
+            for x in range(0, 16):
+                c.set(x, y, g.GUN if y in (9, 14) else g.SOOT)
+        for x in range(1, 16, 4):
+            c.set(x, 11, g.HAZ_D)
+            c.set(x, 12, g.HAZ_D)
+        hub_glyph(g, c, part, accent, ox=4, oy=2)
+        finish(g, c, f"workshop/{part}")
+
+    # Vanilla repeater facing=south uses y=0 and sends its signal north: our belt arrows point north too.
+    rot = {"south": 0, "west": 90, "north": 180, "east": 270}
+    models = {1: belt}
+    for part, (delay, _) in BELT_PARTS.items():
+        models[delay] = f"spacepunk:block/workshop/{part}"
+    variants = {}
+    for delay, model in models.items():
+        for f, y in rot.items():
+            variants[f"delay={delay},facing={f}"] = {"model": model, "y": y} if y else {"model": model}
+    g.write_json(g.MC / "blockstates" / "repeater.json", {"variants": variants})
 
 
 # ---------------------------------------------------------------------------------------------------------------

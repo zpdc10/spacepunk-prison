@@ -317,11 +317,312 @@ final class WorkshopMenus {
     }
 
     private String frontLine(Bay bay, MachineData m) {
-        MachineData t = ws.sim.frontTarget(bay, m);
-        if (t == null) return "<red>Nothing connected in front";
-        MachineDef td = cfg().machine(t.type);
-        return "<gray>Feeds: <white>" + (td == null ? t.type : td.name());
+        List<MachineData> ends = ws.sim.endpoints(bay, m);
+        if (ends.isEmpty()) return "<red>Nothing connected in front";
+        return "<gray>Feeds: <white>" + machineNames(ends);
     }
+
+    private String machineNames(List<MachineData> ends) {
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        for (MachineData t : ends) {
+            MachineDef td = cfg().machine(t.type);
+            counts.merge(td == null ? t.type : td.name(), 1, Integer::sum);
+        }
+        List<String> parts = new ArrayList<>();
+        counts.forEach((n, k) -> parts.add(k > 1 ? k + "x " + n : n));
+        String joined = String.join(", ", parts.subList(0, Math.min(4, parts.size())));
+        return parts.size() > 4 ? joined + " and " + (parts.size() - 4) + " more" : joined;
+    }
+
+    // =============================================================================================
+    // Belt parts: splitter, merger, filter
+    // =============================================================================================
+
+    void belt(Player p, Bay bay, String pos) {
+        BayData.NodeData node = bay.data.nodes.get(pos);
+        if (node == null) return;
+        WorkshopConfig.BeltPart part = cfg().beltParts.get(node.type);
+        Gui g = new Gui(6, "<dark_gray>" + (part == null ? node.type : part.name()));
+        g.live = true;
+        if (Belts.FILTER.equals(node.type)) {
+            g.bottomClick = e -> {
+                String rule = ruleFromItem(e.getCurrentItem());
+                if (rule == null) {
+                    Gui.deny(p);
+                    return;
+                }
+                if (addRule(p, node, rule)) {
+                    ws.save(bay.owner);
+                    g.render();
+                }
+            };
+        }
+        g.renderer(gui -> renderBelt(p, gui, bay, pos)).open(p);
+    }
+
+    private void renderBelt(Player p, Gui g, Bay bay, String pos) {
+        WorkshopConfig c = cfg();
+        BayData.NodeData node = bay.data.nodes.get(pos);
+        String flow = bay.data.conveyors.get(pos);
+        if (node == null || flow == null) {
+            p.closeInventory();
+            return;
+        }
+        String[] xyz = pos.split(",");
+        int x = Integer.parseInt(xyz[0]), y = Integer.parseInt(xyz[1]), z = Integer.parseInt(xyz[2]);
+        org.bukkit.block.BlockFace f = BayWorld.face(flow);
+        Belts belts = new Belts(bay, c, null, null);
+
+        List<String> head = new ArrayList<>(WorkshopItems.beltLore(node.type));
+        head.add("");
+        head.add("<gray>Front points: <white>" + arrow(f.name()) + " " + f.name().toLowerCase());
+        head.add("<dark_gray>Belts move items instantly, with no rate limit.");
+        g.set(22, Gui.withLore(ws.items.belt(node.type, 1), null, head));
+
+        // The three outputs (or inputs, for a merger) around it.
+        String[] labels = {"Front", "Left", "Right"};
+        org.bukkit.block.BlockFace[] sides = {f, Belts.left(f), Belts.right(f)};
+        // Laid out like the belt seen from above with its front at the top.
+        int[] slots = {13, 21, 23};
+        for (int i = 0; i < 3; i++) {
+            org.bukkit.block.BlockFace o = sides[i];
+            List<String> l = new ArrayList<>();
+            l.add("<gray>Side: <white>" + arrow(o.name()) + " " + o.name().toLowerCase());
+            boolean out = Belts.MERGER.equals(node.type) ? i == 0 : belts.isOutlet(x, y, z, o);
+            boolean in = belts.isInlet(x, y, z, o);
+            if (in) {
+                l.add("<aqua>Input: items come in this side");
+            } else if (out) {
+                List<MachineData> ends = belts.endpointsFrom(x, y, z, o);
+                l.add(ends.isEmpty() ? "<yellow>Output, but nothing at the end of it" : "<green>Output to: <white>" + machineNames(ends));
+            } else {
+                l.add("<dark_gray>Nothing connected");
+            }
+            if (Belts.FILTER.equals(node.type)) {
+                boolean frontSide = i == 0;
+                l.add("");
+                l.add("<gray>Gets: <white>" + (frontSide != node.invert ? "items that match" : "everything else"));
+            }
+            Material mat = in ? Material.LIGHT_BLUE_STAINED_GLASS_PANE : out ? Material.LIME_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE;
+            g.set(slots[i], Gui.icon(mat, null, "<white>" + labels[i], l));
+        }
+        // Back side, for reference.
+        org.bukkit.block.BlockFace back = f.getOppositeFace();
+        boolean backIn = belts.isInlet(x, y, z, back);
+        g.set(31, Gui.icon(backIn ? Material.LIGHT_BLUE_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE, null, "<white>Back",
+                List.of("<gray>Side: <white>" + arrow(back.name()) + " " + back.name().toLowerCase(),
+                        backIn ? "<aqua>Input: items come in this side" : "<dark_gray>Nothing feeding in")));
+
+        switch (node.type) {
+            case Belts.SPLITTER -> {
+                boolean overflow = "overflow".equals(node.mode);
+                g.set(4, Gui.icon(overflow ? Material.HOPPER : Material.SHEARS, "workshop/ui/filter", "<white>Mode: " + (overflow ? "Overflow" : "Even"), List.of(
+                        overflow ? "<gray>The front takes all it can. Left, then right," : "<gray>Items go to each output in turn.",
+                        overflow ? "<gray>get only what the front has no room for." : "<gray>A full output's share goes to the others.",
+                        "", "<yellow>Click to switch")), e -> {
+                    Gui.click(p);
+                    node.mode = overflow ? "even" : "overflow";
+                    ws.save(bay.owner);
+                    g.render();
+                });
+            }
+            case Belts.MERGER -> {
+                List<String> opts = List.of("none", "back", "left", "right");
+                String now = node.priority;
+                g.set(4, Gui.icon(Material.COMPARATOR, "workshop/ui/filter", "<white>Priority: " + cap(now), List.of(
+                        "none".equals(now) ? "<gray>Every line takes turns going first." : "<gray>Items from the <white>" + now + "</white> side go first",
+                        "none".equals(now) ? "" : "<gray>whenever the line ahead can't take everything.",
+                        "", "<yellow>Left-click: next <dark_gray>| <yellow>Right-click: previous")), e -> {
+                    Gui.click(p);
+                    int i = Math.max(0, opts.indexOf(now));
+                    node.priority = opts.get(Math.floorMod(i + (e.getClick() == ClickType.RIGHT ? -1 : 1), opts.size()));
+                    ws.save(bay.owner);
+                    g.render();
+                });
+            }
+            case Belts.FILTER -> renderFilterRules(p, g, bay, node);
+            default -> { }
+        }
+
+        g.set(45, Gui.icon(Material.COMPASS, "workshop/ui/rotate", "<white>Rotate", List.of(
+                "<gray>Front now: <white>" + arrow(f.name()) + " " + f.name().toLowerCase(), "", "<yellow>Click to turn clockwise")),
+                e -> { Gui.click(p); ws.rotateBelt(p, bay, pos); g.render(); });
+        g.set(52, Gui.icon(Material.SHEARS, "workshop/ui/pickup", "<#e0562e>Pick Up", List.of(
+                "<gray>Returns it to your inventory.", "<dark_gray>Or sneak + right-click it in the bay.", "", "<yellow>Shift-click to pick up")), e -> {
+            if (!e.getClick().isShiftClick()) { Gui.deny(p); return; }
+            if (!bay.owner.equals(p.getUniqueId())) {
+                Gui.deny(p);
+                Text.send(p, "<red>Only the bay owner can pick up conveyors.");
+                return;
+            }
+            org.bukkit.block.Block b = ws.blockAt(pos);
+            if (b != null) ws.pickupConveyor(p, bay.plot, b);
+        });
+        g.set(53, Gui.icon(Material.BARRIER, "ui/close", "<gray>Close", List.of()), e -> p.closeInventory());
+    }
+
+    private void renderFilterRules(Player p, Gui g, Bay bay, BayData.NodeData node) {
+        WorkshopConfig c = cfg();
+        // Rules sit in row 5 (slots 36..44), above the toolbar.
+        int max = c.filterSlots;
+        for (int i = 0; i < Math.min(9, max); i++) {
+            int slot = 36 + i;
+            if (i < node.rules.size()) {
+                String rule = node.rules.get(i);
+                int idx = i;
+                g.set(slot, Gui.withLore(ruleIcon(rule), "<white>" + ruleName(rule), List.of("<gray>Rule " + (i + 1) + " of " + max, "", "<yellow>Click to remove")), e -> {
+                    Gui.click(p);
+                    if (idx < node.rules.size()) node.rules.remove(idx);
+                    ws.save(bay.owner);
+                    g.render();
+                });
+            } else {
+                g.set(slot, Gui.icon(Material.LIGHT_GRAY_STAINED_GLASS_PANE, null, "<dark_gray>Empty rule", List.of(
+                        "<gray>Click an item in your inventory,", "<gray>or use <white>Add Rule</white> below.")));
+            }
+        }
+        g.set(47, Gui.icon(Material.NAME_TAG, "workshop/ui/filter", "<white>Add Rule", List.of(
+                "<gray>Pick an item, a stage (for example any", "<gray>refined good) or a quality from a list.",
+                "<dark_gray>Or click an item in your inventory.", "", "<yellow>Click to choose")), e -> {
+            Gui.click(p);
+            rulePicker(p, bay, node, 0);
+        });
+        g.set(49, Gui.icon(node.invert ? Material.REDSTONE_TORCH : Material.LEVER, "workshop/ui/filter",
+                "<white>Matching items go: " + (node.invert ? "out the sides" : "out the front"), List.of(
+                        node.invert ? "<gray>Matches go left and right, the rest go front." : "<gray>Matches go front, the rest go left and right.",
+                        "<gray>Items with no output on their side wait in", "<gray>the machine that made them.", "", "<yellow>Click to swap")), e -> {
+            Gui.click(p);
+            node.invert = !node.invert;
+            ws.save(bay.owner);
+            g.render();
+        });
+        g.set(51, Gui.icon(Material.BUCKET, "ui/close", "<white>Clear Rules", List.of("<gray>With no rules nothing matches.", "", "<yellow>Shift-click to clear")), e -> {
+            if (!e.getClick().isShiftClick()) { Gui.deny(p); return; }
+            Gui.click(p);
+            node.rules.clear();
+            ws.save(bay.owner);
+            g.render();
+        });
+    }
+
+    private boolean addRule(Player p, BayData.NodeData node, String rule) {
+        if (node.rules.contains(rule)) {
+            Gui.deny(p);
+            return false;
+        }
+        if (node.rules.size() >= cfg().filterSlots) {
+            Gui.deny(p);
+            Text.send(p, "<red>This filter holds " + cfg().filterSlots + " rules. Remove one first.");
+            return false;
+        }
+        node.rules.add(rule);
+        Gui.click(p);
+        return true;
+    }
+
+    /** A filter rule for an inventory item: a goods item's id, or a vanilla item's id. */
+    private String ruleFromItem(ItemStack it) {
+        if (it == null || it.getType().isAir()) return null;
+        String good = ws.items.goodKey(it);
+        if (good != null) return BayData.base(good);
+        if (it.hasItemMeta() && it.getItemMeta().hasItemModel()) return null;
+        return it.getType().getKey().toString();
+    }
+
+    /** Everything a filter rule can be: stages, qualities, raw ores (anything a Jaw Crusher eats), then every good. */
+    private List<String> ruleOptions() {
+        WorkshopConfig c = cfg();
+        List<String> out = new ArrayList<>();
+        for (Stage s : Stage.values()) out.add(Belts.stageRule(s));
+        out.add("quality:refined");
+        out.add("quality:pristine");
+        java.util.LinkedHashSet<String> raw = new java.util.LinkedHashSet<>();
+        for (Recipe r : c.recipesFor("crusher")) raw.addAll(r.inputs().keySet());
+        out.addAll(raw);
+        out.addAll(c.goods.keySet());
+        return out;
+    }
+
+    private void rulePicker(Player p, Bay bay, BayData.NodeData node, int page) {
+        List<String> opts = ruleOptions();
+        int per = 45, pages = Math.max(1, (opts.size() + per - 1) / per);
+        int pg = Math.max(0, Math.min(pages - 1, page));
+        Gui g = new Gui(6, "<dark_gray>Add a Filter Rule");
+        g.renderer(gui -> {
+            for (int i = 0; i < per && pg * per + i < opts.size(); i++) {
+                String rule = opts.get(pg * per + i);
+                boolean has = node.rules.contains(rule);
+                gui.set(i, Gui.withLore(ruleIcon(rule), (has ? "<green>" : "<white>") + ruleName(rule),
+                        List.of(has ? "<green>Already a rule" : "<yellow>Click to add")), e -> {
+                    if (addRule(p, node, rule)) {
+                        ws.save(bay.owner);
+                        reopenBelt(p, bay, node);
+                    }
+                });
+            }
+            pager(p, gui, pg, pages, n -> rulePicker(p, bay, node, n));
+            gui.set(49, Gui.icon(Material.ARROW, "ui/back", "<gray>Back", List.of()), e -> { Gui.click(p); reopenBelt(p, bay, node); });
+        }).open(p);
+    }
+
+    private void reopenBelt(Player p, Bay bay, BayData.NodeData node) {
+        for (Map.Entry<String, BayData.NodeData> e : bay.data.nodes.entrySet()) {
+            if (e.getValue() == node) {
+                belt(p, bay, e.getKey());
+                return;
+            }
+        }
+        p.closeInventory();
+    }
+
+    String ruleName(String rule) {
+        if (rule.startsWith("stage:")) {
+            return switch (rule.substring(6)) {
+                case "raw" -> "Any raw ore";
+                case "crushed" -> "Any crushed grit";
+                case "washed" -> "Any washed concentrate";
+                case "refined" -> "Any refined good (ingots, lenses...)";
+                case "alloy" -> "Any alloy";
+                case "component" -> "Any component";
+                case "byproduct" -> "Any byproduct (slag, sludge)";
+                default -> rule;
+            };
+        }
+        if ("quality:refined".equals(rule)) return "Refined or Pristine quality";
+        if ("quality:pristine".equals(rule)) return "Pristine quality";
+        return ws.items.name(rule);
+    }
+
+    private ItemStack ruleIcon(String rule) {
+        WorkshopConfig c = cfg();
+        if (rule.startsWith("stage:") || rule.startsWith("quality:")) {
+            String sample = null;
+            if (rule.startsWith("stage:")) {
+                for (Good gd : c.goods.values()) {
+                    if (Belts.stageRule(gd.stage()).equals(rule)) {
+                        sample = gd.id();
+                        break;
+                    }
+                }
+                if ("stage:raw".equals(rule)) return new ItemStack(Material.COPPER_ORE);
+            } else {
+                for (Good gd : c.goods.values()) {
+                    if (gd.stage() == Stage.REFINED) {
+                        sample = BayData.key(gd.id(), "quality:pristine".equals(rule) ? 2 : 1);
+                        break;
+                    }
+                }
+            }
+            ItemStack it = sample == null ? null : ws.items.good(sample, 1);
+            return it == null ? new ItemStack(Material.NAME_TAG) : it;
+        }
+        ItemStack good = ws.items.good(rule, 1);
+        if (good != null) return good;
+        Material m = Material.matchMaterial(rule);
+        return m != null && m.isItem() ? new ItemStack(m) : new ItemStack(Material.PAPER);
+    }
+
+    private static String cap(String s) { return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1); }
 
     private List<String> bufferLore(Map<String, Long> buf, List<String> extra) {
         List<String> l = new ArrayList<>(extra);
@@ -615,11 +916,34 @@ final class WorkshopMenus {
                 gui.set(slot++, icon, e -> { ws.buyMachine(p, def); gui.render(); });
             }
             WorkshopConfig c = cfg();
-            gui.set(38, Gui.withLore(ws.items.conveyor(c.conveyorBundle), "<#c8743a>Conveyors x" + c.conveyorBundle, List.of(
+            gui.set(37, Gui.withLore(ws.items.conveyor(c.conveyorBundle), "<#c8743a>Conveyors x" + c.conveyorBundle, List.of(
                     "<gray>Link machines that aren't side by side.",
                     "<gray>Price: " + eco().format(Currency.CREDITS, c.conveyorPrice), "", "<yellow>Click to buy")),
                     e -> ws.buyConveyors(p));
-            gui.set(42, Gui.icon(Material.WAXED_WEATHERED_CUT_COPPER, "workshop/ui/decor", "<#9c8a6e>Decor Locker", List.of(
+            int[] partSlots = {38, 39, 41};
+            int pi = 0;
+            Bay bay = ws.bay(p.getUniqueId());
+            for (WorkshopConfig.BeltPart part : c.beltParts.values()) {
+                if (pi >= partSlots.length) break;
+                List<String> l = new ArrayList<>(WorkshopItems.beltLore(part.id()));
+                l.add("");
+                boolean locked = grade < part.grade();
+                if (locked) l.add("<red>Needs Grade " + part.grade());
+                l.add("<gray>Price each: " + eco().format(Currency.CREDITS, part.price()));
+                for (Map.Entry<String, Long> e : part.components().entrySet()) {
+                    long have = bay == null ? 0 : BayData.countBase(bay.data.locker, e.getKey());
+                    l.add((have >= e.getValue() ? "<green>" : "<red>") + "+ " + e.getValue() + "x " + ws.items.name(e.getKey())
+                            + " <dark_gray>(" + have + " in locker)");
+                }
+                if (!locked) {
+                    l.add("");
+                    l.add("<yellow>Click to buy 1 <dark_gray>| <yellow>Shift-click to buy 8");
+                }
+                ItemStack icon = locked ? Gui.icon(Material.IRON_BARS, "ui/locked", "<dark_gray>" + part.name(), l)
+                        : Gui.withLore(ws.items.belt(part.id(), 1), "<#c8743a>" + part.name(), l);
+                gui.set(partSlots[pi++], icon, e -> { ws.buyBelt(p, part.id(), e.getClick().isShiftClick() ? 8 : 1); gui.render(); });
+            }
+            gui.set(43, Gui.icon(Material.WAXED_WEATHERED_CUT_COPPER, "workshop/ui/decor", "<#9c8a6e>Decor Locker", List.of(
                     "<gray>Building blocks to dress up your bay.", "", "<yellow>Click to open")), e -> { Gui.click(p); decor(p); });
             gui.set(40, Gui.icon(Material.ARROW, "ui/back", "<gray>Terminal", List.of()), e -> { Gui.click(p); main(p); });
         }).open(p);

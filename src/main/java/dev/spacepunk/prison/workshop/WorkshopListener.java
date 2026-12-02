@@ -140,10 +140,19 @@ final class WorkshopListener implements Listener {
             return;
         }
 
-        // Conveyors: no delay clicking.
+        // Conveyors and belt parts: no delay clicking. Right-click a belt part to set it up.
         if (clicked.getType() == Material.REPEATER && (hand == null || !hand.getType().isBlock() || !p.isSneaking())) {
             e.setCancelled(true);
-            if (p.isSneaking() && e.getHand() == EquipmentSlot.HAND) ws.pickupConveyor(p, plot, clicked);
+            if (e.getHand() != EquipmentSlot.HAND) return;
+            if (p.isSneaking()) {
+                ws.pickupConveyor(p, plot, clicked);
+                return;
+            }
+            String pos = BayData.pos(clicked.getX(), clicked.getY(), clicked.getZ());
+            if (bay != null && bay.data.nodes.containsKey(pos)) {
+                if (ws.canBuild(p, plot)) menus.belt(p, bay, pos);
+                else Text.send(p, "<gray>Only " + plot.name + " and their crew can change this.");
+            }
             return;
         }
 
@@ -177,7 +186,7 @@ final class WorkshopListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent e) {
         Block b = e.getBlockPlaced();
-        boolean conveyor = ws.items.isConveyor(e.getItemInHand());
+        boolean conveyor = ws.items.isBelt(e.getItemInHand());
         if (!inWorld(b.getWorld())) {
             if (conveyor) {
                 e.setCancelled(true);
@@ -202,7 +211,12 @@ final class WorkshopListener implements Listener {
             }
             // A repeater's facing points back toward its input; items flow the other way.
             BlockFace flow = b.getBlockData() instanceof Directional d ? d.getFacing().getOppositeFace() : e.getPlayer().getFacing();
-            ws.conveyorPlaced(b, flow);
+            String type = ws.items.beltType(e.getItemInHand());
+            ws.conveyorPlaced(b, flow, type);
+            // Re-mark the type a tick later in case placement physics reset the repeater's delay.
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (b.getType() == Material.REPEATER) WorkshopManager.setDelay(b, type);
+            });
         }
     }
 
@@ -222,20 +236,20 @@ final class WorkshopListener implements Listener {
         }
         if (b.getType() == Material.REPEATER) {
             e.setDropItems(false);
-            ws.conveyorRemoved(b);
-            if (e.getPlayer().getGameMode() != GameMode.CREATIVE) WorkshopManager.give(e.getPlayer(), ws.items.conveyor(1));
+            String type = ws.conveyorRemoved(b);
+            if (e.getPlayer().getGameMode() != GameMode.CREATIVE) WorkshopManager.give(e.getPlayer(), ws.items.belt(type, 1));
         }
     }
 
-    /** A conveyor knocked off by physics drops a plain repeater: swap it for a conveyor item. */
+    /** A conveyor or belt part knocked off by physics drops a plain repeater: swap it for the right item. */
     @EventHandler(ignoreCancelled = true)
     public void onItemSpawn(ItemSpawnEvent e) {
         Item item = e.getEntity();
         if (!inWorld(item.getWorld())) return;
         ItemStack s = item.getItemStack();
-        if (s.getType() == Material.REPEATER && !ws.items.isConveyor(s)) {
-            item.setItemStack(ws.items.conveyor(s.getAmount()));
-            ws.conveyorRemoved(item.getLocation().getBlock());
+        if (s.getType() == Material.REPEATER && !ws.items.isBelt(s)) {
+            String type = ws.conveyorRemoved(item.getLocation().getBlock());
+            item.setItemStack(ws.items.belt(type, s.getAmount()));
         }
     }
 

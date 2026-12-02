@@ -22,6 +22,8 @@ final class BayData {
     Map<String, Integer> bought = new HashMap<>();
     /** Conveyor blocks in the bay: "x,y,z" -> direction items flow (NORTH/EAST/SOUTH/WEST). */
     Map<String, String> conveyors = new HashMap<>();
+    /** Belt parts (splitters, mergers, filters): "x,y,z" -> settings. Each also has its flow in {@link #conveyors}. */
+    Map<String, NodeData> nodes = new HashMap<>();
     /** Epoch millis of the last simulation step, for offline catch-up. */
     long lastTick = 0;
     /** Lifetime Credits from workshop sales. */
@@ -67,6 +69,26 @@ final class BayData {
 
         long inputTotal() { return input.values().stream().mapToLong(Long::longValue).sum(); }
         long outputTotal() { return output.values().stream().mapToLong(Long::longValue).sum(); }
+    }
+
+    /** A Belt Splitter, Belt Merger or Sorting Filter. Routing is in {@link Belts}. */
+    static final class NodeData {
+        /** splitter, merger or filter. */
+        String type;
+        /** Splitters: "even" (share in turn) or "overflow" (front first, then left, then right). */
+        String mode = "even";
+        /** Mergers: side whose items go first when the line ahead can't take everything: none, back, left, right. */
+        String priority = "none";
+        /** Filters: item ids, "stage:<stage>" or "quality:refined|pristine". */
+        List<String> rules = new ArrayList<>();
+        /** Filters: true sends matching items to the sides and everything else out the front. */
+        boolean invert;
+        /** Splitters and filters: which output gets the next odd unit. */
+        int rr;
+
+        NodeData() {}
+
+        NodeData(String type) { this.type = type; }
     }
 
     long lockerUsed() { return locker.values().stream().mapToLong(Long::longValue).sum(); }

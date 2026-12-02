@@ -34,6 +34,7 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.type.Repeater;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -127,6 +128,13 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         if (d.locker == null) d.locker = new LinkedHashMap<>();
         if (d.bought == null) d.bought = new HashMap<>();
         if (d.conveyors == null) d.conveyors = new HashMap<>();
+        if (d.nodes == null) d.nodes = new HashMap<>();
+        d.nodes.entrySet().removeIf(e -> e.getValue() == null || e.getValue().type == null || !d.conveyors.containsKey(e.getKey()));
+        for (BayData.NodeData n : d.nodes.values()) {
+            if (n.rules == null) n.rules = new ArrayList<>();
+            if (n.mode == null) n.mode = "even";
+            if (n.priority == null) n.priority = "none";
+        }
         d.locker.values().removeIf(v -> v == null || v <= 0);
         for (MachineData m : d.machines) {
             if (m.input == null) m.input = new LinkedHashMap<>();
@@ -418,11 +426,14 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
             String[] xyz = e.getKey().split(",");
             try {
                 Block b = world.world().getBlockAt(Integer.parseInt(xyz[0]), Integer.parseInt(xyz[1]), Integer.parseInt(xyz[2]));
-                return b.getType() != Material.REPEATER;
+                if (b.getType() != Material.REPEATER) return true;
+                setDelay(b, typeOf(bay.data.nodes.get(e.getKey())));
+                return false;
             } catch (RuntimeException ex) {
                 return true;
             }
         });
+        bay.data.nodes.keySet().removeIf(k -> !bay.data.conveyors.containsKey(k));
     }
 
     // ---- machines ----
@@ -612,27 +623,103 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
 
     // ---- conveyors ----
 
-    void conveyorPlaced(Block b, BlockFace flow) {
+    /** Records a conveyor or belt part (type null = plain conveyor) and marks its type on the repeater. */
+    void conveyorPlaced(Block b, BlockFace flow, String type) {
         Bay bay = bayAt(b.getLocation());
-        if (bay != null) bay.data.conveyors.put(BayData.pos(b.getX(), b.getY(), b.getZ()), horizontal(flow).name());
+        if (bay == null) return;
+        String pos = BayData.pos(b.getX(), b.getY(), b.getZ());
+        bay.data.conveyors.put(pos, horizontal(flow).name());
+        if (type != null && cfg().beltParts.containsKey(type)) bay.data.nodes.put(pos, new BayData.NodeData(type));
+        else bay.data.nodes.remove(pos);
+        setDelay(b, type);
     }
 
-    /** Sneak + right-click: the bay owner picks a conveyor straight back into their inventory. */
+    private static String typeOf(BayData.NodeData n) { return n == null ? null : n.type; }
+
+    /** The repeater's delay tells the resource pack which belt to draw (1 conveyor, 2 splitter, 3 merger, 4 filter). */
+    static void setDelay(Block b, String type) {
+        if (!(b.getBlockData() instanceof Repeater r)) return;
+        int d = Belts.delay(type);
+        if (r.getDelay() == d) return;
+        r.setDelay(d);
+        b.setBlockData(r, false);
+    }
+
+    /** Sneak + right-click: the bay owner picks a conveyor or belt part straight back into their inventory. */
     void pickupConveyor(Player p, Plot plot, Block b) {
         if (!plot.ownerId().equals(p.getUniqueId())) {
             Text.send(p, "<red>Only the bay owner can pick up conveyors.");
             return;
         }
-        conveyorRemoved(b);
+        String type = conveyorRemoved(b);
         b.setType(Material.AIR, false);
-        give(p, items.conveyor(1));
+        give(p, items.belt(type, 1));
         p.playSound(b.getLocation(), Sound.BLOCK_CHAIN_BREAK, 0.6f, 1.2f);
+        p.closeInventory();
         save(p.getUniqueId());
     }
 
-    void conveyorRemoved(Block b) {
+    /** Forgets a conveyor or belt part; returns the belt part type it was (null for a plain conveyor). */
+    String conveyorRemoved(Block b) {
         Bay bay = bayAt(b.getLocation());
-        if (bay != null) bay.data.conveyors.remove(BayData.pos(b.getX(), b.getY(), b.getZ()));
+        if (bay == null) return null;
+        String pos = BayData.pos(b.getX(), b.getY(), b.getZ());
+        bay.data.conveyors.remove(pos);
+        return typeOf(bay.data.nodes.remove(pos));
+    }
+
+    /** Turns a belt part clockwise (its front, and so every side, turns with it). */
+    void rotateBelt(Player p, Bay bay, String pos) {
+        String flow = bay.data.conveyors.get(pos);
+        if (flow == null) return;
+        BlockFace next = Belts.clockwise(BayWorld.face(flow));
+        bay.data.conveyors.put(pos, next.name());
+        Block b = blockAt(pos);
+        if (b != null && b.getBlockData() instanceof Repeater r) {
+            // A repeater's facing points back toward its input; items flow the other way.
+            r.setFacing(next.getOppositeFace());
+            b.setBlockData(r, false);
+        }
+        p.playSound(p.getLocation(), Sound.BLOCK_CHAIN_PLACE, 0.6f, 1.2f);
+        save(bay.owner);
+    }
+
+    Block blockAt(String pos) {
+        String[] xyz = pos.split(",");
+        try {
+            return world.world().getBlockAt(Integer.parseInt(xyz[0]), Integer.parseInt(xyz[1]), Integer.parseInt(xyz[2]));
+        } catch (RuntimeException ex) {
+            return null;
+        }
+    }
+
+    /** Machine Shop: buys belt parts for Credits plus goods from the Bay Locker. */
+    void buyBelt(Player p, String type, int amount) {
+        WorkshopConfig.BeltPart part = cfg().beltParts.get(type);
+        Bay bay = bays.get(p.getUniqueId());
+        if (part == null || bay == null || amount <= 0) return;
+        if (grade(p.getUniqueId()) < part.grade()) {
+            Gui.deny(p);
+            Text.send(p, "<red>" + part.name() + " needs Grade " + part.grade() + ".");
+            return;
+        }
+        for (Map.Entry<String, Long> e : part.components().entrySet()) {
+            if (BayData.countBase(bay.data.locker, e.getKey()) < e.getValue() * amount) {
+                Gui.deny(p);
+                Text.send(p, "<red>Needs " + e.getValue() * amount + "x " + items.name(e.getKey()) + " in your Bay Locker.");
+                return;
+            }
+        }
+        long price = part.price() * amount;
+        if (price > 0 && !economy().take(p.getUniqueId(), Currency.CREDITS, price, "workshop:conveyor")) {
+            Gui.deny(p);
+            Text.send(p, "<red>You need " + economy().format(Currency.CREDITS, price) + ".");
+            return;
+        }
+        for (Map.Entry<String, Long> e : part.components().entrySet()) lockerTakeBase(bay.data, e.getKey(), e.getValue() * amount);
+        give(p, items.belt(type, amount));
+        Gui.click(p);
+        save(p.getUniqueId());
     }
 
     // ---- expansion ----
