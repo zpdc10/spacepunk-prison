@@ -28,6 +28,8 @@ Conveyors and machine fronts have **no rate limit**: every simulation step a mac
 next machine has room for (its input buffer), so a line runs at the speed of its slowest machine, never its belts.
 Input/output buffers scale with the step length (`max(1, dt)`) so 5-second offline catch-up steps aren't capped
 by buffer size either. (The old `logistics.transfer` cap of 4 items/s × tier speed was removed.)
+A processor with a full output reports the cause (`Simulator#blockedStatus`): no link, target off, Bay Locker full
+(with used/capacity), market not buying, or target full.
 
 **Power:** Slag Burners burn fuel only as much as the bay needs. Fuel comes from, in order: the burner's
 own hopper (click fuel from your inventory in its menu, or feed it by conveyor), the Bay Locker (slag dust,
