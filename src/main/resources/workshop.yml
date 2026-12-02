@@ -182,11 +182,12 @@ heat:
   neighbour-heat: 0.35
 
 logistics:
-  # Items a machine can push out its front per second (times the tier speed).
-  transfer: 4
+  # Conveyors and machine fronts have no rate limit: each second a machine hands over everything the next
+  # machine has room for, so the slowest machine sets a line's speed, never the belt.
   # Longest conveyor line followed, in blocks.
   max-conveyor: 48
-  # Units each machine buffers per input item / in total output before it stops.
+  # Units each machine buffers per input item / in total output before it stops (per second of simulation,
+  # so offline catch-up steps get room for everything made in a step).
   input-buffer: 32
   output-buffer: 64
   # Conveyors (sold in bundles at the Machine Shop).

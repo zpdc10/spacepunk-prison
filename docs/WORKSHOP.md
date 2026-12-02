@@ -24,6 +24,10 @@ freely. Package `workshop/`, config `workshop.yml`, art `tools/resourcepack/work
 
 Machines push out of their front (the way the player faced when placing; rotate in the machine menu). The
 block in front can be another machine, or a **conveyor** line (restyled repeaters) that ends at a machine.
+Conveyors and machine fronts have **no rate limit**: every simulation step a machine hands over everything the
+next machine has room for (its input buffer), so a line runs at the speed of its slowest machine, never its belts.
+Input/output buffers scale with the step length (`max(1, dt)`) so 5-second offline catch-up steps aren't capped
+by buffer size either. (The old `logistics.transfer` cap of 4 items/s × tier speed was removed.)
 
 **Power:** Slag Burners burn fuel only as much as the bay needs. Fuel comes from, in order: the burner's
 own hopper (click fuel from your inventory in its menu, or feed it by conveyor), the Bay Locker (slag dust,

@@ -37,6 +37,8 @@ Ore moves from machine to machine, and each step multiplies its value.
 Machines push items **out of their front**. The front faces the way you faced when you placed the machine. You can
 rotate a machine in its menu. The front can touch the next machine, or it can feed a **conveyor** line of up to 48
 blocks that ends at the next machine.
+Conveyors are instant and have no speed limit: a machine hands everything it has made to the next machine as fast as
+that machine can take it. A line always runs at the speed of its slowest machine, so belts are never the bottleneck.
 
 !!! tip "Your first line"
     Place a Cargo Intake, then a Jaw Crusher in front of it, then a Depot Hatch in front of the Crusher. Place a Slag

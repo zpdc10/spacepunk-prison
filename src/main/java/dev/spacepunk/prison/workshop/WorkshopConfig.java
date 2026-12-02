@@ -76,7 +76,6 @@ final class WorkshopConfig {
     final Map<String, MachineDef> machines;
     final double costGrowth;
     final double heatMax, heatResume, baseCooling, neighbourHeat;
-    final double transfer;
     final int maxConveyor, inputBuffer, outputBuffer, conveyorBundle;
     final long conveyorPrice;
     final Map<String, Double> fuels;
@@ -173,7 +172,6 @@ final class WorkshopConfig {
         baseCooling = y.getDouble("heat.base-cooling", 3);
         neighbourHeat = y.getDouble("heat.neighbour-heat", 0.35);
 
-        transfer = y.getDouble("logistics.transfer", 4);
         maxConveyor = y.getInt("logistics.max-conveyor", 48);
         inputBuffer = y.getInt("logistics.input-buffer", 32);
         outputBuffer = y.getInt("logistics.output-buffer", 64);
