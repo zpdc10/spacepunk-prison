@@ -62,8 +62,16 @@ final class Simulator {
         this.market = market;
     }
 
+    /**
+     * Buffers grow with the step length so a long step (offline catch-up runs 5-second steps) can hold everything
+     * a machine makes or eats in that step. Otherwise the buffers, not the machines, would cap a line's rate.
+     */
+    private double bufferScale = 1;
+
     void tick(Bay bay, double dt) {
         WorkshopConfig c = cfg.get();
+        bufferScale = Math.max(1, dt);
+        long outCap = outputCap(c);
         BayData d = bay.data;
         List<MachineData> wanting = new ArrayList<>();
         Map<MachineData, Recipe> chosen = new LinkedHashMap<>();
@@ -93,7 +101,7 @@ final class Simulator {
                 case GENERATOR -> generators.add(m);
                 case PUMP -> pumps.add(m);
                 case PROCESSOR -> {
-                    if (m.outputTotal() >= c.outputBuffer) {
+                    if (m.outputTotal() >= outCap) {
                         m.status = frontTarget(bay, m) == null ? "<red>No output link" : "<yellow>Output blocked";
                         alerts++;
                         continue;
@@ -201,14 +209,14 @@ final class Simulator {
                     m.progress += dt * eff * t.speed() * def.speed() * dev.spacepunk.prison.api.Boosts.multiplier(dev.spacepunk.prison.api.Boosts.WORKSHOP_SPEED)
                             / Math.max(0.05, r.time());
                     int crafts = 0;
-                    while (m.progress >= 1 && r != null && m.outputTotal() < c.outputBuffer) {
+                    while (m.progress >= 1 && r != null && m.outputTotal() < outCap) {
                         craft(bay, c, m, def, t, r);
                         m.progress -= 1;
                         crafts++;
                         if (crafts > 200) break;
                         r = pick(c, m);
                     }
-                    if (r == null || m.outputTotal() >= c.outputBuffer) m.progress = Math.min(m.progress, 0.99);
+                    if (r == null || m.outputTotal() >= outCap) m.progress = Math.min(m.progress, 0.99);
                     WorkshopConfig.Good g = c.goods.get(chosen.get(m).output());
                     m.status = "<green>Making " + (g == null ? chosen.get(m).output() : g.name()) + suffix;
                 }
@@ -253,19 +261,17 @@ final class Simulator {
             }
         }
 
-        // Push finished goods forward.
+        // Push finished goods forward. Conveyors have no rate limit: each step a machine hands over everything the
+        // next machine has room for, so a belt is never what slows a line down (the slowest machine is).
         for (MachineData m : d.machines) {
             if (m.output.isEmpty()) continue;
             MachineData target = frontTarget(bay, m);
             if (target == null) continue;
-            double budget = c.transfer * c.tier(m.tier).speed() * dt;
             for (Map.Entry<String, Long> e : new ArrayList<>(m.output.entrySet())) {
-                if (budget < 1) break;
-                long n = Math.min(e.getValue(), Math.min((long) budget, accepts(bay, c, target, e.getKey())));
+                long n = Math.min(e.getValue(), accepts(bay, c, target, e.getKey()));
                 if (n <= 0) continue;
                 BayData.take(m.output, e.getKey(), n);
                 deliver(bay, target, e.getKey(), n);
-                budget -= n;
             }
         }
 
@@ -453,16 +459,21 @@ final class Simulator {
         return null;
     }
 
+    private long inputCap(WorkshopConfig c) { return (long) Math.ceil(c.inputBuffer * bufferScale); }
+
+    private long outputCap(WorkshopConfig c) { return (long) Math.ceil(c.outputBuffer * bufferScale); }
+
     /** How many units of this item the target can take right now. */
     long accepts(Bay bay, WorkshopConfig c, MachineData target, String key) {
         MachineDef def = c.machine(target.type);
         if (def == null || !target.enabled) return 0;
         String base = BayData.base(key);
+        long in = inputCap(c);
         return switch (def.role()) {
-            case PROCESSOR -> c.consumes(target.type, base) ? Math.max(0, c.inputBuffer - BayData.countBase(target.input, base)) : 0;
-            case GENERATOR -> c.isFuel(base) ? Math.max(0, c.inputBuffer - BayData.countBase(target.input, base)) : 0;
+            case PROCESSOR -> c.consumes(target.type, base) ? Math.max(0, in - BayData.countBase(target.input, base)) : 0;
+            case GENERATOR -> c.isFuel(base) ? Math.max(0, in - BayData.countBase(target.input, base)) : 0;
             case DEPOT -> Math.max(0, hooks.lockerCapacity(bay) - bay.data.lockerUsed());
-            case CHUTE -> market.buys(key) ? Math.max(0, c.inputBuffer * 4L - target.inputTotal()) : 0;
+            case CHUTE -> market.buys(key) ? Math.max(0, in * 4L - target.inputTotal()) : 0;
             default -> 0;
         };
     }
