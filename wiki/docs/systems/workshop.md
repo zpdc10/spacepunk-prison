@@ -39,6 +39,8 @@ rotate a machine in its menu. The front can touch the next machine, or it can fe
 blocks that ends at the next machine.
 Conveyors are instant and have no speed limit: a machine hands everything it has made to the next machine as fast as
 that machine can take it. A line always runs at the speed of its slowest machine, so belts are never the bottleneck.
+If a machine's output fills up anyway, its status says why: **Bay Locker full** (a Depot Hatch has nowhere to put
+things, so sell from the locker or upgrade the bay), the next machine is switched off, or the next machine is full.
 
 !!! tip "Your first line"
     Place a Cargo Intake, then a Jaw Crusher in front of it, then a Depot Hatch in front of the Crusher. Place a Slag
