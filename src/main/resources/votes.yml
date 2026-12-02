@@ -1,0 +1,88 @@
+# Vote rewards ("Signal Relay"). Votes arrive from server listing sites through NuVotifier (plugin "Votifier").
+# Without NuVotifier installed the module still loads: /vote works and /voteadmin test can fake votes.
+# See docs/VOTES.md.
+
+# Day boundaries for streaks and the daily cap use this time zone.
+timezone: America/New_York
+
+# Listing sites shown by /vote and the join reminder. "service" must match the service name the site sends with
+# each vote (check the server log line "Vote received from <service>" after a test vote). Leave empty until the
+# server is listed somewhere.
+sites: []
+#  - name: "Minecraft-MP"
+#    url: "https://minecraft-mp.com/server/000000/vote/"
+#    service: "Minecraft-MP.com"
+
+# Remind players who have not voted today, this many seconds after they join. 0 turns the reminder off.
+join-reminder-seconds: 8
+
+# Votes are ignored when the same site sends another one for the same player sooner than this.
+min-hours-between-same-site: 6
+# Votes rewarded per player per day. Extra votes are still logged but pay nothing.
+max-rewarded-per-day: 8
+# Votes for players who are offline wait this long for them to join, then expire.
+pending-days: 14
+# Votes for names that have never joined the server are dropped.
+
+# Paid for every rewarded vote.
+reward:
+  # Credits = this percent of the player's next grade cost (about 5 minutes of mining income), at least credits-min.
+  # Players at the top grade get max-grade-credits instead. Pays with reason income:vote.
+  credits-percent: 4.0
+  credits-min: 150
+  max-grade-credits: 250000
+  # Tokens, scaled like every activity find (grade, prestige, Token perks, Token boosts). 8-14 at grade 1 is about
+  # 5 minutes of mining finds.
+  tokens-min: 8
+  tokens-max: 14
+  # Scrap part rolls (raredrops.yml source chance, "contract" is 60% per roll).
+  scrap-source: contract
+  scrap-rolls: 1
+
+# A streak day is a day with at least one rewarded vote. Missing a day resets the streak to 1 on the next vote.
+streak:
+  # Token bonus per streak day after the first, capped (0.05 and 0.5 = +5% a day, up to +50% at day 11).
+  token-bonus-per-day: 0.05
+  token-bonus-cap: 0.5
+
+# Titles granted by milestones. Defined in code through the cosmetics module, so they show in /cosmetics.
+titles:
+  vote_relay_tech:
+    name: "<#7fd1c7>Relay Tech"
+    tag: "<#7fd1c7>[Relay Tech]"
+    rarity: rare
+  vote_signal_keeper:
+    name: "<#9fe0ff>Signal Keeper"
+    tag: "<#9fe0ff>[Signal Keeper]"
+    rarity: epic
+  vote_beacon:
+    name: "<#ffd27f>Beacon"
+    tag: "<#ffd27f>[Beacon]"
+    rarity: legendary
+  vote_loudmouth:
+    name: "<#e07a5f>Loudmouth"
+    tag: "<#e07a5f>[Loudmouth]"
+    rarity: epic
+
+# One-off bonuses. "streak" milestones pay each time a streak reaches that day; "total" milestones pay once.
+# Tokens here are scaled like the per-vote Tokens. A title is granted once (repeats skip it).
+milestones:
+  streak:
+    3:  { tokens-min: 30, tokens-max: 45, scrap-rolls: 2 }
+    7:  { tokens-min: 70, tokens-max: 100, scrap-rolls: 3, title: vote_relay_tech }
+    14: { tokens-min: 140, tokens-max: 200, scrap-rolls: 4 }
+    30: { tokens-min: 300, tokens-max: 420, scrap-rolls: 6, title: vote_beacon }
+  total:
+    10:  { tokens-min: 40, tokens-max: 60 }
+    50:  { tokens-min: 150, tokens-max: 220, scrap-rolls: 3, title: vote_signal_keeper }
+    150: { tokens-min: 400, tokens-max: 550, scrap-rolls: 5 }
+    365: { tokens-min: 900, tokens-max: 1200, scrap-rolls: 8, title: vote_loudmouth }
+
+# Uplink Surge: every "votes" rewarded votes from anyone, a server-wide boost starts for everyone online.
+uplink:
+  votes: 40
+  minutes: 20
+  boosts:
+    tokens: 1.25
+    ore-yield: 1.15
+  boss-bar: true

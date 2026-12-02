@@ -99,4 +99,7 @@ public final class ObjectiveTypes {
     public static final String SKILL_LEVEL = "skill_level";
     /** Station Rank gained (average skill level; amount 1 per rank). Targets: "rank:&lt;n&gt;". */
     public static final String STATION_RANK = "station_rank";
+
+    /** Votes: a rewarded vote from a server listing site (reported by the votes module). Targets: "site:&lt;service&gt;". */
+    public static final String VOTE = "vote";
 }

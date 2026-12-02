@@ -74,6 +74,7 @@ These also give Tokens:
 - Big salvage caches and finished relic sets pay 1,500 to 100,000.
 - Smuggled Tech Crates in the Undercroft pay 2,000 to 8,000.
 - Achievements pay 50 to 15,000.
+- [Votes](systems/voting.md) pay 8 to 14 each, scaled, plus streak and vote count bonuses.
 - A **Siphon drone** adds up to +40% to mining, fishing and workshop finds.
 - A **Token Rush** [broadcast](systems/station-events.md) doubles every find on the server for 20 minutes. Some
   Overseers add a few percent.

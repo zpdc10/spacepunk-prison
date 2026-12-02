@@ -21,6 +21,7 @@ lede: This page lists every player command by system. Aliases are in parentheses
 | `/resourcepack` (`/rp`) | Re-send the station texture pack |
 | `/hud` (`/sidebar`) | Hide or show your sidebar |
 | `/balance` (`/bal`) | Show your Credits, Tokens and Shards |
+| `/vote` (`/votes`) | [Vote](systems/voting.md) sites, your vote streak and the Uplink Surge charge |
 
 ## Drones, achievements and cosmetics
 

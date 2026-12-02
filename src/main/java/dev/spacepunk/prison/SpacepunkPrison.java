@@ -58,6 +58,8 @@ public final class SpacepunkPrison extends JavaPlugin {
             // Server-wide boosts (broadcasts, Overseer) and the commodity exchange read other modules' services.
             "dev.spacepunk.prison.events.EventsModule",
             "dev.spacepunk.prison.exchange.ExchangeModule",
+            // Vote rewards (NuVotifier): pays through other modules' services and sets the "vote" boost source.
+            "dev.spacepunk.prison.votes.VotesModule",
             // Last: the in-game guide only reads other modules' services and events.
             "dev.spacepunk.prison.guide.GuideModule"
     );
