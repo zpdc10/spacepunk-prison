@@ -17,7 +17,7 @@ The **concourse** is a domed room around the reactor core. Four short corridors 
 | Wing | Where | What's there |
 | --- | --- | --- |
 | **Mine Lifts** | North | One lift per deck, a lift to your best mine, the mine directory and the parkour board |
-| **Exchange** | East | Sell, Cargo, Drill, Rank Up, Grades, Black Market, Auction Claims and Salvage terminals, and the Cosmetics Boutique corner |
+| **Exchange** | East | Sell, Cargo, Drill, Rank Up, Grades, Black Market, Auction Claims and Salvage terminals, the Cosmetics Boutique corner and the Longest Sentences projector |
 | **Crew Deck** | West | Quests, Contracts and Gang terminals, the Records Office for achievements, the Drone Bay, the Wardrobe, a bar and lounge, the story characters and the Top Crews projector |
 | **Shuttle Bay** | South | The Shuttle Board, the Fishing airlock, the Workshop airlock and the Rustbucket, which is the traveling merchant's stall |
 | **Guard Checkpoint** | Off the Shuttle Bay | The Undercroft gate |
@@ -27,7 +27,8 @@ runs a command, so you can type the command from anywhere instead.
 
 ## Leaderboards
 
-Four holo-projectors on the concourse and one on the Crew Deck show top-10 boards. They update every 30 seconds.
+Four holo-projectors on the concourse, one on the Crew Deck and one in the middle of the Exchange show top-10
+boards. They update every 30 seconds.
 Right-click the console under a projector, or type `/top`, to see every board and your place on it.
 
 | Board | What counts | Resets |
@@ -37,6 +38,7 @@ Right-click the console under a projector, or type `/top`, to see every board an
 | **Top Anglers** | Fish you've caught | Never |
 | **Most Decorated** | Prestige, then grade | Never |
 | **Top Crews** | Your gang's weekly contract points | Every Monday |
+| **Longest Sentences** | Hours you have spent online on the server, counted from your first join. The board also shows the total hours of every player combined | Never |
 
 The weekly boards also show last week's top three until the next reset.
 

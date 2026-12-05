@@ -24,7 +24,7 @@ import static dev.spacepunk.prison.station.Palette.*;
  */
 final class HubLayout {
     /** Layout version; the module rebuilds the hub on start when the stored version is older. */
-    static final int VERSION = 4;
+    static final int VERSION = 5;
     static final int FLOOR = 64;
     static final double SPAWN_X = 0.5, SPAWN_Z = 9.5;
     static final float SPAWN_YAW = 180f;
@@ -507,6 +507,7 @@ final class HubLayout {
             canvas.set(33, F + 1, z, TINTED);
         }
         labels.add(new Label(33.5, F + 2.6, -0.5, "<gray>relic case", 0.7f));
+        holoPedestal("playtime", 44, 0);
         boutique();
     }
 

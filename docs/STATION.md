@@ -16,7 +16,7 @@ More: [exterior](img/station-hub-exterior.png), [floor plan](img/station-hub-pla
 | --- | --- | --- |
 | Concourse | domed ring r≈20 around the reactor core at 0,0 | signs to each wing; leaderboard projectors at (±10, ±10) → `leaderboards` |
 | Mine Lifts (north) | x -14..14, z -54..-31 | `lift-scrapyard..lift-foundry` → `/mine <first mine of deck>`, `lift-best` → `/mine`, `mine-directory` → `/mines`, `parkour` → `/parkour` |
-| Exchange (east) | x 31..54, z -14..14 | `sell`, `cargo`, `drill`, `rankup`, `grades`, `auction` → `/ah`, `auction-claims` → `/ah claims`, `salvage` → `/salvage`, `cosmetics` (Boutique corner at 52,12; runs `/boutique`) |
+| Exchange (east) | x 31..54, z -14..14 | `sell`, `cargo`, `drill`, `rankup`, `grades`, `auction` → `/ah`, `auction-claims` → `/ah claims`, `salvage` → `/salvage`, `cosmetics` (Boutique corner at 52,12; runs `/boutique`); the playtime projector at (44, 0) |
 | Crew Deck (west) | x -54..-31, z -14..14 | `quests`, `contracts`, `gang`, `achievements` → `/achievements`, `drones` → `/drone`, `wardrobe` → `/cosmetics`; bar and lounge, room for quest NPCs; the crews projector at (-34, 7) |
 | Shuttle Bay (south) | x -18..18, z 31..60 | `shuttle-board` → board of `planetside` + `danger` warps, `fishing` → warp `fishing`, `workshop` → warp `workshop` (falls back to `/workshop`); the Rustbucket stall (x -18..-11, z 38..46) with `merchant` on its counter |
 | Guard Checkpoint | x 20..30, z 44..58 (off the bay) | `undercroft` → warp `undercroft` |
@@ -29,7 +29,7 @@ tagged `spacepunk_station` so rebuilds replace them.
 
 ## Leaderboards (`Leaderboards`)
 
-Five live holograms (text displays, VERTICAL billboard, non-persistent, respawned while their chunk is loaded) float
+Six live holograms (text displays, VERTICAL billboard, non-persistent, respawned while their chunk is loaded) float
 over the projector pedestals and refresh every 30 s; `/top` (`/lb`, `/leaderboard`) opens the same boards as a menu
 with the viewer's own rank.
 
@@ -40,10 +40,16 @@ with the viewer's own rank.
 | `anglers` Top Anglers | `FishingService.totalCatches` | never |
 | `prestige` Most Decorated | prestige, then grade (`ProgressionService`) | never |
 | `crews` Top Crews | `GangService` weekly points (offline crews read by id) | weekly |
+| `playtime` Longest Sentences | vanilla `Statistic.PLAY_ONE_MINUTE` / 1200 (minutes online, all time); footer shows the server-wide total | never |
 
 The station only sees online players through the services, so it keeps a snapshot of everyone it has seen in
 `station-leaderboards.yml`. Weeks roll Monday 00:00 in `leaderboards.week-zone`; last week's top three stay on the
 weekly boards. `/stationadmin boards [resetweek]`.
+
+Playtime is read from online players on every refresh. The first time the module runs with this board
+(`playtime-seeded` in `station-leaderboards.yml`), it reads the statistic from every `Bukkit.getOfflinePlayers()`
+entry, so players who already played are on the board before they log in again. The projector is in the middle of
+the Exchange at (44, 0); hub layout v5 added it. Players with an hour or more of playtime are never pruned.
 
 ## Traveling merchant (`TravelingMerchant`)
 

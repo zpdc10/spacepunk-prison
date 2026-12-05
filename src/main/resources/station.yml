@@ -55,7 +55,7 @@ terminals:
   # Exchange boutique corner: the Cosmetics Boutique.
   cosmetics: "command:boutique"
 
-# Live leaderboard holograms over the projectors (four on the concourse, crews in the Crew Deck) and /top.
+# Live leaderboard holograms over the projectors (four on the concourse, crews in the Crew Deck, playtime in the Exchange) and /top.
 leaderboards:
   enabled: true
   size: 10                # rows per hologram

@@ -14,6 +14,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.Statistic;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -62,7 +64,8 @@ import java.util.logging.Level;
  * The station only sees online players through the services, so it keeps its own snapshot of everyone it has seen
  * (station-leaderboards.yml): grade and prestige, catches, and weekly Credits earned and blocks mined counted from
  * events. Crews are read from {@link GangService}. Weekly boards reset Monday 00:00 in the configured zone, and
- * last week's winners stay on the board for a week.
+ * last week's winners stay on the board for a week. Playtime is the vanilla PLAY_ONE_MINUTE statistic (ticks online,
+ * all time), read from online players and, once, from every offline player the server knows.
  */
 final class Leaderboards implements Listener {
     static final String TAG = "spacepunk_station_board";
@@ -76,12 +79,13 @@ final class Leaderboards implements Listener {
             new Def("miners", "DEEPEST DIGGERS", "blocks mined this week", "#c8743a", Material.IRON_PICKAXE, true, "blocks"),
             new Def("anglers", "TOP ANGLERS", "fish caught, all time", "#8fd3ff", Material.FISHING_ROD, false, "catches"),
             new Def("prestige", "MOST DECORATED", "prestige, then grade", "#b07cff", Material.NETHER_STAR, false, ""),
+            new Def("playtime", "LONGEST SENTENCES", "hours online, all time", "#7fd65a", Material.CLOCK, false, ""),
             new Def("crews", "TOP CREWS", "crew points this week", "#ff5a3c", Material.RED_BANNER, true, "points"));
 
     static final class Entry {
         String name = "?";
         int prestige, grade = 1;
-        long earnedWeek, minedWeek, minedTotal, catches;
+        long earnedWeek, minedWeek, minedTotal, catches, playMinutes;
         long seen;
     }
 
@@ -100,6 +104,8 @@ final class Leaderboards implements Listener {
     private final Map<String, List<String>> lastWeek = new HashMap<>();
     private String week = "";
     private boolean dirty;
+    /** True once playtime has been read from every offline player (done once, the first time this runs). */
+    private boolean playtimeSeeded;
     /** Board id -> its hologram. */
     private final Map<String, TextDisplay> holograms = new HashMap<>();
     private final Map<String, Location> spots = new LinkedHashMap<>();
@@ -164,8 +170,54 @@ final class Leaderboards implements Listener {
                 e.prestige = ps.prestige(p.getUniqueId());
             }
         });
+        e.playMinutes = Math.max(e.playMinutes, playMinutes(p));
         Services.find(FishingService.class).ifPresent(fs -> e.catches = Math.max(e.catches, fs.totalCatches(p.getUniqueId())));
         Services.find(GangService.class).flatMap(gs -> gs.gangOf(p.getUniqueId())).ifPresent(this::snapshot);
+    }
+
+    /** Minutes online, all time, from the vanilla statistic (counted in ticks). */
+    private static long playMinutes(OfflinePlayer p) {
+        try {
+            return Math.max(0, p.getStatistic(Statistic.PLAY_ONE_MINUTE)) / 1200L;
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
+    /**
+     * Once per server: reads playtime for every player who ever joined, so the board starts with everyone instead of
+     * only people who log in after it was added.
+     */
+    void seedPlaytime() {
+        if (playtimeSeeded) return;
+        int n = 0;
+        for (OfflinePlayer op : Bukkit.getOfflinePlayers()) {
+            long m = playMinutes(op);
+            if (m <= 0) continue;
+            Entry e = players.computeIfAbsent(op.getUniqueId(), k -> new Entry());
+            if (op.getName() != null) e.name = op.getName();
+            if (e.seen == 0) e.seen = Math.max(op.getLastSeen(), op.getLastLogin());
+            e.playMinutes = Math.max(e.playMinutes, m);
+            n++;
+        }
+        playtimeSeeded = true;
+        dirty = true;
+        module.plugin().getLogger().info("[station] Read playtime for " + n + " players.");
+    }
+
+    /** Minutes online summed over every player on the playtime board, and how many players that is. */
+    long[] totalPlaytime() {
+        long sum = 0, count = 0;
+        for (Entry e : players.values()) {
+            if (e.playMinutes <= 0) continue;
+            sum += e.playMinutes;
+            count++;
+        }
+        return new long[]{sum, count};
+    }
+
+    private static String hours(long minutes) {
+        return minutes < 60 ? minutes + "m" : Numbers.shortFormat(minutes / 60) + "h";
     }
 
     private void snapshot(GangService.GangInfo g) {
@@ -233,6 +285,7 @@ final class Leaderboards implements Listener {
             case "earners" -> e -> e.earnedWeek;
             case "miners" -> e -> e.minedWeek;
             case "anglers" -> e -> e.catches;
+            case "playtime" -> e -> e.playMinutes;
             // Prestige first, then grade: one sortable number
             default -> e -> e.prestige * 1000L + e.grade;
         };
@@ -258,9 +311,11 @@ final class Leaderboards implements Listener {
                 .limit(limit <= 0 ? Long.MAX_VALUE : limit)
                 .forEach(en -> {
                     Entry e = en.getValue();
-                    String value = d.id().equals("prestige")
-                            ? (e.prestige > 0 ? "P" + e.prestige + " · " : "") + "G" + e.grade
-                            : Numbers.shortFormat(f.applyAsLong(e));
+                    String value = switch (d.id()) {
+                        case "prestige" -> (e.prestige > 0 ? "P" + e.prestige + " · " : "") + "G" + e.grade;
+                        case "playtime" -> hours(e.playMinutes);
+                        default -> Numbers.shortFormat(f.applyAsLong(e));
+                    };
                     out.add(new Row(en.getKey().toString(), e.name, f.applyAsLong(e), value));
                 });
         return out;
@@ -315,8 +370,16 @@ final class Leaderboards implements Listener {
         if (d.weekly() && !last.isEmpty()) {
             sb.append("<dark_gray>Last week: <gray>").append(String.join("<dark_gray>, <gray>", last)).append('\n');
         }
+        if (d.id().equals("playtime")) sb.append(totalLine()).append('\n');
         sb.append("<dark_gray>Right-click the console · <gray>/top");
         return sb.toString();
+    }
+
+    /** "Station total: 1.2Kh across 34 players" for the playtime board. */
+    private String totalLine() {
+        long[] t = totalPlaytime();
+        return "<gray>Station total: <#7fd65a>" + hours(t[0]) + " <gray>across <white>" + t[1] + " <gray>"
+                + (t[1] == 1 ? "player" : "players");
     }
 
     // ------------------------------------------------------------------ holograms
@@ -378,7 +441,8 @@ final class Leaderboards implements Listener {
     private void prune() {
         long cutoff = System.currentTimeMillis() - cfg().getLong("forget-after-days", 60) * DAY_MS;
         players.entrySet().removeIf(en -> en.getValue().seen < cutoff && en.getValue().earnedWeek == 0
-                && en.getValue().minedWeek == 0 && en.getValue().prestige == 0 && en.getValue().grade <= 1);
+                && en.getValue().minedWeek == 0 && en.getValue().prestige == 0 && en.getValue().grade <= 1
+                && en.getValue().playMinutes < 60);
     }
 
     // ------------------------------------------------------------------ menu
@@ -394,7 +458,7 @@ final class Leaderboards implements Listener {
         Holder h = new Holder();
         Inventory inv = Bukkit.createInventory(h, 27, Text.mm("<dark_gray>Station Leaderboards"));
         h.inventory = inv;
-        int[] slots = {11, 12, 13, 14, 15};
+        int[] slots = {10, 11, 12, 14, 15, 16};
         for (int i = 0; i < DEFS.size() && i < slots.length; i++) {
             Def d = DEFS.get(i);
             List<String> lore = new ArrayList<>();
@@ -413,6 +477,7 @@ final class Leaderboards implements Listener {
                     + (d.unit().isEmpty() ? "" : " <gray>" + d.unit()));
             List<String> last = lastWeek.getOrDefault(d.id(), List.of());
             if (d.weekly() && !last.isEmpty()) lore.add("<dark_gray>Last week: <gray>" + String.join(", ", last));
+            if (d.id().equals("playtime")) lore.add(totalLine());
             inv.setItem(slots[i], icon(d.icon(), "<" + d.color() + "><bold>" + d.title(), lore));
         }
         p.openInventory(inv);
@@ -443,6 +508,7 @@ final class Leaderboards implements Listener {
     private void load() {
         YamlConfiguration y = YamlConfiguration.loadConfiguration(file);
         week = y.getString("week", "");
+        playtimeSeeded = y.getBoolean("playtime-seeded", false);
         ConfigurationSection ps = y.getConfigurationSection("players");
         if (ps != null) for (String k : ps.getKeys(false)) {
             ConfigurationSection s = ps.getConfigurationSection(k);
@@ -456,6 +522,7 @@ final class Leaderboards implements Listener {
                 e.minedWeek = s.getLong("mined-week");
                 e.minedTotal = s.getLong("mined-total");
                 e.catches = s.getLong("catches");
+                e.playMinutes = s.getLong("play-minutes");
                 e.seen = s.getLong("seen");
                 players.put(UUID.fromString(k), e);
             } catch (IllegalArgumentException ignored) {
@@ -483,6 +550,7 @@ final class Leaderboards implements Listener {
         if (!dirty) return;
         YamlConfiguration y = new YamlConfiguration();
         y.set("week", week);
+        y.set("playtime-seeded", playtimeSeeded);
         for (var en : players.entrySet()) {
             String b = "players." + en.getKey() + ".";
             Entry e = en.getValue();
@@ -493,6 +561,7 @@ final class Leaderboards implements Listener {
             y.set(b + "mined-week", e.minedWeek);
             y.set(b + "mined-total", e.minedTotal);
             y.set(b + "catches", e.catches);
+            y.set(b + "play-minutes", e.playMinutes);
             y.set(b + "seen", e.seen);
         }
         for (var en : crews.entrySet()) {
