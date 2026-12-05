@@ -87,6 +87,7 @@ public final class StationModule implements FeatureModule {
             clock = plugin.getServer().getScheduler().runTaskTimer(plugin, this::holdSky, 20L, 200L);
             placeRuntime(w, new HubLayout(stationName()).draw());
             var sched = plugin.getServer().getScheduler();
+            sched.runTaskLater(plugin, leaderboards::seedPlaytime, 40L);
             tasks.add(sched.runTaskTimer(plugin, leaderboards::tick, 60L, 600L));
             tasks.add(sched.runTaskTimer(plugin, leaderboards::save, 6000L, 6000L));
             tasks.add(sched.runTaskTimer(plugin, merchant::tick, 40L, 100L));
