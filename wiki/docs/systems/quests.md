@@ -2,12 +2,12 @@
 title: Quests and contracts
 art: items/raredrop/ledger_page.png
 kicker: Side work
-lede: The quest log has a five-chapter story, a tutorial for each system, daily and weekly contracts, and a monthly track that pays Shards.
+lede: "Follow the five story chapters at your own pace. If you’re short on time, check the daily contracts and the monthly Shard rewards."
 ---
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/quests` (`/quest`, `/q`, `/questlog`) | Open your quest log |
 | `/quests story`, `/quests tutorials`, `/quests contracts`, `/quests track` | Open that tab |

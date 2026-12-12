@@ -2,12 +2,12 @@
 title: Gangs
 art: items/raredrop/warden_badge.png
 kicker: Money and crews
-lede: A gang is a crew with a shared bank, upgrades, a private hideout, weekly contracts, Undercroft labs and wars. Gangs unlock at Prestige 1.
+lede: "Reach Prestige 1 to join a crew. You’ll share a hideout, a bank and a set of weekly contracts."
 ---
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/gang` (`/crew`, `/gangs`) | Open the crew terminal |
 | `/gc <message>` (`/crewchat`) | Send a message to your crew |

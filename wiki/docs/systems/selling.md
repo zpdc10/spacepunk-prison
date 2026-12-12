@@ -2,12 +2,12 @@
 title: Cargo and selling
 art: items/ui/cargo.png
 kicker: Mining
-lede: Ore goes into your cargo hold, not your inventory. Selling the hold earns most of your Credits.
+lede: "Your inventory can look empty while your hold is full. Check /cargo for ore and use /sell to cash it in."
 ---
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/sell` or `/sellall` | Sells everything in the hold |
 | `/cargo` (also `/hold`, `/bp`) | Opens the hold: contents, upgrades, Auto-Seller |

@@ -2,7 +2,7 @@
 title: Salvage
 art: items/raredrop/armored_strongbox.png
 kicker: Side work
-lede: Mining finds salvage caches, relics and blueprint fragments. Every activity also finds scrap parts, which you use to build modules.
+lede: "Open /salvage after a mining run to check your caches, relics and blueprint fragments. Keep scrap parts for building modules."
 ---
 
 `/salvage` or the Salvage terminal in the Exchange opens your relic collections and the blueprint decoder.

@@ -10,7 +10,7 @@ If you die in the Undercroft, you drop your guns with the rest of your gear. For
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/gunsmith` (`/guns`) | Buy guns and ammo |
 | `/gun` | How guns work |

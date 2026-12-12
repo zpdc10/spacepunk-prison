@@ -2,7 +2,7 @@
 title: The hub
 art: items/ui/info.png
 kicker: Station life
-lede: You spawn on the concourse. Every system has a terminal or a shuttle on the hub.
+lede: "From spawn, head north for the Mine Lifts, east to sell, west to find a crew or south to catch a shuttle."
 ---
 
 <figure markdown>
@@ -79,7 +79,7 @@ less often.
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/hub` (`/spawn`, `/station`) | Back to the concourse |
 | `/warps` (`/shuttle`) | Open the Shuttle Board |

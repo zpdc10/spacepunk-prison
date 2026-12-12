@@ -2,7 +2,7 @@
 title: For admins
 art: items/ui/enchant.png
 kicker: Start here
-lede: This page lists each system's config file and admin command, and how to set up a new server.
+lede: "Find the config file and admin commands for each system, or jump to the setup instructions for a fresh server."
 ---
 
 Admin commands need the `spacepunk.admin` permission. Ops have it. Each system keeps its numbers in its own config

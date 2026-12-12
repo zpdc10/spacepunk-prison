@@ -2,7 +2,7 @@
 title: Currencies
 art: items/currency/credit.png
 kicker: Start here
-lede: The server has four currencies. Prestige resets Credits to zero and leaves the other three alone.
+lede: "Spend your Credits before you prestige. You keep your Tokens, Shards and Scales."
 ---
 
 <div class="sp-stats">

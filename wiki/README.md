@@ -15,16 +15,10 @@ Preview locally: `pip install -r requirements.txt && mkdocs serve`.
 - Item and block icons are copied from the resource pack by `python3 tools/wiki/export_icons.py` into `docs/img/items/`
   and `docs/img/blocks/`. Use them inline with `<img class="px" src="../../img/items/...">`.
 - Currencies: `<span class="cur credits">Credits</span>` (also `tokens`, `shards`, `scales`) adds the coin icon.
-- Writing follows the `unslop` and `technical-writing` skills from cursor/plugins (pstack). In short:
-  - Write to "you" in the present tense. Give instructions as commands, with the condition first.
-  - Give the number or the mechanism. Cut sentences that could describe any game.
-  - One idea per sentence. Split sentences over about 25 words.
-  - No em dashes, en dashes, semicolons or slashes in prose. Don't use parentheses as a sentence aside. Use a colon
-    only before a list or an example.
-  - No idioms, jokes, metaphors or figurative verbs ("chews through", "pocket change", "expect company").
-  - No adverbs where a number fits. No "simply", "easy" or "quickly".
-  - One name for each thing. Sentence-case headings that say what the section covers.
-  - Introduce every list with a full sentence. Tables can use short phrases.
+- Start with the answer a player needs in game. Include a command, price or location where it saves a lookup.
+- The homepage directory lives in overrides/partials/directory.html. Add new guides there and in mkdocs.yml.
+- The calculator in docs/handbook.js mirrors ProgressionConfig.gradeCost. Update its names, cap, costs and multipliers when progression changes.
+- Jersey 10 is bundled under the SIL Open Font License in docs/fonts. The station banner is original generated artwork.
 
 ## Hosting
 

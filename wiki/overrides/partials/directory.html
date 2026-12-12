@@ -1,0 +1,66 @@
+<div class="directory" id="guides">
+  <div class="topics">
+    <section><h2>Mining & gear</h2>
+      <a href="{{ 'systems/mines/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/blocks/copper_ore.png' | url }}">Mines and grades</a>
+      <a href="{{ 'systems/selling/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/cargo.png' | url }}">Cargo and selling</a>
+      <a href="{{ 'systems/drill/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/drill/salvaged.png' | url }}">The drill</a>
+      <a href="{{ 'systems/special-drills/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/drill/special/void_lance.png' | url }}">Drill Forge</a>
+      <a href="{{ 'systems/mining-skill/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/rank.png' | url }}">Mining level</a>
+      <a href="{{ 'systems/exo-rig/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/module/servo_greaves.png' | url }}">Exo-Rig</a>
+    </section>
+    <section><h2>Progression</h2>
+      <a href="{{ 'currencies/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/currency/credit.png' | url }}">Currencies</a>
+      <a href="{{ 'systems/skills/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/upgrade.png' | url }}">Skills</a>
+      <a href="{{ 'systems/quests/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/ledger_page.png' | url }}">Quests and contracts</a>
+      <a href="{{ 'systems/prestige/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/prestige.png' | url }}">Prestige</a>
+      <a href="{{ 'systems/perks/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/currency/shard.png' | url }}">Perk tree</a>
+      <a href="{{ 'systems/achievements/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/founders_rivet.png' | url }}">Achievements</a>
+    </section>
+    <section><h2>Off the clock</h2>
+      <a href="{{ 'systems/fishing/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/fish/nebula_koi.png' | url }}">Fishing</a>
+      <a href="{{ 'systems/workshop/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/workshop/goods/cobalt_ingot.png' | url }}">Workshop</a>
+      <a href="{{ 'systems/rare-drops/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/armored_strongbox.png' | url }}">Salvage</a>
+      <a href="{{ 'systems/parkour/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/valve_wheel.png' | url }}">Maintenance runs</a>
+      <a href="{{ 'systems/drones/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/drone/prospector.png' | url }}">Drones</a>
+    </section>
+    <section><h2>Trade & crews</h2>
+      <a href="{{ 'systems/trading/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/confirm.png' | url }}">Trading</a>
+      <a href="{{ 'systems/black-market/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/sell.png' | url }}">Black Market</a>
+      <a href="{{ 'systems/exchange/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/workshop/goods/silicon_wafer.png' | url }}">Commodity Exchange</a>
+      <a href="{{ 'systems/gangs/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/warden_badge.png' | url }}">Gangs</a>
+    </section>
+    <section><h2>Around the station</h2>
+      <a href="{{ 'systems/station/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/info.png' | url }}">The hub</a>
+      <a href="{{ 'systems/hud/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/panel.png' | url }}">Your HUD</a>
+      <a href="{{ 'systems/station-events/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/reactor_log.png' | url }}">Broadcasts</a>
+      <a href="{{ 'systems/voting/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/info.png' | url }}">Voting</a>
+      <a href="{{ 'systems/cosmetics/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/drill_skin/gilded_warden.png' | url }}">Cosmetics</a>
+    </section>
+    <section><h2>Combat</h2>
+      <a href="{{ 'systems/combat/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/combat/foreman_core.png' | url }}">Derelict Hulls</a>
+      <a href="{{ 'systems/melee/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/melee/chainblade.png' | url }}">Melee weapons</a>
+      <a href="{{ 'systems/undercroft/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/stim/overdrive.png' | url }}">The Undercroft</a>
+      <a href="{{ 'systems/guns/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/gun/bolt_rifle.png' | url }}">Guns</a>
+    </section>
+  </div>
+  <aside>
+    <section class="calc" hidden>
+      <h2>Rank-up cost</h2>
+      <div class="fields">
+        <label>Current grade<select id="grade">
+          {% for i in range(1,26) %}<option>{{ i }}</option>{% endfor %}
+        </select></label>
+        <label>Prestige<input type="number" min="0" max="100" value="0" id="prestige"></label>
+      </div>
+      <output aria-live="polite"><span id="target"></span><strong id="cost"></strong></output>
+      <a href="{{ 'systems/mines/' | url }}#every-mine">All 25 mines &rarr;</a>
+    </section>
+    <section class="shortcuts">
+      <h2>Quick commands</h2>
+      {% for cmd, desc in [('mine','Go to your mine'),('sell','Sell your cargo'),('rankup','Buy the next grade'),('cargo','Upgrade your hold'),('hub','Return to the hub')] %}
+      <div><code>/{{ cmd }}</code><span>{{ desc }}</span></div>
+      {% endfor %}
+    </section>
+    <a class="staff" href="{{ 'admin/' | url }}">Server admin guide &rarr;</a>
+  </aside>
+</div>

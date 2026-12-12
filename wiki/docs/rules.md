@@ -2,7 +2,7 @@
 title: Station rules
 art: items/ui/locked.png
 kicker: Start here
-lede: These rules apply in every world. You can't die outside the Undercroft PvP rings, and you can only break blocks in a few places.
+lede: "Accept the resource pack to join. Check where you can build and what you risk in the Undercroft before you head out."
 ---
 
 ## You need the resource pack

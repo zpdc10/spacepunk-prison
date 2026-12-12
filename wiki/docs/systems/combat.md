@@ -2,7 +2,7 @@
 title: Derelict Hulls
 art: items/combat/foreman_core.png
 kicker: Fighting
-lede: The Derelict Hulls are the server's PvE zone. Abandoned sections hold rogue bots and vermin, and the zone has five bosses, bounties and a raid for up to four players.
+lede: "Take a bounty at the Salvage Dock, hunt down one of five bosses, or bring up to three friends on a Derelict Run."
 ---
 
 **You can't die in the hulls.** A hit that would kill you **knocks you out** instead. You wake up at the section's
@@ -11,7 +11,7 @@ items.
 
 ## Getting there
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/combat` (`/hulls`) | Go to the **Salvage Dock** (or open the Hull Map if you're already there) |
 | `/combat map` | Hull Map: travel to any section you've unlocked |
@@ -199,7 +199,7 @@ Vaults hold Derelict Keycards, salvage, Med-Patches, ammo, gun parts, scrap part
 Keycards sell for 2.5K, and Null Plating needs them. Nightmare vaults can also hold Archive Shards, which sell for
 60K, and Legendary schematics.
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/raid invite <player>` / `/raid accept` | Make a party |
 | `/raid leave` / `/raid kick <player>` | Leave or remove someone |

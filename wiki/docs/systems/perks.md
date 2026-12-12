@@ -2,12 +2,12 @@
 title: Perk tree and Black Sites
 art: items/currency/shard.png
 kicker: Prestige
-lede: You spend Shards on four branches of permanent perks. Every 5 prestiges pays a milestone, and six Black Site mines open only to prestiged players.
+lede: "Open /perks to spend Shards on permanent upgrades. Check /milestones before your next prestige to see what’s coming up."
 ---
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/perks [branch]` (`/shards`, `/perktree`) | Open the perk tree, or one branch |
 | `/milestones` (`/prestigerewards`) | Every prestige milestone and what it gives |

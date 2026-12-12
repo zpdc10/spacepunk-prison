@@ -2,7 +2,7 @@
 title: Exo-Rig
 art: items/module/servo_greaves.png
 kicker: Mining
-lede: The Exo-Rig is a module rig for your body. Its modules work in every world, including mines, fishing decks, parkour and fights.
+lede: "Fit modules to your suit for bonuses that travel with you between the mines, fishing pools and parkour courses."
 ---
 
 The Exo-Rig uses the same grid rules as the drill's [Module Rig](drill.md#modules-and-the-module-rig). Modules have

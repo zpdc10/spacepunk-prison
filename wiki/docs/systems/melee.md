@@ -12,7 +12,7 @@ Melee weapons do no damage outside those two places. Each weapon has five marks.
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/armory` | Craft street weapons, upgrade any weapon from Mk I to Mk V, and retune its quirk |
 | `/melee` | How melee works |

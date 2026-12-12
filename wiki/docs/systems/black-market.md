@@ -2,7 +2,7 @@
 title: Black Market
 art: items/ui/sell.png
 kicker: Money and crews
-lede: The Black Market is the player auction house. Sell at a fixed price or run a timed auction.
+lede: "List an item for a fixed price if you want a quick sale. If you’d rather let buyers compete, set a timer and take bids."
 ---
 
 You can sell any item you can carry for <span class="cur credits">Credits</span>. That includes modules, relics,
@@ -11,7 +11,7 @@ goods in bulk, use the [Commodity Exchange](exchange.md).
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/ah` (`/auction`, `/blackmarket`, `/bm`) | Browse listings |
 | `/ah sell <price> [hours]` | List the item in your hand at a fixed buy-it-now price |

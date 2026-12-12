@@ -13,4 +13,14 @@
 {% elif "<h1" not in page.content %}
   <h1>{{ page.title | d(config.site_name, true) }}</h1>
 {% endif %}
-{{ page.content }}
+{% if page.meta and page.meta.template == "home.html" %}
+  {% include "partials/directory.html" %}
+{% elif page.file.src_uri == "commands.md" %}
+  <div class="finder" hidden>
+    <input type="search" aria-label="Filter commands" placeholder="Find a command or topic" autocomplete="off">
+    <output aria-live="polite"></output>
+  </div>
+  <div id="command-list">{{ page.content }}</div>
+{% else %}
+  {{ page.content }}
+{% endif %}

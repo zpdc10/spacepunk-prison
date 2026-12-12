@@ -2,12 +2,12 @@
 title: Mines and grades
 art: blocks/copper_ore.png
 kicker: Mining
-lede: The station has 25 grades and 25 mines on five decks. Each grade costs Credits and opens a mine whose ore sells for more.
+lede: "Use /mine to reach your best pit. Each rank-up opens another one, from the Slag Heap at grade 1 to the Core Foundry at grade 25."
 ---
 
 ## Getting around
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/mine` | Takes you to the best mine you've unlocked |
 | `/mine <id or grade>` | A specific mine, for example `/mine reactor-6` or `/mine 4` |

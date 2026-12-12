@@ -2,7 +2,7 @@
 title: The Undercroft
 art: items/stim/overdrive.png
 kicker: Fighting
-lede: The Undercroft is the sewer under the station, and the only PvP zone on the server. You mine hot ore, cook stims and carry them out past a scanner.
+lede: "The only place another player can kill you is inside an Undercroft PvP ring. Check what you can lose before crossing the checkpoint."
 ---
 
 You don't need the Undercroft to progress. Hot ore and stims sell for much more than legal ore, and you can lose your
@@ -10,7 +10,7 @@ gear to other players. Gangs fight for control of the labs.
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/undercroft` (`/uc`) | Go down to the Guard Checkpoint |
 | `/undercroft leave` | Leave. Only works at the checkpoint |

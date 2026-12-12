@@ -2,7 +2,7 @@
 title: Voting
 art: items/ui/info.png
 kicker: Station life
-lede: Vote for the server on listing sites once a day per site. Each vote pays Credits, Tokens and a scrap roll, and daily streaks pay more.
+lede: "Vote once a day on each listing site for Credits, Tokens and scrap. Keep your daily streak going for extra rewards."
 ---
 
 `/vote` lists the vote sites with a link to each one. A site shows **ready** when you can vote on it again. The same
@@ -62,6 +62,6 @@ the time adds on.
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/vote` (`/votes`) | Vote sites, your streak, your total and the Uplink charge |

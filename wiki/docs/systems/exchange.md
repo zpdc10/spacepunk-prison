@@ -2,7 +2,7 @@
 title: Commodity Exchange
 art: items/workshop/goods/silicon_wafer.png
 kicker: Money and crews
-lede: The Commodity Exchange is a bulk market for ore, fish, workshop goods and scrap parts. Players post buy orders and sell offers.
+lede: "Buying ore by the stack? Set a price and a quantity here. The exchange also handles fish, workshop goods and scrap parts."
 ---
 
 A buy order says how many you want and the most you'll pay each, for example 500 Copper Scrap at 12 each. A sell
@@ -73,7 +73,7 @@ A trade uses the **price of the order that was already waiting**. If you bid 15 
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/exchange` (`/cx`) | Open the board. `/exchange ore`, `fish`, `goods`, `parts` open a tab |
 | `/exchange <commodity>` | Open one commodity's page, for example `/exchange ore:copper_ore` |

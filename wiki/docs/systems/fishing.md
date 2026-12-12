@@ -2,7 +2,7 @@
 title: Fishing
 art: items/fish/nebula_koi.png
 kicker: Side work
-lede: Fishing has five pools, 40 fish, sea creatures and a rod you upgrade. It pays Credits, and it's the only source of Scales.
+lede: "Take the Shuttle Bay airlock to the fishing pools. There are 40 species across five pools, and this is the only place to earn Scales."
 ---
 
 You can sell a fish for <span class="cur credits">Credits</span> or gut it for <span class="cur scales">Scales</span>.
@@ -10,7 +10,7 @@ Scales buy rod upgrades. Fish don't go into your cargo hold, and fishing trains 
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/waters [pool]` (`/pools`) | Travel to the fishing world or a specific pool |
 | `/fish` (`/fishing`) | Fish Market, bait shop, collections and leaderboards |

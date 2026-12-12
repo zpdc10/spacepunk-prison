@@ -2,7 +2,7 @@
 title: Prestige
 art: items/ui/prestige.png
 kicker: Prestige
-lede: At grade 25 you can reset to grade 1. Prestige pays Shards and a permanent bonus to sell price and Token finds.
+lede: "At grade 25 you can trade your grade and remaining Credits for Shards and permanent bonuses to sales and Token drops."
 ---
 
 ## How to prestige

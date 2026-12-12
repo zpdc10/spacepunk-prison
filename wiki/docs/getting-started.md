@@ -2,41 +2,27 @@
 title: Your first hour
 art: items/drill/rusted.png
 kicker: Start here
-lede: This page covers joining the server and your first rank-up, from grade 1 to grade 2.
+lede: "Your first destination is the Rust Pit. It takes about four full loads of ore to get there."
 ---
 
 ## Joining
 
-Add the server and join with a normal Java Edition client. You don't need mods.
-
-The server sends a **resource pack** when you join. Accept it. The pack holds the textures for drills, ores, guns,
-fish and menus. If you decline it, the server disconnects you and tells you how to turn it back on.
-
-If the pack prompt doesn't appear, open your server list, select the server and click **Edit**. Set **Server Resource
-Packs** to **Enabled**. If the textures break while you play, run `/rp` to get the pack again.
-
-You spawn on the station concourse.
+Join with **Minecraft Java Edition** and accept the resource pack. You don’t need any mods. If you already declined the pack, edit the server entry in Multiplayer, set **Server Resource Packs** to **Enabled** and reconnect. If textures go missing later, type `/rp`.
 
 ## Grade 1 to grade 2
 
-1. **Find your drill.** The server gives you a soulbound drill the first time you join. You can't drop it or put it
-   in a chest, and prestige doesn't remove it.
-2. **Go to your mine.** Type `/mine`, or walk to the Mine Lifts in the north wing. The grade 1 mine is the
-   **Slag Heap** on the Scrapyard deck.
-3. **Mine.** Ore goes into your [cargo hold](systems/selling.md), not your inventory. A bar on the sidebar shows how
-   full the hold is. The first hold carries 500 blocks.
-4. **Sell.** Type `/sell` to sell the whole hold for <span class="cur credits">Credits</span>. A full hold at
-   grade 1 sells for about 1,000.
-5. **Rank up.** Grade 2 costs 4,000 Credits, which is four full holds. Type `/rankup` to buy it. After that, `/mine`
-   takes you to the Rust Pit.
-6. **Upgrade the drill.** <span class="cur tokens">Tokens</span> drop while you mine, and the action bar shows each
-   find. Shift + right-click the drill to open the drill bay. Spend the Tokens on **Bore Speed** or **Yield**.
+You’ll spawn on the concourse with a drill. It stays with you through prestige, and you can’t drop it or stash it in a chest.
 
-The first rank-up takes about 30 minutes. A checklist at the top of your screen shows the same steps.
+1. **Type `/mine`.** You’ll land at the Slag Heap on the Scrapyard deck. If you want to walk, follow the signs north to the Mine Lifts.
+2. **Fill your hold.** Break blocks in the pit and watch the cargo bar on the right. The first [cargo hold](systems/selling.md) fits 500 blocks. Your inventory stays empty.
+3. **Type `/sell` when the bar fills up.** Each load is worth roughly 1,000 Credits. Keep mining and selling until your balance reaches 4,000.
+4. **Type `/rankup`, then `/mine`.** That takes you to the Rust Pit. Most players should allow about half an hour for this first rank-up.
 
-!!! tip "Buy a cargo upgrade early"
-    The first hold upgrade costs 1,500 Credits and raises the hold from 500 to 750 blocks. A bigger hold means
-    fewer stops to sell. Open `/cargo` and click the upgrade button.
+## What to buy first
+
+**Want to reach grade 2 as soon as possible?** Save your first 4,000 Credits for the rank-up. You can still spend the Tokens you find. Shift and right-click your drill, then pick **Bore Speed** to break blocks faster or **Yield** to get more out of them.
+
+**Tired of stopping to sell?** Open `/cargo` and spend 1,500 Credits to raise your capacity from 500 to 750 blocks. If you buy it before the rank-up, budget for another 1,500 Credits of mining.
 
 ## The in-game guide
 
@@ -58,7 +44,7 @@ These commands turn the help off:
 
 ## What to do once you have grade 2
 
-None of these are required. Each one pays at grade 2.
+You can try any of these at grade 2.
 
 | Try | What you get | How |
 | --- | --- | --- |
@@ -73,4 +59,4 @@ None of these are required. Each one pays at grade 2.
 Grade 1 to grade 25 takes about **70 hours** of mining. Each grade takes about 12% longer than the one before it, so
 the last rank-up takes about 9 hours by itself. Income from fishing, the workshop and contracts shortens the run.
 
-Next: [what each currency is for](currencies.md), then [the mines](systems/mines.md).
+See [where to spend each currency](currencies.md) or [check the next rank-up price](systems/mines.md#every-mine).

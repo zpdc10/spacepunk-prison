@@ -2,7 +2,7 @@
 title: Drones
 art: items/drone/prospector.png
 kicker: Station life
-lede: A drone follows you and gives one bonus. It levels up from almost everything you do. Only one drone works at a time.
+lede: "Only one drone can follow you at a time. Pick the bonus you want and take it along while you work."
 ---
 
 You can own every drone, but only your deployed drone gives its bonus. Open the **Drone Bay** with `/drone` or at its

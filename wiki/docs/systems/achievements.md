@@ -2,7 +2,7 @@
 title: Achievements
 art: items/raredrop/founders_rivet.png
 kicker: Station life
-lede: Achievements are one-time goals in every system. Each one is worth points. Most pay a reward, and some unlock cosmetics.
+lede: "Check the Records Office when you hit a milestone. One-time achievements earn points and can unlock cosmetics."
 ---
 
 Open the list with `/ach` or at the Records Office terminal on the Crew Deck. Each category shows your progress.

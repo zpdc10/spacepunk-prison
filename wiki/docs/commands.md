@@ -1,13 +1,15 @@
 ---
 title: Commands
+hide:
+  - toc
 art: items/ui/info.png
 kicker: Start here
-lede: This page lists every player command by system. Aliases are in parentheses after the command.
+lede: "Try a command, an alias or a word like “cargo”. The copy button skips optional arguments."
 ---
 
 ## Station and travel
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/hub` (`/spawn`, `/station`) | Back to the station concourse |
 | `/warps` (`/shuttle`) | Open the Shuttle Board |
@@ -25,7 +27,7 @@ lede: This page lists every player command by system. Aliases are in parentheses
 
 ## Drones, achievements and cosmetics
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/drone` (`/drones`) | The Drone Bay: buy, deploy, recall and upgrade drones |
 | `/drone hide`, `/drone recall` | Hide your drone (it keeps working), or put it away |
@@ -36,7 +38,7 @@ lede: This page lists every player command by system. Aliases are in parentheses
 
 ## Mining and progression
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/mine [id or grade]` | Go to your best mine, or a specific one |
 | `/mines` | List the mines |
@@ -58,7 +60,7 @@ lede: This page lists every player command by system. Aliases are in parentheses
 
 ## Quests and parkour
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/quests [story/tutorials/contracts/track]` (`/quest`, `/q`, `/questlog`) | Open your quest log |
 | `/contracts` (`/contract`) | Daily and weekly contracts |
@@ -71,7 +73,7 @@ lede: This page lists every player command by system. Aliases are in parentheses
 
 ## Fishing
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/waters [pool]` (`/pools`) | Travel to the fishing pools |
 | `/fish` (`/fishing`) | Fish Market, bait, collections, leaderboards |
@@ -80,7 +82,7 @@ lede: This page lists every player command by system. Aliases are in parentheses
 
 ## Workshop
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/workshop` (`/ws`, `/bay`, `/hullbay`) | Go to your hull bay |
 | `/ws menu` | Open the workshop menu |
@@ -89,15 +91,15 @@ lede: This page lists every player command by system. Aliases are in parentheses
 
 ## Station events
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/events` (`/boosts`) | Live Station Broadcast, all broadcast types, active boosts, the Station Fund |
 | `/events fund <amount>` | Put Tokens in the Station Fund |
-| `/overseer` (`/vote`) | Vote for the Station Overseer |
+| `/overseer` (`/elect`) | Vote for the Station Overseer |
 
 ## Trading and gangs
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/ah` (`/auction`, `/blackmarket`, `/bm`) | Browse the Black Market |
 | `/ah sell <price> [hours]` | List the held item at a fixed price |
@@ -110,6 +112,7 @@ lede: This page lists every player command by system. Aliases are in parentheses
 | `/exchange orders / cancel <id> / collect` | Your orders, cancel one, collect bought goods |
 | `/trade <player>` (`/tr`) | Ask a player to trade items and Credits |
 | `/trade accept/deny <player>` | Answer a trade request (or click it in chat) |
+| `/trade claim` | Collect items held for you when your inventory was full |
 | `/trade history` | Your last 10 trades |
 | `/trade locks` | Your prestige trade locks |
 | `/trade toggle` | Turn trade requests off or on |
@@ -119,7 +122,7 @@ lede: This page lists every player command by system. Aliases are in parentheses
 
 ## Derelict Hulls
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/combat` (`/hulls`) | Go to the Salvage Dock, or open the Hull Map there |
 | `/combat map` / `/combat stats` / `/combat qm` | Hull Map, Service Record, Quartermaster |
@@ -133,7 +136,7 @@ See [The Derelict Hulls](systems/combat.md).
 
 ## Undercroft and guns
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/undercroft` (`/uc`) | Go to the Guard Checkpoint |
 | `/undercroft leave` | Leave from the checkpoint |

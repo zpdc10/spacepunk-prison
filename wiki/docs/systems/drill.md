@@ -2,7 +2,7 @@
 title: The drill
 art: items/drill/salvaged.png
 kicker: Mining
-lede: The drill is your pickaxe, and most of your Tokens go into it. You upgrade its frame, enchants and modules, and you manage its heat.
+lede: "Shift and right-click your drill to open the drill bay. If you’re just starting out, put your first Tokens into Bore Speed or Yield."
 ---
 
 Every player gets one **soulbound** drill on their first join. You can't drop it, store it, put it in an item frame or

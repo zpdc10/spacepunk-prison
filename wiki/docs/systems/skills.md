@@ -2,7 +2,7 @@
 title: Skills and Station Rank
 art: items/ui/upgrade.png
 kicker: Mining
-lede: Each activity has a skill that levels from 1 to 50. Every 5 levels gives a perk, and prestige doesn't reset skills.
+lede: "Each skill goes up to level 50. You earn a perk every five levels and keep your progress through prestige."
 ---
 
 Every activity trains one of the ten skills. Each skill gives a small bonus per level and a perk every 5 levels. Your
@@ -11,7 +11,7 @@ bonuses and its perks.
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/skills` | Every skill and your Station Rank |
 | `/skills <skill>` | One skill's page, for example `/skills chemistry` |

@@ -2,7 +2,7 @@
 title: Your HUD
 art: items/ui/panel.png
 kicker: Station life
-lede: The server shows your status in the sidebar, the action bar, the XP bar and the tab list. This page explains each one.
+lede: "Look to the right for your grade, balance and cargo space. The bar above your hotbar shows what you’ve just picked up."
 ---
 
 ## Sidebar

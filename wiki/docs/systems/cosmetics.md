@@ -2,7 +2,7 @@
 title: Cosmetics
 art: items/drill_skin/gilded_warden.png
 kicker: Station life
-lede: Titles, drill skins and trails change how you look. They don't change any stats.
+lede: "Pick a title, a drill skin and a trail. Your stats stay the same."
 ---
 
 - **Titles** show before your name in chat, for example `[Rust Rat] Zandank » hi`. Your crew tag shows after the

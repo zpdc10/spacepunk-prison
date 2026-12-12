@@ -2,7 +2,7 @@
 title: Mining level and events
 art: items/ui/rank.png
 kicker: Mining
-lede: Every block you mine earns Mining XP and counts toward an ore collection. Mines with players in them start random events that pay everyone who helps.
+lede: "Every block earns Mining XP and counts toward an ore collection. Stick around for mine events to earn extra rewards."
 ---
 
 `/mining` shows your level, perks and stats. `/mining collections` shows your ore collections. `/mining events` lists

@@ -2,7 +2,7 @@
 title: Broadcasts and the Overseer
 art: items/raredrop/reactor_log.png
 kicker: Station life
-lede: Broadcasts are server-wide boosts that start every 100 to 160 minutes. Players can also buy one with Tokens, and every 5 days they elect an Overseer.
+lede: "Check /events for the next station-wide boost. Every five days, use /overseer to vote on the next set of perks."
 ---
 
 - **Station Broadcasts** are timed boosts for every player, for example double ore for 20 minutes.
@@ -42,7 +42,7 @@ back.
 
 ## The Station Overseer
 
-An election runs every **5 days**. `/overseer` or `/vote` shows **4 candidates**, and each one has two perks. Click a
+An election runs every **5 days**. `/overseer` or `/election` shows **4 candidates**, and each one has two perks. Click a
 candidate to vote. Your first vote in each election pays **25 Tokens**.
 
 - You need grade 2 or a prestige to vote. You get one vote, and you can change it until the election ends.
@@ -66,11 +66,11 @@ The menu also lists past Overseers and their vote counts.
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/events` (`/event`, `/broadcasts`, `/boosts`) | What's live, every broadcast type, active boosts, the Station Fund |
 | `/events fund <amount>` | Put Tokens in the Station Fund |
-| `/overseer` (`/vote`, `/election`) | The current Overseer and the ballot |
+| `/overseer` (`/elect`, `/election`) | The current Overseer and the ballot |
 | `/overseer vote <candidate>` | Vote from chat |
 
 [Mine events](mining-skill.md#mine-events) such as Ore Surge and Gas Leak are different from broadcasts. A mine event

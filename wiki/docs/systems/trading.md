@@ -2,7 +2,7 @@
 title: Trading
 art: items/ui/confirm.png
 kicker: Money and crews
-lede: Trade items and Credits with one other player in a trade window. Trades have no fee.
+lede: "Use /trade with a player’s name to swap items and Credits directly. Neither player pays a fee."
 ---
 
 Use a trade to pay a crewmate or to swap modules and parts with someone you know. To sell to any player, list the item
@@ -10,7 +10,7 @@ on the [Black Market](black-market.md).
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/trade <player>` (`/tr`) | Ask a player to trade. If they already asked you, the window opens at once |
 | `/trade accept <player>` | Accept a request (or click **[ACCEPT]** in chat) |
@@ -37,7 +37,7 @@ When the countdown ends, both sides swap at the same moment. The trade fails if 
 they offered, or doesn't have room for the items.
 
 The trade is cancelled if a player closes the window, logs off or clicks **Cancel**. Everything goes back to its owner.
-If the server restarts during a trade, you get your items back the next time you join.
+If a restart interrupts a trade, check your inventory when you rejoin. If there wasn’t enough room, free a slot and run `/trade claim`.
 
 ## What you can't trade
 

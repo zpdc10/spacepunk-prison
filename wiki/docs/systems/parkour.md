@@ -2,7 +2,7 @@
 title: Maintenance runs
 art: items/raredrop/valve_wheel.png
 kicker: Side work
-lede: Every mine has a parkour course behind the door in its north wall. Your first finish each day pays a reward roll.
+lede: "Look for the door in the north wall of any mine. The first time you finish that course each day, you get a reward roll."
 ---
 
 Each mine also has a harder **[expert run](#expert-runs)** above the normal one. Every course has a
@@ -11,7 +11,7 @@ course.
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/parkour` (`/pk`, `/runs`) | Menu: today's status, best times, weekly place, data cores. Click to go, right-click for the expert run, shift-click for the weekly board |
 | `/parkour go <mine>` | Travel to a mine's run |

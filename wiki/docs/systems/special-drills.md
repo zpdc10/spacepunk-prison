@@ -2,7 +2,7 @@
 title: Drill Forge
 art: items/drill/special/void_lance.png
 kicker: Mining
-lede: Collect rare drill parts from different activities and build a special drill. Each build has hidden quirks that you find by using it.
+lede: "Bring rare parts to the Forge to build a special drill. Watch what happens as you mine with it. Every model has a hidden quirk."
 ---
 
 A special drill adds to your normal drill. Your **frame, enchants and Module Rig stay the same** when you install

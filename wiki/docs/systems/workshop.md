@@ -2,7 +2,7 @@
 title: Workshop
 art: items/workshop/goods/cobalt_ingot.png
 kicker: Side work
-lede: Your workshop is a private hull bay. Machines in a line turn ore into goods worth up to 3 times the ore's sell price.
+lede: "Open /ws to claim a bay. A working production line can turn ore into goods worth up to three times its usual sale price."
 ---
 
 Every player gets a private bay. You choose between selling ore now and processing it to sell for more later.
@@ -10,7 +10,7 @@ Prestige doesn't remove your bay, your machines or anything in your locker.
 
 ## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `/workshop` (`/ws`, `/bay`, `/hullbay`) | Go to your bay (claims and builds it the first time) |
 | `/ws menu` | Open the workshop menu (or right-click the lodestone terminal in the north wall) |
