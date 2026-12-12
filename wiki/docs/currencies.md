@@ -5,13 +5,6 @@ kicker: Start here
 lede: "Spend your Credits before you prestige. You keep your Tokens, Shards and Scales."
 ---
 
-<div class="sp-stats">
-<div><b><span class="cur credits">Credits</span></b><span>Wiped on prestige</span></div>
-<div><b><span class="cur tokens">Tokens</span></b><span>Kept</span></div>
-<div><b><span class="cur shards">Shards</span></b><span>Kept</span></div>
-<div><b><span class="cur scales">Scales</span></b><span>Kept</span></div>
-</div>
-
 Your balances are on the sidebar and at the bottom of the tab list. `/bal` prints them in chat.
 
 ## Credits

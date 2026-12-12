@@ -2,11 +2,8 @@
 title: Drones
 art: items/drone/prospector.png
 kicker: Station life
-lede: "Only one drone can follow you at a time. Pick the bonus you want and take it along while you work."
+lede: "Open /drone or visit the Drone Bay on the Crew Deck. You can own every model, but only the one following you gives a bonus."
 ---
-
-You can own every drone, but only your deployed drone gives its bonus. Open the **Drone Bay** with `/drone` or at its
-terminal on the Crew Deck.
 
 ## The drones
 

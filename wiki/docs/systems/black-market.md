@@ -2,12 +2,10 @@
 title: Black Market
 art: items/ui/sell.png
 kicker: Money and crews
-lede: "List an item for a fixed price if you want a quick sale. If you’d rather let buyers compete, set a timer and take bids."
+lede: "Hold the item you want to sell. Use /ah sell for a fixed price or /ah auction to take bids."
 ---
 
-You can sell any item you can carry for <span class="cur credits">Credits</span>. That includes modules, relics,
-workshop goods, fish, lures and gun parts. To swap with one player, [trade](trading.md) with them. To sell ore and
-goods in bulk, use the [Commodity Exchange](exchange.md).
+For a deal with one person, use [trade](trading.md). For bulk orders of ore or goods, use the [Commodity Exchange](exchange.md).
 
 ## Commands
 
@@ -43,7 +41,7 @@ The smallest fee is 25 Credits. When the item sells, the game takes **5%** of th
 - The lowest price is 10 Credits.
 - You have 3 **stalls**, which is how many listings you can have at once. Each prestige adds 1, up to 14.
 - If 45 or more items wait in your claims, you can't list anything. Collect them first.
-- You can't list your drill, your rod or admin blocks.
+- You can't list your drill, your rod or blocks such as bedrock and barriers.
 
 ## Bidding
 

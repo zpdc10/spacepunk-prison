@@ -7,18 +7,11 @@ lede: "Accept the resource pack to join. Check where you can build and what you 
 
 ## You need the resource pack
 
-Join with a normal Java Edition client. Mods aren't needed. The server requires its resource pack. If you decline the
-pack, the server disconnects you and tells you how to turn it on. The server sends you the new pack after each update.
+Use Minecraft Java Edition. If you declined the pack, edit the server entry in Multiplayer, set **Server Resource Packs** to **Enabled**, then reconnect.
 
 ## You can only build in a few places
 
-You can break and place blocks in these places:
-
-- mine pits
-- your own workshop bay, and bays where you're on the crew
-- hot ore veins in the Undercroft
-
-Nobody can change any other block. Staff can only change them after they turn on `/buildmode`.
+You can build in your workshop and in bays where you’re on the crew. In the mines, you can break blocks inside the pit. In the Undercroft, you can mine hot ore veins.
 
 ## PvP is only in the Undercroft
 

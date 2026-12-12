@@ -16,7 +16,7 @@
       <a href="{{ 'systems/perks/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/currency/shard.png' | url }}">Perk tree</a>
       <a href="{{ 'systems/achievements/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/founders_rivet.png' | url }}">Achievements</a>
     </section>
-    <section><h2>Off the clock</h2>
+    <section><h2>Side jobs</h2>
       <a href="{{ 'systems/fishing/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/fish/nebula_koi.png' | url }}">Fishing</a>
       <a href="{{ 'systems/workshop/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/workshop/goods/cobalt_ingot.png' | url }}">Workshop</a>
       <a href="{{ 'systems/rare-drops/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/armored_strongbox.png' | url }}">Salvage</a>
@@ -29,7 +29,7 @@
       <a href="{{ 'systems/exchange/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/workshop/goods/silicon_wafer.png' | url }}">Commodity Exchange</a>
       <a href="{{ 'systems/gangs/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/warden_badge.png' | url }}">Gangs</a>
     </section>
-    <section><h2>Around the station</h2>
+    <section><h2>Station life</h2>
       <a href="{{ 'systems/station/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/info.png' | url }}">The hub</a>
       <a href="{{ 'systems/hud/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/ui/panel.png' | url }}">Your HUD</a>
       <a href="{{ 'systems/station-events/' | url }}"><img alt="" width="32" height="32" src="{{ 'img/items/raredrop/reactor_log.png' | url }}">Broadcasts</a>
@@ -56,11 +56,11 @@
       <a href="{{ 'systems/mines/' | url }}#every-mine">All 25 mines &rarr;</a>
     </section>
     <section class="shortcuts">
-      <h2>Quick commands</h2>
+      <h2>Common commands</h2>
       {% for cmd, desc in [('mine','Go to your mine'),('sell','Sell your cargo'),('rankup','Buy the next grade'),('cargo','Upgrade your hold'),('hub','Return to the hub')] %}
       <div><code>/{{ cmd }}</code><span>{{ desc }}</span></div>
       {% endfor %}
+      <a href="{{ 'commands/' | url }}">Full command list</a>
     </section>
-    <a class="staff" href="{{ 'admin/' | url }}">Server admin guide &rarr;</a>
   </aside>
 </div>

@@ -8,9 +8,9 @@ Preview locally: `pip install -r requirements.txt && mkdocs serve`.
 
 ## Look and writing
 
-- Theme: Material with a custom skin in `docs/stylesheets/station.css` and templates in `overrides/` (the home hero in
+- Theme: Material with a custom skin in `docs/stylesheets/station.css` and templates in `overrides/` (the station map in
   `home.html`, the page nameplate in `partials/content.html`). Dark only.
-- Every page starts with front matter: `title`, `art` (an icon under `docs/img/`), `kicker` (its nav section) and a
+- Every page starts with front matter: `title`, `art` (an icon under `docs/img/`) and a
   one-line `lede`. The nameplate renders the H1 from these, so pages don't have a `# Title` line.
 - Item and block icons are copied from the resource pack by `python3 tools/wiki/export_icons.py` into `docs/img/items/`
   and `docs/img/blocks/`. Use them inline with `<img class="px" src="../../img/items/...">`.
@@ -18,7 +18,7 @@ Preview locally: `pip install -r requirements.txt && mkdocs serve`.
 - Start with the answer a player needs in game. Include a command, price or location where it saves a lookup.
 - The homepage directory lives in overrides/partials/directory.html. Add new guides there and in mkdocs.yml.
 - The calculator in docs/handbook.js mirrors ProgressionConfig.gradeCost. Update its names, cap, costs and multipliers when progression changes.
-- Jersey 10 is bundled under the SIL Open Font License in docs/fonts. The station banner is original generated artwork.
+- Jersey 10 is bundled under the SIL Open Font License in docs/fonts. The homepage uses the cutaway rendered from the station layout. Keep the four map links aligned with the wings.
 
 ## Hosting
 

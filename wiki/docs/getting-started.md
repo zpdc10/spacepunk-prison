@@ -1,8 +1,8 @@
 ---
-title: Your first hour
+title: Your first rank-up
 art: items/drill/rusted.png
 kicker: Start here
-lede: "Your first destination is the Rust Pit. It takes about four full loads of ore to get there."
+lede: "You start at grade 1. Getting to grade 2 usually takes about half an hour."
 ---
 
 ## Joining
@@ -16,13 +16,13 @@ You’ll spawn on the concourse with a drill. It stays with you through prestige
 1. **Type `/mine`.** You’ll land at the Slag Heap on the Scrapyard deck. If you want to walk, follow the signs north to the Mine Lifts.
 2. **Fill your hold.** Break blocks in the pit and watch the cargo bar on the right. The first [cargo hold](systems/selling.md) fits 500 blocks. Your inventory stays empty.
 3. **Type `/sell` when the bar fills up.** Each load is worth roughly 1,000 Credits. Keep mining and selling until your balance reaches 4,000.
-4. **Type `/rankup`, then `/mine`.** That takes you to the Rust Pit. Most players should allow about half an hour for this first rank-up.
+4. **Type `/rankup`, then `/mine`.** That takes you to the Rust Pit.
 
 ## What to buy first
 
-**Want to reach grade 2 as soon as possible?** Save your first 4,000 Credits for the rank-up. You can still spend the Tokens you find. Shift and right-click your drill, then pick **Bore Speed** to break blocks faster or **Yield** to get more out of them.
+Save your first 4,000 Credits for grade 2. You can still upgrade your drill along the way because **Bore Speed** and **Yield** cost Tokens. Shift and right-click the drill to spend them.
 
-**Tired of stopping to sell?** Open `/cargo` and spend 1,500 Credits to raise your capacity from 500 to 750 blocks. If you buy it before the rank-up, budget for another 1,500 Credits of mining.
+If your hold fills up too often, open `/cargo`. The first upgrade costs 1,500 Credits and gives you room for 750 blocks instead of 500. Buying it first brings the total for the upgrade and grade 2 to 5,500 Credits.
 
 ## The in-game guide
 

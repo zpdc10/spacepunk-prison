@@ -2,10 +2,8 @@
 title: Salvage
 art: items/raredrop/armored_strongbox.png
 kicker: Side work
-lede: "Open /salvage after a mining run to check your caches, relics and blueprint fragments. Keep scrap parts for building modules."
+lede: "Use /salvage or visit the Salvage terminal in the Exchange to check your relic collection and decode blueprints."
 ---
-
-`/salvage` or the Salvage terminal in the Exchange opens your relic collections and the blueprint decoder.
 
 ## Drop chance
 

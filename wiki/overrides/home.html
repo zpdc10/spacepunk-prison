@@ -1,16 +1,20 @@
 {% extends "main.html" %}
 {% block tabs %}
-<section class="orbit">
+<section class="concourse">
   <div class="md-grid">
     <div class="intro">
-      <p class="overline">Minecraft Java Edition</p>
       <h1>Spacepunk <span>Prison</span></h1>
-      <p>You start with a rusty drill and 500 blocks of cargo space. Your first job is to earn 4,000 Credits and get out of the Slag Heap.</p>
-      <div class="actions">
-        <a class="start" href="{{ 'getting-started/' | url }}">First hour guide {% include ".icons/material/arrow-right.svg" %}</a>
-        <a href="{{ 'commands/' | url }}">{% include ".icons/material/console.svg" %} Commands</a>
-      </div>
+      <p>From spawn, walk north to the Mine Lifts or type <code>/mine</code>. You’ll start in the Slag Heap. When the cargo bar fills up, type <code>/sell</code>.</p>
+      <p>The Rust Pit costs 4,000 Credits to unlock. That’s about four full loads.</p>
+      <a href="{{ 'getting-started/' | url }}">Your first rank-up</a>
+      <a href="{{ 'systems/station/' | url }}">Getting around the hub</a>
     </div>
+    <nav class="hub-map" aria-label="Station map">
+      <img src="{{ 'img/station-hub-cutaway.png' | url }}" width="960" height="616" alt="The four wings of the station meet at the green reactor core.">
+      {% for side, wing, anchor in [('west','Crew Deck','crew-deck'), ('north','Mine Lifts','mine-lifts'), ('south','Shuttle Bay','shuttle-bay'), ('east','Exchange','exchange')] %}
+        <a class="{{ side }}" href="{{ 'systems/station/' | url }}#{{ anchor }}"><small>{{ side[0] | upper }}</small>{{ wing }}</a>
+      {% endfor %}
+    </nav>
   </div>
 </section>
 {% endblock %}

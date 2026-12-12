@@ -14,16 +14,23 @@ lede: "From spawn, head north for the Mine Lifts, east to sell, west to find a c
 
 The **concourse** is a domed room around the reactor core. Four short corridors lead from it to the wings.
 
-| Wing | Where | What's there |
-| --- | --- | --- |
-| **Mine Lifts** | North | One lift per deck, a lift to your best mine, the mine directory and the parkour board |
-| **Exchange** | East | Sell, Cargo, Drill, Rank Up, Grades, Black Market, Auction Claims and Salvage terminals, the Cosmetics Boutique corner and the Longest Sentences projector |
-| **Crew Deck** | West | Quests, Contracts and Gang terminals, the Records Office for achievements, the Drone Bay, the Wardrobe, a bar and lounge, the story characters and the Top Crews projector |
-| **Shuttle Bay** | South | The Shuttle Board, the Fishing airlock, the Workshop airlock and the Rustbucket, which is the traveling merchant's stall |
-| **Guard Checkpoint** | Off the Shuttle Bay | The Undercroft gate |
+At the end of each corridor, look for a lodestone console with a button. Right-click either part to use the terminal.
 
-A **terminal** is a lodestone console with a button. Right-click the console or the button to use it. Each terminal
-runs a command, so you can type the command from anywhere instead.
+### Mine Lifts { #mine-lifts }
+
+**North.** Take the lift to your best [mine](mines.md) or pick one of the five decks. The mine directory and the [parkour board](parkour.md) are here too.
+
+### Exchange { #exchange }
+
+**East.** This is where you [sell ore](selling.md), upgrade your cargo hold and [drill](drill.md), and buy your next grade. Look for Auction Claims next to the [Black Market](black-market.md). You’ll also find Salvage, the Cosmetics Boutique and the Longest Sentences board in this wing.
+
+### Crew Deck { #crew-deck }
+
+**West.** Pick up [contracts](quests.md), find your [gang](gangs.md) or talk to the story characters in the lounge. The Records Office tracks achievements. The Drone Bay, Wardrobe and Top Crews board are here too.
+
+### Shuttle Bay { #shuttle-bay }
+
+**South.** Take the airlocks to the [fishing pools](fishing.md) or [your workshop](workshop.md). Check the Rustbucket stall for the traveling merchant. The Guard Checkpoint off this wing leads to the [Undercroft](undercroft.md).
 
 ## Leaderboards
 

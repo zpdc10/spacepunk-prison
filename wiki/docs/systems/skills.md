@@ -2,12 +2,10 @@
 title: Skills and Station Rank
 art: items/ui/upgrade.png
 kicker: Mining
-lede: "Each skill goes up to level 50. You earn a perk every five levels and keep your progress through prestige."
+lede: "Your Station Rank is the average of your ten skill levels. If it stalls, look for a skill you’ve barely touched."
 ---
 
-Every activity trains one of the ten skills. Each skill gives a small bonus per level and a perk every 5 levels. Your
-**Station Rank** is the average of all ten. `/skills` shows every skill. Click a skill to see its XP, its current
-bonuses and its perks.
+Each level adds a small bonus. Every fifth level unlocks a perk, up to level 50. You keep your skills through prestige.
 
 ## Commands
 

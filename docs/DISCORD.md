@@ -1,7 +1,7 @@
 # Discord alerts (developer note)
 
 Package `discord/`, config `discord.yml`, state `discord.json`. No player-facing features, so no wiki system page.
-Admin setup is on `wiki/docs/admin.md`. No service of its own, and it reads nothing from other modules.
+No service of its own, and it reads nothing from other modules.
 
 - **First join:** on `PlayerJoinEvent` (MONITOR), a player with `hasPlayedBefore() == false` adds 1 to the inmate
   count and posts one embed to the webhook: title, description (`{player}`, `{number}`, `{online}`), the player's

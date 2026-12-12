@@ -4,7 +4,7 @@ hide:
   - toc
 art: items/ui/info.png
 kicker: Start here
-lede: "Try a command, an alias or a word like “cargo”. The copy button skips optional arguments."
+lede: "Search by name, alias or topic. Copy a command, then paste it into Minecraft chat."
 ---
 
 ## Station and travel

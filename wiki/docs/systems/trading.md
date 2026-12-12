@@ -2,11 +2,10 @@
 title: Trading
 art: items/ui/confirm.png
 kicker: Money and crews
-lede: "Use /trade with a player’s name to swap items and Credits directly. Neither player pays a fee."
+lede: "To pay another player or swap items, type /trade followed by their name. There’s no fee."
 ---
 
-Use a trade to pay a crewmate or to swap modules and parts with someone you know. To sell to any player, list the item
-on the [Black Market](black-market.md).
+If you’re still looking for a buyer, list the item on the [Black Market](black-market.md).
 
 ## Commands
 
@@ -42,7 +41,7 @@ If a restart interrupts a trade, check your inventory when you rejoin. If there 
 ## What you can't trade
 
 - your **drill** and your **fishing rod**, which are soulbound, or a shulker box or bundle that holds one of them
-- admin blocks such as bedrock, barriers and command blocks
+- bedrock, barriers and command blocks
 
 ## Prestige locks
 

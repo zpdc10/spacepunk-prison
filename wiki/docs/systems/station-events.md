@@ -2,14 +2,10 @@
 title: Broadcasts and the Overseer
 art: items/raredrop/reactor_log.png
 kicker: Station life
-lede: "Check /events for the next station-wide boost. Every five days, use /overseer to vote on the next set of perks."
+lede: "Check /events to see which boosts are running. Use /overseer to vote in the election every five days."
 ---
 
-- **Station Broadcasts** are timed boosts for every player, for example double ore for 20 minutes.
-- **The Station Fund** is a shared pot. Players put <span class="cur tokens">Tokens</span> in it to buy a broadcast.
-- **The Overseer** is elected every 5 days. The winner's perks apply to every player until the next election.
-
-`/events` shows what's running. `/overseer` opens the ballot.
+A broadcast ends when its timer runs out. The winning Overseer’s perks last until the next election. Both apply to everyone on the server.
 
 ## Station Broadcasts
 

@@ -3,6 +3,10 @@ site_description: The player wiki for Spacepunk Prison, a Minecraft prison serve
 site_url: https://spacepunk.zandank.com/
 copyright: Spacepunk Prison &nbsp; / &nbsp; Player wiki
 
+exclude_docs: |
+  /admin.md
+  /admin/
+
 theme:
   name: material
   custom_dir: overrides
@@ -59,11 +63,10 @@ plugins:
 nav:
   - Start here:
       - index.md
-      - First hour: getting-started.md
+      - Your first rank-up: getting-started.md
       - Currencies: currencies.md
       - Commands: commands.md
       - Station rules: rules.md
-      - For admins: admin.md
   - Mining:
       - Mines and grades: systems/mines.md
       - Cargo and selling: systems/selling.md
@@ -75,7 +78,7 @@ nav:
   - Prestige:
       - Prestige: systems/prestige.md
       - Perk tree and Black Sites: systems/perks.md
-  - Side work:
+  - Side jobs:
       - Fishing: systems/fishing.md
       - Workshop: systems/workshop.md
       - Salvage: systems/rare-drops.md

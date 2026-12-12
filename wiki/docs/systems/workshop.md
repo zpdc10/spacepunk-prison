@@ -2,11 +2,10 @@
 title: Workshop
 art: items/workshop/goods/cobalt_ingot.png
 kicker: Side work
-lede: "Open /ws to claim a bay. A working production line can turn ore into goods worth up to three times its usual sale price."
+lede: "Type /ws to claim your bay. You keep the bay, machines and everything in your locker through prestige."
 ---
 
-Every player gets a private bay. You choose between selling ore now and processing it to sell for more later.
-Prestige doesn't remove your bay, your machines or anything in your locker.
+A full production line can triple the value of your ore. To start small, set aside 8,000 Credits for a Cargo Intake, Jaw Crusher, Depot Hatch and Slag Burner.
 
 ## Commands
 

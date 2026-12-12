@@ -2,12 +2,10 @@
 title: The drill
 art: items/drill/salvaged.png
 kicker: Mining
-lede: "Shift and right-click your drill to open the drill bay. If you’re just starting out, put your first Tokens into Bore Speed or Yield."
+lede: "Put your first Tokens into Bore Speed or Yield. Hold Shift and right-click your drill to spend them."
 ---
 
-Every player gets one **soulbound** drill on their first join. You can't drop it, store it, put it in an item frame or
-lose it. Prestige doesn't remove it. You improve the drill in four ways: the frame, enchants, modules and heat
-management.
+Your drill is **soulbound**. You keep it through prestige, and you can’t drop it, stash it in a chest or hang it in an item frame.
 
 ## Controls
 
