@@ -1,15 +1,11 @@
 package dev.spacepunk.prison.parkour;
 
+import dev.spacepunk.prison.api.Checkpoints;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.ZoneId;
@@ -25,7 +21,7 @@ import java.util.UUID;
 
 /**
  * Weekly time trials: every course's best time per player this week, prizes owed to players who were offline when
- * the week was settled, and last week's board winners. Stored in parkour-weekly.json, written off the main thread.
+ * the week was settled, and last week's board winners. Stored in SQLite, written off the main thread.
  * Weeks run Monday to Sunday in the parkour timezone.
  */
 final class WeeklyBoard {
@@ -64,17 +60,12 @@ final class WeeklyBoard {
         this.plugin = plugin;
         this.file = new File(plugin.getDataFolder(), "parkour-weekly.json");
         load(zone);
+        Checkpoints.get().beforeSave(() -> save(false));
     }
 
     private void load(ZoneId zone) {
-        if (file.exists()) {
-            try {
-                State s = GSON.fromJson(Files.readString(file.toPath(), StandardCharsets.UTF_8), State.class);
-                if (s != null) state = s;
-            } catch (Exception e) {
-                plugin.getLogger().warning("[parkour] could not read " + file.getName() + ", starting fresh: " + e.getMessage());
-            }
-        }
+        String json = Checkpoints.get().read("parkour", file);
+        if (json != null) state = GSON.fromJson(json, State.class);
         if (state.boards == null) state.boards = new HashMap<>();
         if (state.pending == null) state.pending = new HashMap<>();
         if (state.lastWinners == null) state.lastWinners = new ArrayList<>();
@@ -86,18 +77,7 @@ final class WeeklyBoard {
     void save(boolean sync) {
         if (!dirty) return;
         dirty = false;
-        String json = GSON.toJson(state);
-        Runnable write = () -> {
-            try {
-                File tmp = new File(file.getParentFile(), file.getName() + ".tmp");
-                Files.writeString(tmp.toPath(), json, StandardCharsets.UTF_8);
-                Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException e) {
-                plugin.getLogger().warning("[parkour] could not save " + file.getName() + ": " + e.getMessage());
-            }
-        };
-        if (sync || !plugin.isEnabled()) write.run();
-        else Bukkit.getScheduler().runTaskAsynchronously(plugin, write);
+        Checkpoints.get().dirty("parkour", () -> GSON.toJson(state));
     }
 
     static String weekKey(ZoneId zone) {

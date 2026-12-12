@@ -20,7 +20,7 @@ import java.util.List;
 /**
  * Gangs (crews): membership and ranks, gang bank with a prestige lock, crew chat, upgrades, weekly contracts and
  * leaderboard, and turf hooks for the Undercroft. Registers {@link GangService}. Config: gangs.yml.
- * State: gangs-data.json in the plugin folder.
+ * State: SQLite.
  */
 public final class GangsModule implements FeatureModule {
     private static volatile GangsConfig CONFIG;

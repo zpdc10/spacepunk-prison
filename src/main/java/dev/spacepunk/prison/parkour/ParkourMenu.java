@@ -169,8 +169,9 @@ final class ParkourMenu implements Listener {
         meta.displayName(Text.item(name));
         meta.lore(Text.lore(lore));
         if (glow) meta.setEnchantmentGlintOverride(true);
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         it.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(it);
         return it;
     }
 

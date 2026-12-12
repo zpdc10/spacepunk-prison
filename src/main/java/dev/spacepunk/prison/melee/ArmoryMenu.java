@@ -283,8 +283,9 @@ final class ArmoryMenu implements Listener {
         if (!lore.isEmpty()) meta.lore(Text.lore(lore));
         if (cfg().itemModels) meta.setItemModel(new NamespacedKey(MeleeItems.NS, model));
         if (hide) meta.setHideTooltip(true);
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         it.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(it);
         return it;
     }
 }

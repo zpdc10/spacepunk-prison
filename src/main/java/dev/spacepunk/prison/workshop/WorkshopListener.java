@@ -65,7 +65,7 @@ final class WorkshopListener implements Listener {
         Player p = e.player();
         // Let progression load the cargo hold first, then catch up on time away.
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (p.isOnline()) ws.catchUp(p);
+            if (Bukkit.getPlayer(p.getUniqueId()) == p) ws.catchUp(p);
         }, 40L);
     }
 
@@ -157,7 +157,7 @@ final class WorkshopListener implements Listener {
         }
 
         // Containers and other interactables in someone else's bay.
-        if (!ws.canBuild(p, plot) && clicked.getType().isInteractable()) e.setCancelled(true);
+        if (!ws.canBuild(p, plot)) e.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)

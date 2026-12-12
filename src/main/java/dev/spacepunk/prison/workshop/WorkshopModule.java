@@ -34,7 +34,7 @@ public final class WorkshopModule implements FeatureModule {
     private SpacepunkPrison plugin;
     private volatile WorkshopConfig config;
     private WorkshopManager manager;
-    private BukkitTask task;
+    private BukkitTask task, catchUpTask;
     private int ticks;
 
     @Override public String id() { return "workshop"; }
@@ -73,11 +73,15 @@ public final class WorkshopModule implements FeatureModule {
         registerProtection();
         Services.find(GangService.class).ifPresent(g -> g.registerContractObjective(WorkshopManager.GANG_OBJECTIVE, "Goods processed in workshops"));
 
+        catchUpTask = Bukkit.getScheduler().runTaskTimer(plugin, manager::processCatchUps, 1L, 1L);
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
 
         // /reload safety: players already online had their ProfileLoadedEvent before we registered.
         ProfileService profiles = Services.get(ProfileService.class);
-        for (Player p : Bukkit.getOnlinePlayers()) profiles.get(p.getUniqueId()).ifPresent(manager::load);
+        for (Player p : Bukkit.getOnlinePlayers()) profiles.get(p.getUniqueId()).ifPresent(profile -> {
+            manager.load(profile);
+            manager.catchUp(p);
+        });
     }
 
     /** Core protection is default-deny everywhere: let owners and crew build inside their own bay interior. */
@@ -118,10 +122,11 @@ public final class WorkshopModule implements FeatureModule {
     @Override
     public void disable() {
         if (task != null) task.cancel();
+        if (catchUpTask != null) catchUpTask.cancel();
         if (manager != null) {
             manager.saveAll();
-            manager.plots.saveNow();
-            manager.market.flushNow();
+            manager.plots.save();
+            manager.market.flush();
         }
     }
 

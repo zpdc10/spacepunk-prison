@@ -6,15 +6,15 @@ Package `trade/`, config `trade.yml`. Two-player trade window for items and Cred
 ## Classes
 
 - `TradeManager`: requests, sessions, the accept + countdown handshake, completion, prestige locks. Main thread.
-- `TradeStore`: `plugins/SpacepunkPrison/trades.json` (items on the table, pending item returns, prestige locks,
-  recent history) and the permanent append-only `trades.log` (one JSON line per completed trade, items in full).
+- `TradeStore`: `data.db` (items on the table, pending item returns, prestige locks,
+  recent history) and the permanent append-only `trade_history` (one SQLite row per completed trade, items in full).
   Written off the main thread.
 - `TradeMenu`, `TradeSession`, `TradeRecord`, `TradeCommand`, `TradeListener`, `TradeConfig`.
 
 ## Money flow
 
 Reasons `trade:send`, `trade:receive`, `trade:refund`. Never server income. Credits move only when a trade completes.
-Items on the table are mirrored to `trades.json`, so a crash or restart hands them back on the owner's next join.
+Items on the table are mirrored to `data.db`, so a crash or restart hands them back on the owner's next join.
 
 ## Rules
 

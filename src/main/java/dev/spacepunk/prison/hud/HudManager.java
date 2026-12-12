@@ -159,6 +159,7 @@ final class HudManager implements HudService, Listener {
                 Prefs prefs = GSON.fromJson(json, Prefs.class);
                 if (prefs != null) s.prefs = prefs;
             } catch (JsonSyntaxException ignored) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 // keep defaults
             }
         }
@@ -189,7 +190,7 @@ final class HudManager implements HudService, Listener {
         State s = state(p);
         s.prefs.sidebar = !s.prefs.sidebar;
         Services.find(ProfileService.class).ifPresent(ps -> ps.get(p.getUniqueId()).ifPresent(prof -> {
-            prof.moduleData(DATA_KEY, GSON.toJson(s.prefs));
+            prof.deferModule(DATA_KEY, () -> GSON.toJson(s.prefs));
             ps.markDirty(p.getUniqueId());
         }));
         s.lines = List.of();

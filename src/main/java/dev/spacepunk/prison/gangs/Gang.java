@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * One gang, saved to gangs-data.json with Gson. Field names are JSON keys; keep them stable.
+ * One gang, saved to SQLite with Gson. Field names are JSON keys; keep them stable.
  * Main thread for writes. Async chat only reads name/tag/members.
  */
 final class Gang implements GangService.GangInfo {

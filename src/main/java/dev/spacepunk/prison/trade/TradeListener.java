@@ -6,7 +6,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
+import dev.spacepunk.prison.data.ProfileLoadedEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 /** Quits and deaths cancel trades, joins hand back stranded items, and prestige feeds the return lock. */
@@ -16,7 +16,7 @@ final class TradeListener implements Listener {
     TradeListener(TradeManager trades) { this.trades = trades; }
 
     @EventHandler
-    public void onJoin(PlayerJoinEvent e) { trades.deliverReturns(e.getPlayer()); }
+    public void onJoin(ProfileLoadedEvent e) { trades.deliverReturns(e.player()); }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {

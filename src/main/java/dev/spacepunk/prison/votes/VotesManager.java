@@ -103,6 +103,7 @@ final class VotesManager {
             try {
                 d = GSON.fromJson(json, Data.class);
             } catch (JsonSyntaxException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 plugin.getLogger().warning("Bad vote data for " + p.getName() + ", starting fresh");
             }
         }
@@ -128,7 +129,7 @@ final class VotesManager {
         Data d = data.get(id);
         if (d == null) return;
         Services.find(ProfileService.class).flatMap(ps -> ps.get(id)).ifPresent(prof -> {
-            prof.moduleData(DATA_KEY, GSON.toJson(d));
+            prof.deferModule(DATA_KEY, () -> GSON.toJson(d));
             Services.get(ProfileService.class).markDirty(id);
         });
     }

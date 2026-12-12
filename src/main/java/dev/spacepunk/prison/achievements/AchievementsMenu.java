@@ -132,10 +132,11 @@ final class AchievementsMenu implements Listener {
         ItemMeta meta = it.getItemMeta();
         meta.displayName(Text.item(name));
         meta.lore(Text.lore(lore));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         if (glint) meta.setEnchantmentGlintOverride(true);
         if (model != null && useModels) meta.setItemModel(new NamespacedKey("spacepunk", model));
         it.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(it);
         return it;
     }
 

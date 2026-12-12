@@ -1,15 +1,11 @@
 package dev.spacepunk.prison.workshop;
 
+import dev.spacepunk.prison.api.Checkpoints;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -20,7 +16,7 @@ import java.util.UUID;
 
 /**
  * Which bay plot belongs to whom, plus the settings that must work while the owner is offline (size, open to
- * visitors, crew). Global, saved to plugins/SpacepunkPrison/workshop/plots.json. Main thread only.
+ * visitors, crew). Global, saved to SQLite. Main thread only.
  */
 final class PlotRegistry {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -49,7 +45,6 @@ final class PlotRegistry {
     private Saved saved = new Saved();
     private final Map<Integer, Plot> byIndex = new HashMap<>();
     private final Map<UUID, Plot> byOwner = new HashMap<>();
-    private boolean saveQueued;
 
     PlotRegistry(Plugin plugin) {
         this.plugin = plugin;
@@ -58,19 +53,8 @@ final class PlotRegistry {
     }
 
     private void load() {
-        if (file.exists()) {
-            try {
-                Saved s = GSON.fromJson(Files.readString(file.toPath(), StandardCharsets.UTF_8), Saved.class);
-                if (s != null) saved = s;
-            } catch (Exception e) {
-                plugin.getLogger().severe("workshop/plots.json is unreadable (" + e.getMessage() + "); bays keep their plots on disk but the file will be rewritten");
-                try {
-                    Files.copy(file.toPath(), new File(file.getParentFile(), "plots.broken.json").toPath(), StandardCopyOption.REPLACE_EXISTING);
-                } catch (IOException ignored) {
-                    // best effort backup
-                }
-            }
-        }
+        String json = Checkpoints.get().read("plots", file);
+        if (json != null) saved = GSON.fromJson(json, Saved.class);
         if (saved.plots == null) saved.plots = new LinkedHashMap<>();
         for (Plot p : saved.plots.values()) {
             if (p.crew == null) p.crew = new LinkedHashSet<>();
@@ -118,32 +102,5 @@ final class PlotRegistry {
 
     Iterable<Plot> all() { return byIndex.values(); }
 
-    /** Saves on the next tick (coalesced), writing the file off the main thread. */
-    void save() {
-        if (saveQueued) return;
-        saveQueued = true;
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            saveQueued = false;
-            String json = GSON.toJson(saved);
-            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> write(json));
-        });
-    }
-
-    /** Synchronous save for shutdown. */
-    void saveNow() {
-        saveQueued = false;
-        write(GSON.toJson(saved));
-    }
-
-    private synchronized void write(String json) {
-        try {
-            File dir = file.getParentFile();
-            if (!dir.exists() && !dir.mkdirs()) throw new IOException("cannot create " + dir);
-            File tmp = new File(dir, "plots.json.tmp");
-            Files.writeString(tmp.toPath(), json, StandardCharsets.UTF_8);
-            Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-        } catch (IOException e) {
-            plugin.getLogger().severe("Could not save workshop/plots.json: " + e.getMessage());
-        }
-    }
+    void save() { Checkpoints.get().dirty("plots", () -> GSON.toJson(saved)); }
 }

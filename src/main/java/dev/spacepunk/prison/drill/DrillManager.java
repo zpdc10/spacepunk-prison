@@ -105,7 +105,7 @@ public final class DrillManager implements DrillService {
         if (d == null) return;
         ProfileService ps = Services.get(ProfileService.class);
         ps.get(id).ifPresent(p -> {
-            p.moduleData(DATA_KEY, GSON.toJson(d));
+            p.deferModule(DATA_KEY, () -> GSON.toJson(d));
             ps.markDirty(id);
         });
         statsDirty.remove(id);

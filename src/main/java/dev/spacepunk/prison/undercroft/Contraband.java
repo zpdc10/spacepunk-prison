@@ -93,9 +93,10 @@ public final class Contraband {
         meta.displayName(Text.item(name));
         meta.setItemModel(new NamespacedKey(NS, model));
         if (glint) meta.setEnchantmentGlintOverride(true);
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         meta.lore(Text.lore(lore));
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 

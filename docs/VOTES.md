@@ -1,6 +1,6 @@
 # Votes (developer note)
 
-Package `votes/`, config `votes.yml`, global state `votes.json`. Player wiki: `wiki/docs/systems/voting.md`.
+Package `votes/`, config `votes.yml`, global state `data.db`. Player wiki: `wiki/docs/systems/voting.md`.
 No service of its own. It pays through `EconomyService`, `TokenDrops`, `ScrapService` and `CosmeticsService`, and sets
 the `api/Boosts` source `vote`.
 
@@ -8,7 +8,7 @@ the `api/Boosts` source `vote`.
   module listens to `com.vexsoftware.votifier.model.VotifierEvent` by reflection (`VotifierHook`), so the build has
   no NuVotifier dependency and the module loads without it. `/voteadmin status` shows whether the hook is live.
 - **A vote** for an online, loaded player pays at once. A vote for an offline player who has joined before
-  (`getOfflinePlayerIfCached` + `hasPlayedBefore`) is queued in `votes.json` (max 64 per player) and paid 2 s after
+  (`getOfflinePlayerIfCached` + `hasPlayedBefore`) is queued in `data.db` (max 64 per player) and paid 2 s after
   their profile loads. Queued votes expire after `pending-days`. Votes for unknown names are logged and dropped.
 - **Checks:** a second vote from the same `service` within `min-hours-between-same-site` is ignored. After
   `max-rewarded-per-day` rewarded votes in one day (time zone `timezone`), more votes pay nothing.

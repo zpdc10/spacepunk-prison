@@ -52,8 +52,9 @@ final class Menu implements InventoryHolder {
         meta.displayName(Text.item(name));
         if (lore != null && !lore.isEmpty()) meta.lore(Text.lore(lore));
         if (model != null) meta.setItemModel(new NamespacedKey("spacepunk", model));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP, ItemFlag.HIDE_ENCHANTS);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         it.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(it);
         return it;
     }
 

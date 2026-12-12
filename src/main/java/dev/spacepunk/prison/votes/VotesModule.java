@@ -67,7 +67,6 @@ public final class VotesModule implements FeatureModule, Listener {
         manager.resumeUplink();
         ticker = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             manager.tickUplink();
-            store.flushAsync();
         }, 20L, 20L);
         Bukkit.getScheduler().runTaskTimer(plugin, manager::expirePending, 20L * 60, 20L * 60 * 60);
 
@@ -90,7 +89,6 @@ public final class VotesModule implements FeatureModule, Listener {
     public void disable() {
         if (ticker != null) ticker.cancel();
         if (manager != null) manager.shutdown();
-        if (store != null) store.flushSync();
     }
 
     @EventHandler

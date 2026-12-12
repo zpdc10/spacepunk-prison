@@ -64,6 +64,7 @@ final class AchievementsManager implements AchievementService {
             try {
                 d = GSON.fromJson(json, AchievementData.class);
             } catch (JsonSyntaxException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 plugin.getLogger().warning("[achievements] bad data for " + p.getUniqueId() + ", starting fresh");
             }
         }
@@ -78,7 +79,7 @@ final class AchievementsManager implements AchievementService {
         AchievementData d = players.get(id);
         if (d == null) return;
         Services.find(ProfileService.class).flatMap(ps -> ps.get(id)).ifPresent(prof -> {
-            prof.moduleData(DATA_KEY, GSON.toJson(d));
+            prof.deferModule(DATA_KEY, () -> GSON.toJson(d));
             Services.get(ProfileService.class).markDirty(id);
         });
     }

@@ -86,8 +86,21 @@ final class MeleeListener implements Listener {
         Player p = e.getPlayer();
         if (m.held(p) == null) return;
         // Doors, levers, lab stills and crates keep working with a weapon in hand.
-        if (a == Action.RIGHT_CLICK_BLOCK && e.getClickedBlock() != null && e.getClickedBlock().getType().isInteractable()) return;
+        if (a == Action.RIGHT_CLICK_BLOCK && e.getClickedBlock() != null && usesBlock(e.getClickedBlock())) return;
         m.useAbility(p);
+    }
+
+    private static boolean usesBlock(org.bukkit.block.Block block) {
+        var data = block.getBlockData();
+        if (data instanceof org.bukkit.block.data.Openable
+                || data instanceof org.bukkit.block.data.type.Switch
+                || block.getState(false) instanceof org.bukkit.block.TileState) return true;
+        return switch (block.getType()) {
+            case CRAFTING_TABLE, CARTOGRAPHY_TABLE, FLETCHING_TABLE, SMITHING_TABLE, STONECUTTER,
+                 GRINDSTONE, LOOM, ANVIL, CHIPPED_ANVIL, DAMAGED_ANVIL, COMPOSTER, REPEATER,
+                 COMPARATOR, NOTE_BLOCK, ENDER_CHEST -> true;
+            default -> false;
+        };
     }
 
     /** Right-clicking straight at an enemy fires the ability too (terminals and NPCs are left alone). */

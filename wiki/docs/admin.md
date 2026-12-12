@@ -20,9 +20,9 @@ file in `plugins/SpacepunkPrison/`. You can reload a config without restarting t
 | Drill | `drill.yml`, `special-drills.yml` | `/drill admin give/module/frame/level/heat/reset <player> ...`, `/drill admin part <player> <part> [amount]`, `/drill admin special <player> <design>` (gives what it needs and builds it), `/drill admin reload` (both files) |
 | Rare drops | `raredrops.yml` | `/salvage give/roll/reset/reload` |
 | Black Market | `auction.yml` | in `/ah` |
-| Station events | `events.yml` (state in `events.json`) | `/events admin start ID [minutes] / stop / next MINUTES / fund +-N / elect CANDIDATE / endterm / reload` |
-| Commodity Exchange | `exchange.yml` (orders in `exchange.json`) | `/exchange admin reload / cancel ID` (returns Credits or goods to the owner) |
-| Trading | `trade.yml` | `/trade admin log [player] / cancel <player> / reload`. Every trade is also appended to `trades.log` with the items in full |
+| Station events | `events.yml` (state in `data.db`) | `/events admin start ID [minutes] / stop / next MINUTES / fund +-N / elect CANDIDATE / endterm / reload` |
+| Commodity Exchange | `exchange.yml` (orders in `data.db`) | `/exchange admin reload / cancel ID` (returns Credits or goods to the owner) |
+| Trading | `trade.yml` | `/trade admin log [player] / cancel <player> / reload`. Every trade is also appended to `trade_history` with the items in full |
 | Station hub | `station.yml` | `/stationadmin` (`/sadmin`) `build / setspawn / setwarp ID [category] [name] / delwarp / warps / merchant [arrive or leave] / boards [resetweek] / reload` |
 | HUD | `hud.yml` | `/hud reload` |
 | Quests | `quests.yml` | `/questadmin` (`/qadmin`) `npc / reset / complete / points / reroll / info / types / reload` |
@@ -38,7 +38,7 @@ file in `plugins/SpacepunkPrison/`. You can reload a config without restarting t
 | Achievements | `achievements.yml` | `/achievements reload / grant <player> <id> / revoke <player> <id>` |
 | Cosmetics | `cosmetics.yml` | `/cosmetics give <player> <id> / take <player> <id> / list / reload` |
 | Resource pack | `resourcepack.yml` | `/resourcepack reload` |
-| Voting | `votes.yml` (offline votes and the Uplink Surge in `votes.json`) | `/voteadmin test PLAYER [SERVICE] / uplink / status / reload` |
+| Voting | `votes.yml` (offline votes and the Uplink Surge in `data.db`) | `/voteadmin test PLAYER [SERVICE] / uplink / status / reload` |
 | Discord alerts | `discord.yml` (inmate count in `discord.json`) | `/discordadmin status / test / reload` |
 | In-game guide | `guide.yml`. The jar has the full file, and a server copy only overrides the keys it sets | `/guideadmin board add CHAPTER / board remove / board list / reset PLAYER [CHAPTER] / show PLAYER CHAPTER / reload` |
 

@@ -20,7 +20,6 @@ public final class TradeModule implements FeatureModule {
     private TradeManager manager;
     private TradeMenu menu;
     private BukkitTask ticker;
-    private BukkitTask saver;
 
     @Override public String id() { return "trade"; }
 
@@ -41,16 +40,12 @@ public final class TradeModule implements FeatureModule {
         plugin.addCommand("trade", "Trade items and Credits with another player", List.of("tr"), new TradeCommand(this));
 
         ticker = Bukkit.getScheduler().runTaskTimer(plugin, manager::tick, 20L, 20L);
-        saver = Bukkit.getScheduler().runTaskTimer(plugin, store::flushAsync, 20L * 3, 20L * 3);
-        for (Player p : Bukkit.getOnlinePlayers()) manager.deliverReturns(p);
     }
 
     @Override
     public void disable() {
         if (ticker != null) ticker.cancel();
-        if (saver != null) saver.cancel();
         if (manager != null) manager.cancelAll();
-        if (store != null) store.flushSync();
     }
 
     void reload() {

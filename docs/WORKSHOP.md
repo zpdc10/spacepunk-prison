@@ -111,7 +111,7 @@ Bays tick every second while the owner is online. On login a bay catches up on u
 ## Data
 
 - Per player: `moduleData("workshop")` (machines, buffers, locker, conveyors, belt part settings, purchases).
-- Global: `plugins/SpacepunkPrison/workshop/plots.json` (owner, size, open, crew) and `market.json`
+- Global: SQLite documents `plots` (owner, size, open, crew) and `market`
   (today's sales). The bay blocks and machine displays live in the `workshop` world.
 
 ## Admin

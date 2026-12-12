@@ -449,8 +449,9 @@ final class GangMenu implements Listener {
         meta.displayName(Text.item(name));
         if (lore != null && !lore.isEmpty()) meta.lore(Text.lore(lore));
         if (model != null) meta.setItemModel(new NamespacedKey("spacepunk", model));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 

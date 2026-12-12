@@ -76,7 +76,7 @@ public final class GunItems {
         meta.setMaxStackSize(1);
         meta.displayName(Text.item(g.name()));
         if (cfg.itemModels) meta.setItemModel(new NamespacedKey(NS, "gun/" + g.id()));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         AmmoDef a = cfg.ammo.get(g.ammo());
         List<String> lore = new ArrayList<>();
         if (!g.lore().isEmpty()) lore.add("<#8a8070><i>" + g.lore());
@@ -93,6 +93,7 @@ public final class GunItems {
         lore.add("<dark_gray>Only fires in PvP zones. Drops when you die.");
         meta.lore(Text.lore(lore));
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         setLoaded(item, g, loaded);
         return item;
     }

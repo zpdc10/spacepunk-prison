@@ -20,7 +20,7 @@ public final class EventsModule implements FeatureModule {
     private EventsStore store;
     private EventsManager manager;
     private EventsMenu menu;
-    private BukkitTask ticker, slow, saver;
+    private BukkitTask ticker, slow;
 
     @Override public String id() { return "events"; }
 
@@ -44,19 +44,16 @@ public final class EventsModule implements FeatureModule {
             manager.refreshSidebars();
             menu.refreshAll();
         }, 40L, 100L);
-        saver = Bukkit.getScheduler().runTaskTimer(plugin, store::flushAsync, 200L, 200L);
     }
 
     @Override
     public void disable() {
         if (ticker != null) ticker.cancel();
         if (slow != null) slow.cancel();
-        if (saver != null) saver.cancel();
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder() instanceof EventsMenu.Holder) p.closeInventory();
         }
         if (manager != null) manager.shutdown();
-        if (store != null) store.flushSync();
     }
 
     void reload() {

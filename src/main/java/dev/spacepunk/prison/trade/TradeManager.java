@@ -34,7 +34,7 @@ import java.util.UUID;
  *
  * Money flow: Credits move only when the trade completes, with reasons "trade:send" and "trade:receive" (refunds
  * "trade:refund"). None start with "sell:" or "income:", so traded Credits never count as server income (prestige
- * stats, gang points, quests). Items on the table are held by the trade, mirrored to trades.json so a crash hands
+ * stats, gang points, quests). Items on the table are held by the trade, mirrored to SQLite so a crash hands
  * them back on the owner's next join.
  *
  * Prestige locks, so Credits can't be parked with a friend through the prestige wipe:
@@ -266,7 +266,7 @@ final class TradeManager {
         if (wasAccepted) ping(s, "block.note_block.bass", 0.8f);
     }
 
-    /** Mirrors what's on the table to trades.json so a crash can't eat it. */
+    /** Mirrors what's on the table to SQLite so a crash can't eat it. */
     private void syncEscrow(TradeSession s) {
         for (TradeSession.Side side : List.of(s.a, s.b)) {
             if (side.items.isEmpty()) store.state().escrow.remove(side.id.toString());
@@ -571,44 +571,42 @@ final class TradeManager {
         return sim.addItem(items.stream().map(ItemStack::clone).toArray(ItemStack[]::new)).isEmpty();
     }
 
-    /** Into the inventory; whatever doesn't fit lands at their feet. */
-    static void give(Player p, List<ItemStack> items) {
+    /** Keep overflow in the return queue instead of dropping it into the world. */
+    private void give(Player p, List<ItemStack> items) {
         if (items.isEmpty()) return;
-        for (ItemStack left : p.getInventory().addItem(items.toArray(ItemStack[]::new)).values()) {
-            p.getWorld().dropItem(p.getLocation(), left, drop -> {
-                drop.setOwner(p.getUniqueId());
-                drop.setPickupDelay(0);
-            });
-        }
+        var left = p.getInventory().addItem(items.toArray(ItemStack[]::new));
+        if (left.isEmpty()) return;
+        var held = store.state().returns.computeIfAbsent(p.getUniqueId().toString(), k -> new ArrayList<>());
+        for (ItemStack item : left.values()) held.add(encode(item));
+        store.markDirty();
+        Text.send(p, "<gray>Free up space and use <white>/trade claim</white> for the remaining items.");
     }
 
-    /** Hands back items held when the server stopped mid-trade, or from a trade cancelled while they were away. */
     void deliverReturns(Player p) {
-        List<String> data = store.state().returns.remove(p.getUniqueId().toString());
-        if (data == null || data.isEmpty()) return;
+        String id = p.getUniqueId().toString();
+        if (!store.state().returns.containsKey(id)) return;
         store.markDirty();
-        List<ItemStack> items = new ArrayList<>();
-        for (String d : data) {
-            ItemStack it = decode(d);
-            if (it != null) items.add(it);
-        }
-        give(p, items);
-        Text.send(p, "<gray>Returned " + items.size() + " item stack" + (items.size() == 1 ? "" : "s") + " from an unfinished trade.");
+        int moved = store.state().claim(id, raw -> {
+            ItemStack item = decode(raw);
+            if (item == null) return raw;
+            var left = p.getInventory().addItem(item);
+            return left.isEmpty() ? null : encode(left.values().iterator().next());
+        });
+        if (moved > 0) Text.send(p, "<gray>Collected items from your trade returns.");
+        if (store.state().returns.containsKey(id))
+            Text.send(p, "<gray>Items still waiting. Free up space and use <white>/trade claim</white>.");
     }
 
     /** On enable: anything still in escrow belonged to a trade the server never finished. */
     void recoverEscrow() {
         var st = store.state();
         if (st.escrow.isEmpty()) return;
-        for (Map.Entry<String, List<String>> e : st.escrow.entrySet()) {
-            st.returns.computeIfAbsent(e.getKey(), k -> new ArrayList<>()).addAll(e.getValue());
-        }
-        plugin.getLogger().warning("Returning items from " + st.escrow.size() + " unfinished trade side(s) on next join.");
-        st.escrow.clear();
+        int count = st.escrow.size();
+        st.recover();
+        plugin.getLogger().warning("Returning items from " + count + " unfinished trade side(s) on next join.");
         store.markDirty();
     }
 
-    /** Plugin shutdown: hand everything back now. */
     void cancelAll() {
         for (TradeSession s : sessions()) cancel(s, "<red>Trade cancelled: the station is restarting. <gray>Your items are back.");
     }

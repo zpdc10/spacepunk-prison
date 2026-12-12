@@ -53,6 +53,7 @@ final class CargoStore {
             try {
                 d = GSON.fromJson(json, Data.class);
             } catch (JsonSyntaxException e) {
+                profile.moduleData(KEY + "_corrupt", json);
                 log.warning("Bad progression data for " + profile.uuid() + ", resetting cargo: " + e.getMessage());
             }
         }
@@ -127,7 +128,7 @@ final class CargoStore {
         if (d == null) return;
         PlayerProfile p = profiles.get(id).orElse(null);
         if (p == null) return;
-        p.moduleData(KEY, GSON.toJson(d));
+        p.deferModule(KEY, () -> GSON.toJson(d));
         profiles.markDirty(id);
     }
 }

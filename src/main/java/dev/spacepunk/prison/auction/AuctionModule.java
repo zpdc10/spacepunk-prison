@@ -22,7 +22,6 @@ public final class AuctionModule implements FeatureModule {
     private AuctionManager manager;
     private AuctionMenu menu;
     private BukkitTask ticker;
-    private BukkitTask saver;
 
     @Override public String id() { return "auction"; }
 
@@ -45,7 +44,6 @@ public final class AuctionModule implements FeatureModule {
             manager.tick();
             menu.refreshAll();
         }, 20L, 20L);
-        saver = Bukkit.getScheduler().runTaskTimer(plugin, store::flushAsync, 20L * 10, 20L * 10);
 
         ProfileService profiles = Services.get(ProfileService.class);
         for (Player p : Bukkit.getOnlinePlayers()) if (profiles.get(p.getUniqueId()).isPresent()) manager.onLoad(p);
@@ -54,11 +52,9 @@ public final class AuctionModule implements FeatureModule {
     @Override
     public void disable() {
         if (ticker != null) ticker.cancel();
-        if (saver != null) saver.cancel();
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder() instanceof AuctionMenu.Holder) p.closeInventory();
         }
-        if (store != null) store.flushSync();
     }
 
     void reload() {

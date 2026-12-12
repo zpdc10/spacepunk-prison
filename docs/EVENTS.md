@@ -1,6 +1,6 @@
 # Events module (developer note)
 
-Package `events/`, config `events.yml`, global state `events.json` (`EventsStore`). Player guide:
+Package `events/`, config `events.yml`, global state `data.db` (`EventsStore`). Player guide:
 `wiki/docs/systems/station-events.md`.
 
 - **Boosts.** Everything this module does ends in `api/Boosts.set(source, stats)`: source `event` for the running

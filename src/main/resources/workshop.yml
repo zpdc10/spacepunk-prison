@@ -370,6 +370,8 @@ tokens:
   max: 7
 
 offline:
+  # Shared time budget per tick for all catch-up jobs. One simulation step can run over.
+  budget-micros: 2000
   # When you log back in, your bay catches up on time you were away: up to max-hours, at this share of
   # its normal speed.
   max-hours: 4

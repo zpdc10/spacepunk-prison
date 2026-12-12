@@ -22,7 +22,7 @@ public final class ExchangeModule implements FeatureModule {
     private ExchangeMenu menu;
     private ExchangeConfig cfg;
     private final Commodities commodities = new Commodities();
-    private BukkitTask ticker, saver;
+    private BukkitTask ticker;
 
     @Override public String id() { return "exchange"; }
 
@@ -42,17 +42,14 @@ public final class ExchangeModule implements FeatureModule {
         // Every other module's services are registered once the plugin has enabled.
         Bukkit.getScheduler().runTask(plugin, () -> commodities.build(cfg));
         ticker = Bukkit.getScheduler().runTaskTimer(plugin, manager::tick, 20L * 60, 20L * 60);
-        saver = Bukkit.getScheduler().runTaskTimer(plugin, store::flushAsync, 20L * 10, 20L * 10);
     }
 
     @Override
     public void disable() {
         if (ticker != null) ticker.cancel();
-        if (saver != null) saver.cancel();
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder() instanceof ExchangeMenu.Holder) p.closeInventory();
         }
-        if (store != null) store.flushSync();
     }
 
     /** Builds the commodity list if it isn't yet (e.g. a command right at startup). */

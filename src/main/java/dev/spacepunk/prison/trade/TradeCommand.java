@@ -49,6 +49,7 @@ final class TradeCommand implements BasicCommand {
         }
         switch (sub) {
             case "" , "help" -> help(p);
+            case "claim" -> t.deliverReturns(p);
             case "accept" -> {
                 if (args.length < 2) { Text.send(p, "<gray>/trade accept <player>"); return; }
                 Player r = Bukkit.getPlayerExact(args[1]);
@@ -134,7 +135,7 @@ final class TradeCommand implements BasicCommand {
             }
             case "log" -> {
                 if (args.length < 3) {
-                    history(sender, t.history(null, 15), "Recent trades (full log: trades.log)");
+                    history(sender, t.history(null, 15), "Recent trades (full log in SQLite trade_history)");
                     return;
                 }
                 @SuppressWarnings("deprecation")
@@ -159,6 +160,7 @@ final class TradeCommand implements BasicCommand {
                 <white>/trade <player></white> <gray>ask someone to trade (items and Credits)
                 <white>/trade accept|deny <player></white> <gray>answer a request
                 <white>/trade history</white> <gray>your recent trades · <white>/trade locks</white> <gray>prestige locks
+                <white>/trade claim</white> <gray>collect waiting items
                 <white>/trade toggle</white> <gray>turn trade requests off or on""");
     }
 
@@ -169,7 +171,7 @@ final class TradeCommand implements BasicCommand {
                 .filter(n -> !(sender instanceof Player p) || !p.getName().equals(n)).toList();
         if (args.length <= 1) {
             List<String> out = new ArrayList<>(names);
-            out.addAll(List.of("accept", "deny", "history", "locks", "toggle"));
+            out.addAll(List.of("accept", "claim", "deny", "history", "locks", "toggle"));
             if (sender.hasPermission(ADMIN)) out.add("admin");
             String pre = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
             return out.stream().filter(s -> s.toLowerCase(Locale.ROOT).startsWith(pre)).toList();

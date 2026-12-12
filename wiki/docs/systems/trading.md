@@ -15,6 +15,7 @@ on the [Black Market](black-market.md).
 | `/trade <player>` (`/tr`) | Ask a player to trade. If they already asked you, the window opens at once |
 | `/trade accept <player>` | Accept a request (or click **[ACCEPT]** in chat) |
 | `/trade deny <player>` | Turn a request down (or click **[DENY]**) |
+| `/trade claim` | Collect waiting items after making room in your inventory |
 | `/trade history` | Your last 10 trades |
 | `/trade locks` | Your prestige trade locks, if any |
 | `/trade toggle` | Stop or allow trade requests |

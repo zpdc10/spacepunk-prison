@@ -197,8 +197,9 @@ final class ExchangeMenu implements Listener {
             m.displayName(Text.item((k == h.kind ? "<#e0a050>▶ " : "<gray>") + k.label));
             m.lore(Text.lore(List.of("<gray>" + list.size() + " commodities", "<dark_gray>Stored in: " + k.storage)));
             m.setEnchantmentGlintOverride(k == h.kind);
-            m.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+            m.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
             tab.setItemMeta(m);
+            dev.spacepunk.prison.util.Tooltips.custom(tab);
             tab.setAmount(1);
             set(h, tabSlots[i], tab, e -> {
                 h.kind = k;
@@ -248,8 +249,9 @@ final class ExchangeMenu implements Listener {
         }
         lore.add("<dark_gray>" + c.id());
         m.lore(Text.lore(lore));
-        m.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP, ItemFlag.HIDE_ENCHANTS);
+        m.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         item.setItemMeta(m);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         item.setAmount(1);
         return item;
     }
@@ -367,8 +369,9 @@ final class ExchangeMenu implements Listener {
                 ex.cfg().orderDays > 0 ? "<dark_gray>Expires in about " + days + " days" : "<dark_gray>Never expires",
                 "",
                 "<#c8743a>Shift-right-click to cancel")));
-        m.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        m.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         item.setItemMeta(m);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         item.setAmount(1);
         return item;
     }
@@ -504,8 +507,9 @@ final class ExchangeMenu implements Listener {
         meta.displayName(Text.item(name));
         if (lore != null && !lore.isEmpty()) meta.lore(Text.lore(lore));
         if (model != null && ex.cfg().useItemModels) meta.setItemModel(new NamespacedKey("spacepunk", model));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 

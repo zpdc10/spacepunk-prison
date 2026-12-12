@@ -71,6 +71,7 @@ final class UndercroftManager implements UndercroftService {
             try {
                 d = GSON.fromJson(json, PlayerData.class);
             } catch (JsonSyntaxException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 plugin.getLogger().warning("[undercroft] bad data for " + p.getName() + ", resetting");
             }
         }
@@ -81,7 +82,7 @@ final class UndercroftManager implements UndercroftService {
         PlayerData d = data.get(p.getUniqueId());
         if (d == null) return;
         Services.find(ProfileService.class).ifPresent(ps -> ps.get(p.getUniqueId()).ifPresent(profile -> {
-            profile.moduleData(DATA_KEY, GSON.toJson(d));
+            profile.deferModule(DATA_KEY, () -> GSON.toJson(d));
             ps.markDirty(p.getUniqueId());
         }));
     }

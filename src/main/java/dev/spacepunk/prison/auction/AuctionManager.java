@@ -333,11 +333,7 @@ final class AuctionManager {
         if (list == null || index < 0 || index >= list.size()) return false;
         ItemStack item = Listing.decode(list.get(index));
         store.markDirty();
-        if (item == null) {
-            list.remove(index);
-            if (list.isEmpty()) store.state().claims.remove(key);
-            return true;
-        }
+        if (item == null) return false; // Preserve undecodable claims for recovery.
         int amount = item.getAmount();
         var left = p.getInventory().addItem(item.clone());
         if (left.isEmpty()) {

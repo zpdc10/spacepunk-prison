@@ -67,7 +67,7 @@ final class CombatManager {
         CombatData d = data.get(id);
         if (d == null) return;
         Services.find(ProfileService.class).ifPresent(ps -> ps.get(id).ifPresent(p -> {
-            p.moduleData(DATA_KEY, GSON.toJson(d));
+            p.deferModule(DATA_KEY, () -> GSON.toJson(d));
             ps.markDirty(id);
         }));
     }

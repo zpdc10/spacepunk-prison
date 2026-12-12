@@ -148,6 +148,7 @@ final class QuestManager implements QuestService {
             try {
                 d = GSON.fromJson(json, QuestData.class);
             } catch (JsonSyntaxException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 plugin.getLogger().log(Level.WARNING, "[quests] bad quest data for " + p.getName() + ", starting fresh", e);
             }
         }
@@ -195,7 +196,7 @@ final class QuestManager implements QuestService {
         if (d == null) return;
         ProfileService profiles = Services.get(ProfileService.class);
         profiles.get(id).ifPresent(prof -> {
-            prof.moduleData(DATA_KEY, GSON.toJson(d));
+            prof.deferModule(DATA_KEY, () -> GSON.toJson(d));
             profiles.markDirty(id);
         });
     }

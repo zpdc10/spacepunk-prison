@@ -159,9 +159,10 @@ public final class DrillItems {
         if (cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, "module/" + m.model()));
         meta.setMaxStackSize(1);
         meta.setEnchantmentGlintOverride(mark >= 3);
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         meta.lore(Text.lore(moduleLore(m, mark, 1.0, true)));
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 
@@ -223,8 +224,9 @@ public final class DrillItems {
         meta.displayName(Text.item(name));
         if (lore != null && !lore.isEmpty()) meta.lore(Text.lore(lore));
         if (model != null && cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, model));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 }

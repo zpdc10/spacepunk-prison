@@ -52,7 +52,7 @@ public final class EconomyManager implements EconomyService {
         if (old != now) Bukkit.getPluginManager().callEvent(new CurrencyChangeEvent(p.uuid(), c, old, now, reason));
     }
 
-    private static long saturatedAdd(long a, long b) {
+    static long saturatedAdd(long a, long b) {
         long r = a + b;
         return ((a ^ r) & (b ^ r)) < 0 ? Long.MAX_VALUE : r;
     }

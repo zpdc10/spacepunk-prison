@@ -1,6 +1,6 @@
 # Commodity Exchange (developer note)
 
-Package `exchange/`, config `exchange.yml`, state `exchange.json` (`ExchangeStore`). Player guide:
+Package `exchange/`, config `exchange.yml`, state `data.db` (`ExchangeStore`). Player guide:
 `wiki/docs/systems/exchange.md`.
 
 - **Commodities** (`Commodities`, built one tick after enable and on reload): `ore:<id>` (cargo hold via

@@ -7,7 +7,7 @@ Player guide: `wiki/docs/systems/black-market.md`.
 ## Classes
 
 - `AuctionManager`: all rules, escrow and payouts. Main thread.
-- `AuctionStore`: global state in `plugins/SpacepunkPrison/auctions.json` (listings, bids, claim bins, Credits owed
+- `AuctionStore`: global state in `data.db` (listings, bids, claim bins, Credits owed
   to offline players). Written off the main thread.
 - `AuctionMenu` (browse, your stalls, claims), `AuctionCommand`, `AuctionListener`, `Listing`, `AuctionConfig`.
 

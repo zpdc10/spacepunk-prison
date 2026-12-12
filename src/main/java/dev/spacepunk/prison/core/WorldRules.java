@@ -168,15 +168,9 @@ public final class WorldRules implements Listener {
     @SuppressWarnings({"unchecked", "deprecation"})
     private static void rule(World w, boolean value, String... names) {
         for (String n : names) {
-            GameRule<?> r = null;
-            try {
-                r = (GameRule<?>) GameRule.class.getMethod("getByName", String.class).invoke(null, n);
-            } catch (ReflectiveOperationException | RuntimeException ignored) {
-                // lookup not available on this version
-            }
-            if (r == null) {
-                for (GameRule<?> g : GameRule.values()) if (g.getName().equalsIgnoreCase(n)) { r = g; break; }
-            }
+            if (!n.equals(n.toLowerCase(java.util.Locale.ROOT))) continue;
+            var key = org.bukkit.NamespacedKey.fromString(n);
+            GameRule<?> r = key == null ? null : org.bukkit.Registry.GAME_RULE.get(key);
             if (r != null && r.getType() == Boolean.class) {
                 try {
                     w.setGameRule((GameRule<Boolean>) r, value);

@@ -37,6 +37,7 @@ public final class ProgressionModule implements FeatureModule {
         ProfileService profiles = Services.get(ProfileService.class);
         EconomyService economy = Services.get(EconomyService.class);
         store = new CargoStore(profiles, plugin.getLogger());
+        dev.spacepunk.prison.api.Checkpoints.get().beforeSave(store::flush);
         ProgressionManager progression = new ProgressionManager(profiles, economy, store, () -> config);
         CargoHold cargo = new CargoHold(store, progression, economy);
         CargoMenu menu = new CargoMenu(cargo, progression, economy);

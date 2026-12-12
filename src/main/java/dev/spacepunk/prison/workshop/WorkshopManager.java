@@ -1,7 +1,5 @@
 package dev.spacepunk.prison.workshop;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonSyntaxException;
 import dev.spacepunk.prison.api.Currency;
 import dev.spacepunk.prison.api.DrillService;
 import dev.spacepunk.prison.api.EconomyService;
@@ -24,13 +22,9 @@ import dev.spacepunk.prison.workshop.WorkshopConfig.Assembly;
 import dev.spacepunk.prison.workshop.WorkshopConfig.BayLevel;
 import dev.spacepunk.prison.workshop.WorkshopConfig.Decor;
 import dev.spacepunk.prison.workshop.WorkshopConfig.MachineDef;
-import dev.spacepunk.prison.workshop.WorkshopConfig.Role;
-import dev.spacepunk.prison.workshop.WorkshopConfig.Tier;
 import org.bukkit.Bukkit;
-import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -58,8 +52,12 @@ import java.util.logging.Level;
 final class WorkshopManager implements WorkshopService, Simulator.Hooks {
     static final String DATA_KEY = "workshop";
     static final String INCOME_REASON = "income:workshop";
-    private static final Gson GSON = new Gson();
+    private final java.util.Set<UUID> waiting = new java.util.HashSet<>();
+    private final CatchUpQueue catchUps = new CatchUpQueue();
 
+    private final WorkshopUpgrades upgrades = new WorkshopUpgrades(this);
+    private final WorkshopPlacement placement = new WorkshopPlacement(this);
+    private final WorkshopEconomy shop = new WorkshopEconomy(this);
     final Plugin plugin;
     private final Supplier<WorkshopConfig> cfg;
     final PlotRegistry plots;
@@ -86,7 +84,7 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
 
     // ---- services (looked up lazily) ----
 
-    private static EconomyService economy() { return Services.get(EconomyService.class); }
+    static EconomyService economy() { return Services.get(EconomyService.class); }
 
     private static ProfileService profiles() { return Services.get(ProfileService.class); }
 
@@ -107,42 +105,12 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
     // ---- loading and saving ----
 
     void load(PlayerProfile profile) {
-        BayData d = null;
-        String json = profile.moduleData(DATA_KEY);
-        if (json != null) {
-            try {
-                d = GSON.fromJson(json, BayData.class);
-            } catch (JsonSyntaxException e) {
-                plugin.getLogger().warning("Bad workshop data for " + profile.uuid() + ", starting a fresh bay record: " + e.getMessage());
-            }
-        }
-        if (d == null) d = new BayData();
-        sanitize(d);
+        BayData d = WorkshopStorage.load(profile, DATA_KEY);
         loaded.put(profile.uuid(), d);
         Plot plot = plots.get(profile.uuid());
-        if (plot != null) bays.put(profile.uuid(), new Bay(profile.uuid(), plot, d));
-    }
-
-    private static void sanitize(BayData d) {
-        if (d.machines == null) d.machines = new ArrayList<>();
-        if (d.locker == null) d.locker = new LinkedHashMap<>();
-        if (d.bought == null) d.bought = new HashMap<>();
-        if (d.conveyors == null) d.conveyors = new HashMap<>();
-        if (d.nodes == null) d.nodes = new HashMap<>();
-        d.nodes.entrySet().removeIf(e -> e.getValue() == null || e.getValue().type == null || !d.conveyors.containsKey(e.getKey()));
-        for (BayData.NodeData n : d.nodes.values()) {
-            if (n.rules == null) n.rules = new ArrayList<>();
-            if (n.mode == null) n.mode = "even";
-            if (n.priority == null) n.priority = "none";
-        }
-        d.locker.values().removeIf(v -> v == null || v <= 0);
-        for (MachineData m : d.machines) {
-            if (m.input == null) m.input = new LinkedHashMap<>();
-            if (m.output == null) m.output = new LinkedHashMap<>();
-            if (m.facing == null) m.facing = "NORTH";
-            if (m.source == null) m.source = "cargo";
-            if (m.filter == null) m.filter = "any";
-            if (m.status == null) m.status = "";
+        if (plot != null) {
+            bays.put(profile.uuid(), new Bay(profile.uuid(), plot, d));
+            waiting.add(profile.uuid());
         }
     }
 
@@ -151,7 +119,7 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         BayData d = loaded.get(owner);
         if (d == null) return;
         profiles().get(owner).ifPresent(p -> {
-            p.moduleData(DATA_KEY, GSON.toJson(d));
+            WorkshopStorage.stage(p, DATA_KEY, d);
             profiles().markDirty(owner);
         });
     }
@@ -159,6 +127,8 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
     void saveAll() { for (UUID u : new ArrayList<>(loaded.keySet())) save(u); }
 
     void unload(UUID owner) {
+        waiting.remove(owner);
+        catchUps.cancel(owner);
         save(owner);
         loaded.remove(owner);
         bays.remove(owner);
@@ -166,6 +136,7 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
 
     /** Offline catch-up after login: run the bay for the time away, at reduced speed. */
     void catchUp(Player player) {
+        if (!waiting.remove(player.getUniqueId())) return;
         Bay bay = bays.get(player.getUniqueId());
         if (bay == null || bay.data.lastTick <= 0 || bay.data.machines.isEmpty()) return;
         WorkshopConfig c = cfg();
@@ -174,25 +145,37 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         // Night Shift / Long Shift perks raise the catch-up rate and cap; Overdrive speeds the bay as when online.
         double hours = c.offlineHours + dev.spacepunk.prison.api.Perks.value(uid, dev.spacepunk.prison.api.Perks.WORKSHOP_OFFLINE_HOURS);
         double efficiency = Math.min(1.0, c.offlineEfficiency + dev.spacepunk.prison.api.Perks.value(uid, dev.spacepunk.prison.api.Perks.WORKSHOP_OFFLINE));
-        double seconds = Math.min(away, hours * 3600) * efficiency * speed(uid);
+        double seconds = CatchUpQueue.duration(away, hours, efficiency, speed(uid));
         if (seconds < 30) return;
         bay.reportCrafted = 0;
         bay.reportSold = 0;
-        int steps = (int) Math.min(5000, Math.ceil(seconds / 5.0));
-        double dt = seconds / steps;
-        long start = System.nanoTime();
         bay.catchingUp = true;
-        try {
-            for (int i = 0; i < steps; i++) sim.tick(bay, dt);
-        } catch (Exception e) {
-            plugin.getLogger().log(Level.WARNING, "Workshop catch-up failed for " + player.getName(), e);
-        } finally {
-            bay.catchingUp = false;
-        }
-        payPending(bay);
-        bay.data.lastTick = System.currentTimeMillis();
-        long ms = (System.nanoTime() - start) / 1_000_000;
-        if (ms > 50) plugin.getLogger().info("Workshop catch-up for " + player.getName() + " took " + ms + " ms");
+        long end = System.currentTimeMillis();
+        long start = Math.max(bay.data.lastTick, end - (long) (hours * 3600000));
+        catchUps.add(uid, seconds, (dt, fraction) -> {
+            try {
+                sim.tick(bay, dt);
+                bay.data.lastTick = start + Math.round((end - start) * fraction);
+                payPending(bay);
+                save(uid);
+            } catch (RuntimeException e) {
+                plugin.getLogger().log(Level.WARNING, "Workshop catch-up failed for " + uid, e);
+                bay.catchingUp = false;
+                return false;
+            }
+            if (fraction == 1) {
+                bay.catchingUp = false;
+                report(player, bay);
+            }
+            return true;
+        });
+    }
+
+    void processCatchUps() {
+        catchUps.run(System.nanoTime() + cfg().catchUpBudgetNanos);
+    }
+
+    private void report(Player player, Bay bay) {
         if (bay.reportCrafted > 0 || bay.reportSold > 0) {
             Text.send(player, "<gray>While you were away your bay made <white>" + Numbers.shortFormat(bay.reportCrafted)
                     + "</white> goods" + (bay.reportSold > 0 ? " and its Trade Chutes earned " + economy().format(Currency.CREDITS, bay.reportSold) : "")
@@ -206,6 +189,7 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
     void tickAll() {
         long now = System.currentTimeMillis();
         for (Bay bay : bays.values()) {
+            if (waiting.contains(bay.owner) || bay.catchingUp) continue;
             try {
                 sim.tick(bay, speed(bay.owner));
             } catch (Exception e) {
@@ -213,6 +197,7 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
             }
             payPending(bay);
             bay.data.lastTick = now;
+            save(bay.owner);
         }
     }
 
@@ -438,181 +423,18 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
 
     // ---- machines ----
 
-    long machinePrice(UUID owner, MachineDef def) {
-        BayData d = loaded.get(owner);
-        int n = d == null ? 0 : d.bought.getOrDefault(def.id(), 0);
-        return Math.round(def.cost() * Math.pow(cfg().costGrowth, n)
-                * dev.spacepunk.prison.api.Perks.multiplier(owner, dev.spacepunk.prison.api.Perks.WORKSHOP_DISCOUNT));
-    }
+    long machinePrice(UUID owner, MachineDef def) { return shop.machinePrice(owner, def); }
+    void buyMachine(Player p, MachineDef def) { shop.buyMachine(p, def); }
+    void buyConveyors(Player p) { shop.buyConveyors(p); }
+    void buyDecor(Player p, Decor decor) { shop.buyDecor(p, decor); }
 
-    void buyMachine(Player p, MachineDef def) {
-        BayData d = loaded.get(p.getUniqueId());
-        if (d == null) return;
-        if (grade(p.getUniqueId()) < def.grade()) {
-            Gui.deny(p);
-            Text.send(p, "<red>" + def.name() + " needs Grade " + def.grade() + ".");
-            return;
-        }
-        long price = machinePrice(p.getUniqueId(), def);
-        if (!economy().take(p.getUniqueId(), Currency.CREDITS, price, "workshop:machine")) {
-            Gui.deny(p);
-            Text.send(p, "<red>You need " + economy().format(Currency.CREDITS, price) + ".");
-            return;
-        }
-        d.bought.merge(def.id(), 1, Integer::sum);
-        give(p, items.machine(def, 0, 1));
-        p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.6f, 1.2f);
-        Text.send(p, "<gray>Bought a <white>" + def.name() + "</white>. Place it in your bay.");
-        save(p.getUniqueId());
-    }
+    boolean place(Player p, Block target, String type, int tier, BlockFace facing) { return placement.place(p, target, type, tier, facing); }
+    void pickup(Player p, Bay bay, MachineData m) { placement.pickup(p, bay, m); }
+    void rotate(Player p, Bay bay, MachineData m) { placement.rotate(p, bay, m); }
+    long upgradeCost(MachineData m) { return upgrades.upgradeCost(m); }
+    void upgrade(Player p, Bay bay, MachineData m) { upgrades.upgrade(p, bay, m); }
 
-    void buyConveyors(Player p) {
-        WorkshopConfig c = cfg();
-        if (!economy().take(p.getUniqueId(), Currency.CREDITS, c.conveyorPrice, "workshop:conveyor")) {
-            Gui.deny(p);
-            Text.send(p, "<red>You need " + economy().format(Currency.CREDITS, c.conveyorPrice) + ".");
-            return;
-        }
-        give(p, items.conveyor(c.conveyorBundle));
-        Gui.click(p);
-    }
-
-    void buyDecor(Player p, Decor decor) {
-        if (!economy().take(p.getUniqueId(), Currency.CREDITS, decor.price(), "workshop:decor")) {
-            Gui.deny(p);
-            Text.send(p, "<red>You need " + economy().format(Currency.CREDITS, decor.price()) + ".");
-            return;
-        }
-        give(p, new ItemStack(decor.material(), decor.amount()));
-        Gui.click(p);
-    }
-
-    /** Places a machine item at the target block. Returns true if placed (caller removes one item). */
-    boolean place(Player p, Block target, String type, int tier, BlockFace facing) {
-        Plot plot = plotAt(target.getLocation());
-        Bay bay = bays.get(p.getUniqueId());
-        if (plot == null || bay == null || !plot.ownerId().equals(p.getUniqueId())) {
-            Text.send(p, "<red>Machines can only be placed in your own bay.");
-            return false;
-        }
-        if (!world.inInterior(plot, target.getX(), target.getY(), target.getZ())) {
-            Text.send(p, "<red>That spot is outside your bay.");
-            return false;
-        }
-        if (!target.getType().isAir()) {
-            Text.send(p, "<red>That spot is taken.");
-            return false;
-        }
-        if (!target.getWorld().getNearbyEntities(org.bukkit.util.BoundingBox.of(target).expand(-0.01), e -> e instanceof Player).isEmpty()) {
-            Text.send(p, "<red>Someone is standing there.");
-            return false;
-        }
-        MachineDef def = cfg().machine(type);
-        if (def == null) return false;
-        BayLevel lv = cfg().level(plot.level);
-        if (bay.machineCount() >= lv.slots()) {
-            Text.send(p, "<red>Your bay holds " + lv.slots() + " machines. Expand it in the workshop menu.");
-            return false;
-        }
-        MachineData m = new MachineData();
-        m.id = bay.data.nextMachineId++;
-        m.type = type;
-        m.tier = Math.max(0, Math.min(cfg().tiers.size() - 1, tier));
-        m.x = target.getX();
-        m.y = target.getY();
-        m.z = target.getZ();
-        m.facing = horizontal(facing).name();
-        bay.data.machines.add(m);
-        bay.reindex();
-        target.setType(Material.BARRIER, false);
-        world.spawnDisplay(bay.owner, m, items.displayModel(type));
-        p.playSound(target.getLocation(), Sound.BLOCK_ANVIL_PLACE, 0.5f, 1.4f);
-        showOutput(p, m);
-        save(p.getUniqueId());
-        Objectives.report(p, ObjectiveTypes.MACHINE_UPGRADE, 1, "machine:" + type, "placed");
-        return true;
-    }
-
-    void pickup(Player p, Bay bay, MachineData m) {
-        if (!bay.owner.equals(p.getUniqueId())) {
-            Text.send(p, "<red>Only the bay owner can remove machines.");
-            return;
-        }
-        // Buffers go to the locker. Refuse rather than lose anything that wouldn't fit.
-        long buffered = m.inputTotal() + m.outputTotal();
-        long space = lockerCapacityOf(bay.plot) - bay.data.lockerUsed();
-        if (buffered > space) {
-            Gui.deny(p);
-            Text.send(p, "<red>Your Bay Locker can't hold this machine's " + buffered + " buffered items. <gray>Sell or take some out first.");
-            return;
-        }
-        for (Map<String, Long> buf : List.of(m.input, m.output)) {
-            for (Map.Entry<String, Long> e : buf.entrySet()) lockerAddClamped(bay, e.getKey(), e.getValue());
-        }
-        bay.data.machines.remove(m);
-        bay.reindex();
-        world.removeDisplay(m);
-        Block b = world.machineBlock(m);
-        if (b.getType() == Material.BARRIER) b.setType(Material.AIR, false);
-        MachineDef def = cfg().machine(m.type);
-        if (def != null) give(p, items.machine(def, m.tier, 1));
-        p.closeInventory();
-        p.playSound(b.getLocation(), Sound.BLOCK_CHAIN_BREAK, 0.8f, 0.8f);
-        save(p.getUniqueId());
-    }
-
-    void rotate(Player p, Bay bay, MachineData m) {
-        BlockFace f = switch (BayWorld.face(m.facing)) {
-            case NORTH -> BlockFace.EAST;
-            case EAST -> BlockFace.SOUTH;
-            case SOUTH -> BlockFace.WEST;
-            default -> BlockFace.NORTH;
-        };
-        m.facing = f.name();
-        world.updateDisplay(m, items.displayModel(m.type));
-        showOutput(p, m);
-        save(bay.owner);
-    }
-
-    /** Credits for the next tier of this machine, or -1 at max. */
-    long upgradeCost(MachineData m) {
-        MachineDef def = cfg().machine(m.type);
-        if (def == null || m.tier + 1 >= cfg().tiers.size()) return -1;
-        return Math.round(def.cost() * cfg().tier(m.tier + 1).costMultiplier());
-    }
-
-    void upgrade(Player p, Bay bay, MachineData m) {
-        long cost = upgradeCost(m);
-        if (cost < 0) return;
-        Tier next = cfg().tier(m.tier + 1);
-        for (Map.Entry<String, Long> e : next.components().entrySet()) {
-            if (BayData.countBase(bay.data.locker, e.getKey()) < e.getValue()) {
-                Gui.deny(p);
-                Text.send(p, "<red>Needs " + e.getValue() + "x " + items.name(e.getKey()) + " in your Bay Locker.");
-                return;
-            }
-        }
-        if (!economy().take(p.getUniqueId(), Currency.CREDITS, cost, "workshop:upgrade")) {
-            Gui.deny(p);
-            Text.send(p, "<red>You need " + economy().format(Currency.CREDITS, cost) + ".");
-            return;
-        }
-        for (Map.Entry<String, Long> e : next.components().entrySet()) lockerTakeBase(bay.data, e.getKey(), e.getValue());
-        m.tier++;
-        p.playSound(p.getLocation(), Sound.BLOCK_SMITHING_TABLE_USE, 0.8f, 1.1f);
-        Text.send(p, "<gray>Upgraded to <white>" + next.name() + "</white>.");
-        save(bay.owner);
-    }
-
-    void showOutput(Player p, MachineData m) {
-        BlockFace f = BayWorld.face(m.facing);
-        Location from = new Location(world.world(), m.x + 0.5, m.y + 0.5, m.z + 0.5);
-        Particle.DustOptions dust = new Particle.DustOptions(Color.fromRGB(0xE0A050), 0.9f);
-        for (int i = 1; i <= 6; i++) {
-            Location at = from.clone().add(f.getModX() * (0.4 + i * 0.12), 0, f.getModZ() * (0.4 + i * 0.12));
-            p.spawnParticle(Particle.DUST, at, 2, 0.02, 0.02, 0.02, 0, dust);
-        }
-    }
+    void showOutput(Player p, MachineData m) { placement.showOutput(p, m); }
 
     static BlockFace horizontal(BlockFace f) {
         return switch (f) {
@@ -831,31 +653,8 @@ final class WorkshopManager implements WorkshopService, Simulator.Hooks {
         return took;
     }
 
-    /** Sells n of one locker entry at the market. Returns Credits paid. */
-    long sell(Player p, String key, long n) {
-        BayData d = loaded.get(p.getUniqueId());
-        if (d == null || !market.buys(key)) return 0;
-        long have = d.locker.getOrDefault(key, 0L);
-        long k = Math.min(have, n);
-        if (k <= 0) return 0;
-        double value = market.sell(key, k) * sellMultiplier(p.getUniqueId());
-        long pay = Math.round(value);
-        BayData.take(d.locker, key, k);
-        if (pay > 0) economy().give(p.getUniqueId(), Currency.CREDITS, pay, INCOME_REASON);
-        d.lifetimeSales += pay;
-        save(p.getUniqueId());
-        return pay;
-    }
-
-    long sellAll(Player p) {
-        BayData d = loaded.get(p.getUniqueId());
-        if (d == null) return 0;
-        long total = 0;
-        for (String key : new ArrayList<>(d.locker.keySet())) {
-            if (market.buys(key)) total += sell(p, key, Long.MAX_VALUE);
-        }
-        return total;
-    }
+    long sell(Player p, String key, long n) { return shop.sell(p, key, n); }
+    long sellAll(Player p) { return shop.sellAll(p); }
 
     /** Takes up to one stack of an entry out of the locker as items. */
     void withdraw(Player p, String key, int n) {

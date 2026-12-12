@@ -199,6 +199,17 @@ final class ProgressionManager implements ProgressionService {
         UUID id = player.getUniqueId();
         PlayerProfile p = profiles.require(id);
         int newPrestige = p.prestige() + 1;
+        ProgressionConfig c = cfg();
+        settlePrestige(id, economy, cargo, c.shardsFor(newPrestige));
+        setGrade(player, p, 1, newPrestige);
+        for (String cmd : c.prestigeCommands) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
+                    cmd.replace("{player}", player.getName()).replace("{prestige}", Integer.toString(newPrestige)));
+        }
+        return PrestigeResult.OK;
+    }
+
+    static void settlePrestige(UUID id, EconomyService economy, CargoStore cargo, long shards) {
         long credits = economy.balance(id, Currency.CREDITS);
         if (credits > 0) economy.take(id, Currency.CREDITS, credits, "prestige");
         CargoStore.Data d = cargo.get(id);
@@ -206,15 +217,7 @@ final class ProgressionManager implements ProgressionService {
             cargo.drain(id, d);
             d.runEarnings = 0;
         }
-        ProgressionConfig c = cfg();
-        long shards = c.shardsFor(newPrestige);
         if (shards > 0) economy.give(id, Currency.SHARDS, shards, "prestige");
-        setGrade(player, p, 1, newPrestige);
-        for (String cmd : c.prestigeCommands) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
-                    cmd.replace("{player}", player.getName()).replace("{prestige}", Integer.toString(newPrestige)));
-        }
-        return PrestigeResult.OK;
     }
 
     // ---- Shared ----

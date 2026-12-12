@@ -1,6 +1,6 @@
 # Gangs (crews)
 
-Package `gangs/`, config `gangs.yml`, state `plugins/SpacepunkPrison/gangs-data.json`.
+Package `gangs/`, config `gangs.yml`, state `data.db`.
 
 ## Players
 
@@ -78,7 +78,7 @@ broker, boosters) switch off until it can. Effects are fixed by id in `GangsConf
   warring crew (`setTerritoryOwner`) = `capture-score`; every minute `hold-score` per territory held.
 - Results: see the wiki table. Win/lose points only if the war ran and that side scored (no surrender farming).
   Disband: the other side wins (or is refunded if it was the attacker of a booked war).
-- War records (`warsWon/Lost/Drawn`), finished wars kept 7 days in `gangs-data.json` `wars`. Sidebar section `war`.
+- War records (`warsWon/Lost/Drawn`), finished wars kept 7 days in `data.db` `wars`. Sidebar section `war`.
 - Contract objective `rival_kills` counts any Undercroft kill of another crew's member.
 
 ## For other modules

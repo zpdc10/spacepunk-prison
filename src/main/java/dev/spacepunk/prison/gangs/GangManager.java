@@ -87,15 +87,14 @@ final class GangManager implements GangService {
 
     void save() {
         if (hideouts != null) hideouts.flush();
-        store.saveIfDirty(root);
     }
 
     void shutdown() {
         if (hideouts != null) hideouts.shutdown();
-        store.shutdown(root);
+        store.save(root);
     }
 
-    private void dirty() { store.markDirty(); }
+    private void dirty() { store.save(root); }
 
     // =====================================================================================
     // GangService

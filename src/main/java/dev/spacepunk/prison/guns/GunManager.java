@@ -167,7 +167,7 @@ public final class GunManager implements GunService {
         w.spawnParticle(Particle.CRIT, muzzle, 2, 0.02, 0.02, 0.02, 0.05);
 
         double spread = p.isSneaking() ? g.sneakSpread() : g.spread();
-        if (!p.isOnGround()) spread *= 1.6;
+        if (!dev.spacepunk.prison.util.PlayerMovement.grounded(p)) spread *= 1.6;
         boolean hitAny = false, headAny = false;
         for (int i = 0; i < g.pellets(); i++) {
             Vector dir = spread(base, spread);

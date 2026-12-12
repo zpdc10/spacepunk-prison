@@ -77,6 +77,7 @@ final class DronesManager implements DroneService {
             try {
                 d = GSON.fromJson(json, DroneData.class);
             } catch (JsonSyntaxException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 plugin.getLogger().warning("[drones] bad data for " + id + ", starting fresh");
             }
         }
@@ -96,7 +97,7 @@ final class DronesManager implements DroneService {
         DroneData d = players.get(id);
         if (d == null) return;
         Services.find(ProfileService.class).flatMap(ps -> ps.get(id)).ifPresent(prof -> {
-            prof.moduleData(DATA_KEY, GSON.toJson(d));
+            prof.deferModule(DATA_KEY, () -> GSON.toJson(d));
             Services.get(ProfileService.class).markDirty(id);
         });
     }

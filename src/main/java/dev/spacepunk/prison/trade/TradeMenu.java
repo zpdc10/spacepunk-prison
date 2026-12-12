@@ -197,8 +197,9 @@ final class TradeMenu implements Listener {
         List<String> l = lore == null ? List.of() : lore.stream().filter(x -> x != null).toList();
         if (!l.isEmpty() && !(l.size() == 1 && l.get(0).isEmpty())) meta.lore(Text.lore(l));
         if (model != null && useModels) meta.setItemModel(new NamespacedKey("spacepunk", model));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 

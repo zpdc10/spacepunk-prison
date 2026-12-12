@@ -16,49 +16,81 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 /** Loads profiles async on join, saves async on quit and on a timer. */
-public final class ProfileManager implements ProfileService, Listener {
+public final class ProfileManager implements ProfileService, Listener, dev.spacepunk.prison.api.Checkpoints {
     private final Plugin plugin;
     private final ProfileStorage storage;
-    private final ExecutorService io = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "spacepunk-storage");
-        t.setDaemon(true);
-        return t;
-    });
+    private final CheckpointWriter writer;
+    private final Map<String, String> initial;
+    private final Set<String> opened = new java.util.HashSet<>();
+    private final Map<String, java.util.function.Supplier<String>> changed = new java.util.HashMap<>();
+    private final Map<Long, String> trades = new java.util.HashMap<>();
+    private final java.util.List<Runnable> hooks = new java.util.ArrayList<>();
+    private final LoginSessions<Player> sessions = new LoginSessions<>();
+    private final Map<UUID, PlayerProfile> departed = new java.util.HashMap<>();
+    private boolean urgent;
     private final Map<UUID, PlayerProfile> loaded = new ConcurrentHashMap<>();
     private final Set<UUID> dirty = ConcurrentHashMap.newKeySet();
     private BukkitTask autosave;
 
-    public ProfileManager(Plugin plugin, ProfileStorage storage) {
+    public ProfileManager(Plugin plugin, ProfileStorage storage) throws java.sql.SQLException {
         this.plugin = plugin;
         this.storage = storage;
+        try {
+            initial = storage.documents();
+        } catch (java.sql.SQLException | RuntimeException failure) {
+            storage.close();
+            throw failure;
+        }
+        writer = new CheckpointWriter(storage, plugin.getLogger());
     }
 
     public void start(int autosaveSeconds) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
-        long ticks = autosaveSeconds * 20L;
+        long ticks = Math.max(1, autosaveSeconds) * 20L;
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (urgent) saveDirty();
+        }, 1L, 1L);
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (!changed.isEmpty() || !departed.isEmpty()) saveDirty();
+        }, 20L, 20L);
         autosave = Bukkit.getScheduler().runTaskTimer(plugin, this::saveDirty, ticks, ticks);
         for (Player p : Bukkit.getOnlinePlayers()) load(p); // /reload safety
     }
 
     public void shutdown() {
         if (autosave != null) autosave.cancel();
-        for (PlayerProfile p : loaded.values()) {
-            ProfileStorage.Snapshot s = ProfileStorage.Snapshot.of(p);
-            io.submit(() -> write(s));
-        }
-        io.shutdown();
+        sessions.clear();
+        dirty.addAll(loaded.keySet());
+        try { saveDirty(); } finally { writer.close(); }
+    }
+
+    @Override public String read(String key, java.io.File legacy) {
+        if (!opened.add(key)) throw new IllegalStateException("Duplicate document " + key);
+        String json = initial.remove(key);
+        if (json != null) return json;
+        if (!legacy.exists()) return null;
         try {
-            if (!io.awaitTermination(15, TimeUnit.SECONDS)) plugin.getLogger().warning("Storage did not finish saving in time");
-            storage.close();
-        } catch (Exception e) {
-            plugin.getLogger().log(Level.SEVERE, "Error closing storage", e);
+            String imported = Schemas.upgrade(key, 0, java.nio.file.Files.readString(legacy.toPath()));
+            dirty(key, () -> imported);
+            return imported;
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
         }
+    }
+
+    @Override public void beforeSave(Runnable hook) { hooks.add(hook); }
+
+    @Override public void dirty(String key, java.util.function.Supplier<String> snapshot) {
+        changed.put(key, snapshot);
+        if (key.equals("auction") || key.equals("trade") || key.equals("exchange")) urgent = true;
+    }
+
+    @Override public void trade(long id, String payload) {
+        trades.put(id, payload);
+        urgent = true;
     }
 
     @Override public Optional<PlayerProfile> get(UUID player) { return Optional.ofNullable(loaded.get(player)); }
@@ -76,22 +108,34 @@ public final class ProfileManager implements ProfileService, Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onQuit(PlayerQuitEvent e) {
-        PlayerProfile p = loaded.remove(e.getPlayer().getUniqueId());
+        UUID id = e.getPlayer().getUniqueId();
+        if (!sessions.current(id, e.getPlayer())) return;
+        sessions.remove(id);
+        PlayerProfile p = loaded.remove(id);
         dirty.remove(e.getPlayer().getUniqueId());
         if (p != null) {
-            ProfileStorage.Snapshot s = ProfileStorage.Snapshot.of(p);
-            io.submit(() -> write(s));
+            departed.put(id, p);
+            saveDirty();
         }
     }
 
     private void load(Player player) {
         UUID id = player.getUniqueId();
         String name = player.getName();
-        io.submit(() -> {
+        sessions.begin(id, player);
+        Runnable unavailable = () -> Bukkit.getScheduler().runTask(plugin, () -> {
+            if (sessions.current(id, player) && player.isOnline())
+                player.kick(net.kyori.adventure.text.Component.text("Profile unavailable. Try again shortly."));
+        });
+        if (departed.containsKey(id)) {
+            unavailable.run();
+            return;
+        }
+        writer.load(() -> {
             try {
                 PlayerProfile p = storage.loadOrCreate(id, name);
                 Bukkit.getScheduler().runTask(plugin, () -> {
-                    if (Bukkit.getPlayer(id) == null) return; // left while loading
+                    if (!sessions.current(id, player) || !player.isOnline()) return;
                     p.lastName(name);
                     loaded.put(id, p);
                     dirty.add(id);
@@ -99,29 +143,26 @@ public final class ProfileManager implements ProfileService, Listener {
                 });
             } catch (Exception ex) {
                 plugin.getLogger().log(Level.SEVERE, "Failed to load profile for " + name, ex);
-                Bukkit.getScheduler().runTask(plugin, () -> {
-                    Player online = Bukkit.getPlayer(id);
-                    if (online != null) online.kick(net.kyori.adventure.text.Component.text("Profile failed to load. Try again shortly."));
-                });
+                unavailable.run();
             }
-        });
+        }, unavailable);
     }
 
     private void saveDirty() {
-        for (UUID id : Set.copyOf(dirty)) {
+        for (Runnable hook : hooks) hook.run();
+        Map<UUID, ProfileStorage.Snapshot> profiles = new java.util.HashMap<>();
+        departed.forEach((id, player) -> profiles.put(id, ProfileStorage.Snapshot.of(player)));
+        for (UUID id : dirty) {
             PlayerProfile p = loaded.get(id);
-            dirty.remove(id);
-            if (p == null) continue;
-            ProfileStorage.Snapshot s = ProfileStorage.Snapshot.of(p);
-            io.submit(() -> write(s));
+            if (p != null) profiles.put(id, ProfileStorage.Snapshot.of(p));
         }
-    }
-
-    private void write(ProfileStorage.Snapshot s) {
-        try {
-            storage.save(s);
-        } catch (Exception ex) {
-            plugin.getLogger().log(Level.SEVERE, "Failed to save profile " + s.uuid(), ex);
-        }
+        Map<String, String> documents = new java.util.HashMap<>();
+        changed.forEach((key, snapshot) -> documents.put(key, snapshot.get()));
+        writer.enqueue(new ProfileStorage.Batch(UUID.randomUUID(), profiles, documents, Map.copyOf(trades)));
+        departed.clear();
+        changed.clear();
+        dirty.clear();
+        trades.clear();
+        urgent = false;
     }
 }

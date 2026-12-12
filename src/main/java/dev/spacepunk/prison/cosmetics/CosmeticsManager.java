@@ -107,6 +107,7 @@ final class CosmeticsManager implements CosmeticsService {
             try {
                 pc = GSON.fromJson(json, PlayerCosmetics.class);
             } catch (JsonSyntaxException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 plugin.getLogger().warning("[cosmetics] bad data for " + id + ", starting fresh");
             }
         }
@@ -117,7 +118,7 @@ final class CosmeticsManager implements CosmeticsService {
             if (definition(s).isPresent() && data.owned.add(s.toLowerCase(Locale.ROOT))) changed = true;
         }
         if (changed) {
-            profile.moduleData(DATA_KEY, GSON.toJson(data));
+            profile.deferModule(DATA_KEY, () -> GSON.toJson(data));
             Services.find(ProfileService.class).ifPresent(ps -> ps.markDirty(id));
         }
     }
@@ -133,7 +134,7 @@ final class CosmeticsManager implements CosmeticsService {
         PlayerCosmetics pc = players.get(id);
         if (pc == null) return;
         Services.find(ProfileService.class).flatMap(ps -> ps.get(id)).ifPresent(prof -> {
-            prof.moduleData(DATA_KEY, GSON.toJson(pc));
+            prof.deferModule(DATA_KEY, () -> GSON.toJson(pc));
             Services.get(ProfileService.class).markDirty(id);
         });
     }

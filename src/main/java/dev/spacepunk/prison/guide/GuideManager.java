@@ -77,6 +77,7 @@ final class GuideManager {
             try {
                 d = GSON.fromJson(json, GuideData.class);
             } catch (JsonSyntaxException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 plugin.getLogger().warning("[guide] bad guide data for " + p.getName() + ", starting fresh");
             }
         }
@@ -108,7 +109,7 @@ final class GuideManager {
         GuideData d = data.get(id);
         if (d == null) return;
         Services.find(ProfileService.class).ifPresent(ps -> ps.get(id).ifPresent(prof -> {
-            prof.moduleData(DATA_KEY, GSON.toJson(d));
+            prof.deferModule(DATA_KEY, () -> GSON.toJson(d));
             ps.markDirty(id);
         }));
     }

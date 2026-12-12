@@ -79,7 +79,7 @@ public final class SpecialDrills {
         meta.displayName(Text.item(def.coloredName()));
         if (cfg().useItemModels) meta.setItemModel(new NamespacedKey(DrillItems.NS, "drill_part/" + def.id()));
         meta.setEnchantmentGlintOverride(false);
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         List<String> lore = new ArrayList<>();
         lore.add(def.tier().color() + def.tier().name() + " drill part");
         if (!def.lore().isEmpty()) lore.add("<#8a8070><i>" + def.lore());
@@ -91,6 +91,7 @@ public final class SpecialDrills {
         lore.add("<dark_gray>Tradeable on the Black Market (/ah)");
         meta.lore(Text.lore(lore));
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 
@@ -454,7 +455,7 @@ public final class SpecialDrills {
     }
 
     @SuppressWarnings("deprecation")
-    private static boolean isAirborne(Player p) { return !p.isOnGround() && !p.isFlying(); }
+    private static boolean isAirborne(Player p) { return !dev.spacepunk.prison.util.PlayerMovement.grounded(p) && !p.isFlying(); }
 
     private static int playersInPit(MineService.MineInfo mine) {
         BoundingBox box = mine.pitBounds();

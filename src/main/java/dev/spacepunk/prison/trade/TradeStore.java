@@ -1,30 +1,19 @@
 package dev.spacepunk.prison.trade;
 
+import dev.spacepunk.prison.api.Checkpoints;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonParseException;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
-import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.logging.Level;
 
-/**
- * Trade state in plugins/SpacepunkPrison/trades.json (escrow, item returns, prestige locks, recent log), plus the
- * permanent append-only log trades.log (one JSON line per completed trade, items included in full). Written off
- * the main thread.
- */
+/** SQLite state with one-time legacy JSON import. */
 final class TradeStore {
     static final class ReturnLock {
         long amount;
@@ -47,6 +36,28 @@ final class TradeStore {
         /** Newest last. */
         List<TradeRecord> recent = new ArrayList<>();
 
+        /** Replace each offered stack with its unaccepted remainder, preserving undecodable stacks. */
+        int claim(String owner, java.util.function.UnaryOperator<String> deliver) {
+            List<String> held = returns.get(owner);
+            if (held == null) return 0;
+            var cursor = held.listIterator();
+            int moved = 0;
+            while (cursor.hasNext()) {
+                String original = cursor.next();
+                String remainder = deliver.apply(original);
+                if (remainder == null) cursor.remove();
+                else cursor.set(remainder);
+                if (!java.util.Objects.equals(original, remainder)) moved++;
+            }
+            if (held.isEmpty()) returns.remove(owner);
+            return moved;
+        }
+
+        void recover() {
+            escrow.forEach((owner, items) -> returns.computeIfAbsent(owner, k -> new ArrayList<>()).addAll(items));
+            escrow.clear();
+        }
+
         void normalize() {
             if (escrow == null) escrow = new LinkedHashMap<>();
             if (returns == null) returns = new LinkedHashMap<>();
@@ -59,78 +70,24 @@ final class TradeStore {
     }
 
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
-    private final Plugin plugin;
     private final File file;
-    private final File logFile;
     private State state = new State();
-    private boolean dirty;
-    private final Object ioLock = new Object();
 
     TradeStore(Plugin plugin) {
-        this.plugin = plugin;
         this.file = new File(plugin.getDataFolder(), "trades.json");
-        this.logFile = new File(plugin.getDataFolder(), "trades.log");
     }
 
-    void load() throws IOException {
-        if (!file.exists()) {
-            state = new State();
-            return;
-        }
-        try {
-            State s = GSON.fromJson(Files.readString(file.toPath(), StandardCharsets.UTF_8), State.class);
-            state = s == null ? new State() : s;
-        } catch (JsonParseException e) {
-            File bad = new File(file.getParentFile(), "trades.broken-" + System.currentTimeMillis() + ".json");
-            Files.copy(file.toPath(), bad.toPath());
-            plugin.getLogger().severe("trades.json is unreadable; copied it to " + bad.getName() + " and started empty");
-            state = new State();
-        }
+    void load() {
+        String json = Checkpoints.get().read("trade", file);
+        if (json != null) state = GSON.fromJson(json, State.class);
         state.normalize();
     }
 
     State state() { return state; }
 
-    void markDirty() { dirty = true; }
+    void markDirty() { Checkpoints.get().dirty("trade", () -> GSON.toJson(state)); }
 
-    void flushAsync() {
-        if (!dirty) return;
-        dirty = false;
-        String json = GSON.toJson(state);
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> write(json));
-    }
-
-    void flushSync() {
-        dirty = false;
-        write(GSON.toJson(state));
-    }
-
-    /** Appends one completed trade (full record, items encoded) to trades.log. */
-    void appendLog(Object fullRecord) {
-        String line = GSON.toJson(fullRecord) + "\n";
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
-            synchronized (ioLock) {
-                try {
-                    logFile.getParentFile().mkdirs();
-                    Files.writeString(logFile.toPath(), line, StandardCharsets.UTF_8,
-                            StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-                } catch (IOException e) {
-                    plugin.getLogger().log(Level.SEVERE, "Could not append to trades.log", e);
-                }
-            }
-        });
-    }
-
-    private void write(String json) {
-        synchronized (ioLock) {
-            try {
-                file.getParentFile().mkdirs();
-                File tmp = new File(file.getParentFile(), "trades.json.tmp");
-                Files.writeString(tmp.toPath(), json, StandardCharsets.UTF_8);
-                Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (IOException e) {
-                plugin.getLogger().log(Level.SEVERE, "Could not save trades.json", e);
-            }
-        }
+    void appendLog(TradeRecord.Full record) {
+        Checkpoints.get().trade(record.id, GSON.toJson(record));
     }
 }

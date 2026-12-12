@@ -18,7 +18,7 @@ bests and course records. Commands `/parkour` (`/pk`, `/runs`; `go`, `expert`, `
 
 - `parkour-data.yml`: built courses and course records (written by `/parkouradmin`; edit `parkour.yml` and
   regenerate instead of editing this file).
-- `parkour-weekly.json`: weekly boards, owed prizes, last week's winners (written async).
+- `data.db`: weekly boards, owed prizes, last week's winners (written async).
 - Per player: last reward day, best time, completions and found data-core indices per course id in
   `moduleData("parkour")` (JSON).
 - Course ids: the mine id for the normal run, `<mine>-expert` for the expert run. Records, boards and stats are keyed

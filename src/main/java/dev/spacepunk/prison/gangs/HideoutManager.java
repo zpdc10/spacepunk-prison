@@ -79,7 +79,8 @@ final class HideoutManager implements Listener {
             }
             if (w != null) {
                 w.setDifficulty(Difficulty.PEACEFUL);
-                w.setSpawnFlags(false, false);
+                w.setGameRule(org.bukkit.GameRules.SPAWN_MOBS, false);
+                w.setGameRule(org.bukkit.GameRules.SPAWN_MONSTERS, false);
                 w.setStorm(false);
                 w.setThundering(false);
                 w.setTime(18000);

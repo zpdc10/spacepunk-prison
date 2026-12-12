@@ -178,7 +178,7 @@ final class Monsters {
         attr(e, Attribute.SCALE, scale);
         attr(e, Attribute.ARMOR, 0);
         attr(e, Attribute.FOLLOW_RANGE, 32);
-        e.setRemoveWhenFarAway(false);
+        if (e instanceof org.bukkit.entity.Mob mob) mob.setPersistenceRequired(true);
         e.setPersistent(false);
         e.setCanPickupItems(false);
         e.setCustomNameVisible(true);

@@ -15,6 +15,7 @@ import java.util.UUID;
  * Call ProfileService.markDirty(uuid) after changing anything.
  */
 public final class PlayerProfile {
+    private final Map<String, java.util.function.Supplier<String>> pending = new HashMap<>();
     private final UUID uuid;
     private String lastName;
     private final EnumMap<Currency, Long> balances = new EnumMap<>(Currency.class);
@@ -45,9 +46,22 @@ public final class PlayerProfile {
     public void prestige(int p) { this.prestige = p; }
 
     /** JSON blob owned by a module, or null if none yet. */
-    public String moduleData(String key) { return moduleData.get(key); }
+    public String moduleData(String key) {
+        var supplier = pending.get(key);
+        if (supplier != null) moduleData(key, supplier.get());
+        return moduleData.get(key);
+    }
+
+    /** Repeated changes within a checkpoint serialize once, on the main thread. */
+    public void deferModule(String key, java.util.function.Supplier<String> serializer) {
+        pending.put(key, serializer);
+    }
     public void moduleData(String key, String json) {
+        pending.remove(key);
         if (json == null) moduleData.remove(key); else moduleData.put(key, json);
     }
-    public Map<String, String> allModuleData() { return moduleData; }
+    public Map<String, String> allModuleData() {
+        for (String key : java.util.List.copyOf(pending.keySet())) moduleData(key);
+        return Map.copyOf(moduleData);
+    }
 }

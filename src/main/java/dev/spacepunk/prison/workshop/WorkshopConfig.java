@@ -102,6 +102,7 @@ final class WorkshopConfig {
     final int priorityCount;
     final ZoneId zone;
     final double offlineHours, offlineEfficiency;
+    final long catchUpBudgetNanos;
     final Map<String, Assembly> assembly;
     final int refurbGrade;
     final List<RefurbLevel> refurbLevels;
@@ -341,6 +342,7 @@ final class WorkshopConfig {
         }
         zone = z;
 
+        catchUpBudgetNanos = Math.clamp(y.getLong("offline.budget-micros", 2000), 100, 10000) * 1000;
         offlineHours = Math.max(0, y.getDouble("offline.max-hours", 4));
         offlineEfficiency = Math.max(0, Math.min(1, y.getDouble("offline.efficiency", 0.5)));
 

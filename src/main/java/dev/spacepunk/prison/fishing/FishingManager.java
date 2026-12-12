@@ -100,7 +100,7 @@ final class FishingManager implements FishingService {
         FishingData d = data.get(id);
         if (d == null) return;
         Services.find(ProfileService.class).flatMap(ps -> ps.get(id)).ifPresent(p -> {
-            p.moduleData(DATA_KEY, GSON.toJson(d));
+            p.deferModule(DATA_KEY, () -> GSON.toJson(d));
             Services.get(ProfileService.class).markDirty(id);
         });
     }

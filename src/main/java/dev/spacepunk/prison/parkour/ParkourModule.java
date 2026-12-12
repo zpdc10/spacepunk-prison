@@ -22,7 +22,7 @@ import java.util.List;
  * for a reward roll with a small chance at something rare. Each mine also gets a harder expert run floating above it
  * (unlocked by finishing the normal one), every run has a weekly time-trial board that pays prizes on Monday, and
  * hidden data cores sit on side ledges off the main line. Personal bests and course records are kept.
- * Config: parkour.yml; built courses: parkour-data.yml; weekly boards: parkour-weekly.json.
+ * Config: parkour.yml; built courses: parkour-data.yml; weekly boards: SQLite.
  */
 public final class ParkourModule implements FeatureModule {
     private SpacepunkPrison plugin;

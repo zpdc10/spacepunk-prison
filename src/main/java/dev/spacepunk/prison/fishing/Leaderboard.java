@@ -1,15 +1,11 @@
 package dev.spacepunk.prison.fishing;
 
+import dev.spacepunk.prison.api.Checkpoints;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.temporal.IsoFields;
@@ -23,7 +19,7 @@ import java.util.UUID;
 /**
  * Global fishing records (not per player): the weekly heaviest-catch board, fishing levels for the level board
  * (so offline players still rank), last week's winners and Scales owed to winners who were offline.
- * Stored in fishing-records.json, written off the main thread.
+ * Stored in SQLite, written off the main thread.
  */
 final class Leaderboard {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -60,19 +56,13 @@ final class Leaderboard {
         this.plugin = plugin;
         this.file = new File(plugin.getDataFolder(), "fishing-records.json");
         load();
+        Checkpoints.get().beforeSave(() -> save(false));
     }
 
     private void load() {
-        if (!file.exists()) {
-            state.week = weekKey();
-            return;
-        }
-        try {
-            State s = GSON.fromJson(Files.readString(file.toPath(), StandardCharsets.UTF_8), State.class);
-            if (s != null) state = s;
-        } catch (Exception e) {
-            plugin.getLogger().warning("[fishing] could not read " + file.getName() + ", starting fresh: " + e.getMessage());
-        }
+        String json = Checkpoints.get().read("fishing", file);
+        if (json != null) state = GSON.fromJson(json, State.class);
+        else state.week = weekKey();
         if (state.weekly == null) state.weekly = new HashMap<>();
         if (state.levels == null) state.levels = new HashMap<>();
         if (state.pendingScales == null) state.pendingScales = new HashMap<>();
@@ -85,18 +75,7 @@ final class Leaderboard {
     void save(boolean sync) {
         if (!dirty) return;
         dirty = false;
-        String json = GSON.toJson(state);
-        Runnable write = () -> {
-            try {
-                File tmp = new File(file.getParentFile(), file.getName() + ".tmp");
-                Files.writeString(tmp.toPath(), json, StandardCharsets.UTF_8);
-                Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException e) {
-                plugin.getLogger().warning("[fishing] could not save " + file.getName() + ": " + e.getMessage());
-            }
-        };
-        if (sync) write.run();
-        else Bukkit.getScheduler().runTaskAsynchronously(plugin, write);
+        Checkpoints.get().dirty("fishing", () -> GSON.toJson(state));
     }
 
     static String weekKey() {

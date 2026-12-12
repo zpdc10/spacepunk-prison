@@ -80,6 +80,7 @@ final class SkillsManager implements Skills.Provider, Perks.Provider {
             try {
                 d = GSON.fromJson(json, SkillsData.class);
             } catch (JsonParseException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 log.warning("Bad skills data for " + profile.uuid() + ", starting fresh: " + e.getMessage());
             }
         }
@@ -98,7 +99,7 @@ final class SkillsManager implements Skills.Provider, Perks.Provider {
         SkillsData d = data.get(id);
         if (d == null) return;
         Services.find(ProfileService.class).ifPresent(profiles -> profiles.get(id).ifPresent(p -> {
-            p.moduleData(DATA_KEY, GSON.toJson(d));
+            p.deferModule(DATA_KEY, () -> GSON.toJson(d));
             profiles.markDirty(id);
         }));
     }

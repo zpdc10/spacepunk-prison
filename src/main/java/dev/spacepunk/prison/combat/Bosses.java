@@ -293,7 +293,7 @@ final class Bosses {
             now.getWorld().spawnParticle(Particle.EXPLOSION, now, 6, r / 3, 0.2, r / 3, 0);
             now.getWorld().playSound(now, Sound.ENTITY_GENERIC_EXPLODE, 1.2f, 0.6f);
             for (Player p : f.fighters()) {
-                if (p.getLocation().distanceSquared(now) > r * r || !p.isOnGround()) continue; // jump to dodge
+                if (p.getLocation().distanceSquared(now) > r * r || !dev.spacepunk.prison.util.PlayerMovement.grounded(p)) continue; // jump to dodge
                 abilityDamage(f, p, hit(f, 1.2));
                 Vector away = p.getLocation().toVector().subtract(now.toVector()).setY(0);
                 if (away.lengthSquared() < 0.01) away = new Vector(1, 0, 0);

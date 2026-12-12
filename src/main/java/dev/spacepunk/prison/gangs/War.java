@@ -1,6 +1,6 @@
 package dev.spacepunk.prison.gangs;
 
-/** One gang war, saved in gangs-data.json. Field names are JSON keys; keep them stable. */
+/** One gang war, saved in SQLite. Field names are JSON keys; keep them stable. */
 final class War {
     enum State { BOOKED, LIVE, OVER }
 

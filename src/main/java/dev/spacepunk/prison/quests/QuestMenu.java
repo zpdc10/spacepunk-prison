@@ -361,8 +361,9 @@ final class QuestMenu implements Listener {
         meta.lore(Text.lore(lore));
         if (model != null) meta.setItemModel(new NamespacedKey("spacepunk", model));
         if (glow) meta.setEnchantmentGlintOverride(true);
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         it.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(it);
         return it;
     }
 

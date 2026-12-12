@@ -340,6 +340,7 @@ final class ParkourManager {
             try {
                 m = GSON.fromJson(json, STATS_TYPE);
             } catch (JsonSyntaxException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 plugin.getLogger().warning("[parkour] bad parkour data for " + id + ", starting fresh");
             }
         }
@@ -368,7 +369,7 @@ final class ParkourManager {
         if (m == null) return;
         ProfileService profiles = Services.get(ProfileService.class);
         profiles.get(id).ifPresent(prof -> {
-            prof.moduleData(DATA_KEY, GSON.toJson(m));
+            prof.deferModule(DATA_KEY, () -> GSON.toJson(m));
             profiles.markDirty(id);
         });
     }

@@ -1,16 +1,12 @@
 package dev.spacepunk.prison.workshop;
 
+import dev.spacepunk.prison.api.Checkpoints;
 import com.google.gson.Gson;
 import dev.spacepunk.prison.workshop.WorkshopConfig.Good;
 import dev.spacepunk.prison.workshop.WorkshopConfig.Stage;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,20 +35,14 @@ final class Market {
     private Saved state = new Saved();
     private List<String> priorities = List.of();
     private String prioritiesDay = "";
-    private boolean dirty;
 
     Market(Plugin plugin, Supplier<WorkshopConfig> cfg) {
         this.plugin = plugin;
         this.cfg = cfg;
         this.file = new File(new File(plugin.getDataFolder(), "workshop"), "market.json");
-        if (file.exists()) {
-            try {
-                Saved s = GSON.fromJson(Files.readString(file.toPath(), StandardCharsets.UTF_8), Saved.class);
-                if (s != null && s.sold != null) state = s;
-            } catch (Exception e) {
-                plugin.getLogger().warning("workshop/market.json unreadable, starting a fresh market day: " + e.getMessage());
-            }
-        }
+        String json = Checkpoints.get().read("market", file);
+        if (json != null) state = GSON.fromJson(json, Saved.class);
+        if (state.sold == null) throw new IllegalStateException("Missing market sales");
     }
 
     String today() { return LocalDate.now(cfg.get().zone).toString(); }
@@ -62,7 +52,7 @@ final class Market {
         if (!d.equals(state.day)) {
             state.day = d;
             state.sold.clear();
-            dirty = true;
+            Checkpoints.get().dirty("market", () -> GSON.toJson(state));
         }
     }
 
@@ -129,7 +119,7 @@ final class Market {
             state.sold.merge(base, value, Double::sum);
             left -= k;
         }
-        dirty = true;
+        Checkpoints.get().dirty("market", () -> GSON.toJson(state));
         return total;
     }
 
@@ -140,31 +130,7 @@ final class Market {
         return g.price() * cfg.get().quality(BayData.quality(key)).price() * multiplier(BayData.base(key));
     }
 
-    /** Called periodically: writes the file off-thread if anything changed. */
-    void flush() {
-        roll();
-        if (!dirty) return;
-        dirty = false;
-        String json = GSON.toJson(state);
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> write(json));
-    }
-
-    void flushNow() {
-        dirty = false;
-        write(GSON.toJson(state));
-    }
-
-    private synchronized void write(String json) {
-        try {
-            File dir = file.getParentFile();
-            if (!dir.exists() && !dir.mkdirs()) throw new IOException("cannot create " + dir);
-            File tmp = new File(dir, "market.json.tmp");
-            Files.writeString(tmp.toPath(), json, StandardCharsets.UTF_8);
-            Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-        } catch (IOException e) {
-            plugin.getLogger().warning("Could not save workshop/market.json: " + e.getMessage());
-        }
-    }
+    void flush() { roll(); }
 
     private static long seed(String s) {
         long h = 1125899906842597L;

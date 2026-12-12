@@ -63,6 +63,7 @@ final class PerkManager implements Perks.Provider {
             try {
                 d = GSON.fromJson(json, PerkData.class);
             } catch (JsonParseException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 plugin.getLogger().warning("[prestige] bad perk data for " + profile.uuid() + ", starting fresh: " + e.getMessage());
             }
         }
@@ -85,7 +86,7 @@ final class PerkManager implements Perks.Provider {
         if (d == null) return;
         ProfileService profiles = Services.get(ProfileService.class);
         profiles.get(id).ifPresent(p -> {
-            p.moduleData(DATA_KEY, GSON.toJson(d));
+            p.deferModule(DATA_KEY, () -> GSON.toJson(d));
             profiles.markDirty(id);
         });
     }

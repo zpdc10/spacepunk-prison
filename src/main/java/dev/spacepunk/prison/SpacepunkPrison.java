@@ -81,6 +81,7 @@ public final class SpacepunkPrison extends JavaPlugin {
             return;
         }
         Services.register(ProfileService.class, profileManager);
+        Services.register(dev.spacepunk.prison.api.Checkpoints.class, profileManager);
         EconomyManager economy = new EconomyManager(profileManager);
         Services.register(EconomyService.class, economy);
         addCommand("balance", "Show your balances", List.of("bal"), EconomyCommands.balance(economy));

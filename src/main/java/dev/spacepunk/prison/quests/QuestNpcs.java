@@ -54,7 +54,7 @@ final class QuestNpcs implements Listener {
             v.setInvulnerable(true);
             v.setSilent(true);
             v.setPersistent(true);
-            v.setRemoveWhenFarAway(false);
+            v.setPersistenceRequired(true);
             v.setCollidable(false);
             v.customName(Text.mm(name));
             v.setCustomNameVisible(true);

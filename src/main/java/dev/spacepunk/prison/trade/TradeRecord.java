@@ -3,7 +3,7 @@ package dev.spacepunk.prison.trade;
 import java.util.ArrayList;
 import java.util.List;
 
-/** One completed trade as kept in trades.json for /trade history and /trade log (item names only). */
+/** One completed trade as kept in SQLite for /trade history and /trade log (item names only). */
 final class TradeRecord {
     long id;
     long time;
@@ -15,7 +15,7 @@ final class TradeRecord {
 
     boolean involves(String uuid) { return uuid.equals(a) || uuid.equals(b); }
 
-    /** The full version written to trades.log, with every item encoded so an admin can restore it. */
+    /** The full version written to the SQLite trade_history table, with every item encoded so an admin can restore it. */
     static final class Full {
         long id;
         long time;

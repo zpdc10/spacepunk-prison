@@ -141,9 +141,10 @@ final class FishingItems {
         FishingConfig.Rarity r = cfg.rarity(f.rarity());
         meta.displayName(Text.item(r.color() + f.name()));
         if (cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, "fish/" + f.id()));
-        meta.addItemFlags(ItemFlag.HIDE_ADDITIONAL_TOOLTIP, ItemFlag.HIDE_ATTRIBUTES);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         meta.lore(Text.lore(fishLore(f, -1)));
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 
@@ -160,11 +161,12 @@ final class FishingItems {
         if (cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, "fish/" + f.id()));
         meta.setMaxStackSize(1);
         meta.setEnchantmentGlintOverride(true);
-        meta.addItemFlags(ItemFlag.HIDE_ADDITIONAL_TOOLTIP, ItemFlag.HIDE_ATTRIBUTES);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         List<String> lore = fishLore(f, kg);
         lore.add(lore.size() - 1, "<gray>Landed by <white>" + angler);
         meta.lore(Text.lore(lore));
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 
@@ -187,9 +189,10 @@ final class FishingItems {
         tag(meta, "junk:" + j.id());
         meta.displayName(Text.item(cfg.rarity("junk").color() + j.name()));
         if (cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, "fishing/junk/" + j.id()));
-        meta.addItemFlags(ItemFlag.HIDE_ADDITIONAL_TOOLTIP, ItemFlag.HIDE_ATTRIBUTES);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         meta.lore(Text.lore(List.of("<#8a8070>Junk", "", "<dark_gray>Worth a few Credits at the Fish Market")));
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 
@@ -201,9 +204,10 @@ final class FishingItems {
         if (cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, "fishing/lure/" + l.id()));
         meta.setMaxStackSize(1);
         meta.setEnchantmentGlintOverride(true);
-        meta.addItemFlags(ItemFlag.HIDE_ADDITIONAL_TOOLTIP, ItemFlag.HIDE_ATTRIBUTES);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         meta.lore(Text.lore(lureLore(l, true)));
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 
@@ -229,8 +233,9 @@ final class FishingItems {
         meta.displayName(Text.item(name));
         if (lore != null && !lore.isEmpty()) meta.lore(Text.lore(lore));
         if (model != null && cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, model));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 

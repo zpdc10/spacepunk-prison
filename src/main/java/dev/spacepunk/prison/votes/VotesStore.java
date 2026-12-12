@@ -1,23 +1,17 @@
 package dev.spacepunk.prison.votes;
 
+import dev.spacepunk.prison.api.Checkpoints;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonParseException;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Level;
 
-/** Global vote state in plugins/SpacepunkPrison/votes.json: offline votes and the Uplink Surge. Written off-thread. */
+/** SQLite state with one-time legacy JSON import. */
 final class VotesStore {
     static final class Pending {
         String service;
@@ -49,29 +43,16 @@ final class VotesStore {
     }
 
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
-    private final Plugin plugin;
     private final File file;
-    private final Object ioLock = new Object();
     private State state = new State();
-    private boolean dirty;
 
     VotesStore(Plugin plugin) {
-        this.plugin = plugin;
         this.file = new File(plugin.getDataFolder(), "votes.json");
     }
 
-    void load() throws IOException {
-        if (file.exists()) {
-            try {
-                State s = GSON.fromJson(Files.readString(file.toPath(), StandardCharsets.UTF_8), State.class);
-                state = s == null ? new State() : s;
-            } catch (JsonParseException e) {
-                File bad = new File(file.getParentFile(), "votes.broken-" + System.currentTimeMillis() + ".json");
-                Files.copy(file.toPath(), bad.toPath());
-                plugin.getLogger().severe("votes.json is unreadable; copied it to " + bad.getName() + " and started empty");
-                state = new State();
-            }
-        }
+    void load() {
+        String json = Checkpoints.get().read("votes", file);
+        if (json != null) state = GSON.fromJson(json, State.class);
         state.normalize();
     }
 
@@ -79,30 +60,5 @@ final class VotesStore {
 
     List<Pending> pendingFor(String uuid) { return state.pending.computeIfAbsent(uuid, k -> new ArrayList<>()); }
 
-    void markDirty() { dirty = true; }
-
-    void flushAsync() {
-        if (!dirty) return;
-        dirty = false;
-        String json = GSON.toJson(state);
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> write(json));
-    }
-
-    void flushSync() {
-        dirty = false;
-        write(GSON.toJson(state));
-    }
-
-    private void write(String json) {
-        synchronized (ioLock) {
-            try {
-                file.getParentFile().mkdirs();
-                File tmp = new File(file.getParentFile(), "votes.json.tmp");
-                Files.writeString(tmp.toPath(), json, StandardCharsets.UTF_8);
-                Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (IOException e) {
-                plugin.getLogger().log(Level.SEVERE, "Could not save votes.json", e);
-            }
-        }
-    }
+    void markDirty() { Checkpoints.get().dirty("votes", () -> GSON.toJson(state)); }
 }

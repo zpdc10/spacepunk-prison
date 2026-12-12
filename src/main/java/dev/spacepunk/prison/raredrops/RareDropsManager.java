@@ -69,6 +69,7 @@ final class RareDropsManager {
             try {
                 d = GSON.fromJson(json, RareData.class);
             } catch (JsonParseException e) {
+                profile.moduleData(DATA_KEY + "_corrupt", json);
                 log.warning("Bad raredrops data for " + profile.uuid() + ", starting fresh: " + e.getMessage());
             }
         }
@@ -86,7 +87,7 @@ final class RareDropsManager {
         if (d == null) return;
         ProfileService profiles = Services.get(ProfileService.class);
         profiles.get(id).ifPresent(p -> {
-            p.moduleData(DATA_KEY, GSON.toJson(d));
+            p.deferModule(DATA_KEY, () -> GSON.toJson(d));
             profiles.markDirty(id);
         });
     }

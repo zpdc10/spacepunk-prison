@@ -99,7 +99,7 @@ final class SeaCreatures implements Listener {
         attr(e, Attribute.SCALE, def.scale());
         attr(e, Attribute.FOLLOW_RANGE, 40);
         e.setHealth(Math.min(def.health(), maxHealth(e)));
-        e.setRemoveWhenFarAway(false);
+        if (e instanceof org.bukkit.entity.Mob mob) mob.setPersistenceRequired(true);
         e.setPersistent(false);
         e.setCanPickupItems(false);
         e.getPersistentDataContainer().set(ownerKey, PersistentDataType.STRING, p.getUniqueId() + "|" + def.id());

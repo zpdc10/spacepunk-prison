@@ -42,9 +42,10 @@ final class RareItems {
         if (cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, "raredrop/" + d.model()));
         meta.setMaxStackSize(64);
         meta.setEnchantmentGlintOverride(d.tier().index() >= 3 || "PRISTINE".equals(d.state()));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         meta.lore(Text.lore(lore(d)));
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 
@@ -103,8 +104,9 @@ final class RareItems {
         meta.displayName(Text.item(name));
         if (lore != null && !lore.isEmpty()) meta.lore(Text.lore(lore));
         if (model != null && cfg.useItemModels) meta.setItemModel(new NamespacedKey(NS, model));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
         item.setItemMeta(meta);
+        dev.spacepunk.prison.util.Tooltips.custom(item);
         return item;
     }
 
