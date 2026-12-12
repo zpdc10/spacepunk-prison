@@ -25,6 +25,9 @@ theme:
     - content.tooltips
     - toc.follow
 
+hooks:
+  - assets.py
+
 extra_javascript:
   - handbook.js
 
